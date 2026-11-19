@@ -288,7 +288,7 @@ class AssetLibrary3D:
         self._recolor(objs, st.get("paint_materials", []), cls, rng)
         built = Built(root)
         if cls == "bicycle" and rng.random() < (ctx or {}).get("rider_probability", 0.6):
-            rider = self._mount(root, inner, rng, ctx)
+            rider = self._mount(root, inner, rng, {**(ctx or {}), "_entry": e})
             if rider is None:
                 built.meta["rider_failed"] = True  # le moteur remplacera ce vélo par un vélo procédural
             else:
@@ -328,9 +328,16 @@ class AssetLibrary3D:
             return q[q[:, 2] >= np.percentile(q[:, 2], 92)]
 
         def width(q):
-            return float(np.percentile(q[:, 1], 95) - np.percentile(q[:, 1], 5)) if q is not None else 0.0
+            return float(np.percentile(q[:, 1], 98) - np.percentile(q[:, 1], 2)) if q is not None and len(q) > 4 else 0.0
 
-        front = 1 if width(zone(1, 0.10, 0.42)) >= width(zone(-1, 0.10, 0.42)) else -1
+        # Sens : ne garder que le HAUT du vélo (> 82 % de la hauteur) -> seuls la selle et le guidon y sont ;
+        # porte-bagages, paniers, garde-boue et caisses sont plus bas. Le guidon est le plus large des deux.
+        zmax = float(np.percentile(a[:, 2], 99.5))
+        top = a[a[:, 2] >= 0.82 * zmax]
+        xt = top[:, 0] - mid
+        wf, wr = width(top[xt > 0]), width(top[xt < 0])
+        override = getattr(self_entry, "stats", {}).get("front") if (self_entry := (ctx or {}).get("_entry")) else None
+        front = int(override) if override in (1, -1) else (1 if wf >= wr else -1)
         if front < 0:  # guidon vers -X : on retourne le vélo (rotation de 180° autour de l'origine)
             inner.rotation_euler[2] += math.pi
             bpy.context.view_layer.update()
