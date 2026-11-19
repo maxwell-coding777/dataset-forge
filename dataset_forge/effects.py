@@ -219,6 +219,15 @@ def apply_sensor(a: np.ndarray, cam: dict, rng: np.random.Generator, mono: bool 
     if bl > 0:
         a = bl + (1 - bl) * a
 
+    # Débruitage de l'ISP (réduction de bruit spatiale) : lisse les aplats, épargne les contours.
+    # Les petits capteurs le font tous ; sans lui, les zones planes gardent un grain désordonné irréaliste.
+    dn = float(cam.get("denoise", 0.0))
+    if dn > 0:
+        sm = _gauss(a, float(cam.get("denoise_radius", 1.2)))
+        g = np.abs(a - sm).mean(axis=2, keepdims=True)  # écart local : faible en aplat, fort sur un contour
+        edge = np.clip(g / float(cam.get("denoise_edge", 0.04)), 0, 1)
+        a = a * (1 - dn * (1 - edge)) + sm * dn * (1 - edge)
+
     # Renforcement de netteté de l'ISP : masque flou -> halos autour des contours
     s = float(cam.get("sharpen", 0.0))
     if s > 0:

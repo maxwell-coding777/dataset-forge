@@ -47,3 +47,13 @@ def test_distortion_moves_boxes_like_pixels():
         yy, xx = np.unravel_index(distort_image(a, k)[..., 0].argmax(), (h, w))
         px, py = distort_points(np.array([x + 0.5]), np.array([y + 0.5]), (w, h), k)
         assert abs(px[0] - 0.5 - xx) <= 1 and abs(py[0] - 0.5 - yy) <= 1
+
+
+def test_isp_denoise_smooths_flat_areas_and_keeps_edges():
+    rng = np.random.default_rng(0)
+    a = np.full((120, 160, 3), 0.4, np.float32)
+    a[:, 80:] = 0.8  # un contour vertical net
+    a = np.clip(a + rng.normal(0, 0.012, a.shape).astype(np.float32), 0, 1)  # bruit du niveau du capteur
+    out = apply_camera(a, {"denoise": 0.9}, np.random.default_rng(1))
+    assert out[:, 10:60].std() < 0.6 * a[:, 10:60].std()            # aplat lissé
+    assert abs(out[:, 85:].mean() - out[:, :75].mean()) > 0.35      # contour conservé

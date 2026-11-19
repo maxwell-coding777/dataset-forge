@@ -128,15 +128,16 @@ camera:
   exposure:       {type: constant, value: 1.0}
   ae_target:      {type: uniform, low: 0.32, high: 0.68}   # haut de plage : ciel et sols clairs brûlés, comme le capteur
   white_balance:  {type: constant, value: 1.0}
-  noise:          {type: loguniform, low: 0.004, high: 0.02}
-  read_noise:     {type: loguniform, low: 0.002, high: 0.008}
-  row_noise:      {type: loguniform, low: 0.0005, high: 0.004}
+  noise:          {type: loguniform, low: 0.003, high: 0.012}  # bruit photonique (calé par dataset-forge-realism)
+  read_noise:     {type: loguniform, low: 0.001, high: 0.005}
+  row_noise:      {type: loguniform, low: 0.0005, high: 0.003}  # lignes horizontales (CMOS bas coût)
   gamma:          {type: uniform, low: 1.0, high: 1.7}
   contrast:       {type: uniform, low: 1.15, high: 1.7}
   black_level:    {type: uniform, low: 0.05, high: 0.13}
-  sharpen:        {type: uniform, low: 0.3, high: 1.0}
+  sharpen:        {type: uniform, low: 0.0, high: 0.4}     # netteté peu accentuée : plus fort = écart réel/synthétique plus grand
+  denoise:        {type: uniform, low: 0.5, high: 0.9}     # débruitage de l'ISP : lisse les aplats, garde les contours
   sharpen_radius: {type: uniform, low: 0.8, high: 1.4}
-  jpeg_quality:   {type: int_uniform, low: 60, high: 95}
+  jpeg_quality:   {type: int_uniform, low: 88, high: 98}
   shadow:         {type: constant, value: false}
 
 dedup:

@@ -25,6 +25,7 @@ dataset-forge-sensor = "dataset_forge.sensor_stats:main"
 dataset-forge-parallel = "dataset_forge.parallel:main"
 dataset-forge-augment = "dataset_forge.augment:main"
 dataset-forge-audit = "dataset_forge.audit:main"
+dataset-forge-realism = "dataset_forge.realism:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]

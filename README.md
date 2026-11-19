@@ -33,6 +33,7 @@ La scène est rendue à une résolution **suréchantillonnée** (`render3d.super
 | | bruit photonique (∝ √signal), bruit de lecture, bruit de lignes (CMOS) | `noise`, `read_noise`, `row_noise` |
 | | saturation : hautes lumières brûlées | — |
 | ISP | courbe de tons : ombres écrasées, contraste | `gamma`, `contrast` |
+| | débruitage : aplats lissés, contours conservés | `denoise`, `denoise_radius`, `denoise_edge` |
 | | noir relevé (piédestal) | `black_level` |
 | | renforcement de netteté, avec halos autour des contours | `sharpen`, `sharpen_radius` |
 | | compression | `jpeg_quality` |
@@ -46,6 +47,38 @@ uv run dataset-forge-sensor --ref chemin/images_capteur --gen output/street3d/im
 ```
 
 L'outil mesure sur les deux jeux le vignettage, le niveau de noir, la médiane, les blancs et la part brûlée, le contraste, la netteté, le bruit et les halos. Pour chaque mesure, il indique si la valeur du capteur tombe dans l'intervalle [p10, p90] du dataset. Le but n'est pas de copier une image, mais que les distributions du dataset **encadrent** le capteur. On élargit ou on décale les plages de `camera:` jusqu'à ce que toutes les mesures soient couvertes.
+
+### Mesurer l'écart réel / synthétique (`dataset-forge-realism`)
+
+```bash
+uv run dataset-forge-realism --ref chemin/images_capteur --gen output/bike3d/images -o output/realism
+```
+
+Le test fonctionne avec quelques images capteur seulement : il compare des **morceaux de 32×32 px** et non des images entières. Sur chaque morceau, il calcule une vingtaine de descripteurs interprétables :
+- luminosité et contraste ;
+- détail fin ;
+- contours (force et directions) ;
+- spectre de fréquences ;
+- texture locale (motifs binaires locaux) ;
+- bruit en zone plane ;
+- blocs JPEG et bruit de lignes.
+
+Il donne ensuite :
+- pour **chaque descripteur**, à quel point il sépare le réel du synthétique, et dans quel sens ;
+- un **classifieur** qui combine ces descripteurs, validé en mettant de côté une image réelle entière à chaque fois. Son AUC vaut 0,5 si le réel et le synthétique sont indiscernables, et 1,0 s'ils sont parfaitement séparables ;
+- des **cartes** qui montrent les zones qui paraissent synthétiques, et une galerie des morceaux générés les plus faciles à démasquer.
+
+![Cartes réel / synthétique](docs/realism_reel.png)
+
+*Images capteur : en bleu les zones jugées réelles, en rouge celles prises pour du synthétique.*
+
+Sur les 8 images de calibration, le test a guidé le réglage de la chaîne capteur. L'AUC est passée de **0,88 à 0,78** grâce à quatre changements :
+- moins de bruit ;
+- un **débruitage d'ISP** (`camera.denoise`), qui lisse les aplats et garde les contours ;
+- une netteté peu accentuée ;
+- moins de compression.
+
+Les réglages sont faits sur les rendus propres, sans re-rendre. Le reste de l'écart vient surtout du **contenu** : nos scènes ont trop de grandes surfaces planes sans détail. Avec 8 images seulement, c'est une indication. Une vidéo du capteur, dont on extrait des centaines d'images, rendrait la mesure fiable.
 
 ### Taille minimale des objets annotés
 
