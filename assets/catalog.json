@@ -1032,8 +1032,8 @@
       "blender3d",
       "sport"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 177832,
       "dims_raw": [
@@ -1302,8 +1302,8 @@
     "tags": [
       "bicycle"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 305006,
       "dims_raw": [
@@ -1666,8 +1666,8 @@
       "futuristic",
       "gameready"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : stylisé ou fantaisiste",
     "stats": {
       "tris": 3159,
       "dims_raw": [
@@ -1703,8 +1703,8 @@
     "author": "araiguma",
     "url": "https://sketchfab.com/3d-models/684c85c249b54a6f84aae2caa29a8bf7",
     "tags": [],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 112188,
       "dims_raw": [
@@ -1784,8 +1784,8 @@
     "tags": [
       "bicycle"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 49833,
       "dims_raw": [
@@ -1912,8 +1912,8 @@
     "tags": [
       "beginner"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : plan ou texte parasite dans le modèle",
     "stats": {
       "tris": 9268,
       "dims_raw": [
@@ -1952,8 +1952,8 @@
       "bicycle",
       "hongkong"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : stylisé ou fantaisiste",
     "stats": {
       "tris": 1343,
       "dims_raw": [
@@ -1987,8 +1987,8 @@
     "author": "Khorasan",
     "url": "https://sketchfab.com/3d-models/8d43846e85c749ccbc43991ef90af168",
     "tags": [],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 513148,
       "dims_raw": [
@@ -2114,8 +2114,8 @@
       "sketch",
       "gravitysketch"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 35832,
       "dims_raw": [
@@ -2284,8 +2284,8 @@
       "3d",
       "vehicle"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : stylisé ou fantaisiste",
     "stats": {
       "tris": 903670,
       "dims_raw": [
@@ -2325,8 +2325,8 @@
       "bicycle",
       "mountainbike"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 182341,
       "dims_raw": [
@@ -2365,8 +2365,8 @@
       "bicycle",
       "blender"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "tris": 551142,
       "dims_raw": [
@@ -2844,11 +2844,30 @@
       "commuting",
       "grandmoth"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Swapfiets",
-      "faces_src": 126403
+      "faces_src": 126403,
+      "tris": 126403,
+      "dims_raw": [
+        169.2665,
+        49.32,
+        110.3256
+      ],
+      "rot90": false,
+      "lo": [
+        -112.45285491943359,
+        -10.222530031204224,
+        4.553808240890503
+      ],
+      "hi": [
+        56.8135986328125,
+        39.09751892089844,
+        114.87942451477055
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -2994,11 +3013,36 @@
     "tags": [
       "bicycle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bicycle",
-      "faces_src": 39940
+      "faces_src": 39940,
+      "tris": 39940,
+      "dims_raw": [
+        2.0177,
+        0.4986,
+        1.197
+      ],
+      "rot90": false,
+      "lo": [
+        -0.936105489730835,
+        -0.24928160667419433,
+        0.011243581771850586
+      ],
+      "hi": [
+        1.0815600156784058,
+        0.24934854924678804,
+        1.2082916116714477
+      ],
+      "paint_materials": [
+        "bicycle_body_forward_painted",
+        "bicycle_body_forward_bright",
+        "bicycle_body_forward_connection",
+        "bicycle_body_main_painted",
+        "bicycle_body_main_bright"
+      ],
+      "textured": true
     }
   },
   {
@@ -3015,11 +3059,32 @@
       "bicycle",
       "sketchfabweeklychallenge2023"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.13 hors (2.2, 12.0)",
     "stats": {
       "name": "Bicycle - Sketchfab Weekly - 09 Apr 23",
-      "faces_src": 83035
+      "faces_src": 83035,
+      "tris": 83035,
+      "dims_raw": [
+        1.2829,
+        1.137,
+        1.024
+      ],
+      "rot90": false,
+      "lo": [
+        -0.516883909702301,
+        -0.47061140835285187,
+        0.05808036029338837
+      ],
+      "hi": [
+        0.7660522386431694,
+        0.666379414498806,
+        1.0820691138505936
+      ],
+      "paint_materials": [
+        "plastic_transparent"
+      ],
+      "textured": true
     }
   },
   {
@@ -3217,11 +3282,32 @@
       "gameasset",
       "simple"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bicycle Game Asset",
-      "faces_src": 17138
+      "faces_src": 17138,
+      "tris": 17022,
+      "dims_raw": [
+        1.6234,
+        0.5019,
+        0.9757
+      ],
+      "rot90": true,
+      "lo": [
+        -0.24679243564605713,
+        -0.8439725637435913,
+        0.022703051567077637
+      ],
+      "hi": [
+        0.2551322048902512,
+        0.7794462966918951,
+        0.9983545541763306
+      ],
+      "paint_materials": [
+        "Chain"
+      ],
+      "textured": true
     }
   },
   {
@@ -3245,11 +3331,30 @@
       "low-poly",
       "noai"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Old red bicycle",
-      "faces_src": 17956
+      "faces_src": 17956,
+      "tris": 17956,
+      "dims_raw": [
+        1.8439,
+        0.5618,
+        1.0644
+      ],
+      "rot90": false,
+      "lo": [
+        -1.054726243019104,
+        -0.1899878464639187,
+        -1.1031966018676758
+      ],
+      "hi": [
+        0.7892197942733766,
+        0.3718580408394337,
+        -0.03875271085649725
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3315,11 +3420,30 @@
       "3d",
       "3dsmax"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.65 hors (2.2, 12.0)",
     "stats": {
       "name": "Bike (Yugioh)",
-      "faces_src": 5248
+      "faces_src": 5248,
+      "tris": 5248,
+      "dims_raw": [
+        305.6609,
+        184.7192,
+        124.1881
+      ],
+      "rot90": true,
+      "lo": [
+        -92.35961151123047,
+        -133.97284393310548,
+        -63.2641040802002
+      ],
+      "hi": [
+        92.3595962524414,
+        171.68801269531252,
+        60.924030303955085
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3338,11 +3462,32 @@
       "e-bike",
       "citybike"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "city E-bike",
-      "faces_src": 226805
+      "faces_src": 226805,
+      "tris": 226727,
+      "dims_raw": [
+        4.4758,
+        1.3993,
+        3.0746
+      ],
+      "rot90": true,
+      "lo": [
+        -0.6839001160860062,
+        -2.222761631011963,
+        -1.094291090965271
+      ],
+      "hi": [
+        0.7153802433609963,
+        2.252999782562256,
+        1.9802795791625956
+      ],
+      "paint_materials": [
+        "black_plastic"
+      ],
+      "textured": false
     }
   },
   {
@@ -3389,11 +3534,32 @@
       "hub",
       "bicycle_parts"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.84 hors (2.2, 12.0)",
     "stats": {
       "name": "XYZ School Homework 6 - Coaster Hub(mechanics)",
-      "faces_src": 165062
+      "faces_src": 165062,
+      "tris": 165062,
+      "dims_raw": [
+        149.6647,
+        81.2042,
+        23.3576
+      ],
+      "rot90": false,
+      "lo": [
+        -70.93291473388672,
+        -7.816394329071045,
+        -7.350262641906738
+      ],
+      "hi": [
+        78.73175048828125,
+        73.38778686523438,
+        16.00735855102539
+      ],
+      "paint_materials": [
+        "tempered"
+      ],
+      "textured": false
     }
   },
   {
@@ -3433,11 +3599,32 @@
       "noai",
       "sketchfabweeklychallenge2023"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : stylisé ou fantaisiste",
     "stats": {
       "name": "Electromagnetic Bicycle",
-      "faces_src": 9909
+      "faces_src": 9909,
+      "tris": 9866,
+      "dims_raw": [
+        0.0907,
+        0.022,
+        0.0617
+      ],
+      "rot90": false,
+      "lo": [
+        -0.04578850045800209,
+        -0.011169515550136566,
+        6.5361920860596e-05
+      ],
+      "hi": [
+        0.044923681765794754,
+        0.010784109123051167,
+        0.061727979891002344
+      ],
+      "paint_materials": [
+        "Chrome"
+      ],
+      "textured": true
     }
   },
   {
@@ -3454,11 +3641,30 @@
       "bicycle",
       "mtb"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Mountain Bike",
-      "faces_src": 193040
+      "faces_src": 193040,
+      "tris": 193040,
+      "dims_raw": [
+        4.5942,
+        0.8481,
+        2.3898
+      ],
+      "rot90": true,
+      "lo": [
+        -0.43691951036453247,
+        -2.1921111142635343,
+        0.051908708810806274
+      ],
+      "hi": [
+        0.4111679862439632,
+        2.4020431065559387,
+        2.4416667532920835
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3573,11 +3779,30 @@
       "bicycle",
       "trail"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.64 hors (2.2, 12.0)",
     "stats": {
       "name": "Mountain Bike",
-      "faces_src": 206627
+      "faces_src": 206627,
+      "tris": 205541,
+      "dims_raw": [
+        4.1826,
+        2.5522,
+        4.0066
+      ],
+      "rot90": false,
+      "lo": [
+        -2.9376594281196593,
+        -0.8195532107353211,
+        -0.8808651608228684
+      ],
+      "hi": [
+        1.2449259757995605,
+        1.7326527702808376,
+        3.125719883441925
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3597,11 +3822,30 @@
       "minecraft-models",
       "ascend-bikes"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : stylisé ou fantaisiste",
     "stats": {
       "name": "Ascend Mud Creek Mountain Bike",
-      "faces_src": 816
+      "faces_src": 816,
+      "tris": 816,
+      "dims_raw": [
+        2.0833,
+        0.8438,
+        1.2365
+      ],
+      "rot90": true,
+      "lo": [
+        -0.422003353536129,
+        -0.2040024846792221,
+        -1.7881393432617188e-07
+      ],
+      "hi": [
+        0.42175512388348585,
+        1.8793095165491105,
+        1.23650062084198
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3622,11 +3866,30 @@
       "foton",
       "tyax"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "MTB Mongoose Tyax",
-      "faces_src": 75969
+      "faces_src": 75969,
+      "tris": 75969,
+      "dims_raw": [
+        168.5111,
+        41.6605,
+        120.1449
+      ],
+      "rot90": false,
+      "lo": [
+        -12.701998434066768,
+        -18.698492040634154,
+        -31.002897253036497
+      ],
+      "hi": [
+        155.80906448364195,
+        22.962017059326172,
+        89.14204849243164
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3644,11 +3907,30 @@
       "pbr",
       "scan"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.91 hors (2.2, 12.0)",
     "stats": {
       "name": "Blue Bike 3D Scan",
-      "faces_src": 79896
+      "faces_src": 79896,
+      "tris": 79896,
+      "dims_raw": [
+        2.0716,
+        1.0873,
+        1.3236
+      ],
+      "rot90": false,
+      "lo": [
+        -0.971434380710125,
+        -0.6202771311998367,
+        0.06945401050150395
+      ],
+      "hi": [
+        1.100120921730996,
+        0.4670029532909398,
+        1.393088909983635
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3728,11 +4010,32 @@
       "mountainbike",
       "cycles"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.42 hors (2.2, 12.0)",
     "stats": {
       "name": "VTT Cyclomotiv 213DZ",
-      "faces_src": 167574
+      "faces_src": 167574,
+      "tris": 164716,
+      "dims_raw": [
+        1.6416,
+        1.1569,
+        0.9446
+      ],
+      "rot90": false,
+      "lo": [
+        -0.2914119885861874,
+        -0.15510408580303192,
+        -0.32124421536922454
+      ],
+      "hi": [
+        1.3502330780029297,
+        1.0017671585083008,
+        0.6233271360397339
+      ],
+      "paint_materials": [
+        "Murs"
+      ],
+      "textured": false
     }
   },
   {
@@ -3751,11 +4054,32 @@
       "gameasset",
       "3dmodel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bicycle",
-      "faces_src": 122308
+      "faces_src": 122308,
+      "tris": 121516,
+      "dims_raw": [
+        4.3926,
+        1.2914,
+        2.6184
+      ],
+      "rot90": false,
+      "lo": [
+        -2.162170171737671,
+        -0.6209139510989189,
+        -0.2225969433784485
+      ],
+      "hi": [
+        2.230398654937744,
+        0.6704531416296959,
+        2.395785200595856
+      ],
+      "paint_materials": [
+        "Material.001"
+      ],
+      "textured": false
     }
   },
   {
@@ -3777,11 +4101,30 @@
       "lever",
       "brake-lever"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.57 hors (2.2, 12.0)",
     "stats": {
       "name": "Mountain Bike Brake Lever",
-      "faces_src": 1701
+      "faces_src": 1701,
+      "tris": 1699,
+      "dims_raw": [
+        10.4882,
+        6.6984,
+        2.4457
+      ],
+      "rot90": false,
+      "lo": [
+        -5.556888220310211,
+        -3.6339190006256104,
+        -2.2220778465270996
+      ],
+      "hi": [
+        4.93128127098083,
+        3.064465284347534,
+        0.22366798289120196
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3800,11 +4143,32 @@
       "vehicle",
       "animation"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "bicycle",
-      "faces_src": 20407
+      "faces_src": 20407,
+      "tris": 28866,
+      "dims_raw": [
+        1.7347,
+        0.432,
+        1.1488
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8730089557170868,
+        -0.21004281915724277,
+        0.01809760369360447
+      ],
+      "hi": [
+        0.8616781830787659,
+        0.22191737592220306,
+        1.1669077938795092
+      ],
+      "paint_materials": [
+        "08_-_Default"
+      ],
+      "textured": true
     }
   },
   {
@@ -3826,11 +4190,30 @@
       "old-school",
       "peugot"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Retro Peugot Bicycle",
-      "faces_src": 254137
+      "faces_src": 254137,
+      "tris": 254137,
+      "dims_raw": [
+        4.5164,
+        1.0226,
+        2.424
+      ],
+      "rot90": false,
+      "lo": [
+        -2.2240359783172607,
+        -0.5154140591621399,
+        0.11735325306653976
+      ],
+      "hi": [
+        2.2923176300525667,
+        0.5071460258960733,
+        2.5413491690158843
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3926,11 +4309,33 @@
       "blender3d",
       "environment"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.30 hors (2.2, 12.0)",
     "stats": {
       "name": "In the Air",
-      "faces_src": 163880
+      "faces_src": 163880,
+      "tris": 163856,
+      "dims_raw": [
+        35.7122,
+        27.4661,
+        11.1831
+      ],
+      "rot90": false,
+      "lo": [
+        -21.094329833984375,
+        -14.2111771774292,
+        -0.8914650678634644
+      ],
+      "hi": [
+        14.61783218383789,
+        13.25494604110718,
+        10.291658210754395
+      ],
+      "paint_materials": [
+        "BodyBlackMetal",
+        "Car_paint_coated"
+      ],
+      "textured": true
     }
   },
   {
@@ -4254,8 +4659,8 @@
       "jurassicpark",
       "land-rover"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : dalle de sol du scan",
     "stats": {
       "tris": 287454,
       "dims_raw": [
@@ -4347,8 +4752,8 @@
       "1969",
       "1995"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : incomplet ou futuriste",
     "stats": {
       "tris": 699349,
       "dims_raw": [
@@ -4623,8 +5028,8 @@
       "korben",
       "sci-fi"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : incomplet ou futuriste",
     "stats": {
       "tris": 16402,
       "dims_raw": [
@@ -4939,8 +5344,8 @@
       "followers",
       "gamecar"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : plan ou texte parasite dans le modèle",
     "stats": {
       "tris": 68012,
       "dims_raw": [
@@ -6124,11 +6529,30 @@
       "automotive",
       "vr"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Modern Luxury Sports Sedan 3D Model | Car",
-      "faces_src": 97648
+      "faces_src": 97648,
+      "tris": 97647,
+      "dims_raw": [
+        0.9886,
+        0.4058,
+        0.2807
+      ],
+      "rot90": false,
+      "lo": [
+        -0.4965585768222809,
+        -0.2014892504364252,
+        -0.13407967768609524
+      ],
+      "hi": [
+        0.492032604664564,
+        0.2043123093247405,
+        0.1466064155101776
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -6251,11 +6675,32 @@
       "transports",
       "low-poly"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Jeep Renegade 2016",
-      "faces_src": 4734
+      "faces_src": 4734,
+      "tris": 4734,
+      "dims_raw": [
+        4.1687,
+        1.9224,
+        1.7713
+      ],
+      "rot90": true,
+      "lo": [
+        -0.9612005504965783,
+        -2.0310001373291016,
+        0.004021188244223595
+      ],
+      "hi": [
+        0.9612005504965777,
+        2.1376702785491943,
+        1.7753101587295532
+      ],
+      "paint_materials": [
+        "car_jeep_ren"
+      ],
+      "textured": true
     }
   },
   {
@@ -6301,11 +6746,32 @@
       "classic",
       "detailed"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "1972 SAAB 99 - high poly",
-      "faces_src": 93374
+      "faces_src": 93374,
+      "tris": 93374,
+      "dims_raw": [
+        0.8491,
+        0.3288,
+        0.2457
+      ],
+      "rot90": true,
+      "lo": [
+        -0.1644550807774067,
+        -0.4280090115964413,
+        0.0013484623050317168
+      ],
+      "hi": [
+        0.16432134211063376,
+        0.42106515765190095,
+        0.24703520871698856
+      ],
+      "paint_materials": [
+        "lambert8"
+      ],
+      "textured": true
     }
   },
   {
@@ -6486,11 +6952,32 @@
       "taxi",
       "crownvictoria"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Taxi 1",
-      "faces_src": 18016
+      "faces_src": 18016,
+      "tris": 18016,
+      "dims_raw": [
+        5.5767,
+        2.0847,
+        1.6988
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0423422765731811,
+        -2.9340524673461914,
+        0.025707244873046875
+      ],
+      "hi": [
+        1.042342276573181,
+        2.642695426940918,
+        1.724483847618103
+      ],
+      "paint_materials": [
+        "glassSign"
+      ],
+      "textured": true
     }
   },
   {
@@ -6512,11 +6999,34 @@
       "car",
       "robot"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.32 hors (1.6, 3.6)",
     "stats": {
       "name": "'20 Hyundai Sonata | Rover",
-      "faces_src": 25448
+      "faces_src": 25448,
+      "tris": 25446,
+      "dims_raw": [
+        3.2474,
+        2.4564,
+        0.9282
+      ],
+      "rot90": true,
+      "lo": [
+        -0.6825594305992126,
+        -1.6632863283157349,
+        0.0
+      ],
+      "hi": [
+        1.7738640308380127,
+        1.584096682667732,
+        0.928185224533081
+      ],
+      "paint_materials": [
+        "paint1",
+        "paint2",
+        "paint3"
+      ],
+      "textured": false
     }
   },
   {
@@ -6534,11 +7044,30 @@
       "delivery",
       "dh_age"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "DHL Delivery Van",
-      "faces_src": 2018
+      "faces_src": 2018,
+      "tris": 2017,
+      "dims_raw": [
+        6.3465,
+        2.0098,
+        2.3741
+      ],
+      "rot90": false,
+      "lo": [
+        -3.1753692626953125,
+        -1.0021592378616333,
+        -1.1972566843032837
+      ],
+      "hi": [
+        3.1710944175720215,
+        1.0076844692230225,
+        1.1768897771835327
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -6561,11 +7090,34 @@
       "car",
       "free"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : plan ou texte parasite dans le modèle",
     "stats": {
       "name": "Volvo PV654 Sedan Free v2",
-      "faces_src": 47458
+      "faces_src": 47458,
+      "tris": 47410,
+      "dims_raw": [
+        699.9571,
+        280.1708,
+        292.5899
+      ],
+      "rot90": true,
+      "lo": [
+        -140.0587158203125,
+        -282.51666961669923,
+        -178.83706665039062
+      ],
+      "hi": [
+        140.11210060119626,
+        417.44038803100585,
+        113.75279998779297
+      ],
+      "paint_materials": [
+        "paint_2",
+        "paint_main",
+        "chassis"
+      ],
+      "textured": true
     }
   },
   {
@@ -6663,11 +7215,32 @@
       "car",
       "fallout"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : incomplet ou futuriste",
     "stats": {
       "name": "Station Wagon New",
-      "faces_src": 55714
+      "faces_src": 55714,
+      "tris": 110565,
+      "dims_raw": [
+        5.8433,
+        2.6356,
+        1.6173
+      ],
+      "rot90": true,
+      "lo": [
+        -1.320888102054596,
+        -2.9226462841033936,
+        0.07454728148877621
+      ],
+      "hi": [
+        1.314734697341919,
+        2.9206655025482178,
+        1.6918028891086578
+      ],
+      "paint_materials": [
+        "Cristal_avanzado"
+      ],
+      "textured": true
     }
   },
   {
@@ -6784,11 +7357,36 @@
       "russian",
       "modified"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Lada VAZ 2106 AZELOW Style Classic Soviet Car 3D",
-      "faces_src": 277189
+      "faces_src": 277189,
+      "tris": 276739,
+      "dims_raw": [
+        15.0099,
+        6.0213,
+        5.0279
+      ],
+      "rot90": true,
+      "lo": [
+        -3.008737375736237,
+        -7.579782061576843,
+        0.11693204574286938
+      ],
+      "hi": [
+        3.012524836063384,
+        7.430086135864258,
+        5.144881725311279
+      ],
+      "paint_materials": [
+        "LP_Paint_Wriitings_Custom.001",
+        "LP_Paint_Plate.001",
+        "LP_Paint_Wriitings_Custom.002",
+        "LP_Paint_Plate.002",
+        "body_2"
+      ],
+      "textured": true
     }
   },
   {
@@ -6862,11 +7460,30 @@
       "model",
       "free"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.33 hors (1.6, 3.6)",
     "stats": {
       "name": "london_mobile_game_assets_(CC0)",
-      "faces_src": 8957
+      "faces_src": 8957,
+      "tris": 8944,
+      "dims_raw": [
+        134.2958,
+        100.7172,
+        57.0994
+      ],
+      "rot90": false,
+      "lo": [
+        -75.18852233886719,
+        4.718012809753418,
+        -9.177957534790039
+      ],
+      "hi": [
+        59.1072766113266,
+        105.43516540527344,
+        47.921417236328125
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -6930,11 +7547,32 @@
       "blender3dmodel",
       "blender3d"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.18 hors (1.6, 3.6)",
     "stats": {
       "name": "Hybrid taxi",
-      "faces_src": 56083
+      "faces_src": 56083,
+      "tris": 56141,
+      "dims_raw": [
+        9.0256,
+        7.6263,
+        7.311
+      ],
+      "rot90": false,
+      "lo": [
+        -2.9785878658294678,
+        -3.241981637477875,
+        -1.0114955055713652
+      ],
+      "hi": [
+        6.047024726867676,
+        4.384359836578369,
+        6.299471855163574
+      ],
+      "paint_materials": [
+        "Cable"
+      ],
+      "textured": true
     }
   },
   {
@@ -6977,11 +7615,30 @@
       "retrogaming",
       "ps1-graphics"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Cosmos '85 - Retro Styled model",
-      "faces_src": 2289
+      "faces_src": 2289,
+      "tris": 2289,
+      "dims_raw": [
+        4.5685,
+        1.9837,
+        1.8668
+      ],
+      "rot90": false,
+      "lo": [
+        -2.494899272918701,
+        -0.9918485689163208,
+        -2.9802277978774327e-08
+      ],
+      "hi": [
+        2.0736162662506104,
+        0.9918488240242004,
+        1.866843819618225
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -7004,11 +7661,36 @@
       "realism",
       "car"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Ford Country Sedan 1962",
-      "faces_src": 214831
+      "faces_src": 214831,
+      "tris": 214422,
+      "dims_raw": [
+        3.2767,
+        1.2444,
+        0.8919
+      ],
+      "rot90": false,
+      "lo": [
+        -1.6564300060272217,
+        -0.6285717487335205,
+        -0.18511837139725684
+      ],
+      "hi": [
+        1.620263695716858,
+        0.6158196926116943,
+        0.7067771637439731
+      ],
+      "paint_materials": [
+        "MuscleCarChassis.004",
+        "MuscleCarChassis.017",
+        "MuscleCarChassis.006",
+        "MuscleCarChassis.007",
+        "MuscleCarChassis.008"
+      ],
+      "textured": true
     }
   },
   {
@@ -7169,11 +7851,32 @@
       "blender",
       "car"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "[FREE] BMW M3 E30",
-      "faces_src": 117261
+      "faces_src": 117261,
+      "tris": 117261,
+      "dims_raw": [
+        4.2395,
+        1.7797,
+        1.2673
+      ],
+      "rot90": true,
+      "lo": [
+        -0.8898583650588989,
+        -2.0473408699035645,
+        0.018184572458267212
+      ],
+      "hi": [
+        0.8898583650588989,
+        2.1921327114105225,
+        1.28550652384758
+      ],
+      "paint_materials": [
+        "BMW_E30_M3_PAINT"
+      ],
+      "textured": true
     }
   },
   {
@@ -7269,11 +7972,32 @@
       "civilian",
       "free-download"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Generic USA/EU Station wagon",
-      "faces_src": 18481
+      "faces_src": 18481,
+      "tris": 18477,
+      "dims_raw": [
+        4.6853,
+        1.8057,
+        1.4154
+      ],
+      "rot90": true,
+      "lo": [
+        -0.9028687307238579,
+        -2.363388776779175,
+        0.043932415544986725
+      ],
+      "hi": [
+        0.902868695259094,
+        2.321910359859466,
+        1.459321714043616
+      ],
+      "paint_materials": [
+        ".006"
+      ],
+      "textured": false
     }
   },
   {
@@ -7298,11 +8022,37 @@
       "70s",
       "1970s"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "FREE 1950s American Taxi (based on Checker)",
-      "faces_src": 68936
+      "faces_src": 68936,
+      "tris": 68933,
+      "dims_raw": [
+        5.7395,
+        2.1298,
+        1.8904
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0415528869628907,
+        -2.9538797092437745,
+        7.531046867370605e-05
+      ],
+      "hi": [
+        1.0882642674446106,
+        2.7856209516525268,
+        1.890489101409912
+      ],
+      "paint_materials": [
+        "van_paint_2",
+        "taxi_paint",
+        "paint_red_dark",
+        "CHASSIS.003",
+        "paint_black",
+        "paint_whitee"
+      ],
+      "textured": true
     }
   },
   {
@@ -7375,11 +8125,32 @@
       "chevrolet-express",
       "gmc-savana"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "2003 Chevrolet Express GMC Savana 2500 Cargo Van",
-      "faces_src": 31252
+      "faces_src": 31252,
+      "tris": 31238,
+      "dims_raw": [
+        0.0553,
+        0.023,
+        0.0194
+      ],
+      "rot90": true,
+      "lo": [
+        -0.011469559744000435,
+        -0.028923185542225838,
+        -0.004040972550865263
+      ],
+      "hi": [
+        0.011543436511419715,
+        0.026355078676715497,
+        0.015380102209746838
+      ],
+      "paint_materials": [
+        "CGphong5SG1"
+      ],
+      "textured": true
     }
   },
   {
@@ -7393,11 +8164,32 @@
     "author": "Doz3",
     "url": "https://sketchfab.com/3d-models/none-ee2fd85ef1994c00b6de0e93a019901b",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Chevrolet Caprice Station Wagon 1998",
-      "faces_src": 63335
+      "faces_src": 63335,
+      "tris": 63251,
+      "dims_raw": [
+        22.2373,
+        8.0496,
+        7.689
+      ],
+      "rot90": true,
+      "lo": [
+        -3.8679230213165283,
+        -11.44707202911377,
+        1.1727231740951538
+      ],
+      "hi": [
+        4.181725978851318,
+        10.790222883224486,
+        8.86169147491455
+      ],
+      "paint_materials": [
+        "Bsecolor"
+      ],
+      "textured": true
     }
   },
   {
@@ -7414,11 +8206,32 @@
       "unity",
       "unity3d"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Subaru Impreza WRX STi Hatchback (GRF-B)",
-      "faces_src": 13132
+      "faces_src": 13132,
+      "tris": 11204,
+      "dims_raw": [
+        17.359,
+        7.4654,
+        5.5261
+      ],
+      "rot90": true,
+      "lo": [
+        -447.6442118835449,
+        14.525441598892211,
+        0.757716715335846
+      ],
+      "hi": [
+        -440.1787861633301,
+        31.884488554000853,
+        6.283828258514404
+      ],
+      "paint_materials": [
+        "Subarugrb0131Mtl"
+      ],
+      "textured": true
     }
   },
   {
@@ -7443,11 +8256,32 @@
       "mercedes-amg",
       "mercedes-benz-car-models"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Mercedes-Benz G-Class G63 AMG",
-      "faces_src": 187912
+      "faces_src": 187912,
+      "tris": 187887,
+      "dims_raw": [
+        5.0463,
+        2.0491,
+        1.912
+      ],
+      "rot90": true,
+      "lo": [
+        -1.024527668952942,
+        -2.444615602493286,
+        0.2167198210954666
+      ],
+      "hi": [
+        1.0245280265808105,
+        2.601682662963867,
+        2.128689765930176
+      ],
+      "paint_materials": [
+        "jeep__paint"
+      ],
+      "textured": false
     }
   },
   {
@@ -8497,11 +9331,30 @@
       "teen",
       "woman"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Tropical Confidence",
-      "faces_src": 217059
+      "faces_src": 217059,
+      "tris": 217059,
+      "dims_raw": [
+        0.5389,
+        0.3736,
+        1.8727
+      ],
+      "rot90": false,
+      "lo": [
+        -0.264998804628849,
+        -0.17153547368943692,
+        -0.9482199659943581
+      ],
+      "hi": [
+        0.27393001645803455,
+        0.20205071568489075,
+        0.9245204770565033
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8565,11 +9418,30 @@
       "casual",
       "polo"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Casual Confidence",
-      "faces_src": 147854
+      "faces_src": 147854,
+      "tris": 147854,
+      "dims_raw": [
+        0.6115,
+        0.5978,
+        1.8875
+      ],
+      "rot90": true,
+      "lo": [
+        -0.2968756091594696,
+        -0.305776549577713,
+        -0.9480665326118469
+      ],
+      "hi": [
+        0.3009190393984317,
+        0.30570558696985217,
+        0.9394234088063238
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8681,11 +9553,30 @@
       "outfit",
       "lifestyle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Casual Stride",
-      "faces_src": 231001
+      "faces_src": 231001,
+      "tris": 231001,
+      "dims_raw": [
+        0.6345,
+        0.6256,
+        1.8803
+      ],
+      "rot90": true,
+      "lo": [
+        -0.31087956815958023,
+        -0.3198437026143074,
+        -0.947968602180481
+      ],
+      "hi": [
+        0.314676433801651,
+        0.3146362900733948,
+        0.9322876766324042
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8756,11 +9647,30 @@
       "scan",
       "person"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Character photogrammetry scan #2 [WIP]",
-      "faces_src": 27939
+      "faces_src": 27939,
+      "tris": 27939,
+      "dims_raw": [
+        14.5566,
+        5.7906,
+        35.7118
+      ],
+      "rot90": false,
+      "lo": [
+        -6.752190227508545,
+        -3.4513657093048096,
+        -0.0977147513628006
+      ],
+      "hi": [
+        7.8044352531433105,
+        2.3391988277435303,
+        35.614039001464846
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8829,11 +9739,30 @@
       "maya",
       "man"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Walk-japanese-man",
-      "faces_src": 21962
+      "faces_src": 21962,
+      "tris": 22042,
+      "dims_raw": [
+        0.5028,
+        0.4731,
+        1.7492
+      ],
+      "rot90": false,
+      "lo": [
+        -0.257364563792944,
+        -0.36116591319441793,
+        0.0
+      ],
+      "hi": [
+        0.24546434193849564,
+        0.11196570213884115,
+        1.7492446279525757
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8858,11 +9787,30 @@
       "blackandwhite",
       "plaid"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Buffalo Plaid Casual",
-      "faces_src": 268039
+      "faces_src": 268039,
+      "tris": 268039,
+      "dims_raw": [
+        0.6956,
+        0.6318,
+        1.8595
+      ],
+      "rot90": false,
+      "lo": [
+        -0.3479340672492981,
+        -0.3269327683746815,
+        -0.9430022075772285
+      ],
+      "hi": [
+        0.3476959466934204,
+        0.30482832938432686,
+        0.9164563253521918
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8887,11 +9835,30 @@
       "streetwear",
       "man"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Profile in Motion",
-      "faces_src": 238091
+      "faces_src": 238091,
+      "tris": 238091,
+      "dims_raw": [
+        0.8237,
+        0.6056,
+        1.8683
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3053932620584965,
+        -0.4098853799700737,
+        -0.9338587388396263
+      ],
+      "hi": [
+        0.3001673652231692,
+        0.41379677906632406,
+        0.9343992900848388
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8913,11 +9880,30 @@
       "male",
       "person"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Free 049 Ken",
-      "faces_src": 34999
+      "faces_src": 34999,
+      "tris": 34999,
+      "dims_raw": [
+        68.2325,
+        43.8344,
+        173.6816
+      ],
+      "rot90": false,
+      "lo": [
+        -39.91011480331421,
+        -25.83688352584839,
+        -0.5756739503145217
+      ],
+      "hi": [
+        28.322419013977065,
+        17.997485418319712,
+        173.10591148376466
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -8942,11 +9928,30 @@
       "casual",
       "ai"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Casual Stroll",
-      "faces_src": 209490
+      "faces_src": 209490,
+      "tris": 209490,
+      "dims_raw": [
+        0.6457,
+        0.5553,
+        1.8783
+      ],
+      "rot90": true,
+      "lo": [
+        -0.27385462641716,
+        -0.3242198885977268,
+        -0.9454350900650025
+      ],
+      "hi": [
+        0.28141456484794597,
+        0.32144497901201047,
+        0.9328821563720702
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9019,11 +10024,30 @@
       "man",
       "walk"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Walking in a Red T‑Shirt",
-      "faces_src": 273962
+      "faces_src": 273962,
+      "tris": 273962,
+      "dims_raw": [
+        0.8308,
+        0.5862,
+        1.884
+      ],
+      "rot90": true,
+      "lo": [
+        -0.2971692681312561,
+        -0.4006949488818645,
+        -0.9445879459381104
+      ],
+      "hi": [
+        0.28902498558163614,
+        0.4300766411423682,
+        0.9393967214226722
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9048,11 +10072,30 @@
       "fullbody",
       "ai"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Man in White T-Shirt and Jeans Walking",
-      "faces_src": 227437
+      "faces_src": 227437,
+      "tris": 227437,
+      "dims_raw": [
+        0.5933,
+        0.5576,
+        1.8812
+      ],
+      "rot90": true,
+      "lo": [
+        -0.27445847272872925,
+        -0.291567807495594,
+        -0.9411530840396881
+      ],
+      "hi": [
+        0.2831671634316444,
+        0.30170545965433115,
+        0.9400631785392761
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9077,11 +10120,30 @@
       "denim",
       "apparel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Denim Shirt Walk",
-      "faces_src": 202098
+      "faces_src": 202098,
+      "tris": 202098,
+      "dims_raw": [
+        0.6001,
+        0.5921,
+        1.875
+      ],
+      "rot90": false,
+      "lo": [
+        -0.3016356758773327,
+        -0.29230531707406043,
+        -0.9447008371353149
+      ],
+      "hi": [
+        0.29845156595110856,
+        0.29978270664811124,
+        0.9303035101294508
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9154,11 +10216,32 @@
       "skirt",
       "business"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Ivory Steele – Corporate Precision",
-      "faces_src": 174229
+      "faces_src": 174229,
+      "tris": 174229,
+      "dims_raw": [
+        0.5903,
+        0.4416,
+        1.8692
+      ],
+      "rot90": false,
+      "lo": [
+        -0.2963871520757675,
+        -0.21014595605432987,
+        -0.9470614397525787
+      ],
+      "hi": [
+        0.2939131318032741,
+        0.2314920775592327,
+        0.9221717640757555
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
     }
   },
   {
@@ -9275,11 +10358,30 @@
       "man",
       "animated"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Scanned animated walking man",
-      "faces_src": 21506
+      "faces_src": 21506,
+      "tris": 21586,
+      "dims_raw": [
+        0.8756,
+        0.6157,
+        2.9498
+      ],
+      "rot90": false,
+      "lo": [
+        -0.45700340017676355,
+        -0.4683868846297264,
+        -0.003990743504837155
+      ],
+      "hi": [
+        0.41864225357770923,
+        0.14733981795609005,
+        2.9458546137809756
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9481,11 +10583,30 @@
       "man",
       "rigged"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.02 hors (1.6, 8.0)",
     "stats": {
       "name": "Scanned rigged man Eric",
-      "faces_src": 20542
+      "faces_src": 20542,
+      "tris": 20622,
+      "dims_raw": [
+        1.8076,
+        0.338,
+        1.8399
+      ],
+      "rot90": false,
+      "lo": [
+        -0.916492832005024,
+        -0.20583536997437477,
+        -0.0029001312539912757
+      ],
+      "hi": [
+        0.8910664939880371,
+        0.13214051991701128,
+        1.8370324224233627
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9606,11 +10727,30 @@
       "sneakers",
       "blueshirt"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Casual Stride",
-      "faces_src": 207085
+      "faces_src": 207085,
+      "tris": 207085,
+      "dims_raw": [
+        0.7795,
+        0.5849,
+        1.8712
+      ],
+      "rot90": true,
+      "lo": [
+        -0.2992978096008301,
+        -0.3825839054584503,
+        -0.9458167982101441
+      ],
+      "hi": [
+        0.28562289476394653,
+        0.39690421342849724,
+        0.9254004120826717
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9635,11 +10775,30 @@
       "traditional",
       "woman"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "FREE DOWNLOAD: Attractive African woman 236",
-      "faces_src": 100004
+      "faces_src": 100004,
+      "tris": 100004,
+      "dims_raw": [
+        60.6717,
+        47.8493,
+        173.7525
+      ],
+      "rot90": false,
+      "lo": [
+        -32.8522158241272,
+        -24.517212896347047,
+        0.06465210719034077
+      ],
+      "hi": [
+        27.81949084281923,
+        23.332114505767823,
+        173.81714279174804
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9664,11 +10823,30 @@
       "sneakers",
       "sweatshirt"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Blue Crewneck Walk",
-      "faces_src": 222435
+      "faces_src": 222435,
+      "tris": 222435,
+      "dims_raw": [
+        0.6142,
+        0.6009,
+        1.8751
+      ],
+      "rot90": false,
+      "lo": [
+        -0.30634563565254214,
+        -0.3015866994857788,
+        -0.9434282779693604
+      ],
+      "hi": [
+        0.30783841013908386,
+        0.29927712202072193,
+        0.9317031335830689
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9693,11 +10871,30 @@
       "formal",
       "man"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Executive On the Move",
-      "faces_src": 264025
+      "faces_src": 264025,
+      "tris": 264025,
+      "dims_raw": [
+        0.6877,
+        0.6414,
+        1.878
+      ],
+      "rot90": true,
+      "lo": [
+        -0.32125842571258545,
+        -0.342139078527689,
+        -0.9437852931022644
+      ],
+      "hi": [
+        0.32016831308603266,
+        0.3455385138094418,
+        0.9342464637756347
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9863,11 +11060,30 @@
       "woman",
       "badge"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Police Officer in Uniform",
-      "faces_src": 290337
+      "faces_src": 290337,
+      "tris": 290337,
+      "dims_raw": [
+        0.7556,
+        0.3837,
+        1.8638
+      ],
+      "rot90": false,
+      "lo": [
+        -0.3937855362892151,
+        -0.19198295302689075,
+        -0.9457527995109558
+      ],
+      "hi": [
+        0.36179863378405513,
+        0.19171826541423798,
+        0.9180531170964239
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -9884,9 +11100,29 @@
       "industrial",
       "containers"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 1473,
+      "dims_raw": [
+        0.631,
+        0.6273,
+        0.9305
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3136541247367859,
+        -0.31549910083413124,
+        -1.0619412726953215e-07
+      ],
+      "hi": [
+        0.31365419179201126,
+        0.3155317008495331,
+        0.9304733872413635
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_cardboard_box_01",
@@ -9903,9 +11139,29 @@
       "containers",
       "collection: the_shed"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 16952,
+      "dims_raw": [
+        0.508,
+        0.3847,
+        0.3354
+      ],
+      "rot90": true,
+      "lo": [
+        -0.19162723734974862,
+        -0.2851438178122044,
+        -0.0028697000443935394
+      ],
+      "hi": [
+        0.1930773200839758,
+        0.222843554019928,
+        0.3324945613741875
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_concrete_road_barrier",
@@ -9922,9 +11178,29 @@
       "structures",
       "collection: hidden_alley"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 60928,
+      "dims_raw": [
+        1.5415,
+        0.6282,
+        0.816
+      ],
+      "rot90": false,
+      "lo": [
+        -0.7721551930904389,
+        -0.34004066288471224,
+        -0.005194677959661931
+      ],
+      "hi": [
+        0.769308023750782,
+        0.2881682613492012,
+        0.8107607147097587
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_concrete_road_barrier_02",
@@ -9941,9 +11217,29 @@
       "structures",
       "collection: hidden_alley"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 23822,
+      "dims_raw": [
+        1.5569,
+        0.4285,
+        1.0923
+      ],
+      "rot90": false,
+      "lo": [
+        -0.7710303434729576,
+        -0.180717655941844,
+        0.0007646642171312124
+      ],
+      "hi": [
+        0.7859145292639732,
+        0.24779724888503551,
+        1.0930375534296037
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_fire_hydrant",
@@ -9960,9 +11256,29 @@
       "structures",
       "collection: hidden_alley"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 86316,
+      "dims_raw": [
+        0.8557,
+        0.2853,
+        0.7972
+      ],
+      "rot90": false,
+      "lo": [
+        -0.43145638704299927,
+        -0.1757852876186371,
+        5.636925237695323e-08
+      ],
+      "hi": [
+        0.4242778718471527,
+        0.10951038803905237,
+        0.7972118854522705
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_island_tree_02",
@@ -9979,9 +11295,29 @@
       "plants",
       "trees"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 1072212,
+      "dims_raw": [
+        3.5712,
+        3.4962,
+        2.3
+      ],
+      "rot90": true,
+      "lo": [
+        -1.6681711566448212,
+        -2.689922858476639,
+        0.8716992866992951
+      ],
+      "hi": [
+        1.8279930818080903,
+        0.881289395987988,
+        3.171672387123108
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_jacaranda_tree",
@@ -9999,8 +11335,8 @@
       "trees",
       "collection: verdant_trail"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "3863832 triangles",
     "stats": {}
   },
   {
@@ -10018,9 +11354,29 @@
       "containers",
       "collection: hidden_alley"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 13960,
+      "dims_raw": [
+        1.7544,
+        0.5435,
+        0.9062
+      ],
+      "rot90": false,
+      "lo": [
+        -0.9420914700627327,
+        -0.2722993791103363,
+        7.153064507292584e-05
+      ],
+      "hi": [
+        0.8123133879899972,
+        0.27117590069770814,
+        0.9062314629554749
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_modular_street_seating",
@@ -10037,9 +11393,29 @@
       "seating",
       "collection: hidden_alley"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : pack ou ensemble de pièces, pas un objet unique",
+    "stats": {
+      "tris": 25156,
+      "dims_raw": [
+        4.34,
+        0.7534,
+        0.9421
+      ],
+      "rot90": false,
+      "lo": [
+        -2.359999895095825,
+        -0.3954240679740906,
+        0.007878676988184452
+      ],
+      "hi": [
+        1.9800000190734863,
+        0.35798398241400714,
+        0.9500000476837158
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_painted_wooden_bench",
@@ -10055,9 +11431,29 @@
       "furniture",
       "seating"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : mobilier d'intérieur",
+    "stats": {
+      "tris": 630,
+      "dims_raw": [
+        1.1647,
+        0.4965,
+        0.8893
+      ],
+      "rot90": false,
+      "lo": [
+        -0.5760610699653625,
+        -0.24284423887729645,
+        -0.0004994907649233937
+      ],
+      "hi": [
+        0.5886229872703552,
+        0.25369879603385925,
+        0.8887917995452881
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_planter_box_01",
@@ -10075,9 +11471,29 @@
       "potted plants",
       "collection: the_shed"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 8094,
+      "dims_raw": [
+        0.9126,
+        0.4124,
+        0.4234
+      ],
+      "rot90": false,
+      "lo": [
+        -0.4567157627642155,
+        -0.20603878803551198,
+        2.8234440833330154e-05
+      ],
+      "hi": [
+        0.4558955729007721,
+        0.2063193225860596,
+        0.4234694838523865
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_planter_box_02",
@@ -10095,9 +11511,29 @@
       "potted plants",
       "collection: the_shed"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 10944,
+      "dims_raw": [
+        1.2485,
+        0.4645,
+        0.4512
+      ],
+      "rot90": false,
+      "lo": [
+        -0.6236266493797302,
+        -0.23132014274597168,
+        -0.00020012259483337402
+      ],
+      "hi": [
+        0.6248611909151077,
+        0.2331827822327614,
+        0.45100048184394836
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_planter_box_03",
@@ -10115,9 +11551,29 @@
       "potted plants",
       "collection: the_shed"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 13112,
+      "dims_raw": [
+        0.9109,
+        0.6532,
+        0.85
+      ],
+      "rot90": false,
+      "lo": [
+        -0.4563834999501705,
+        -0.3260204792022705,
+        0.002047963673248887
+      ],
+      "hi": [
+        0.4545397134125233,
+        0.32719194889068604,
+        0.8520071005821228
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_potted_plant_01",
@@ -10135,9 +11591,29 @@
       "potted plants",
       "nature"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 176226,
+      "dims_raw": [
+        0.4937,
+        0.473,
+        1.274
+      ],
+      "rot90": false,
+      "lo": [
+        -0.2751293675601482,
+        -0.22448918372392654,
+        0.0001431004493497312
+      ],
+      "hi": [
+        0.21856672219932077,
+        0.24852409996092314,
+        1.2741314291954038
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_potted_plant_02",
@@ -10155,9 +11631,29 @@
       "potted plants",
       "nature"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 69806,
+      "dims_raw": [
+        0.6062,
+        0.556,
+        0.758
+      ],
+      "rot90": false,
+      "lo": [
+        -0.3522738982737064,
+        -0.21886473022401332,
+        7.912129512988031e-05
+      ],
+      "hi": [
+        0.2539379894733429,
+        0.33712915286421785,
+        0.7581278097629548
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_shrub_01",
@@ -10176,9 +11672,29 @@
       "flowers",
       "collection: verdant_trail"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : herbes éparses, pas un arbuste",
+    "stats": {
+      "tris": 156012,
+      "dims_raw": [
+        2.4869,
+        0.183,
+        0.3698
+      ],
+      "rot90": false,
+      "lo": [
+        -1.796690149307251,
+        -0.09561663866043091,
+        0.01299929227679968
+      ],
+      "hi": [
+        0.6901933473348618,
+        0.0874264688789845,
+        0.38282764822244647
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_shrub_02",
@@ -10196,9 +11712,29 @@
       "ground cover",
       "collection: verdant_trail"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : herbes éparses, pas un arbuste",
+    "stats": {
+      "tris": 27254,
+      "dims_raw": [
+        5.7578,
+        2.0457,
+        1.5142
+      ],
+      "rot90": false,
+      "lo": [
+        -1.9289137703180312,
+        -0.9853100445866585,
+        -0.00513171414611861
+      ],
+      "hi": [
+        3.8288943004608154,
+        1.0603591412305837,
+        1.5090734815597537
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_shrub_03",
@@ -10216,9 +11752,29 @@
       "ground cover",
       "collection: verdant_trail"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : herbes éparses, pas un arbuste",
+    "stats": {
+      "tris": 8287,
+      "dims_raw": [
+        1.3315,
+        0.1151,
+        0.3502
+      ],
+      "rot90": false,
+      "lo": [
+        -0.05513474896550179,
+        -0.0576759085059166,
+        0.01690512932837009
+      ],
+      "hi": [
+        1.2763914537429808,
+        0.057416228801011854,
+        0.36706432104110653
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_street_lamp_01",
@@ -10235,9 +11791,29 @@
       "industrial",
       "collection: hidden_alley"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 30610,
+      "dims_raw": [
+        0.6922,
+        0.372,
+        3.7122
+      ],
+      "rot90": false,
+      "lo": [
+        -0.34675848484039307,
+        -0.1842758059501648,
+        0.13500504195690155
+      ],
+      "hi": [
+        0.3454283775389195,
+        0.18775326021015645,
+        3.847197772264481
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_street_lamp_02",
@@ -10254,9 +11830,29 @@
       "industrial",
       "collection: hidden_alley"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : applique murale",
+    "stats": {
+      "tris": 20338,
+      "dims_raw": [
+        0.8013,
+        0.3744,
+        1.6485
+      ],
+      "rot90": true,
+      "lo": [
+        -0.19015426836907864,
+        -0.8013333678245544,
+        -0.380389206558466
+      ],
+      "hi": [
+        0.18428571000695232,
+        1.715165575788552e-08,
+        1.2680659294128418
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_trashbag",
@@ -10272,9 +11868,29 @@
       "collection: project_lighthouse",
       "props"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 4482,
+      "dims_raw": [
+        0.5039,
+        0.4366,
+        0.5675
+      ],
+      "rot90": false,
+      "lo": [
+        -0.24735530495643615,
+        -0.21282836824655532,
+        -0.0009630749747157097
+      ],
+      "hi": [
+        0.2565002797544,
+        0.22374495014548285,
+        0.5665332078933716
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_utility_box_01",
@@ -10291,9 +11907,29 @@
       "structures",
       "collection: hidden_alley"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 4404,
+      "dims_raw": [
+        0.5165,
+        0.4274,
+        1.0946
+      ],
+      "rot90": false,
+      "lo": [
+        -0.25824272632598877,
+        -0.21919649839401245,
+        0.0
+      ],
+      "hi": [
+        0.25824272632598877,
+        0.20823414623737335,
+        1.0945910215377808
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ph_utility_box_02",
@@ -10310,9 +11946,29 @@
       "industrial",
       "collection: hidden_alley"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 6268,
+      "dims_raw": [
+        0.9161,
+        0.4245,
+        1.0941
+      ],
+      "rot90": false,
+      "lo": [
+        -0.45786039397120476,
+        -0.21700000762939453,
+        0.0
+      ],
+      "hi": [
+        0.4582427740097046,
+        0.207475033774972,
+        1.0941219329833984
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "sf_0563fd3f162a437b8a5bf72986ca35cd",
@@ -10336,11 +11992,30 @@
       "cz",
       "reconstruction"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : souche ou tronc mort, pas un arbre d'alignement",
     "stats": {
       "name": "Stump in winter 01",
-      "faces_src": 56777
+      "faces_src": 56777,
+      "tris": 56777,
+      "dims_raw": [
+        1.7485,
+        1.7426,
+        0.5594
+      ],
+      "rot90": true,
+      "lo": [
+        -0.8791214630007744,
+        -0.8298143756389618,
+        0.11905678641051054
+      ],
+      "hi": [
+        0.8634302964806558,
+        0.9186793786287311,
+        0.6784484869241715
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10359,11 +12034,30 @@
       "trashcan",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bench",
-      "faces_src": 8348
+      "faces_src": 8348,
+      "tris": 8348,
+      "dims_raw": [
+        15.7586,
+        4.9384,
+        5.1425
+      ],
+      "rot90": false,
+      "lo": [
+        -11.332331657409668,
+        -4.012835502624512,
+        0.001024158438667655
+      ],
+      "hi": [
+        4.426248073577881,
+        0.9255288243293762,
+        5.143552272319788
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10388,11 +12082,30 @@
       "barricade",
       "stop"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "ROAD CLOSED SIGN",
-      "faces_src": 2516
+      "faces_src": 2516,
+      "tris": 2500,
+      "dims_raw": [
+        18.1503,
+        9.9357,
+        15.1219
+      ],
+      "rot90": true,
+      "lo": [
+        -4.78156852722168,
+        -8.89465045928955,
+        -0.005740060205571348
+      ],
+      "hi": [
+        5.154090418815614,
+        9.255674362182617,
+        15.116199769973758
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10416,11 +12129,30 @@
       "street-furniture",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bike Rack #3",
-      "faces_src": 452
+      "faces_src": 452,
+      "tris": 452,
+      "dims_raw": [
+        0.34,
+        0.04,
+        0.919
+      ],
+      "rot90": false,
+      "lo": [
+        -0.17000001668930054,
+        -0.020000005140900612,
+        -9.055949341529868e-08
+      ],
+      "hi": [
+        0.16999992728233337,
+        0.020000044256448746,
+        0.9189794433116912
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10442,11 +12174,30 @@
       "asset",
       "light"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pack ou ensemble de pièces, pas un objet unique",
     "stats": {
       "name": "Road Traffic Sign",
-      "faces_src": 7210
+      "faces_src": 7210,
+      "tris": 7182,
+      "dims_raw": [
+        271.0106,
+        223.5399,
+        159.1942
+      ],
+      "rot90": false,
+      "lo": [
+        -135.50537109375,
+        -104.6844711303711,
+        1.6876299264171257e-15
+      ],
+      "hi": [
+        135.5052490234375,
+        118.85540771484375,
+        159.19418334960938
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10471,11 +12222,30 @@
       "free",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bollard",
-      "faces_src": 4772
+      "faces_src": 4772,
+      "tris": 4772,
+      "dims_raw": [
+        953.2188,
+        784.0547,
+        4508.6983
+      ],
+      "rot90": false,
+      "lo": [
+        -43084.88671875,
+        -21362.435546875,
+        -9.918486270180437e-05
+      ],
+      "hi": [
+        -42131.66796875,
+        -20578.380859375,
+        4508.6982421875
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10496,11 +12266,32 @@
       "poles",
       "roadblocks"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pack ou ensemble de pièces, pas un objet unique",
     "stats": {
       "name": "Roadblocks, Road signs, Warning poles - 路桩",
-      "faces_src": 117409
+      "faces_src": 117409,
+      "tris": 116856,
+      "dims_raw": [
+        21682.4724,
+        10309.3732,
+        1363.7593
+      ],
+      "rot90": true,
+      "lo": [
+        -326.73284912109375,
+        -22293.890625,
+        -6.837869644165039
+      ],
+      "hi": [
+        9982.64033203125,
+        -611.4182739257812,
+        1356.92138671875
+      ],
+      "paint_materials": [
+        "0099_Lig"
+      ],
+      "textured": false
     }
   },
   {
@@ -10525,11 +12316,30 @@
       "furniture",
       "park"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Street Bench",
-      "faces_src": 13076
+      "faces_src": 13076,
+      "tris": 13076,
+      "dims_raw": [
+        203.3454,
+        66.2549,
+        75.9864
+      ],
+      "rot90": false,
+      "lo": [
+        -101.6727066040039,
+        -31.01053810119629,
+        0.010529265739023685
+      ],
+      "hi": [
+        101.67272186279297,
+        35.244319915771484,
+        75.99696201324463
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10552,11 +12362,30 @@
       "street",
       "streetobjects"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pack ou ensemble de pièces, pas un objet unique",
     "stats": {
       "name": "London Street Objects",
-      "faces_src": 6652
+      "faces_src": 6652,
+      "tris": 6652,
+      "dims_raw": [
+        32.1753,
+        18.6223,
+        2.5353
+      ],
+      "rot90": true,
+      "lo": [
+        -4.072036266326904,
+        -7.225049979686737,
+        0.0032433271408081055
+      ],
+      "hi": [
+        14.550215196609496,
+        24.95029640197754,
+        2.5385115146636963
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10580,11 +12409,30 @@
       "street-furniture",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bike Rack #7",
-      "faces_src": 816
+      "faces_src": 816,
+      "tris": 816,
+      "dims_raw": [
+        0.819,
+        0.1352,
+        0.9131
+      ],
+      "rot90": false,
+      "lo": [
+        -0.4095070931315422,
+        -0.06761477142572403,
+        -6.256990303654675e-08
+      ],
+      "hi": [
+        0.40950703620910645,
+        0.06761482357978821,
+        0.9130574464797974
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10609,11 +12457,30 @@
       "blender",
       "cool"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Japanese Traffic Light",
-      "faces_src": 8654
+      "faces_src": 8654,
+      "tris": 8644,
+      "dims_raw": [
+        3.8991,
+        1.5335,
+        3.6707
+      ],
+      "rot90": false,
+      "lo": [
+        -1.1105601787567139,
+        -0.633385419845581,
+        2.8658580780029297
+      ],
+      "hi": [
+        2.7885446548461914,
+        0.9000851511955261,
+        6.53655481338501
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10638,11 +12505,30 @@
       "old",
       "real"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : souche ou tronc mort, pas un arbre d'alignement",
     "stats": {
       "name": "Trees in the park Anthropos",
-      "faces_src": 283410
+      "faces_src": 283410,
+      "tris": 283410,
+      "dims_raw": [
+        27.7758,
+        22.9652,
+        12.7188
+      ],
+      "rot90": false,
+      "lo": [
+        -20.64547371864319,
+        -5.382845447063446,
+        -0.04920502429828048
+      ],
+      "hi": [
+        7.130299987792968,
+        17.582320919036864,
+        12.669561462402342
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10667,11 +12553,30 @@
       "free3dmodel",
       "weathered"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : vélo complet : serait un vélo non annoté (bruit d'étiquette)",
     "stats": {
       "name": "002_Gym Equipment_Bicycle with Basket_Animated",
-      "faces_src": 118274
+      "faces_src": 118274,
+      "tris": 127952,
+      "dims_raw": [
+        1.7962,
+        1.618,
+        1.9742
+      ],
+      "rot90": false,
+      "lo": [
+        -0.9455093026161194,
+        -0.8090167045593262,
+        -0.8506541848182678
+      ],
+      "hi": [
+        0.8506478667259216,
+        0.8090167045593262,
+        1.1235511302947998
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10695,11 +12600,30 @@
       "street-furniture",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bike Rack #6",
-      "faces_src": 912
+      "faces_src": 912,
+      "tris": 912,
+      "dims_raw": [
+        1.1262,
+        0.1352,
+        0.9217
+      ],
+      "rot90": false,
+      "lo": [
+        -0.5631195902824402,
+        -0.06761477142572403,
+        -0.0026612284127622843
+      ],
+      "hi": [
+        0.5631197690963745,
+        0.06761482357978821,
+        0.9190524220466614
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10722,11 +12646,32 @@
       "road-sign",
       "street"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pack ou ensemble de pièces, pas un objet unique",
     "stats": {
       "name": "Street Props",
-      "faces_src": 32453
+      "faces_src": 32453,
+      "tris": 32453,
+      "dims_raw": [
+        7.0361,
+        3.2808,
+        1.4429
+      ],
+      "rot90": false,
+      "lo": [
+        3.1879022121429443,
+        -2.7221548557281494,
+        -0.03556867316365242
+      ],
+      "hi": [
+        10.224051475524906,
+        0.5585970282554626,
+        1.4073691368103027
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
     }
   },
   {
@@ -10751,11 +12696,32 @@
       "park",
       "garbage"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Concrete trash bin",
-      "faces_src": 351350
+      "faces_src": 351350,
+      "tris": 351350,
+      "dims_raw": [
+        0.5381,
+        0.5076,
+        1.0271
+      ],
+      "rot90": true,
+      "lo": [
+        -0.26705185413360594,
+        -0.27752446725964547,
+        -0.7319559398293495
+      ],
+      "hi": [
+        0.24057731762528428,
+        0.2606165024638176,
+        0.2950960531830788
+      ],
+      "paint_materials": [
+        "concrete-bin_u1_v1"
+      ],
+      "textured": true
     }
   },
   {
@@ -10780,11 +12746,30 @@
       "assetstore",
       "free-download"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Park Bench",
-      "faces_src": 101612
+      "faces_src": 101612,
+      "tris": 101612,
+      "dims_raw": [
+        1.4472,
+        0.4634,
+        0.6622
+      ],
+      "rot90": false,
+      "lo": [
+        -0.723578691482544,
+        -0.002452584051061421,
+        -0.003533576430054381
+      ],
+      "hi": [
+        0.723578691482544,
+        0.4609265969693661,
+        0.6586471796035767
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10808,11 +12793,30 @@
       "street-furniture",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bike Rack #4",
-      "faces_src": 1110
+      "faces_src": 1110,
+      "tris": 1110,
+      "dims_raw": [
+        0.4212,
+        0.1347,
+        0.9174
+      ],
+      "rot90": false,
+      "lo": [
+        -0.21062178909778595,
+        -0.06732922792434692,
+        -4.150739840724782e-08
+      ],
+      "hi": [
+        0.21062175929546356,
+        0.06732940673828125,
+        0.9174043536186218
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10830,11 +12834,30 @@
       "substance",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Street Bollard",
-      "faces_src": 1504
+      "faces_src": 1504,
+      "tris": 1504,
+      "dims_raw": [
+        0.42,
+        0.42,
+        1.998
+      ],
+      "rot90": true,
+      "lo": [
+        -0.20999599993228912,
+        -0.2099960446357727,
+        -1.000000238418579
+      ],
+      "hi": [
+        0.20999599993228912,
+        0.2099960446357727,
+        0.9980042576789856
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10858,11 +12881,30 @@
       "street-furniture",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bike Rack #8",
-      "faces_src": 720
+      "faces_src": 720,
+      "tris": 720,
+      "dims_raw": [
+        1.035,
+        0.1352,
+        0.9233
+      ],
+      "rot90": false,
+      "lo": [
+        -0.5175217390060425,
+        -0.06761477142572403,
+        -6.249162254334806e-08
+      ],
+      "hi": [
+        0.5175222754478455,
+        0.06761481612920761,
+        0.9233254194259644
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10881,11 +12923,30 @@
       "realityscan",
       "noai"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Stone Bollard",
-      "faces_src": 20000
+      "faces_src": 20000,
+      "tris": 20000,
+      "dims_raw": [
+        0.6975,
+        0.6856,
+        1.0331
+      ],
+      "rot90": true,
+      "lo": [
+        -0.35054136380553247,
+        -0.3462702162563801,
+        0.17503575406968594
+      ],
+      "hi": [
+        0.3351020331680776,
+        0.3512132726609707,
+        1.208115205168724
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10907,11 +12968,30 @@
       "street-furniture",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bollard #3b",
-      "faces_src": 262
+      "faces_src": 262,
+      "tris": 262,
+      "dims_raw": [
+        0.2121,
+        0.2121,
+        0.85
+      ],
+      "rot90": true,
+      "lo": [
+        -0.10603773593902588,
+        -0.10603776574134827,
+        -1.3786736197118898e-08
+      ],
+      "hi": [
+        0.10603773593902588,
+        0.10603776574134827,
+        0.8500002026557922
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10936,11 +13016,30 @@
       "props-game",
       "photogrammetry"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : souche ou tronc mort, pas un arbre d'alignement",
     "stats": {
       "name": "Realistic Cracked Tree Game-Ready prop",
-      "faces_src": 3509
+      "faces_src": 3509,
+      "tris": 3309,
+      "dims_raw": [
+        2.2014,
+        1.9316,
+        3.385
+      ],
+      "rot90": false,
+      "lo": [
+        -1.080466775894165,
+        -0.9237939667701721,
+        -0.12050310730934143
+      ],
+      "hi": [
+        1.1209805727004993,
+        1.0077834701538075,
+        3.264517068862915
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10965,11 +13064,30 @@
       "reference",
       "props"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : souche ou tronc mort, pas un arbre d'alignement",
     "stats": {
       "name": "Boubín Stump",
-      "faces_src": 23581
+      "faces_src": 23581,
+      "tris": 23581,
+      "dims_raw": [
+        55.1831,
+        52.7544,
+        18.924
+      ],
+      "rot90": false,
+      "lo": [
+        -34.240893039703366,
+        -16.12169319152832,
+        -8.338043899536133
+      ],
+      "hi": [
+        20.942186431884767,
+        36.632730922698975,
+        10.585999813079837
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -10994,11 +13112,30 @@
       "litter",
       "utility"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Urban Waste Bin",
-      "faces_src": 1500
+      "faces_src": 1500,
+      "tris": 1500,
+      "dims_raw": [
+        0.5544,
+        0.4632,
+        1.1925
+      ],
+      "rot90": true,
+      "lo": [
+        -0.23102186620235443,
+        -0.26969629526138306,
+        0.09998935461044312
+      ],
+      "hi": [
+        0.23219074308872223,
+        0.2847215235233307,
+        1.2925200462341309
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11019,11 +13156,30 @@
       "street",
       "modular"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pack ou ensemble de pièces, pas un objet unique",
     "stats": {
       "name": "Road Signs",
-      "faces_src": 14252
+      "faces_src": 14252,
+      "tris": 14236,
+      "dims_raw": [
+        137.472,
+        18.8119,
+        22.7971
+      ],
+      "rot90": false,
+      "lo": [
+        -114.12199401855469,
+        -8.538715362548828,
+        -20.96160316467285
+      ],
+      "hi": [
+        23.349983835220257,
+        10.273215293884277,
+        1.8355388641357422
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11048,11 +13204,30 @@
       "photoscan",
       "photogrammetry"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Trashcan",
-      "faces_src": 20820
+      "faces_src": 20820,
+      "tris": 20820,
+      "dims_raw": [
+        0.5707,
+        0.5692,
+        0.7641
+      ],
+      "rot90": true,
+      "lo": [
+        -0.2892695078253746,
+        -0.2869584509730339,
+        -0.01845751702785492
+      ],
+      "hi": [
+        0.2799541608989239,
+        0.2837083813548088,
+        0.7455941411852837
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11077,11 +13252,30 @@
       "old",
       "nature"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Wood Bench Old 3D Scan - Retopo",
-      "faces_src": 4962
+      "faces_src": 4962,
+      "tris": 4962,
+      "dims_raw": [
+        1.7962,
+        0.2472,
+        0.4187
+      ],
+      "rot90": false,
+      "lo": [
+        -0.9034722167253494,
+        -0.33330187797546384,
+        -0.2535229581594467
+      ],
+      "hi": [
+        0.8926899462938308,
+        -0.08605417609214783,
+        0.1651554623246193
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11106,11 +13300,30 @@
       "boulder",
       "reference"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : souche ou tronc mort, pas un arbre d'alignement",
     "stats": {
       "name": "Tree stump in a german forest",
-      "faces_src": 205996
+      "faces_src": 205996,
+      "tris": 205996,
+      "dims_raw": [
+        1.7351,
+        1.522,
+        0.7552
+      ],
+      "rot90": false,
+      "lo": [
+        -0.878290559053421,
+        -0.7894208443164825,
+        -0.3725145637989044
+      ],
+      "hi": [
+        0.8568118569254873,
+        0.7325692093372344,
+        0.3826762697100639
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11135,11 +13348,30 @@
       "outdoor",
       "seating"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Park Bech Low-poly",
-      "faces_src": 1640
+      "faces_src": 1640,
+      "tris": 1640,
+      "dims_raw": [
+        0.7784,
+        0.3671,
+        0.3447
+      ],
+      "rot90": false,
+      "lo": [
+        -0.3891943395137787,
+        -0.18354253470897675,
+        6.231818133528577e-06
+      ],
+      "hi": [
+        0.38919463753700256,
+        0.18353645503520966,
+        0.3447211980819702
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11164,11 +13396,30 @@
       "park",
       "reference"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : souche ou tronc mort, pas un arbre d'alignement",
     "stats": {
       "name": "Stump in the meadow 3",
-      "faces_src": 18196
+      "faces_src": 18196,
+      "tris": 18196,
+      "dims_raw": [
+        1.4472,
+        1.3062,
+        0.3972
+      ],
+      "rot90": false,
+      "lo": [
+        -0.6434946393966675,
+        -0.6811340713500976,
+        -0.15458867073059082
+      ],
+      "hi": [
+        0.8037181901931764,
+        0.6250958967208863,
+        0.24263721942901614
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11191,11 +13442,30 @@
       "stalker",
       "street"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Worn street signs",
-      "faces_src": 17748
+      "faces_src": 17748,
+      "tris": 17748,
+      "dims_raw": [
+        2.4599,
+        0.6804,
+        3.211
+      ],
+      "rot90": false,
+      "lo": [
+        -0.9855810403823853,
+        -0.15975042179226875,
+        0.0
+      ],
+      "hi": [
+        1.4743347096443185,
+        0.520691302418709,
+        3.211010456085205
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11220,11 +13490,30 @@
       "photogrammetry",
       "asset"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Concrete Bollard Scan 01 | Retopologized",
-      "faces_src": 4092
+      "faces_src": 4092,
+      "tris": 4092,
+      "dims_raw": [
+        3.9567,
+        3.9415,
+        12.0199
+      ],
+      "rot90": true,
+      "lo": [
+        -1.9671447193622589,
+        -1.965511679649353,
+        -0.0012928787898272274
+      ],
+      "hi": [
+        1.9743074810504913,
+        1.9911972665786744,
+        12.018623008728026
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11249,11 +13538,30 @@
       "waste",
       "trashcan"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Trash Can",
-      "faces_src": 3920
+      "faces_src": 3920,
+      "tris": 3920,
+      "dims_raw": [
+        261.7292,
+        60.83,
+        113.0856
+      ],
+      "rot90": true,
+      "lo": [
+        -28.699899673461914,
+        -130.86457168579102,
+        -6.7888681769545656e-06
+      ],
+      "hi": [
+        32.13014221191406,
+        130.86459785461426,
+        113.08556365966797
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -11278,11 +13586,32 @@
       "street-furniture",
       "waste-bin"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "UM-16-3 Metal Litter Bin | RGR pluss",
-      "faces_src": 8478
+      "faces_src": 8478,
+      "tris": 8313,
+      "dims_raw": [
+        0.4364,
+        0.4362,
+        1.0788
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3973921939730644,
+        -0.3975738286972046,
+        4.897153793592679e-09
+      ],
+      "hi": [
+        0.03878757730126381,
+        0.03878770023584366,
+        1.0788482427597046
+      ],
+      "paint_materials": [
+        "Color_C20"
+      ],
+      "textured": true
     }
   },
   {
@@ -11307,11 +13636,30 @@
       "realistic",
       "bin"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : dalle de sol du scan",
     "stats": {
       "name": "Plastic street trash bin photoscan",
-      "faces_src": 125048
+      "faces_src": 125048,
+      "tris": 125048,
+      "dims_raw": [
+        1.0072,
+        0.7338,
+        1.5261
+      ],
+      "rot90": false,
+      "lo": [
+        -0.502047698199749,
+        -0.366048983335495,
+        -0.7727379029989243
+      ],
+      "hi": [
+        0.5051867485046375,
+        0.3677879756689069,
+        0.7533817887306213
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {

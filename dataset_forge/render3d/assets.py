@@ -99,8 +99,8 @@ class AssetLibrary3D:
             st = e.stats
             lo, hi, rot90 = Vector(st["lo"]), Vector(st["hi"]), st.get("rot90", False)
             # Côté de la crosse mesuré dans le repère d'origine ; une rotation de +90° envoie +Y sur -X
-            arm = self._arm_sign(objs, c0 := Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)), rot90) \
-                if e.role == "street_lamp" else 1.0
+            c0 = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+            arm = self._arm_sign(objs, c0, rot90) if e.role == "street_lamp" else 1.0
             if rot90:
                 arm = -arm
             root = bl.empty(f"proptpl_{e.role}")
@@ -125,12 +125,15 @@ class AssetLibrary3D:
         """Côté (+X / -X après normalisation) vers lequel penche le haut du lampadaire."""
         pts = []
         for o in objs:
-            if o.type == "MESH":
-                mw = o.matrix_world
-                pts += [tuple(mw @ v.co) for v in o.data.vertices[:: max(1, len(o.data.vertices) // 3000)]]
+            if o.type == "MESH" and len(o.data.vertices):
+                co = np.empty(len(o.data.vertices) * 3)
+                o.data.vertices.foreach_get("co", co)
+                co = co.reshape(-1, 3)[:: max(1, len(o.data.vertices) // 3000)]
+                mw = np.array(o.matrix_world)
+                pts.append(co @ mw[:3, :3].T + mw[:3, 3])
         if not pts:
             return 1.0
-        a = np.array(pts)
+        a = np.concatenate(pts)
         top = a[a[:, 2] > np.percentile(a[:, 2], 80)]
         axis = 1 if rot90 else 0
         off = float(top[:, axis].mean() - (c.y if rot90 else c.x))
