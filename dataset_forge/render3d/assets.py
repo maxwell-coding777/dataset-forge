@@ -19,6 +19,7 @@ from ..assets.catalog import AssetEntry, Catalog
 from ..assets.validate import import_model
 from . import bl
 from .objects3d import CAR_PAINT, Built, mount_rider
+from .riders import find_rig, pose_rider
 
 # Dimension de référence (m) : (axe, min, max) — "x" longueur, "z" hauteur
 REAL_SIZE = {
@@ -74,6 +75,50 @@ class AssetLibrary3D:
                 if found:
                     self.models[c] = found
         self._load_props()
+        self._load_riders()
+
+    # ------------------------------------------------------------------
+    # Cyclistes réalistes : scans riggés (voir riders.py)
+    # ------------------------------------------------------------------
+    def _load_riders(self):
+        """Scans de personnes candidats : riggés ou non, on ne le sait qu'à l'import (mis en cache).
+        Les scans en T-pose, rejetés comme piétons, conviennent comme cyclistes une fois posés."""
+        self.rider_pool, self._no_rig = [], set()
+        if not self.catalog:
+            return
+        for e in self._present(self.catalog.query("model", cls="person", status=None)):
+            if e.status == "ok" or (e.status == "rejected" and not e.reason.startswith("manuel")
+                                    and ("emprise" in e.reason or "triangles" in e.reason)):
+                self.rider_pool.append(e)
+
+    def rider(self, root, meta: dict, rng, ratio: float = 0.7, max_miss: float = 0.06):
+        """Cycliste réaliste posé sur le vélo de `root` ; None -> cycliste procédural.
+
+        Contrôle qualité : si un pied ou une main reste à plus de `max_miss` de sa cible, la pose est
+        rejetée (on essaie un autre scan, puis on renonce)."""
+        pool = [e for e in self.rider_pool if e.id not in self._no_rig]
+        if not pool or rng.random() >= ratio:
+            return None
+        for _ in range(3):
+            e = pool[rng.integers(len(pool))]
+            objs = import_model(self.catalog.abspath(e))
+            arm = next((o for o in objs if o.type == "ARMATURE"), None)
+            rig = find_rig(arm) if arm else None
+            if rig is None:
+                self._no_rig.add(e.id)
+                _delete(objs)
+                pool = [x for x in pool if x.id != e.id]
+                if not pool:
+                    return None
+                continue
+            holder, empties, miss = pose_rider(objs, rig, root, meta["saddle"], meta["bar"], meta["bb"],
+                                               meta["crank"], meta["phase"], meta.get("lean", (0.15, 0.45)),
+                                               rng, key=e.id)
+            if miss <= max_miss:
+                self.last_rider = e.id
+                return holder
+            _delete(objs + empties + [holder])
+        return None
 
     # ------------------------------------------------------------------
     # Décor réel
@@ -242,11 +287,11 @@ class AssetLibrary3D:
         self._recolor(objs, st.get("paint_materials", []), cls, rng)
         built = Built(root)
         if cls == "bicycle" and rng.random() < (ctx or {}).get("rider_probability", 0.6):
-            built.extra.append(("person", self._mount(root, inner, rng)))
+            built.extra.append(("person", self._mount(root, inner, rng, ctx)))
         return built, e.id
 
     @staticmethod
-    def _mount(root, inner, rng):
+    def _mount(root, inner, rng, ctx=None):
         """Cycliste sur un vrai modèle : selle et guidon = sommets les plus hauts de chaque moitié du vélo.
 
         Le guidon est le plus éloigné du centre ; s'il est vers -X, le vélo est retourné pour
@@ -281,7 +326,9 @@ class AssetLibrary3D:
         saddle = Vector((xs, 0.0, zs - 0.03))
         bar = Vector((xb - 0.04, 0.0, zb - 0.02))
         bb = Vector((xs + 0.1 * L, 0.0, 0.17 * L))
-        return mount_rider(rng, root, saddle, bar, bb, 0.1 * L)
+        meta = {"saddle": saddle, "bar": bar, "bb": bb, "crank": 0.1 * L, "phase": float(rng.uniform(0, 2 * math.pi))}
+        rider_fn = (ctx or {}).get("rider_fn")
+        return (rider_fn(root, meta) if rider_fn else None) or mount_rider(rng, root, saddle, bar, bb, 0.1 * L)
 
     @staticmethod
     def _recolor(objs, names: list[str], cls: str, rng):
@@ -322,3 +369,11 @@ class AssetLibrary3D:
                 maps[key] = str(f)
         maps["size_m"] = float(e.stats.get("size_m", 2.0))
         return maps
+
+
+def _delete(objs):
+    for o in objs:
+        try:
+            bpy.data.objects.remove(o, do_unlink=True)
+        except (ReferenceError, RuntimeError):
+            pass

@@ -487,6 +487,14 @@ class Renderer3D:
         placed, labeled = [(q, r, "prop") for q, r in footprints], []
         opts = cfg.scene3d_options
         ctx = {"rider_probability": opts.get("rider_probability", 0.6)}
+        rr = float(cfg.render3d.get("real_rider_ratio", 0.0))
+        if rr > 0:  # cyclistes réalistes (scans riggés posés par IK), sinon procéduraux
+            def rider_fn(root, meta, _rr=rr):
+                h = lib.rider(root, meta, rng, ratio=_rr)
+                if h is not None:
+                    used.append(lib.last_rider)
+                return h
+            ctx["rider_fn"] = rider_fn
         two_way = float(opts.get("two_way_probability", 0.0))  # pistes à double sens : vélos qui se croisent
         moving_ref = [0]
 

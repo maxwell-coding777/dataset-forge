@@ -25,6 +25,7 @@ from . import materials as mt
 class Built:
     root: object  # empty Blender
     extra: list[tuple[str, object]] = field(default_factory=list)  # (classe, racine) annotés en plus
+    meta: dict = field(default_factory=dict)  # géométrie utile (vélo : selle, guidon, pédalier) pour le cycliste
 
 
 @dataclass
@@ -242,9 +243,12 @@ def build_bicycle(rng, ctx=None) -> Built:
         bl.tube(bb, bb + Vector((np.cos(ph) * crank, sy, np.sin(ph) * crank)), 0.01, steel, root)
     ctx = {**(ctx or {}), "lean": lean_rng}
 
-    built = Built(root)
-    if rng.random() < (ctx or {}).get("rider_probability", 0.6):
-        built.extra.append(("person", mount_rider(rng, root, saddle, bar, bb, crank, phase, ctx["lean"])))
+    built = Built(root, meta={"saddle": saddle, "bar": bar, "bb": bb, "crank": crank, "phase": phase,
+                              "lean": ctx["lean"], "kind": kind})
+    if rng.random() < ctx.get("rider_probability", 0.6):
+        rider_fn = ctx.get("rider_fn")  # cycliste réaliste (scan riggé) fourni par le moteur, sinon procédural
+        rider = rider_fn(root, built.meta) if rider_fn else None
+        built.extra.append(("person", rider or mount_rider(rng, root, saddle, bar, bb, crank, phase, ctx["lean"])))
     return built
 
 
