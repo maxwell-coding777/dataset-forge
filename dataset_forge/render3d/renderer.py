@@ -148,6 +148,39 @@ class Renderer3D:
                     return pos, z
         return None, None
 
+    def _size_driven_camera(self, plan: ImagePlan, p: dict):
+        """Distance caméra -> voie déduite de la taille visée du premier objet (vue de profil).
+
+        La taille apparente d'un objet vu de profil dépend surtout de sa distance à la caméra :
+        on tire la taille cible dans la tranche planifiée (et au-dessus de la surface minimale), on en
+        déduit la distance, puis la plongée qui vise la voie à cette distance depuis la hauteur tirée.
+        """
+        cfg = self.cfg
+        if not cfg.scene3d_options.get("size_driven_camera") or not plan.objects:
+            return
+        op = plan.objects[0]
+        cls = cfg.classes[op.class_id]
+        size_rng = cfg.render3d.get("object_size", {}).get(cls)
+        if not size_rng:
+            return
+        W, H = cfg.size
+        h_obj, length = APPROX_DIMS.get(cls, (1.5, 1.5))
+        bins = cfg.size_bins
+        sb = min(op.size_bin, len(bins) - 2)
+        lo, hi = max(size_rng[0], bins[sb]), min(size_rng[1], bins[sb + 1])
+        # Surface ≈ t² · (h/L) · (W/H) pour un objet vu de profil dont la largeur domine
+        area_min = cfg.render3d.get("min_box_area", {}).get(cls, 0.0)
+        lo = max(lo, math.sqrt(area_min * length / (h_obj * W / H)) * 1.05)
+        rng = np.random.default_rng(plan.seed + 7)
+        t = float(rng.uniform(lo, max(lo, hi)))
+        focal = float(p.get("focal_mm", 20.0))
+        k = float(plan.camera.get("distortion", 0.0))
+        dist = length * focal / (36.0 * t) * (1 + 0.6 * k)  # la distorsion grossit le centre de l'image
+        height = float(p.get("camera_height", 2.0))
+        dist = max(dist, height * 1.08)
+        p["camera_pitch"] = float(min(70.0, math.degrees(math.asin(height / dist))))
+        p["target_size"] = round(t, 3)
+
     def _apparent_size(self, cls: str, pos, cam) -> tuple[float, float]:
         """Taille apparente estimée d'un objet posé en `pos` : (px, proportion de l'image, dans le cadre).
 
@@ -307,6 +340,7 @@ class Renderer3D:
 
         footprints = build_props(p, rng, zones, tex, real_prop)
         resolve_camera_setup(p, cfg.scene3d_options.get("camera_setups"))
+        self._size_driven_camera(plan, p)
         cam = setup_camera(p, rng, zones, (W, H))
         clear_camera_surroundings(cam)
         # Suréchantillonnage : l'optique est simulée à haute résolution, puis l'image est

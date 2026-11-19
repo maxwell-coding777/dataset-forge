@@ -49,6 +49,7 @@ scene3d:
 
 scene3d_options:
   rider_probability: 1.0    # toujours un cycliste sur le vélo (et un conducteur sur les trottinettes)
+  size_driven_camera: true  # distance caméra -> piste déduite de la taille visée du vélo (quotas de taille)
   two_way_probability: 0.35 # vélo à contresens sur la piste : deux vélos qui se croisent
   # Contexte NON annoté : rend les scènes réalistes et apprend au modèle ce qui n'est pas un vélo.
   # count : [min, max] par image ; zones : où ils apparaissent (poids relatifs)
