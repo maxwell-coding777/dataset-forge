@@ -84,7 +84,9 @@ class Renderer3D:
             margin = min(foot * 0.5, (z.y1 - z.y0) / 2)
             y = float(np.clip(g.y, z.y0 + margin, z.y1 - margin)) if z.y1 - z.y0 > 2 * margin else (z.y0 + z.y1) / 2
             pos = Vector((g.x, y, 0.12 if z.name in ("sidewalk", "verge", "curb") else 0.0))
-            if all((pos - q).length > foot + f for q, f in placed):
+            # Le mobilier n'occupe que trottoirs et accotements : inutile de l'éviter sur la chaussée
+            on_side = z.name in ("sidewalk", "verge", "curb")
+            if all((pos - q).length > foot + f for q, f, *prop in placed if on_side or not prop):
                 return pos, z
         return None, None
 
@@ -155,11 +157,27 @@ class Renderer3D:
             return tex_cache[role]
 
         zones = build_street(p, rng, tex)
-        build_props(p, rng, zones, tex)
+        lib.new_scene()
+        prop_ratio = cfg.render3d.get("real_prop_ratio", 0.8)
+
+        def real_prop(role, pos, toward):
+            """Décor réel du catalogue (sinon None : repli procédural)."""
+            if not lib.has_prop(role) or rng.random() >= prop_ratio:
+                return None
+            r = lib.place_prop(role, rng, pos, toward)
+            if r is None:
+                return None
+            _, aid, radius = r
+            if aid not in used:
+                used.append(aid)
+            return radius
+
+        footprints = build_props(p, rng, zones, tex, real_prop)
         cam = setup_camera(p, rng, zones, (W, H))
         clear_camera_surroundings(cam)
 
-        placed, labeled = [], []  # labeled : (classe, racine, parties, ObjectPlan)
+        # labeled : (classe, racine, parties, ObjectPlan) ; placed : emprises au sol, mobilier compris
+        placed, labeled = [(q, r, "prop") for q, r in footprints], []
         ctx = {"rider_probability": cfg.scene3d_options.get("rider_probability", 0.6)}
         for op in plan.objects:
             cls = cfg.classes[op.class_id]

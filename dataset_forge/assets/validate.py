@@ -28,6 +28,9 @@ RATIOS = {
 }
 PAINT_HINTS = ("paint", "body", "carpaint", "car_paint", "exterior", "chassis", "shell", "metal_body", "coque")
 MAX_TRIS, MIN_TRIS = 1_500_000, 150
+# Décor (cls "prop") : un arbre scanné est lourd, mais il est instancié (maillage partagé) dans la scène
+PROP_MAX_TRIS = {"tree": 2_500_000}
+PROP_MIN_TRIS = 12  # un potelet ou un panneau peut être très simple
 REQUIRE_TEXTURE = {"person"}  # une personne sans texture = mannequin blanc : irréaliste
 
 
@@ -264,7 +267,9 @@ def validate_all(cat: Catalog, thumbs: bool = True, revalidate: bool = False, lo
                 e.status, e.reason = "rejected", f"import impossible : {ex}"[:200]
                 log(f"  ✗ {e.id} : {e.reason}")
                 continue
-            if st["tris"] < MIN_TRIS or st["tris"] > MAX_TRIS:
+            lo_t, hi_t = ((PROP_MIN_TRIS, PROP_MAX_TRIS.get(e.role, MAX_TRIS)) if e.cls == "prop"
+                          else (MIN_TRIS, MAX_TRIS))
+            if st["tris"] < lo_t or st["tris"] > hi_t:
                 e.status, e.reason = "rejected", f"{st['tris']} triangles"
             else:
                 ext = st["ext"]

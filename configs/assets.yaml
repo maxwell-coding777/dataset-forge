@@ -69,6 +69,23 @@ sources:
       verge: [grass]
       wall: [plaster, brick]
 
+  # --- Poly Haven (CC0) : décor réel photoscanné (non annoté) ------------------
+  # Types de décor : voir PROP_HEIGHT (render3d/assets.py) et PROP_SLOTS (scene3d.py)
+  - provider: polyhaven
+    kind: model
+    resolution: 1k
+    props:
+      tree: [jacaranda_tree, island_tree_02]
+      street_lamp: [street_lamp_01, street_lamp_02]
+      bench: [painted_wooden_bench, modular_street_seating]
+      trash_can: [metal_trash_can]
+      utility_box: [utility_box_01, utility_box_02]
+      barrier: [concrete_road_barrier, concrete_road_barrier_02]
+      hydrant: [fire_hydrant]
+      planter: [planter_box_01, planter_box_02, planter_box_03, potted_plant_01, potted_plant_02]
+      shrub: [shrub_01, shrub_02, shrub_03]
+      clutter: [trashbag, cardboard_box_01, barrel_03]
+
   # --- ambientCG (CC0) : plus de variété de matériaux -------------------------
   - provider: ambientcg
     kind: texture
@@ -161,3 +178,31 @@ sources:
                   stance, gt3, type r, roblox, steampunk, left 4 dead, rampage, mafioso, 3d-printing,
                   snowy, homework, game prop]
         prefer: [realistic, photogrammetry, scan, sedan, hatchback, suv, wagon, van, taxi]
+
+  # --- Sketchfab : décor réel pour les types peu couverts par Poly Haven ------
+  - provider: sketchfab
+    kind: model
+    as_prop: true                # clés = types de décor (cls "prop", non annotés)
+    per_class: 6
+    licenses: [cc0, by]
+    max_faces: 400000
+    max_pages: 1
+    max_mb: 60
+    delay: 3
+    classes:
+      tree: {categories: [nature-plants], queries: ["realistic tree photogrammetry", "street tree", "deciduous tree"]}
+      bollard: {queries: ["bollard", "street bollard"]}
+      sign: {queries: ["traffic sign pole", "road sign", "street sign"]}
+      bike_rack: {queries: ["bike rack", "bicycle stand"]}
+      trash_can: {queries: ["street trash can", "public litter bin"]}
+      bench: {queries: ["park bench", "street bench"]}
+    filters:
+      _common: &prop_common [low poly, lowpoly, cartoon, stylized, toy, voxel, collection, pack, kit, scene,
+                             diorama, environment, game ready, minecraft, roblox, anime]
+      tree: {exclude: *prop_common, require_any: [tree], prefer: [photogrammetry, scan, realistic]}
+      bollard: {exclude: *prop_common, require_any: [bollard], prefer: [scan, realistic, street]}
+      sign: {exclude: [low poly, lowpoly, cartoon, stylized, toy, collection, pack, kit, scene, neon],
+             require_any: [sign], prefer: [traffic, road, street, pole, realistic]}
+      bike_rack: {exclude: *prop_common, require_any: [rack, stand], prefer: [bike, bicycle, realistic]}
+      trash_can: {exclude: *prop_common, require_any: [trash, bin, litter, garbage], prefer: [street, public, realistic]}
+      bench: {exclude: *prop_common, require_any: [bench], prefer: [park, street, realistic, scan]}

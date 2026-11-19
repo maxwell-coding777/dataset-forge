@@ -855,6 +855,25 @@
     }
   },
   {
+    "id": "ov_00f64dabbb6a498395b74675e17ea3a4",
+    "kind": "model",
+    "path": "models/bicycle/ov_00f64dabbb6a498395b74675e17ea3a4/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "IronEqual",
+    "url": "https://sketchfab.com/3d-models/00f64dabbb6a498395b74675e17ea3a4",
+    "tags": [
+      "google",
+      "video-games",
+      "poly"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_08d23d386ea54399bf56e5f01a392674",
     "kind": "model",
     "path": "models/bicycle/ov_08d23d386ea54399bf56e5f01a392674/model.glb",
@@ -888,6 +907,68 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_0d4592517dd0436a8c9bcddb63099659",
+    "kind": "model",
+    "path": "models/bicycle/ov_0d4592517dd0436a8c9bcddb63099659/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Jonefv",
+    "url": "https://sketchfab.com/3d-models/0d4592517dd0436a8c9bcddb63099659",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_1139ae9eaa494ae98dc39ab87b2e6eac",
+    "kind": "model",
+    "path": "models/bicycle/ov_1139ae9eaa494ae98dc39ab87b2e6eac/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "FertyFly",
+    "url": "https://sketchfab.com/3d-models/1139ae9eaa494ae98dc39ab87b2e6eac",
+    "tags": [
+      "xyz",
+      "xyz-school",
+      "draft-xyz-school",
+      "xyzhomework",
+      "draftpunk-2"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_121523fb980a4f44b51525ef3a4ec968",
+    "kind": "model",
+    "path": "models/bicycle/ov_121523fb980a4f44b51525ef3a4ec968/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "jiet17",
+    "url": "https://sketchfab.com/3d-models/121523fb980a4f44b51525ef3a4ec968",
+    "tags": [
+      "bike",
+      "bicycle",
+      "road",
+      "cycling",
+      "blender3dmodel",
+      "bicycles",
+      "roadbike",
+      "blender",
+      "blender3d",
+      "sport"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_17ab00cb733443a2b552a2b620a68087",
@@ -938,6 +1019,38 @@
     }
   },
   {
+    "id": "ov_197dd882a69846e0825e80566996cbba",
+    "kind": "model",
+    "path": "models/bicycle/ov_197dd882a69846e0825e80566996cbba/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "TheDrone",
+    "url": "https://sketchfab.com/3d-models/197dd882a69846e0825e80566996cbba",
+    "tags": [
+      "bicycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_283213c2976c4865b9a01fa35a4e9bbf",
+    "kind": "model",
+    "path": "models/bicycle/ov_283213c2976c4865b9a01fa35a4e9bbf/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Sunesta",
+    "url": "https://sketchfab.com/3d-models/283213c2976c4865b9a01fa35a4e9bbf",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_28653c6cc47940a8aca65745a700eda3",
     "kind": "model",
     "path": "models/bicycle/ov_28653c6cc47940a8aca65745a700eda3/model.glb",
@@ -981,6 +1094,63 @@
     }
   },
   {
+    "id": "ov_2de69fb8e5e94f0880e4db3e72d53cce",
+    "kind": "model",
+    "path": "models/bicycle/ov_2de69fb8e5e94f0880e4db3e72d53cce/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "pegewece",
+    "url": "https://sketchfab.com/3d-models/2de69fb8e5e94f0880e4db3e72d53cce",
+    "tags": [
+      "bike",
+      "transportation",
+      "bicycles"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_3269b8399110482cbf6bab889e70da25",
+    "kind": "model",
+    "path": "models/bicycle/ov_3269b8399110482cbf6bab889e70da25/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "AlexanderRuz",
+    "url": "https://sketchfab.com/3d-models/3269b8399110482cbf6bab889e70da25",
+    "tags": [
+      "bicycle",
+      "tricycle",
+      "gradient",
+      "game-model",
+      "low-poly"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_430782b214f44b8fb5ef9ea0863f736b",
+    "kind": "model",
+    "path": "models/bicycle/ov_430782b214f44b8fb5ef9ea0863f736b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "kirikoshokunin",
+    "url": "https://sketchfab.com/3d-models/430782b214f44b8fb5ef9ea0863f736b",
+    "tags": [
+      "bicycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_43860f8a9f174cb9b9cc15a3f6786fbf",
     "kind": "model",
     "path": "models/bicycle/ov_43860f8a9f174cb9b9cc15a3f6786fbf/model.glb",
@@ -1019,6 +1189,90 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_46d026c0af64476dbb3226b51fcf7a40",
+    "kind": "model",
+    "path": "models/bicycle/ov_46d026c0af64476dbb3226b51fcf7a40/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "brankonovak3d",
+    "url": "https://sketchfab.com/3d-models/46d026c0af64476dbb3226b51fcf7a40",
+    "tags": [
+      "nierve",
+      "niervebicycle",
+      "niervebike",
+      "americanchoperbikes"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_47476acd32244cd090e6c8b8decb2be6",
+    "kind": "model",
+    "path": "models/bicycle/ov_47476acd32244cd090e6c8b8decb2be6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Lesliehope72",
+    "url": "https://sketchfab.com/3d-models/47476acd32244cd090e6c8b8decb2be6",
+    "tags": [
+      "bicycle",
+      "bicycles"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_498702bf390a465893c21a6f9d7b7966",
+    "kind": "model",
+    "path": "models/bicycle/ov_498702bf390a465893c21a6f9d7b7966/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "rrtyi",
+    "url": "https://sketchfab.com/3d-models/498702bf390a465893c21a6f9d7b7966",
+    "tags": [
+      "bike",
+      "bicycle",
+      "arnold",
+      "dirtbike",
+      "maya3d",
+      "maya2019",
+      "maya"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_5297f7525763435c8ef2e97fd3a6d30d",
+    "kind": "model",
+    "path": "models/bicycle/ov_5297f7525763435c8ef2e97fd3a6d30d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "wasabicats",
+    "url": "https://sketchfab.com/3d-models/5297f7525763435c8ef2e97fd3a6d30d",
+    "tags": [
+      "bike",
+      "bicycle",
+      "victorian",
+      "vintage",
+      "retro",
+      "transport",
+      "old"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_5ebd3720da554fa2a60e0fa280c5ae7a",
@@ -1105,6 +1359,69 @@
     }
   },
   {
+    "id": "ov_62ee76119f1c4524824edc80e2e5834e",
+    "kind": "model",
+    "path": "models/bicycle/ov_62ee76119f1c4524824edc80e2e5834e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "ShariffButler726",
+    "url": "https://sketchfab.com/3d-models/62ee76119f1c4524824edc80e2e5834e",
+    "tags": [
+      "bike",
+      "bicycle",
+      "project",
+      "personal",
+      "lowrider",
+      "substancepainter",
+      "substance"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_6822503876f04df79de2c3ab2277f6e6",
+    "kind": "model",
+    "path": "models/bicycle/ov_6822503876f04df79de2c3ab2277f6e6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Akshat",
+    "url": "https://sketchfab.com/3d-models/6822503876f04df79de2c3ab2277f6e6",
+    "tags": [
+      "bicycle",
+      "future",
+      "cycle",
+      "conceptdesign",
+      "futuristic-vehicle",
+      "vehicle",
+      "conceptart",
+      "futuristic",
+      "gameready"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_684c85c249b54a6f84aae2caa29a8bf7",
+    "kind": "model",
+    "path": "models/bicycle/ov_684c85c249b54a6f84aae2caa29a8bf7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "araiguma",
+    "url": "https://sketchfab.com/3d-models/684c85c249b54a6f84aae2caa29a8bf7",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_692d4d1536f647acb6c7f652a99ecca7",
     "kind": "model",
     "path": "models/bicycle/ov_692d4d1536f647acb6c7f652a99ecca7/model.glb",
@@ -1145,6 +1462,46 @@
       ],
       "textured": false
     }
+  },
+  {
+    "id": "ov_6d2f4d3e392d4319926bfb178d9de302",
+    "kind": "model",
+    "path": "models/bicycle/ov_6d2f4d3e392d4319926bfb178d9de302/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "watercat",
+    "url": "https://sketchfab.com/3d-models/6d2f4d3e392d4319926bfb178d9de302",
+    "tags": [
+      "bicycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_6da9fd8b9d224e1c8a346f397396623a",
+    "kind": "model",
+    "path": "models/bicycle/ov_6da9fd8b9d224e1c8a346f397396623a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Tomislav Tomljenović",
+    "url": "https://sketchfab.com/3d-models/6da9fd8b9d224e1c8a346f397396623a",
+    "tags": [
+      "bike",
+      "bicycle",
+      "pony",
+      "old",
+      "bicycles",
+      "balkan",
+      "yugoslav"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_76e5c63c28ee46f8a08650d9540d1609",
@@ -1191,6 +1548,153 @@
       ],
       "textured": false
     }
+  },
+  {
+    "id": "ov_7b6a036bf0164ca7ab809b1b3ddf4926",
+    "kind": "model",
+    "path": "models/bicycle/ov_7b6a036bf0164ca7ab809b1b3ddf4926/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Abdo.Ammar",
+    "url": "https://sketchfab.com/3d-models/7b6a036bf0164ca7ab809b1b3ddf4926",
+    "tags": [
+      "beginner"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_89a530d9954b4003b112ffe2aa3b3b92",
+    "kind": "model",
+    "path": "models/bicycle/ov_89a530d9954b4003b112ffe2aa3b3b92/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "businessyuen",
+    "url": "https://sketchfab.com/3d-models/89a530d9954b4003b112ffe2aa3b3b92",
+    "tags": [
+      "bicycle",
+      "hongkong"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_8d43846e85c749ccbc43991ef90af168",
+    "kind": "model",
+    "path": "models/bicycle/ov_8d43846e85c749ccbc43991ef90af168/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Khorasan",
+    "url": "https://sketchfab.com/3d-models/8d43846e85c749ccbc43991ef90af168",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_9178b11770dd49fca81fad6da89caf2b",
+    "kind": "model",
+    "path": "models/bicycle/ov_9178b11770dd49fca81fad6da89caf2b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Rikkizera",
+    "url": "https://sketchfab.com/3d-models/9178b11770dd49fca81fad6da89caf2b",
+    "tags": [
+      "bike",
+      "bicycle",
+      "classic",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_921712309e2d441ea8332f471ade2fcd",
+    "kind": "model",
+    "path": "models/bicycle/ov_921712309e2d441ea8332f471ade2fcd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/921712309e2d441ea8332f471ade2fcd",
+    "tags": [
+      "bike",
+      "bicycle",
+      "3dscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_961ee6ba573c4844bdd15818ea43b42b",
+    "kind": "model",
+    "path": "models/bicycle/ov_961ee6ba573c4844bdd15818ea43b42b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "0101design",
+    "url": "https://sketchfab.com/3d-models/961ee6ba573c4844bdd15818ea43b42b",
+    "tags": [
+      "bike",
+      "bicycle",
+      "gravity",
+      "bmx",
+      "sketch",
+      "gravitysketch"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_97174d7983df428ba767514e9e10a475",
+    "kind": "model",
+    "path": "models/bicycle/ov_97174d7983df428ba767514e9e10a475/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Daniel Dorado Talaveron",
+    "url": "https://sketchfab.com/3d-models/97174d7983df428ba767514e9e10a475",
+    "tags": [
+      "bicycle-classic"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_97a7243c1f304159802473331ee17071",
+    "kind": "model",
+    "path": "models/bicycle/ov_97a7243c1f304159802473331ee17071/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "IronEqual",
+    "url": "https://sketchfab.com/3d-models/97a7243c1f304159802473331ee17071",
+    "tags": [
+      "google",
+      "video-games",
+      "poly"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_99d6dce2e49e4ba185ac108ab044524d",
@@ -1257,6 +1761,136 @@
     "stats": {}
   },
   {
+    "id": "ov_b2cf1d7d284f46e4b90def4889c4da24",
+    "kind": "model",
+    "path": "models/bicycle/ov_b2cf1d7d284f46e4b90def4889c4da24/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Sumit Chavan",
+    "url": "https://sketchfab.com/3d-models/b2cf1d7d284f46e4b90def4889c4da24",
+    "tags": [
+      "bike",
+      "bicycle",
+      "cute",
+      "road",
+      "sketch",
+      "handdrawn",
+      "smallbike",
+      "3dbike",
+      "3d",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_b56b81331886482a9da2126d2d9e1125",
+    "kind": "model",
+    "path": "models/bicycle/ov_b56b81331886482a9da2126d2d9e1125/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Jit Debnath",
+    "url": "https://sketchfab.com/3d-models/b56b81331886482a9da2126d2d9e1125",
+    "tags": [
+      "bike",
+      "bicycle",
+      "mountainbike"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_c0b36cf117a044f0b1817e4819f2f441",
+    "kind": "model",
+    "path": "models/bicycle/ov_c0b36cf117a044f0b1817e4819f2f441/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "oldrookie",
+    "url": "https://sketchfab.com/3d-models/c0b36cf117a044f0b1817e4819f2f441",
+    "tags": [
+      "bicycle",
+      "blender"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_c8d83f0e016b406e8e057e764b29bc06",
+    "kind": "model",
+    "path": "models/bicycle/ov_c8d83f0e016b406e8e057e764b29bc06/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Waldemar.Moll",
+    "url": "https://sketchfab.com/3d-models/c8d83f0e016b406e8e057e764b29bc06",
+    "tags": [
+      "metashape",
+      "agisoft"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_cbc154c33969481b8c04389b8c396948",
+    "kind": "model",
+    "path": "models/bicycle/ov_cbc154c33969481b8c04389b8c396948/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "numonegames",
+    "url": "https://sketchfab.com/3d-models/cbc154c33969481b8c04389b8c396948",
+    "tags": [
+      "bike",
+      "bicycle",
+      "cycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_d518e2ce054541e6b329dc2343307462",
+    "kind": "model",
+    "path": "models/bicycle/ov_d518e2ce054541e6b329dc2343307462/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "exotic_infinity",
+    "url": "https://sketchfab.com/3d-models/d518e2ce054541e6b329dc2343307462",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_d748a1de73e24c188123c86ec5ed9212",
+    "kind": "model",
+    "path": "models/bicycle/ov_d748a1de73e24c188123c86ec5ed9212/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "cuzi",
+    "url": "https://sketchfab.com/3d-models/d748a1de73e24c188123c86ec5ed9212",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_d9c4d3b44b2e4e4aa24e360c9830c0a1",
     "kind": "model",
     "path": "models/bicycle/ov_d9c4d3b44b2e4e4aa24e360c9830c0a1/model.glb",
@@ -1299,6 +1933,63 @@
       ],
       "textured": false
     }
+  },
+  {
+    "id": "ov_ee74fcdacb694abfb444cbcc5954526a",
+    "kind": "model",
+    "path": "models/bicycle/ov_ee74fcdacb694abfb444cbcc5954526a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "flw_ftw",
+    "url": "https://sketchfab.com/3d-models/ee74fcdacb694abfb444cbcc5954526a",
+    "tags": [
+      "bike",
+      "bicycle",
+      "vintage",
+      "retro",
+      "bikes",
+      "old-school",
+      "peugot"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_f033545bb7d94595ac010d132f8761af",
+    "kind": "model",
+    "path": "models/bicycle/ov_f033545bb7d94595ac010d132f8761af/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "AlpacPoly",
+    "url": "https://sketchfab.com/3d-models/f033545bb7d94595ac010d132f8761af",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_f675530c40bd404d8df317c15d0bb55f",
+    "kind": "model",
+    "path": "models/bicycle/ov_f675530c40bd404d8df317c15d0bb55f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Toxwell",
+    "url": "https://sketchfab.com/3d-models/f675530c40bd404d8df317c15d0bb55f",
+    "tags": [
+      "bike",
+      "bicycle",
+      "highpoly"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_fe10f12853044affbdc9e835eabc2c81",
@@ -2120,6 +2811,73 @@
     }
   },
   {
+    "id": "ov_016e93bac3c94a9fa78caf9630553b6b",
+    "kind": "model",
+    "path": "models/car/ov_016e93bac3c94a9fa78caf9630553b6b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/016e93bac3c94a9fa78caf9630553b6b",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "ford",
+      "suv"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_033c0d7ca2bd4236a72de5f9ce7ac110",
+    "kind": "model",
+    "path": "models/car/ov_033c0d7ca2bd4236a72de5f9ce7ac110/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/033c0d7ca2bd4236a72de5f9ce7ac110",
+    "tags": [
+      "police",
+      "truck",
+      "porsche",
+      "cars",
+      "suv",
+      "1969"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_08ccb25dce7d4ec080686557676ca382",
+    "kind": "model",
+    "path": "models/car/ov_08ccb25dce7d4ec080686557676ca382/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/08ccb25dce7d4ec080686557676ca382",
+    "tags": [
+      "police",
+      "porsche",
+      "cars",
+      "suv",
+      "1969",
+      "1995",
+      "police-car"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_1cd8895e61bd40409e70330e9807cd12",
     "kind": "model",
     "path": "models/car/ov_1cd8895e61bd40409e70330e9807cd12/model.glb",
@@ -2166,6 +2924,55 @@
       ],
       "textured": true
     }
+  },
+  {
+    "id": "ov_219e25d6174745ae8d9c37f53aafea03",
+    "kind": "model",
+    "path": "models/car/ov_219e25d6174745ae8d9c37f53aafea03/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "8sianDude",
+    "url": "https://sketchfab.com/3d-models/219e25d6174745ae8d9c37f53aafea03",
+    "tags": [
+      "police",
+      "crown",
+      "victoria",
+      "law",
+      "cop",
+      "sheriff",
+      "cvpi"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_23f50f0a6962457191db7a88dbca7d10",
+    "kind": "model",
+    "path": "models/car/ov_23f50f0a6962457191db7a88dbca7d10/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Fabrice Baroiller",
+    "url": "https://sketchfab.com/3d-models/23f50f0a6962457191db7a88dbca7d10",
+    "tags": [
+      "land",
+      "4x4",
+      "defender",
+      "oldschool",
+      "rover",
+      "dji",
+      "landrover",
+      "mavic",
+      "jurassicpark",
+      "land-rover"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_3af71e6dcc464d06ab264ab4085fee21",
@@ -2216,6 +3023,55 @@
     }
   },
   {
+    "id": "ov_3b1f1f7c18b64be69f46a75f9a152da5",
+    "kind": "model",
+    "path": "models/car/ov_3b1f1f7c18b64be69f46a75f9a152da5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/3b1f1f7c18b64be69f46a75f9a152da5",
+    "tags": [
+      "police",
+      "truck",
+      "porsche",
+      "cars",
+      "suv",
+      "1969",
+      "1995"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_3d85e608d2c847c58577074faa134cbc",
+    "kind": "model",
+    "path": "models/car/ov_3d85e608d2c847c58577074faa134cbc/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Mateusz Woliński",
+    "url": "https://sketchfab.com/3d-models/3d85e608d2c847c58577074faa134cbc",
+    "tags": [
+      "blend",
+      "police",
+      "trooper",
+      "transport",
+      "highway",
+      "crown",
+      "state",
+      "vic",
+      "duty",
+      "patrol"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_43819752da2e4346a8696f4e8802a1f7",
     "kind": "model",
     "path": "models/car/ov_43819752da2e4346a8696f4e8802a1f7/model.glb",
@@ -2260,6 +3116,172 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_47ce3eac47524efc85363cca7513751a",
+    "kind": "model",
+    "path": "models/car/ov_47ce3eac47524efc85363cca7513751a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "TSB3DMODELS",
+    "url": "https://sketchfab.com/3d-models/47ce3eac47524efc85363cca7513751a",
+    "tags": [
+      "police",
+      "ford",
+      "suv",
+      "transport",
+      "raptor",
+      "ranger",
+      "mods",
+      "civilian",
+      "car",
+      "cities-skylines"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_47e5891cf0cb4f22ae2619afcbea30fd",
+    "kind": "model",
+    "path": "models/car/ov_47e5891cf0cb4f22ae2619afcbea30fd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/47e5891cf0cb4f22ae2619afcbea30fd",
+    "tags": [
+      "police",
+      "truck",
+      "porsche",
+      "cars",
+      "suv",
+      "1969"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_48d65eb7fe5d41b8b5befcf1a41b9cca",
+    "kind": "model",
+    "path": "models/car/ov_48d65eb7fe5d41b8b5befcf1a41b9cca/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/48d65eb7fe5d41b8b5befcf1a41b9cca",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "ford",
+      "suv"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_4ecdf690559b4222b1f638ad18264ace",
+    "kind": "model",
+    "path": "models/car/ov_4ecdf690559b4222b1f638ad18264ace/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Sander Wilbrink",
+    "url": "https://sketchfab.com/3d-models/4ecdf690559b4222b1f638ad18264ace",
+    "tags": [
+      "flying",
+      "element",
+      "taxi",
+      "the",
+      "dallas",
+      "hovercar",
+      "downloadable",
+      "fifth",
+      "korben",
+      "sci-fi"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_509f7dbf94514d1f9b91b188e1084436",
+    "kind": "model",
+    "path": "models/car/ov_509f7dbf94514d1f9b91b188e1084436/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/509f7dbf94514d1f9b91b188e1084436",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "suv",
+      "chevrolet"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_5773ec04488b46148816b5f7a9f3f44f",
+    "kind": "model",
+    "path": "models/car/ov_5773ec04488b46148816b5f7a9f3f44f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "meeww",
+    "url": "https://sketchfab.com/3d-models/5773ec04488b46148816b5f7a9f3f44f",
+    "tags": [
+      "lights",
+      "truck",
+      "cloth",
+      "suv",
+      "tread",
+      "landrover",
+      "firstperson",
+      "controllable",
+      "car",
+      "interior"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_578e2bfb9c8f415d932527a938e2fc64",
+    "kind": "model",
+    "path": "models/car/ov_578e2bfb9c8f415d932527a938e2fc64/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/578e2bfb9c8f415d932527a938e2fc64",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "chevrolet",
+      "4x4"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_5cd3ea8eb94c4f5597cc086b2df40e58",
@@ -2350,6 +3372,101 @@
     }
   },
   {
+    "id": "ov_692c68c4f6374a3c8f114c11497fe1c2",
+    "kind": "model",
+    "path": "models/car/ov_692c68c4f6374a3c8f114c11497fe1c2/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "TSB3DMODELS",
+    "url": "https://sketchfab.com/3d-models/692c68c4f6374a3c8f114c11497fe1c2",
+    "tags": [
+      "police",
+      "taxi",
+      "carbon",
+      "civilian",
+      "sheriff",
+      "motors",
+      "e7",
+      "low-poly",
+      "game",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_6c34e43b6f01492b9d336e4228deee62",
+    "kind": "model",
+    "path": "models/car/ov_6c34e43b6f01492b9d336e4228deee62/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Swiss_Fox",
+    "url": "https://sketchfab.com/3d-models/6c34e43b6f01492b9d336e4228deee62",
+    "tags": [
+      "police",
+      "lights",
+      "for",
+      "special",
+      "speed",
+      "interceptor",
+      "need",
+      "flashing",
+      "followers",
+      "gamecar"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_6e9adfb45e3248f6ba3a9ad735b2caab",
+    "kind": "model",
+    "path": "models/car/ov_6e9adfb45e3248f6ba3a9ad735b2caab/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "ALEX .STD",
+    "url": "https://sketchfab.com/3d-models/6e9adfb45e3248f6ba3a9ad735b2caab",
+    "tags": [
+      "dodge",
+      "dodgechallenger",
+      "dodge-charger-police",
+      "vehicle",
+      "car"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_6f2f754c78794734b794237913ba97cc",
+    "kind": "model",
+    "path": "models/car/ov_6f2f754c78794734b794237913ba97cc/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/6f2f754c78794734b794237913ba97cc",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "ford",
+      "suv"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_795fa0620bc44db8afcb06720a4dadd7",
     "kind": "model",
     "path": "models/car/ov_795fa0620bc44db8afcb06720a4dadd7/model.glb",
@@ -2398,6 +3515,28 @@
     }
   },
   {
+    "id": "ov_81acc3b3e79c44188dca5d781f37df84",
+    "kind": "model",
+    "path": "models/car/ov_81acc3b3e79c44188dca5d781f37df84/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/81acc3b3e79c44188dca5d781f37df84",
+    "tags": [
+      "police",
+      "truck",
+      "porsche",
+      "cars",
+      "suv",
+      "dodge"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_9166b13b6ae341f4bfc093edb71d74f4",
     "kind": "model",
     "path": "models/car/ov_9166b13b6ae341f4bfc093edb71d74f4/model.glb",
@@ -2444,6 +3583,30 @@
       ],
       "textured": true
     }
+  },
+  {
+    "id": "ov_9936a4c775f442549005a6cf83d1de21",
+    "kind": "model",
+    "path": "models/car/ov_9936a4c775f442549005a6cf83d1de21/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/9936a4c775f442549005a6cf83d1de21",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "ford",
+      "suv",
+      "chevrolet",
+      "uk"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_9e8f92a215784f3d8aaaaeab1bef54c4",
@@ -2540,6 +3703,49 @@
     }
   },
   {
+    "id": "ov_9f30d360cee343efb5a441978ddb57bd",
+    "kind": "model",
+    "path": "models/car/ov_9f30d360cee343efb5a441978ddb57bd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "8sianDude",
+    "url": "https://sketchfab.com/3d-models/9f30d360cee343efb5a441978ddb57bd",
+    "tags": [
+      "police",
+      "sedan",
+      "crown",
+      "victoria",
+      "vic",
+      "cvpi",
+      "p71"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_a5343a9ea9094fdc99e5602c3ce9d501",
+    "kind": "model",
+    "path": "models/car/ov_a5343a9ea9094fdc99e5602c3ce9d501/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/a5343a9ea9094fdc99e5602c3ce9d501",
+    "tags": [
+      "cab",
+      "taxi",
+      "yellow",
+      "3dscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_a5d4f141ecec45b3a7e4f3a632e9cdc4",
     "kind": "model",
     "path": "models/car/ov_a5d4f141ecec45b3a7e4f3a632e9cdc4/model.glb",
@@ -2585,6 +3791,180 @@
     }
   },
   {
+    "id": "ov_a6e99776c35645c5b11e03a753f7c3e7",
+    "kind": "model",
+    "path": "models/car/ov_a6e99776c35645c5b11e03a753f7c3e7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/a6e99776c35645c5b11e03a753f7c3e7",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "ford",
+      "suv"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_a860d3dda964454f8fc3c692bfd8cf08",
+    "kind": "model",
+    "path": "models/car/ov_a860d3dda964454f8fc3c692bfd8cf08/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/a860d3dda964454f8fc3c692bfd8cf08",
+    "tags": [
+      "police",
+      "truck",
+      "porsche",
+      "cars",
+      "suv",
+      "chevy"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_ab29b0d3386549ea948568a07fb18d3a",
+    "kind": "model",
+    "path": "models/car/ov_ab29b0d3386549ea948568a07fb18d3a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/ab29b0d3386549ea948568a07fb18d3a",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "ford",
+      "suv"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_b3e5e287aab5488aaac32c6e089e5357",
+    "kind": "model",
+    "path": "models/car/ov_b3e5e287aab5488aaac32c6e089e5357/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/b3e5e287aab5488aaac32c6e089e5357",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "suv",
+      "chevrolet"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_bb46f193682645f9bc714cafadba5dad",
+    "kind": "model",
+    "path": "models/car/ov_bb46f193682645f9bc714cafadba5dad/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/bb46f193682645f9bc714cafadba5dad",
+    "tags": [
+      "police",
+      "truck",
+      "nissan",
+      "bmw",
+      "ford",
+      "suv"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_bfa3b87b097548fc8ad6dcfae9db4dda",
+    "kind": "model",
+    "path": "models/car/ov_bfa3b87b097548fc8ad6dcfae9db4dda/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Theworkings",
+    "url": "https://sketchfab.com/3d-models/bfa3b87b097548fc8ad6dcfae9db4dda",
+    "tags": [
+      "van",
+      "trnio",
+      "3dscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_c58df40e5b62490e8d59e8035e4826d2",
+    "kind": "model",
+    "path": "models/car/ov_c58df40e5b62490e8d59e8035e4826d2/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Austin Beaulier",
+    "url": "https://sketchfab.com/3d-models/c58df40e5b62490e8d59e8035e4826d2",
+    "tags": [
+      "ruins",
+      "rust",
+      "jeep",
+      "rusty",
+      "junk",
+      "safari",
+      "scans",
+      "90s",
+      "jurassicpark",
+      "junkpile"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_d1eb3e8ae2a04b0dbcfbf87d0015d974",
+    "kind": "model",
+    "path": "models/car/ov_d1eb3e8ae2a04b0dbcfbf87d0015d974/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/d1eb3e8ae2a04b0dbcfbf87d0015d974",
+    "tags": [
+      "suv",
+      "omega",
+      "intruder"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_d44ffc8c4e254e2bb87041c2540f8dc3",
     "kind": "model",
     "path": "models/car/ov_d44ffc8c4e254e2bb87041c2540f8dc3/model.glb",
@@ -2622,6 +4002,58 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_d4c035d5857f4b49baf2ee27f7051a16",
+    "kind": "model",
+    "path": "models/car/ov_d4c035d5857f4b49baf2ee27f7051a16/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Andrew Duong",
+    "url": "https://sketchfab.com/3d-models/d4c035d5857f4b49baf2ee27f7051a16",
+    "tags": [
+      "modern",
+      "ford",
+      "sedan",
+      "transport",
+      "crown",
+      "victoria",
+      "classic",
+      "taxi",
+      "american",
+      "taxicab"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_f045413d71d743c58682881cb7421d64",
+    "kind": "model",
+    "path": "models/car/ov_f045413d71d743c58682881cb7421d64/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "inƨane",
+    "url": "https://sketchfab.com/3d-models/f045413d71d743c58682881cb7421d64",
+    "tags": [
+      "suv",
+      "4x4",
+      "supercar",
+      "mahindra",
+      "sportsutilityvehicle",
+      "vehicle",
+      "car",
+      "super",
+      "offroader",
+      "mahindrasuv"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_f412bdec4b494692b9d5d9c03f4178ad",
@@ -2670,6 +4102,77 @@
       ],
       "textured": true
     }
+  },
+  {
+    "id": "ov_fb6d1d75fdda4e52b2bcd5201f945302",
+    "kind": "model",
+    "path": "models/car/ov_fb6d1d75fdda4e52b2bcd5201f945302/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/fb6d1d75fdda4e52b2bcd5201f945302",
+    "tags": [
+      "police",
+      "truck",
+      "porsche",
+      "cars",
+      "suv",
+      "dodge",
+      "gmc"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_fd67f7bfe86f4060a3057d2ebbfe1a48",
+    "kind": "model",
+    "path": "models/car/ov_fd67f7bfe86f4060a3057d2ebbfe1a48/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "David_Holiday",
+    "url": "https://sketchfab.com/3d-models/fd67f7bfe86f4060a3057d2ebbfe1a48",
+    "tags": [
+      "police",
+      "truck",
+      "porsche",
+      "cars",
+      "suv",
+      "sedan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_ff2a0433d7544fb6b1e23b719fe72e7f",
+    "kind": "model",
+    "path": "models/car/ov_ff2a0433d7544fb6b1e23b719fe72e7f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Sea Land Air",
+    "url": "https://sketchfab.com/3d-models/ff2a0433d7544fb6b1e23b719fe72e7f",
+    "tags": [
+      "police",
+      "chevrolet",
+      "indiana",
+      "1980s",
+      "caprice",
+      "citiesskylines",
+      "livery",
+      "hawkins",
+      "strangerthings",
+      "cities_skylines"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "sf_10cb9037136c4d6a996d8a49e668b511",
@@ -6259,6 +7762,27 @@
       "short"
     ],
     "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Grass006",
+    "kind": "texture",
+    "path": "textures/verge/acg_Grass006",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "verge",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Grass006",
+    "tags": [
+      "6",
+      "grass",
+      "lawn"
+    ],
+    "status": "pending",
     "reason": "",
     "stats": {
       "size_m": 2.0

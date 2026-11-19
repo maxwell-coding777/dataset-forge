@@ -50,6 +50,7 @@ render3d:
   hdri_probability: 0.7     # part des images éclairées par un HDRI réel (sinon ciel physique)
   texture_probability: 0.85 # part des surfaces texturées par une photo du catalogue (sinon procédural)
   real_asset_ratio: 0.85    # part des objets issus de vrais modèles 3D quand le catalogue en a
+  real_prop_ratio: 0.8      # part du mobilier urbain issu de vrais modèles (cls "prop") quand le catalogue en a
 
 # Effets capteur appliqués après le rendu (bruit, compression...)
 camera:

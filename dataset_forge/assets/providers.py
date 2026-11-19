@@ -151,22 +151,33 @@ def fetch_polyhaven(cat: Catalog, src: dict, log=print):
                                    tags=found[aid].get("categories", []), stats={"size_m": size_m}))
                 log(f"  + {eid} ({role})")
     elif kind == "model":
-        for cls, queries in src["classes"].items():
+        # Objets annotés par catégorie Poly Haven, et/ou décor (`props`) : identifiants explicites par type
+        jobs = []
+        for cls, queries in src.get("classes", {}).items():
             found = {}
             for q in queries:
                 found.update(http_json(f"{PH_API}/assets?t=models&c={q}"))
-            for aid in sorted(found)[: src.get("per_class", 10)]:
-                eid = f"ph_{aid}"
-                if cat.has(eid):
-                    continue
+            jobs += [(aid, cls, None) for aid in sorted(found)[: src.get("per_class", 10)]]
+        for role, ids in src.get("props", {}).items():
+            jobs += [(aid, "prop", role) for aid in ids]
+        for aid, cls, role in jobs:
+            eid = f"ph_{aid}"
+            if cat.has(eid):
+                continue
+            try:
                 g = http_json(f"{PH_API}/files/{aid}")["gltf"][res]["gltf"]
-                d = cat.root / "models" / cls / eid
-                _save(d / Path(g["url"]).name, http_get(g["url"]))
-                for rel, inc in g.get("include", {}).items():  # textures et .bin référencés
-                    _save(d / rel, http_get(inc["url"]))
-                cat.add(AssetEntry(eid, "model", str((d / Path(g["url"]).name).relative_to(cat.root)), "CC0-1.0",
-                                   "polyhaven", cls=cls, url=f"https://polyhaven.com/a/{aid}"))
-                log(f"  + {eid} ({cls})")
+                info = http_json(f"{PH_API}/info/{aid}")
+            except Exception as e:  # identifiant inconnu ou retiré
+                log(f"  ! {eid} : {type(e).__name__}: {e}"[:200])
+                continue
+            d = cat.root / "models" / cls / (role or "") / eid
+            _save(d / Path(g["url"]).name, http_get(g["url"]))
+            for rel, inc in g.get("include", {}).items():  # textures et .bin référencés
+                _save(d / rel, http_get(inc["url"]))
+            cat.add(AssetEntry(eid, "model", str((d / Path(g["url"]).name).relative_to(cat.root)), "CC0-1.0",
+                               "polyhaven", cls=cls, role=role, author=", ".join(info.get("authors", {})),
+                               url=f"https://polyhaven.com/a/{aid}", tags=info.get("categories", [])))
+            log(f"  + {eid} ({cls}{':' + role if role else ''})")
 
 
 # ---------------------------------------------------------------------------
@@ -321,6 +332,7 @@ def fetch_sketchfab(cat: Catalog, src: dict, log=print):
         log("  (pas de token local : authentification par le proxy / network secret)")
     licenses = src.get("licenses", ["cc0", "by"])
     max_mb = float(src.get("max_mb", 80))
+    as_prop = bool(src.get("as_prop"))  # les clés de `classes` sont alors des types de décor (non annotés)
     for cls, spec in src["classes"].items():
         rules = src.get("filters", {}).get(cls, {})
         ranked = []
@@ -355,7 +367,7 @@ def fetch_sketchfab(cat: Catalog, src: dict, log=print):
             if size_mb > max_mb:
                 log(f"  - {eid} ignoré : {size_mb:.0f} Mo > {max_mb:.0f} Mo")
                 continue
-            d = cat.root / "models" / cls / eid
+            d = cat.root / "models" / ("prop/" + cls if as_prop else cls) / eid
             try:
                 data = http_get(dl[fmt]["url"], timeout=600)
                 f = _save(d / "model.glb", data) if fmt == "glb" else _extract_model(data, d)
@@ -366,7 +378,8 @@ def fetch_sketchfab(cat: Catalog, src: dict, log=print):
             if f is None:
                 continue
             cat.add(AssetEntry(eid, "model", str(f.relative_to(cat.root)), SKETCHFAB_LICENSES[lic_slug], "sketchfab",
-                               cls=cls, author=m.get("user", {}).get("displayName", ""), url=m.get("viewerUrl", ""),
+                               cls="prop" if as_prop else cls, role=cls if as_prop else None,
+                               author=m.get("user", {}).get("displayName", ""), url=m.get("viewerUrl", ""),
                                tags=[t["name"] for t in m.get("tags", [])][:10],
                                stats={"name": m.get("name", ""), "faces_src": m.get("faceCount")}))
             log(f"  + {eid} ({cls}, {SKETCHFAB_LICENSES[lic_slug]}) {m.get('name', '')}")

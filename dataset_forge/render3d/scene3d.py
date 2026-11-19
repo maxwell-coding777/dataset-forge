@@ -212,8 +212,24 @@ def _tree(rng, x, y, trunk_mat, leaf_mat):
             poly.use_smooth = True
 
 
-def build_props(p: dict, rng, zones: list[Zone], tex=None):
-    """Décor : bâtiments, arbres, poteaux, panneaux (sources de vrais négatifs)."""
+# Mobilier urbain le long des trottoirs : poids relatifs, et ligne d'implantation
+# ("curb" : bord de chaussée, "back" : côté bâtiments)
+PROP_SLOTS = {
+    "tree": (0.36, "both"), "street_lamp": (0.13, "curb"), "sign": (0.10, "curb"), "bollard": (0.05, "curb"),
+    "hydrant": (0.03, "curb"), "barrier": (0.02, "curb"),
+    "bench": (0.07, "back"), "trash_can": (0.07, "back"), "utility_box": (0.05, "back"), "planter": (0.05, "back"),
+    "shrub": (0.04, "back"), "bike_rack": (0.03, "back"), "clutter": (0.02, "back"),
+}
+
+
+def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> list:
+    """Décor : bâtiments, arbres, poteaux, panneaux, mobilier (sources de vrais négatifs).
+
+    `real_prop(role, position, toward_road)` pose un modèle réel du catalogue et renvoie son rayon
+    d'emprise, ou None (pas de modèle, ou tirage procédural). Renvoie les emprises au sol
+    [(position, rayon)] pour que les objets annotés évitent le mobilier.
+    """
+    footprints: list = []
     dens = p["props_density"]
     ymin, ymax = zones[0].y0, zones[-1].y1
     trunk = mt.bark(rng)
@@ -240,37 +256,81 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None):
                     bl.box((wdt * 0.9, 0.05, 2.4), (x + wdt / 2, yc - side * (depth / 2 + 0.03), 1.3),
                            bl.principled("shop", tuple(rng.uniform(0.02, 0.08, 3)), rough=0.05, metal=0.6))
             x += wdt + float(rng.uniform(0, 6))
-        # Arbres et poteaux le long du trottoir
-        sidewalk = [z for z in zones if z.name in ("sidewalk", "verge") and (z.y0 > 0) == (side > 0)]
-        if not sidewalk:
+        # Mobilier le long du trottoir
+        side_zones = sorted((z for z in zones if z.name in ("sidewalk", "verge") and (z.y0 > 0) == (side > 0)),
+                            key=lambda z: abs(z.y0 + z.y1))
+        if not side_zones:
             continue
-        z = sidewalk[-1]
-        yy = z.y1 - 0.6 if side > 0 else z.y0 + 0.6
+        inner, outer = side_zones[0], side_zones[-1]  # le plus proche / le plus éloigné de la chaussée
+        y_curb = inner.y0 + 0.45 if side > 0 else inner.y1 - 0.45
+        y_back = outer.y1 - 0.6 if side > 0 else outer.y0 + 0.6
+        toward = -float(side)  # direction Y vers la chaussée
+        roles = list(PROP_SLOTS)
+        w = np.array([PROP_SLOTS[r][0] for r in roles])
         for x in np.arange(-80, 80, float(rng.uniform(7, 16) / max(dens, 0.2))):
-            r = rng.random()
+            role = roles[rng.choice(len(roles), p=w / w.sum())]
+            line = PROP_SLOTS[role][1]
+            yy = y_curb if line == "curb" or (line == "both" and rng.random() < 0.5) else y_back
             px = float(x + rng.uniform(-2, 2))
-            if r < 0.45:
-                _tree(rng, px, yy, trunk, leaves[rng.integers(3)])
-            elif r < 0.52:  # bancs
-                bl.box((1.8, 0.45, 0.06), (px, yy, 0.55), bl.principled("wood", (0.25, 0.15, 0.08), 0.7))
-                for dx in (-0.75, 0.75):
-                    bl.box((0.06, 0.4, 0.5), (px + dx, yy, 0.3), metal)
-            elif r < 0.58:  # potelets
-                for k in range(int(rng.integers(2, 5))):
-                    bl.cylinder(0.06, 0.9, (px + k * 1.2, yy - side * 0.8, 0.5), mat=metal)
-            elif r < 0.75:
-                ht = float(rng.uniform(5, 8))
-                bl.cylinder(0.08, ht, (px, yy, ht / 2), mat=metal)
-                bl.box((1.2, 0.2, 0.15), (px, yy - side * 0.6, ht), metal)
-            elif r < 0.9:
-                bl.cylinder(0.04, 2.4, (px, yy, 1.2), mat=metal)
-                m = sign_mats[rng.integers(len(sign_mats))]
-                if rng.random() < 0.5:
-                    bl.cylinder(0.35, 0.03, (px, yy, 2.4), (0, np.pi / 2, 0), m)
-                else:
-                    bl.box((0.03, 0.6, 0.6), (px, yy, 2.4), m)
-            else:  # poubelle / borne
-                bl.cylinder(0.25, 0.9, (px, yy, 0.45), mat=bl.principled("bin", tuple(rng.uniform(0.05, 0.4, 3)), 0.6))
+            n = int(rng.integers(2, 5)) if role == "bollard" else 1
+            for k in range(n):
+                pos = Vector((px + k * 1.2, yy, 0.12))
+                r = real_prop(role, pos, toward) if real_prop else None
+                if r is None:
+                    r = _procedural_prop(role, rng, pos, side, trunk, leaves, metal, sign_mats)
+                footprints.append((pos, r))
+    return footprints
+
+
+def _procedural_prop(role, rng, pos, side, trunk, leaves, metal, sign_mats) -> float:
+    """Repli procédural d'un élément de décor ; renvoie son rayon d'emprise."""
+    px, yy = pos.x, pos.y
+    if role in ("tree", "shrub"):
+        if role == "tree":
+            _tree(rng, px, yy, trunk, leaves[rng.integers(3)])
+            return 0.4
+        r = float(rng.uniform(0.4, 0.9))
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=(px, yy, 0.12 + r * 0.7))
+        o = bpy.context.active_object
+        o.name = "shrub"
+        o.data.materials.append(leaves[rng.integers(3)])
+        return r
+    if role == "bench":
+        bl.box((1.8, 0.45, 0.06), (px, yy, 0.55), bl.principled("wood", (0.25, 0.15, 0.08), 0.7))
+        for dx in (-0.75, 0.75):
+            bl.box((0.06, 0.4, 0.5), (px + dx, yy, 0.3), metal)
+        return 1.0
+    if role == "bollard":
+        bl.cylinder(0.06, 0.9, (px, yy, 0.5), mat=metal)
+        return 0.15
+    if role == "street_lamp":
+        ht = float(rng.uniform(5, 8))
+        bl.cylinder(0.08, ht, (px, yy, ht / 2), mat=metal)
+        bl.box((0.2, 1.2, 0.15), (px, yy - side * 0.6, ht), metal)  # crosse vers la chaussée
+        return 0.3
+    if role == "sign":
+        bl.cylinder(0.04, 2.4, (px, yy, 1.2), mat=metal)
+        m = sign_mats[rng.integers(len(sign_mats))]
+        if rng.random() < 0.5:
+            bl.cylinder(0.35, 0.03, (px, yy, 2.4), (0, np.pi / 2, 0), m)
+        else:
+            bl.box((0.03, 0.6, 0.6), (px, yy, 2.4), m)
+        return 0.3
+    if role == "utility_box":
+        h = float(rng.uniform(1.0, 1.5))
+        bl.box((float(rng.uniform(0.5, 1.0)), 0.4, h), (px, yy, 0.12 + h / 2),
+               bl.principled("ubox", tuple(rng.uniform(0.2, 0.5, 3)), 0.6))
+        return 0.6
+    if role == "barrier":
+        bl.box((float(rng.uniform(1.5, 3.0)), 0.5, 0.9), (px, yy, 0.57), bl.principled("barrier", (0.55, 0.54, 0.5), 0.9))
+        return 0.9
+    if role == "planter":
+        bl.box((1.0, 0.5, 0.45), (px, yy, 0.35), bl.principled("planter", (0.35, 0.33, 0.3), 0.8))
+        return 0.6
+    # poubelle, borne d'incendie, arceau, encombrants : volume simple
+    h = 0.7 if role == "hydrant" else 0.9
+    bl.cylinder(0.25, h, (px, yy, 0.12 + h / 2), mat=bl.principled("bin", tuple(rng.uniform(0.05, 0.4, 3)), 0.6))
+    return 0.35
 
 
 # ---------------------------------------------------------------------------
@@ -324,6 +384,26 @@ def clear_camera_surroundings(cam, radius: float = 6.0, keep=("road", "bike_lane
     c = cam.matrix_world.translation
     bpy.context.view_layer.update()
     for o in list(bpy.context.scene.objects):
+        try:
+            o.name
+        except ReferenceError:
+            continue  # déjà supprimé avec sa hiérarchie
+        if o.type == "EMPTY" and o.name.startswith("proptpl_") and o.parent is None:  # décor réel
+            parts = []
+            stack = [o]
+            while stack:
+                q = stack.pop()
+                parts.append(q)
+                stack.extend(q.children)
+            corners = [m.matrix_world @ Vector(v) for m in parts if m.type == "MESH" for v in m.bound_box]
+            if corners:
+                lo = Vector([min(v[i] for v in corners) for i in range(3)])
+                hi = Vector([max(v[i] for v in corners) for i in range(3)])
+                nearest = Vector([min(max(c[i], lo[i]), hi[i]) for i in range(3)])
+                if (nearest - c).length < radius:
+                    for q in reversed(parts):
+                        bpy.data.objects.remove(q, do_unlink=True)
+            continue
         if o.type != "MESH" or o.name.split(".")[0] in keep or o.parent is not None:
             continue
         corners = [o.matrix_world @ Vector(v) for v in o.bound_box]

@@ -32,6 +32,28 @@ REAL_SIZE = {
 }
 EXTS = (".glb", ".gltf", ".blend", ".fbx", ".obj")
 
+# Décor réel (cls "prop", non annoté) : hauteur plausible (m) par type. Un modèle déjà à l'échelle réelle
+# (Poly Haven) garde sa taille à ±8 % près ; sinon il est remis dans la plage.
+PROP_HEIGHT = {
+    "tree": (4.0, 10.0),
+    "street_lamp": (3.5, 9.0),
+    "sign": (2.0, 3.5),
+    "bench": (0.4, 1.1),
+    "trash_can": (0.6, 1.4),
+    "utility_box": (0.8, 1.7),
+    "barrier": (0.6, 1.3),
+    "bollard": (0.5, 1.2),
+    "hydrant": (0.5, 1.0),
+    "planter": (0.3, 1.4),
+    "shrub": (0.3, 2.2),
+    "bike_rack": (0.6, 1.1),
+    "clutter": (0.2, 1.0),  # sacs, cartons, tonneaux
+}
+# Orientation : "along" = grande dimension le long de la route, "random" = lacet quelconque,
+# "arm" = lampadaire, crosse tournée vers la chaussée
+PROP_ALIGN = {"tree": "random", "shrub": "random", "hydrant": "random", "clutter": "random", "bollard": "random",
+              "street_lamp": "arm", "sign": "facing"}
+
 
 class AssetLibrary3D:
     def __init__(self, root: str | None, classes: list[str]):
@@ -50,6 +72,123 @@ class AssetLibrary3D:
                                                     "local", "local", cls=c, status="ok"))
                 if found:
                     self.models[c] = found
+        self._load_props()
+
+    # ------------------------------------------------------------------
+    # Décor réel
+    # ------------------------------------------------------------------
+    def _load_props(self):
+        self.props: dict[str, list[AssetEntry]] = {}
+        if self.catalog:
+            for e in self._present(self.catalog.query("model", cls="prop")):
+                if e.role:
+                    self.props.setdefault(e.role, []).append(e)
+        self._tpl: dict[str, tuple] = {}
+
+    def has_prop(self, role: str) -> bool:
+        return bool(self.props.get(role))
+
+    def new_scene(self):
+        """À appeler après chaque remise à zéro de la scène : les gabarits importés n'existent plus."""
+        self._tpl = {}
+
+    def _template(self, e: AssetEntry):
+        """Importe un modèle une fois par image : racine normalisée (centrée, au sol, longueur sur X)."""
+        if e.id not in self._tpl:
+            objs = import_model(self.catalog.abspath(e))
+            st = e.stats
+            lo, hi, rot90 = Vector(st["lo"]), Vector(st["hi"]), st.get("rot90", False)
+            # Côté de la crosse mesuré dans le repère d'origine ; une rotation de +90° envoie +Y sur -X
+            arm = self._arm_sign(objs, c0 := Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)), rot90) \
+                if e.role == "street_lamp" else 1.0
+            if rot90:
+                arm = -arm
+            root = bl.empty(f"proptpl_{e.role}")
+            for o in objs:
+                if o.parent is None:
+                    o.parent = root
+            bpy.context.view_layer.update()
+            c = c0
+            inner = bl.empty("prop_norm")
+            for o in list(root.children):
+                o.matrix_world = Matrix.Translation(-c) @ o.matrix_world
+                o.parent = inner
+                o.matrix_parent_inverse = Matrix.Identity(4)
+            inner.parent = root
+            inner.rotation_euler[2] = math.pi / 2 if rot90 else 0.0
+            ext = hi - lo
+            self._tpl[e.id] = (root, float(ext.z), arm, True)
+        return self._tpl[e.id]
+
+    @staticmethod
+    def _arm_sign(objs, c, rot90: bool) -> float:
+        """Côté (+X / -X après normalisation) vers lequel penche le haut du lampadaire."""
+        pts = []
+        for o in objs:
+            if o.type == "MESH":
+                mw = o.matrix_world
+                pts += [tuple(mw @ v.co) for v in o.data.vertices[:: max(1, len(o.data.vertices) // 3000)]]
+        if not pts:
+            return 1.0
+        a = np.array(pts)
+        top = a[a[:, 2] > np.percentile(a[:, 2], 80)]
+        axis = 1 if rot90 else 0
+        off = float(top[:, axis].mean() - (c.y if rot90 else c.x))
+        return 1.0 if off >= 0 else -1.0
+
+    @staticmethod
+    def _dup(obj, parent=None):
+        """Copie d'une hiérarchie en partageant les maillages (instances légères pour Cycles)."""
+        o2 = obj.copy()
+        bpy.context.scene.collection.objects.link(o2)
+        o2.parent = parent
+        if parent is not None:
+            o2.matrix_parent_inverse = obj.matrix_parent_inverse.copy()
+        for ch in obj.children:
+            AssetLibrary3D._dup(ch, o2)
+        return o2
+
+    def place_prop(self, role: str, rng, location, toward_road: float) -> tuple[object, str, float] | None:
+        """Pose un élément de décor réel ; renvoie (racine, id, rayon d'emprise) ou None.
+
+        `toward_road` : signe de la direction Y vers la chaussée depuis le trottoir (+1 ou -1).
+        """
+        cands = self.props.get(role)
+        if not cands:
+            return None
+        e = cands[rng.integers(len(cands))]
+        try:
+            tpl, h_raw, arm, fresh = self._template(e)
+        except Exception as ex:  # fichier illisible : on retombe sur le procédural
+            print(f"  ! décor {e.id} : {type(ex).__name__}: {ex}"[:200])
+            self.props[role] = [c for c in cands if c.id != e.id]
+            return None
+        if fresh:  # première pose : le gabarit lui-même devient l'instance
+            root = tpl
+            self._tpl[e.id] = (tpl, h_raw, arm, False)
+        else:
+            root = self._dup(tpl)
+        a, b = PROP_HEIGHT.get(role, (0.5, 3.0))
+        k = float(rng.uniform(0.92, 1.08))
+        if not (a <= h_raw * k <= b):
+            k = float(rng.uniform(a, b)) / max(h_raw, 1e-6)
+        root.scale = (k, k, k)
+        root.location = location
+        mode = PROP_ALIGN.get(role, "along")
+        if mode == "random":
+            yaw = float(rng.uniform(0, 2 * math.pi))
+        elif mode == "arm":  # crosse (+X du modèle normalisé, signe `arm`) vers la route (Y = toward_road)
+            yaw = (math.pi / 2 if arm * toward_road > 0 else -math.pi / 2) + math.radians(rng.normal(0, 4))
+        elif mode == "facing":
+            yaw = math.pi / 2 * toward_road + (math.pi if rng.random() < 0.5 else 0) + math.radians(rng.normal(0, 8))
+        else:
+            yaw = (math.pi if rng.random() < 0.5 else 0.0) + math.radians(rng.normal(0, 3))
+        root.rotation_euler[2] = yaw
+        st = e.stats
+        ext = Vector(st["hi"]) - Vector(st["lo"])
+        # Emprise au sol (évitement des objets annotés) : tronc ou mât pour les éléments hauts
+        radius = 0.4 if role in ("tree", "street_lamp", "sign") else 0.5 * k * max(ext.x, ext.y)
+        return root, e.id, radius
 
     def _present(self, entries: list[AssetEntry]) -> list[AssetEntry]:
         """Écarte les assets catalogués dont le fichier est absent (clone neuf : seul catalog.json est versionné)."""
