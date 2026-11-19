@@ -99,7 +99,7 @@ class AssetLibrary3D:
         pool = [e for e in self.rider_pool if e.id not in self._no_rig]
         if not pool or rng.random() >= ratio:
             return None
-        for _ in range(3):
+        for _ in range(5):
             e = pool[rng.integers(len(pool))]
             objs = import_model(self.catalog.abspath(e))
             arm = next((o for o in objs if o.type == "ARMATURE"), None)
@@ -287,15 +287,22 @@ class AssetLibrary3D:
         self._recolor(objs, st.get("paint_materials", []), cls, rng)
         built = Built(root)
         if cls == "bicycle" and rng.random() < (ctx or {}).get("rider_probability", 0.6):
-            built.extra.append(("person", self._mount(root, inner, rng, ctx)))
+            rider = self._mount(root, inner, rng, ctx)
+            if rider is None:
+                built.meta["rider_failed"] = True  # le moteur remplacera ce vélo par un vélo procédural
+            else:
+                built.extra.append(("person", rider))
         return built, e.id
 
     @staticmethod
     def _mount(root, inner, rng, ctx=None):
-        """Cycliste sur un vrai modèle : selle et guidon = sommets les plus hauts de chaque moitié du vélo.
+        """Cycliste sur un vrai modèle : repérage de la selle et du guidon dans le maillage.
 
-        Le guidon est le plus éloigné du centre ; s'il est vers -X, le vélo est retourné pour
-        rouler vers +X (repère attendu par mount_rider).
+        - avant / arrière : le guidon est LARGE (50-70 cm), la selle étroite (15-20 cm) ; en haut de chaque
+          moitié, la plus large est l'avant (un panier, un porte-bagages ou une caisse ne trompent plus) ;
+        - zones : selle au-dessus du tube de selle (5-32 % de longueur derrière le centre), guidon au-dessus de
+          la fourche (10-42 % devant) ; porte-bagages et paniers, aux extrémités, sont ignorés.
+        Si le guidon est vers -X, le vélo est retourné pour rouler vers +X (repère des cyclistes).
         """
         bpy.context.view_layer.update()
         pts = []
@@ -305,30 +312,42 @@ class AssetLibrary3D:
                 continue
             co = np.empty(n * 3)
             o.data.vertices.foreach_get("co", co)
-            co = co.reshape(-1, 3)[:: max(1, n // 4000)]
+            co = co.reshape(-1, 3)[:: max(1, n // 6000)]
             mw = np.array(o.matrix_world)
             pts.append(co @ mw[:3, :3].T + mw[:3, 3])
         a = np.concatenate(pts)
         x0, x1 = np.percentile(a[:, 0], [1, 99])
         mid, L = (x0 + x1) / 2, max(x1 - x0, 1e-3)
 
-        def top(sel):
-            q = a[sel]
-            t = q[q[:, 2] >= np.percentile(q[:, 2], 97)]
-            return float(t[:, 0].mean()), float(t[:, 2].max())
+        def zone(side, lo, hi):
+            x = (a[:, 0] - mid) * side
+            q = a[(x >= lo * L) & (x <= hi * L)]
+            if len(q) < 10:
+                return None
+            return q[q[:, 2] >= np.percentile(q[:, 2], 92)]
 
-        (xf, zf), (xr, zr) = top(a[:, 0] >= mid), top(a[:, 0] < mid)
-        if abs(xr - mid) > abs(xf - mid):  # guidon à l'arrière du repère : on retourne le vélo
+        def width(q):
+            return float(np.percentile(q[:, 1], 95) - np.percentile(q[:, 1], 5)) if q is not None else 0.0
+
+        front = 1 if width(zone(1, 0.10, 0.42)) >= width(zone(-1, 0.10, 0.42)) else -1
+        if front < 0:  # guidon vers -X : on retourne le vélo (rotation de 180° autour de l'origine)
             inner.rotation_euler[2] += math.pi
-            (xb, zb), (xs, zs) = (-xr, zr), (-xf, zf)  # rotation de 180° autour de l'origine
-        else:
-            (xb, zb), (xs, zs) = (xf, zf), (xr, zr)
+            bpy.context.view_layer.update()
+            a = a * np.array([-1.0, -1.0, 1.0])
+            mid = -mid
+        sq, bq = zone(-1, 0.05, 0.32), zone(1, 0.10, 0.42)
+        if sq is None or bq is None:
+            return None
+        xs, zs = float(sq[:, 0].mean()), float(sq[:, 2].max())
+        xb, zb = float(bq[:, 0].mean()), float(bq[:, 2].max())
         saddle = Vector((xs, 0.0, zs - 0.03))
         bar = Vector((xb - 0.04, 0.0, zb - 0.02))
         bb = Vector((xs + 0.1 * L, 0.0, 0.17 * L))
         meta = {"saddle": saddle, "bar": bar, "bb": bb, "crank": 0.1 * L, "phase": float(rng.uniform(0, 2 * math.pi))}
         rider_fn = (ctx or {}).get("rider_fn")
-        return (rider_fn(root, meta) if rider_fn else None) or mount_rider(rng, root, saddle, bar, bb, 0.1 * L)
+        # Un vélo réel ne reçoit qu'un vrai scan : le cycliste procédural ne s'adapte bien qu'au vélo procédural
+        # (dont il connaît la géométrie exacte). Sans scan valide : None -> le moteur bascule sur un vélo procédural.
+        return rider_fn(root, meta) if rider_fn else mount_rider(rng, root, saddle, bar, bb, 0.1 * L)
 
     @staticmethod
     def _recolor(objs, names: list[str], cls: str, rng):

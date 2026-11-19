@@ -33,6 +33,15 @@ DEFAULT_ZONES = {
 }
 
 
+def _descendants(o) -> list:
+    out, stack = [], list(o.children)
+    while stack:
+        c = stack.pop()
+        out.append(c)
+        stack.extend(c.children)
+    return out
+
+
 # Météo : modifie la lumière, le sol, le ciel (tags des HDRI) et le capteur de façon cohérente.
 # Chaque entrée : plages tirées par image ; `gain` = gain capteur (plus de bruit quand il fait sombre).
 WEATHER = {
@@ -503,7 +512,14 @@ class Renderer3D:
             real = self.assets.has(cls) and (cls not in OBJECTS or rng.random() < cfg.render3d.get("real_asset_ratio", 0.85))
             if real:
                 built, aid = self.assets.build(cls, rng, ctx)
-                used.append(aid)
+                if built.meta.get("rider_failed") and cls in OBJECTS:
+                    # Vélo réel sans scan de cycliste valide : on le remplace par un vélo procédural
+                    # (le cycliste procédural ne s'adapte bien qu'à la géométrie qu'il connaît)
+                    for o in [built.root, *_descendants(built.root)]:
+                        bpy.data.objects.remove(o, do_unlink=True)
+                    built = OBJECTS[cls].build(rng, ctx)
+                else:
+                    used.append(aid)
             else:
                 built = OBJECTS[cls].build(rng, ctx)
             root = built.root

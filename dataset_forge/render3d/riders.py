@@ -226,6 +226,10 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
     if not 1.45 <= height <= 2.1:
         miss = 1.0
     hips_f = hips().dot(fwd_w)
+    # Tête nettement au-dessus du bassin : élimine toute pose couchée ou retournée
+    top_b = rig.get("head") or rig.get("neck")
+    if top_b and (_bone_world(arm, top_b) - hips()).dot(up_w) < 0.35:
+        miss = 1.0
     for s in ("l", "r"):
         knee, ankle = _bone_world(arm, rig[f"shin_{s}"]), _bone_world(arm, rig[f"foot_{s}"])
         if knee.dot(up_w) < ankle.dot(up_w) + 0.12 or knee.dot(fwd_w) < hips_f - 0.05:
