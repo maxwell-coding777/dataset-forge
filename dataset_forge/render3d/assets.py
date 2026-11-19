@@ -111,9 +111,10 @@ class AssetLibrary3D:
                 if not pool:
                     return None
                 continue
-            holder, empties, miss = pose_rider(objs, rig, root, meta["saddle"], meta["bar"], meta["bb"],
-                                               meta["crank"], meta["phase"], meta.get("lean", (0.15, 0.45)),
-                                               rng, key=e.id)
+            holder, empties, miss = pose_rider(objs, rig, root, meta.get("saddle"), meta["bar"], meta.get("bb"),
+                                               meta.get("crank", 0.0), meta.get("phase", 0.0),
+                                               meta.get("lean", (0.15, 0.45)), rng, key=e.id,
+                                               stand=meta.get("stand"))
             if miss <= max_miss:
                 self.last_rider = e.id
                 return holder

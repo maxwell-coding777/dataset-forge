@@ -123,7 +123,7 @@ def _reach(arm, rig, limb: str, s: str, target: Vector) -> float:
 
 
 def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, crank: float,
-               phase: float, lean: float, rng, key: str | None = None):
+               phase: float, lean: float, rng, key: str | None = None, stand: dict | None = None):
     """Pose un scan riggé importé (`objs`) sur un vélo orienté vers +X dans le repère de `root`.
 
     Renvoie (racine du cycliste, objets auxiliaires créés, écart max entre membres et cibles en m ;
@@ -168,9 +168,13 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
 
     # 2. Échelle initiale : jambe (hanche -> cheville) = selle -> pédale basse, genou un peu plié
     leg = _span(arm, rig["thigh_l"], rig["shin_l"]) + _span(arm, rig["shin_l"], rig["foot_l"])
-    low_pedal = bb + Vector((0, 0, -crank))
-    need = ((saddle + Vector((0, 0, 0.06))) - low_pedal).length * 1.0
-    k = float(np.clip(need / max(leg, 1e-6), 1e-4, 1e4))
+    if stand:  # debout (trottinette) : taille réelle tirée, bassin au-dessus du plateau
+        k = float(np.clip(float(rng.uniform(1.58, 1.88)) / max(rest_h, 1e-6), 1e-4, 1e4))
+        saddle = Vector((stand["hip_x"], 0.0, stand["deck_z"] + leg * k * 0.97 - 0.08))
+    else:
+        low_pedal = bb + Vector((0, 0, -crank))
+        need = ((saddle + Vector((0, 0, 0.06))) - low_pedal).length * 1.0
+        k = float(np.clip(need / max(leg, 1e-6), 1e-4, 1e4))
     holder.scale = (k, k, k)
     bpy.context.view_layer.update()
 
@@ -182,15 +186,20 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
     holder.matrix_parent_inverse = root.matrix_world.inverted()
 
     w = root.matrix_world
-    pedals = {s: w @ (bb + Vector((math.cos(ph) * crank, 0.12 * sg, math.sin(ph) * crank + 0.04)))
-              for s, sg, ph in (("l", 1, phase), ("r", -1, phase + math.pi))}
+    if stand:  # pieds sur le plateau, l'un devant l'autre
+        st = float(rng.uniform(0.08, 0.2))
+        pedals = {s: w @ Vector((stand["hip_x"] + dx, 0.06 * sg, stand["deck_z"] + 0.07))
+                  for s, sg, dx in (("l", 1, st), ("r", -1, -st))}
+    else:
+        pedals = {s: w @ (bb + Vector((math.cos(ph) * crank, 0.12 * sg, math.sin(ph) * crank + 0.04)))
+                  for s, sg, ph in (("l", 1, phase), ("r", -1, phase + math.pi))}
     grips = {s: w @ (bar + Vector((-0.02, 0.21 * sg, 0.01))) for s, sg in (("l", 1), ("r", -1))}
     fwd_w = (w.to_3x3() @ Vector((1, 0, 0))).normalized()
     up_w = (w.to_3x3() @ Vector((0, 0, 1))).normalized()
     side_w = up_w.cross(fwd_w).normalized()  # vers la gauche du cycliste
 
     # 4. Ajustements calculés : jambes trop courtes -> on agrandit ; bras trop courts -> buste plus penché
-    for _ in range(4):
+    for _ in range(0 if stand else 4):
         reach = max(_reach(arm, rig, "leg", s, pedals[s]) for s in "lr")
         if reach <= 0.985:
             break
@@ -207,7 +216,7 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
     # 5. Pose analytique des membres (parents d'abord : jambes, puis bras), pieds, tête
     miss = 0.0
     for s, sg in (("l", 1), ("r", -1)):
-        knee_hint = fwd_w * 1.0 + up_w * 0.35 + side_w * 0.08 * sg
+        knee_hint = (fwd_w * 1.0 + up_w * 0.35 + side_w * 0.08 * sg) if not stand else (fwd_w + side_w * 0.05 * sg)
         miss = max(miss, _two_bone(arm, *_joints(rig, "leg", s), pedals[s], knee_hint))
         _aim(arm, rig[f"foot_{s}"], fwd_w - up_w * 0.2)
     for s, sg in (("l", 1), ("r", -1)):
@@ -232,6 +241,6 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
         miss = 1.0
     for s in ("l", "r"):
         knee, ankle = _bone_world(arm, rig[f"shin_{s}"]), _bone_world(arm, rig[f"foot_{s}"])
-        if knee.dot(up_w) < ankle.dot(up_w) + 0.12 or knee.dot(fwd_w) < hips_f - 0.05:
+        if knee.dot(up_w) < ankle.dot(up_w) + 0.12 or (not stand and knee.dot(fwd_w) < hips_f - 0.05):
             miss = 1.0
     return holder, [], miss

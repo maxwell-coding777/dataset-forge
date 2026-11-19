@@ -509,7 +509,9 @@ class Renderer3D:
 
         def spawn(cls, pos, zone, yaw=None):
             """Construit, oriente et anime un objet ; renvoie (racine, parties des sous-objets annotés)."""
-            real = self.assets.has(cls) and (cls not in OBJECTS or rng.random() < cfg.render3d.get("real_asset_ratio", 0.85))
+            ratio = cfg.render3d.get("real_person_ratio" if cls == "person" else "real_asset_ratio",
+                                     cfg.render3d.get("real_asset_ratio", 0.85))
+            real = self.assets.has(cls) and (cls not in OBJECTS or rng.random() < ratio)
             if real:
                 built, aid = self.assets.build(cls, rng, ctx)
                 if built.meta.get("rider_failed") and cls in OBJECTS:

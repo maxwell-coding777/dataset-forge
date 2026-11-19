@@ -377,7 +377,14 @@ def build_scooter(rng, ctx=None) -> Built:
     bl.tube(stem_bot, stem_top, 0.022, body, root)
     bl.tube(stem_top + Vector((0, -0.23, 0)), stem_top + Vector((0, 0.23, 0)), 0.014, dark, root)
     bl.tube(rear + Vector((0, 0, 0.03)), Vector((-0.3 * k, 0, deck_z + 0.03)), 0.015, body, root)  # garde-boue
-    built = Built(root)
+    built = Built(root, meta={"bar": stem_top + Vector((-0.02, 0, 0)), "lean": (0.0, 0.12),
+                              "stand": {"deck_z": deck_z + 0.025, "hip_x": -0.06}})
+    rider_fn = (ctx or {}).get("rider_fn")
+    if rng.random() < (ctx or {}).get("rider_probability", 1.0) and rider_fn:
+        rider = rider_fn(root, built.meta)  # vrai scan debout sur le plateau
+        if rider is not None:
+            built.extra.append(("person", rider))
+            return built
     if rng.random() < (ctx or {}).get("rider_probability", 1.0):
         stagger = float(rng.uniform(0.08, 0.18))
 

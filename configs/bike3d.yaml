@@ -106,6 +106,7 @@ render3d:
   texture_probability: 0.85
   real_asset_ratio: 0.85
   real_prop_ratio: 0.8
+  real_person_ratio: 1.0    # piétons : toujours de vrais scans (les mannequins procéduraux ne sont pas réalistes)
   real_rider_ratio: 1.0     # toujours un vrai scan riggé si possible ; procédural en dernier recours (vélo procédural uniquement)
 
 # Dégradation capteur (voir README, « Dégradation capteur ») : tailles en px de l'image finale
