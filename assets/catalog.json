@@ -10315,6 +10315,1006 @@
     "stats": {}
   },
   {
+    "id": "sf_0563fd3f162a437b8a5bf72986ca35cd",
+    "kind": "model",
+    "path": "models/prop/tree/sf_0563fd3f162a437b8a5bf72986ca35cd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "tree",
+    "author": "3dhdscan",
+    "url": "https://sketchfab.com/3d-models/none-0563fd3f162a437b8a5bf72986ca35cd",
+    "tags": [
+      "tree",
+      "plant",
+      "forest",
+      "iphone",
+      "scanning",
+      "winter",
+      "reality",
+      "snow",
+      "cz",
+      "reconstruction"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Stump in winter 01",
+      "faces_src": 56777
+    }
+  },
+  {
+    "id": "sf_07fb4d364c0c4555a14c86e915542378",
+    "kind": "model",
+    "path": "models/prop/bench/sf_07fb4d364c0c4555a14c86e915542378/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bench",
+    "author": "Spark",
+    "url": "https://sketchfab.com/3d-models/none-07fb4d364c0c4555a14c86e915542378",
+    "tags": [
+      "bench",
+      "trash",
+      "trashcan",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bench",
+      "faces_src": 8348
+    }
+  },
+  {
+    "id": "sf_0b8e907e8508406e8560a7adf495d1de",
+    "kind": "model",
+    "path": "models/prop/sign/sf_0b8e907e8508406e8560a7adf495d1de/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "sign",
+    "author": "exiS7-Gs",
+    "url": "https://sketchfab.com/3d-models/none-0b8e907e8508406e8560a7adf495d1de",
+    "tags": [
+      "cars",
+      "traffic",
+      "prop",
+      "urban",
+      "road",
+      "closed",
+      "sign",
+      "barrier",
+      "barricade",
+      "stop"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "ROAD CLOSED SIGN",
+      "faces_src": 2516
+    }
+  },
+  {
+    "id": "sf_0cdacc4a001842edb54828d91c93034b",
+    "kind": "model",
+    "path": "models/prop/bike_rack/sf_0cdacc4a001842edb54828d91c93034b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bike_rack",
+    "author": "aecoviz",
+    "url": "https://sketchfab.com/3d-models/none-0cdacc4a001842edb54828d91c93034b",
+    "tags": [
+      "bike",
+      "bicycle",
+      "archviz",
+      "furniture",
+      "exercise",
+      "outdoor",
+      "realistic",
+      "street-furniture",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike Rack #3",
+      "faces_src": 452
+    }
+  },
+  {
+    "id": "sf_13eeb2da01c046a1a0fc8ce8a7e262ab",
+    "kind": "model",
+    "path": "models/prop/sign/sf_13eeb2da01c046a1a0fc8ce8a7e262ab/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "sign",
+    "author": "Solarliu",
+    "url": "https://sketchfab.com/3d-models/none-13eeb2da01c046a1a0fc8ce8a7e262ab",
+    "tags": [
+      "traffic",
+      "road",
+      "road-sign",
+      "traffic-sign",
+      "low-poly",
+      "asset",
+      "light"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Road Traffic Sign",
+      "faces_src": 7210
+    }
+  },
+  {
+    "id": "sf_1ccd0c761fc744a3a62e168044a9d2eb",
+    "kind": "model",
+    "path": "models/prop/bollard/sf_1ccd0c761fc744a3a62e168044a9d2eb/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bollard",
+    "author": "Daniil Kulinich",
+    "url": "https://sketchfab.com/3d-models/none-1ccd0c761fc744a3a62e168044a9d2eb",
+    "tags": [
+      "dk",
+      "parking",
+      "blender-3d",
+      "bollard",
+      "daniil",
+      "substance",
+      "blender",
+      "pbr",
+      "free",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bollard",
+      "faces_src": 4772
+    }
+  },
+  {
+    "id": "sf_1d2263674ea34068a6c9fe2d2563e8db",
+    "kind": "model",
+    "path": "models/prop/sign/sf_1d2263674ea34068a6c9fe2d2563e8db/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "sign",
+    "author": "MrdT",
+    "url": "https://sketchfab.com/3d-models/none-1d2263674ea34068a6c9fe2d2563e8db",
+    "tags": [
+      "traffic",
+      "road",
+      "signs",
+      "warning",
+      "poles",
+      "roadblocks"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Roadblocks, Road signs, Warning poles - 路桩",
+      "faces_src": 117409
+    }
+  },
+  {
+    "id": "sf_1ddafec2fda5430697aaf403b3deba96",
+    "kind": "model",
+    "path": "models/prop/bench/sf_1ddafec2fda5430697aaf403b3deba96/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bench",
+    "author": "donnichols",
+    "url": "https://sketchfab.com/3d-models/none-1ddafec2fda5430697aaf403b3deba96",
+    "tags": [
+      "wooden",
+      "bench",
+      "garden",
+      "exterior",
+      "urban",
+      "seat",
+      "worn",
+      "classic",
+      "furniture",
+      "park"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Street Bench",
+      "faces_src": 13076
+    }
+  },
+  {
+    "id": "sf_286fbd6933c0411a9808db6cf815bbd3",
+    "kind": "model",
+    "path": "models/prop/bollard/sf_286fbd6933c0411a9808db6cf815bbd3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bollard",
+    "author": "Pukka Films",
+    "url": "https://sketchfab.com/3d-models/none-286fbd6933c0411a9808db6cf815bbd3",
+    "tags": [
+      "urban",
+      "bollard",
+      "benches",
+      "hvm",
+      "city-furniture",
+      "chair",
+      "street",
+      "streetobjects"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "London Street Objects",
+      "faces_src": 6652
+    }
+  },
+  {
+    "id": "sf_2a186a5f81c54663895af9d263b62474",
+    "kind": "model",
+    "path": "models/prop/bike_rack/sf_2a186a5f81c54663895af9d263b62474/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bike_rack",
+    "author": "aecoviz",
+    "url": "https://sketchfab.com/3d-models/none-2a186a5f81c54663895af9d263b62474",
+    "tags": [
+      "bike",
+      "bicycle",
+      "archviz",
+      "furniture",
+      "exercise",
+      "outdoor",
+      "realistic",
+      "street-furniture",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike Rack #7",
+      "faces_src": 816
+    }
+  },
+  {
+    "id": "sf_3e35c76a6ee24d759e39edc2f90677e1",
+    "kind": "model",
+    "path": "models/prop/sign/sf_3e35c76a6ee24d759e39edc2f90677e1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "sign",
+    "author": "AFX/CGMotion 3DModel Maker",
+    "url": "https://sketchfab.com/3d-models/none-3e35c76a6ee24d759e39edc2f90677e1",
+    "tags": [
+      "cute",
+      "traffic",
+      "road",
+      "signal",
+      "traffic-light",
+      "road-sign",
+      "traffic-sign",
+      "substance",
+      "blender",
+      "cool"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Japanese Traffic Light",
+      "faces_src": 8654
+    }
+  },
+  {
+    "id": "sf_580ec212875a44ba95391762929f609c",
+    "kind": "model",
+    "path": "models/prop/tree/sf_580ec212875a44ba95391762929f609c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "tree",
+    "author": "3dhdscan",
+    "url": "https://sketchfab.com/3d-models/none-580ec212875a44ba95391762929f609c",
+    "tags": [
+      "trees",
+      "tree",
+      "scanning",
+      "winter",
+      "vr",
+      "park",
+      "reference",
+      "realistic",
+      "old",
+      "real"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Trees in the park Anthropos",
+      "faces_src": 283410
+    }
+  },
+  {
+    "id": "sf_6586758b0db64d3d85d24926ea9e6b85",
+    "kind": "model",
+    "path": "models/prop/bike_rack/sf_6586758b0db64d3d85d24926ea9e6b85/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bike_rack",
+    "author": "Average3DmodelEnjoyer",
+    "url": "https://sketchfab.com/3d-models/none-6586758b0db64d3d85d24926ea9e6b85",
+    "tags": [
+      "bicycle",
+      "leather",
+      "mechanical",
+      "saddle",
+      "handmade",
+      "cycling",
+      "dirty",
+      "rubber",
+      "free3dmodel",
+      "weathered"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "002_Gym Equipment_Bicycle with Basket_Animated",
+      "faces_src": 118274
+    }
+  },
+  {
+    "id": "sf_678963e40e134fd59838d268c4485098",
+    "kind": "model",
+    "path": "models/prop/bike_rack/sf_678963e40e134fd59838d268c4485098/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bike_rack",
+    "author": "aecoviz",
+    "url": "https://sketchfab.com/3d-models/none-678963e40e134fd59838d268c4485098",
+    "tags": [
+      "bike",
+      "bicycle",
+      "archviz",
+      "furniture",
+      "exercise",
+      "outdoor",
+      "realistic",
+      "street-furniture",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike Rack #6",
+      "faces_src": 912
+    }
+  },
+  {
+    "id": "sf_741e544242a9481fa54c1f7bca6e92b2",
+    "kind": "model",
+    "path": "models/prop/bench/sf_741e544242a9481fa54c1f7bca6e92b2/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bench",
+    "author": "syedraza",
+    "url": "https://sketchfab.com/3d-models/none-741e544242a9481fa54c1f7bca6e92b2",
+    "tags": [
+      "bench",
+      "crates",
+      "roadblock",
+      "barriers",
+      "props-assets",
+      "trash-bin",
+      "road-sign",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Street Props",
+      "faces_src": 32453
+    }
+  },
+  {
+    "id": "sf_8166f60247344c47b9354b6b3730e38d",
+    "kind": "model",
+    "path": "models/prop/trash_can/sf_8166f60247344c47b9354b6b3730e38d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "trash_can",
+    "author": "matousekfoto",
+    "url": "https://sketchfab.com/3d-models/none-8166f60247344c47b9354b6b3730e38d",
+    "tags": [
+      "archviz",
+      "archvis",
+      "3d-scan",
+      "tag",
+      "prop",
+      "photorealistic",
+      "urban",
+      "can",
+      "park",
+      "garbage"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Concrete trash bin",
+      "faces_src": 351350
+    }
+  },
+  {
+    "id": "sf_84426d6537ac4cdc837d602ccabe7036",
+    "kind": "model",
+    "path": "models/prop/bench/sf_84426d6537ac4cdc837d602ccabe7036/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bench",
+    "author": "DutraBR98",
+    "url": "https://sketchfab.com/3d-models/none-84426d6537ac4cdc837d602ccabe7036",
+    "tags": [
+      "assets",
+      "prop",
+      "vintage",
+      "furniture",
+      "realistic",
+      "game-ready",
+      "free3dmodel",
+      "freedownload",
+      "assetstore",
+      "free-download"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Park Bench",
+      "faces_src": 101612
+    }
+  },
+  {
+    "id": "sf_8c8fd4fa06eb4b1c8db5bd3584892f3c",
+    "kind": "model",
+    "path": "models/prop/bike_rack/sf_8c8fd4fa06eb4b1c8db5bd3584892f3c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bike_rack",
+    "author": "aecoviz",
+    "url": "https://sketchfab.com/3d-models/none-8c8fd4fa06eb4b1c8db5bd3584892f3c",
+    "tags": [
+      "bike",
+      "bicycle",
+      "archviz",
+      "furniture",
+      "exercise",
+      "outdoor",
+      "realistic",
+      "street-furniture",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike Rack #4",
+      "faces_src": 1110
+    }
+  },
+  {
+    "id": "sf_9b9db79ae21c4e118423efae658e7fb7",
+    "kind": "model",
+    "path": "models/prop/bollard/sf_9b9db79ae21c4e118423efae658e7fb7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bollard",
+    "author": "Faheem Yusuf",
+    "url": "https://sketchfab.com/3d-models/none-9b9db79ae21c4e118423efae658e7fb7",
+    "tags": [
+      "substancepainter",
+      "substance",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Street Bollard",
+      "faces_src": 1504
+    }
+  },
+  {
+    "id": "sf_a37c9af8263c4004bc3d00619a26a52a",
+    "kind": "model",
+    "path": "models/prop/bike_rack/sf_a37c9af8263c4004bc3d00619a26a52a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bike_rack",
+    "author": "aecoviz",
+    "url": "https://sketchfab.com/3d-models/none-a37c9af8263c4004bc3d00619a26a52a",
+    "tags": [
+      "bike",
+      "bicycle",
+      "archviz",
+      "furniture",
+      "exercise",
+      "outdoor",
+      "realistic",
+      "street-furniture",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike Rack #8",
+      "faces_src": 720
+    }
+  },
+  {
+    "id": "sf_a9070cd0cb03458f808313c3de401790",
+    "kind": "model",
+    "path": "models/prop/bollard/sf_a9070cd0cb03458f808313c3de401790/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bollard",
+    "author": "Thomas Flynn",
+    "url": "https://sketchfab.com/3d-models/none-a9070cd0cb03458f808313c3de401790",
+    "tags": [
+      "bollard",
+      "stone",
+      "realityscan",
+      "noai"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Stone Bollard",
+      "faces_src": 20000
+    }
+  },
+  {
+    "id": "sf_aec0c2bf563546518bf60237cc023bbd",
+    "kind": "model",
+    "path": "models/prop/bollard/sf_aec0c2bf563546518bf60237cc023bbd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bollard",
+    "author": "aecoviz",
+    "url": "https://sketchfab.com/3d-models/none-aec0c2bf563546518bf60237cc023bbd",
+    "tags": [
+      "archviz",
+      "urban",
+      "park",
+      "realistic",
+      "bollard",
+      "street-furniture",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bollard #3b",
+      "faces_src": 262
+    }
+  },
+  {
+    "id": "sf_b0edfdc157e94ea093ee959c65db38de",
+    "kind": "model",
+    "path": "models/prop/tree/sf_b0edfdc157e94ea093ee959c65db38de/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "tree",
+    "author": "Aliosa",
+    "url": "https://sketchfab.com/3d-models/none-b0edfdc157e94ea093ee959c65db38de",
+    "tags": [
+      "tree",
+      "forest",
+      "cracked",
+      "foliage",
+      "props",
+      "treestump",
+      "treetrunk",
+      "tree-stump",
+      "props-game",
+      "photogrammetry"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Realistic Cracked Tree Game-Ready prop",
+      "faces_src": 3509
+    }
+  },
+  {
+    "id": "sf_b968b5dc462148989cb87b072885da85",
+    "kind": "model",
+    "path": "models/prop/tree/sf_b968b5dc462148989cb87b072885da85/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "tree",
+    "author": "3dhdscan",
+    "url": "https://sketchfab.com/3d-models/none-b968b5dc462148989cb87b072885da85",
+    "tags": [
+      "trees",
+      "tree",
+      "wooden",
+      "forest",
+      "assets",
+      "prop",
+      "reality",
+      "cz",
+      "reference",
+      "props"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Boubín Stump",
+      "faces_src": 23581
+    }
+  },
+  {
+    "id": "sf_c1f1e7f92d05444f82301fe23c1ebcb3",
+    "kind": "model",
+    "path": "models/prop/trash_can/sf_c1f1e7f92d05444f82301fe23c1ebcb3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "trash_can",
+    "author": "Mickey-SaN",
+    "url": "https://sketchfab.com/3d-models/none-c1f1e7f92d05444f82301fe23c1ebcb3",
+    "tags": [
+      "urban",
+      "trash",
+      "park",
+      "garbage",
+      "waste",
+      "outdoor",
+      "public",
+      "bin",
+      "litter",
+      "utility"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Urban Waste Bin",
+      "faces_src": 1500
+    }
+  },
+  {
+    "id": "sf_c39bf97110494b5db3de84165211f592",
+    "kind": "model",
+    "path": "models/prop/sign/sf_c39bf97110494b5db3de84165211f592/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "sign",
+    "author": "FrodoUndead",
+    "url": "https://sketchfab.com/3d-models/none-c39bf97110494b5db3de84165211f592",
+    "tags": [
+      "set",
+      "road",
+      "signs",
+      "sign",
+      "street",
+      "modular"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Road Signs",
+      "faces_src": 14252
+    }
+  },
+  {
+    "id": "sf_d1d49be0c5d94b84bc722b525ee6cfce",
+    "kind": "model",
+    "path": "models/prop/trash_can/sf_d1d49be0c5d94b84bc722b525ee6cfce/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "trash_can",
+    "author": "Dwarton",
+    "url": "https://sketchfab.com/3d-models/none-d1d49be0c5d94b84bc722b525ee6cfce",
+    "tags": [
+      "photorealistic",
+      "trash",
+      "trashcan",
+      "photogrametry",
+      "trashbin",
+      "trash-can",
+      "trashcan-prop",
+      "trash-bin",
+      "photoscan",
+      "photogrammetry"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Trashcan",
+      "faces_src": 20820
+    }
+  },
+  {
+    "id": "sf_d3abaaefbe434c0f9fe2c67ab3d5b710",
+    "kind": "model",
+    "path": "models/prop/bench/sf_d3abaaefbe434c0f9fe2c67ab3d5b710/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bench",
+    "author": "grafi",
+    "url": "https://sketchfab.com/3d-models/none-d3abaaefbe434c0f9fe2c67ab3d5b710",
+    "tags": [
+      "tree",
+      "land",
+      "bench",
+      "exterior",
+      "3d-scan",
+      "natural",
+      "park",
+      "realistic",
+      "old",
+      "nature"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Wood Bench Old 3D Scan - Retopo",
+      "faces_src": 4962
+    }
+  },
+  {
+    "id": "sf_d3fdff34f8cb4152854d170532a33c64",
+    "kind": "model",
+    "path": "models/prop/tree/sf_d3fdff34f8cb4152854d170532a33c64/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "tree",
+    "author": "toxiccrack",
+    "url": "https://sketchfab.com/3d-models/none-d3fdff34f8cb4152854d170532a33c64",
+    "tags": [
+      "trees",
+      "tree",
+      "stool",
+      "wooden",
+      "forest",
+      "assets",
+      "prop",
+      "reality",
+      "boulder",
+      "reference"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Tree stump in a german forest",
+      "faces_src": 205996
+    }
+  },
+  {
+    "id": "sf_d9014318124c4013a3bd49cfd69e8b77",
+    "kind": "model",
+    "path": "models/prop/bench/sf_d9014318124c4013a3bd49cfd69e8b77/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bench",
+    "author": "MaX3Dd",
+    "url": "https://sketchfab.com/3d-models/none-d9014318124c4013a3bd49cfd69e8b77",
+    "tags": [
+      "sofa",
+      "wooden",
+      "bench",
+      "garden",
+      "retro",
+      "seat",
+      "classic",
+      "park",
+      "outdoor",
+      "seating"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Park Bech Low-poly",
+      "faces_src": 1640
+    }
+  },
+  {
+    "id": "sf_e5317637f57d48b6ba0668cc7c074498",
+    "kind": "model",
+    "path": "models/prop/tree/sf_e5317637f57d48b6ba0668cc7c074498/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "tree",
+    "author": "3dhdscan",
+    "url": "https://sketchfab.com/3d-models/none-e5317637f57d48b6ba0668cc7c074498",
+    "tags": [
+      "object",
+      "tree",
+      "wooden",
+      "prop",
+      "reality",
+      "cz",
+      "brown",
+      "vr",
+      "park",
+      "reference"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Stump in the meadow 3",
+      "faces_src": 18196
+    }
+  },
+  {
+    "id": "sf_e8a1cfe8e0254e4e8b9edaf96c23e259",
+    "kind": "model",
+    "path": "models/prop/sign/sf_e8a1cfe8e0254e4e8b9edaf96c23e259/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "sign",
+    "author": "Nicolai Kilstrup",
+    "url": "https://sketchfab.com/3d-models/none-e8a1cfe8e0254e4e8b9edaf96c23e259",
+    "tags": [
+      "apocalyptic",
+      "traffic",
+      "urban",
+      "road",
+      "signage",
+      "sign",
+      "stalker",
+      "street"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Worn street signs",
+      "faces_src": 17748
+    }
+  },
+  {
+    "id": "sf_f475b7954bae4acdb00183171744aece",
+    "kind": "model",
+    "path": "models/prop/bollard/sf_f475b7954bae4acdb00183171744aece/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "bollard",
+    "author": "Kai Moisch",
+    "url": "https://sketchfab.com/3d-models/none-f475b7954bae4acdb00183171744aece",
+    "tags": [
+      "grey",
+      "prop",
+      "urban",
+      "concrete",
+      "realistic",
+      "scanned",
+      "sidewalk",
+      "bollard",
+      "photogrammetry",
+      "asset"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Concrete Bollard Scan 01 | Retopologized",
+      "faces_src": 4092
+    }
+  },
+  {
+    "id": "sf_f61aeec14ff441abb0f6add5485a2e90",
+    "kind": "model",
+    "path": "models/prop/trash_can/sf_f61aeec14ff441abb0f6add5485a2e90/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "trash_can",
+    "author": "Lyskilde",
+    "url": "https://sketchfab.com/3d-models/none-f61aeec14ff441abb0f6add5485a2e90",
+    "tags": [
+      "exterior",
+      "recycling",
+      "prop",
+      "urban",
+      "trash",
+      "can",
+      "garbage",
+      "dustbin",
+      "waste",
+      "trashcan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Trash Can",
+      "faces_src": 3920
+    }
+  },
+  {
+    "id": "sf_fd8b772552444e4e8b2afe2254f4ed20",
+    "kind": "model",
+    "path": "models/prop/trash_can/sf_fd8b772552444e4e8b2afe2254f4ed20/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "trash_can",
+    "author": "RGRpluss",
+    "url": "https://sketchfab.com/3d-models/none-fd8b772552444e4e8b2afe2254f4ed20",
+    "tags": [
+      "landscape",
+      "park",
+      "ashtray",
+      "um",
+      "latvia",
+      "outdoor-furniture",
+      "litter-bin",
+      "trash-bin",
+      "street-furniture",
+      "waste-bin"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "UM-16-3 Metal Litter Bin | RGR pluss",
+      "faces_src": 8478
+    }
+  },
+  {
+    "id": "sf_fef6b0e000eb42ea834886650437aa9b",
+    "kind": "model",
+    "path": "models/prop/trash_can/sf_fef6b0e000eb42ea834886650437aa9b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "prop",
+    "role": "trash_can",
+    "author": "ffedo",
+    "url": "https://sketchfab.com/3d-models/none-fef6b0e000eb42ea834886650437aa9b",
+    "tags": [
+      "recycling",
+      "urban",
+      "trash",
+      "graffiti",
+      "garbage",
+      "dirty",
+      "waste",
+      "reference",
+      "realistic",
+      "bin"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Plastic street trash bin photoscan",
+      "faces_src": 125048
+    }
+  },
+  {
     "id": "acg_Concrete034",
     "kind": "texture",
     "path": "textures/curb/acg_Concrete034",
