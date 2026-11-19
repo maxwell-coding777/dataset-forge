@@ -896,6 +896,23 @@
     }
   },
   {
+    "id": "ov_015777939fc3429ba4b5343be9d51ffa",
+    "kind": "model",
+    "path": "models/bicycle/ov_015777939fc3429ba4b5343be9d51ffa/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "qwer601129",
+    "url": "https://sketchfab.com/3d-models/015777939fc3429ba4b5343be9d51ffa",
+    "tags": [
+      "bicycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_08d23d386ea54399bf56e5f01a392674",
     "kind": "model",
     "path": "models/bicycle/ov_08d23d386ea54399bf56e5f01a392674/model.glb",
@@ -929,6 +946,21 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_0c790db61dab44e3bd7eef87771c78a7",
+    "kind": "model",
+    "path": "models/bicycle/ov_0c790db61dab44e3bd7eef87771c78a7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Laura_Coppers",
+    "url": "https://sketchfab.com/3d-models/0c790db61dab44e3bd7eef87771c78a7",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_0d4592517dd0436a8c9bcddb63099659",
@@ -966,6 +998,25 @@
       ],
       "textured": false
     }
+  },
+  {
+    "id": "ov_0feee3cfec1142499c2c6ae2b82e443e",
+    "kind": "model",
+    "path": "models/bicycle/ov_0feee3cfec1142499c2c6ae2b82e443e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "AlexeyLaptev",
+    "url": "https://sketchfab.com/3d-models/0feee3cfec1142499c2c6ae2b82e443e",
+    "tags": [
+      "xyz-school",
+      "homework",
+      "xyz-draftpunk-4"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_1139ae9eaa494ae98dc39ab87b2e6eac",
@@ -1059,6 +1110,56 @@
     }
   },
   {
+    "id": "ov_12386167acf940c7ad2b548293f01b0d",
+    "kind": "model",
+    "path": "models/bicycle/ov_12386167acf940c7ad2b548293f01b0d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "hcwiley",
+    "url": "https://sketchfab.com/3d-models/12386167acf940c7ad2b548293f01b0d",
+    "tags": [
+      "bike",
+      "schwinn",
+      "scandypro",
+      "3dscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_1638b8d4c254406c8d0c201a614034f0",
+    "kind": "model",
+    "path": "models/bicycle/ov_1638b8d4c254406c8d0c201a614034f0/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Jonathanlampel",
+    "url": "https://sketchfab.com/3d-models/1638b8d4c254406c8d0c201a614034f0",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_16bfab70fa29407db9e65e0a4c251e1a",
+    "kind": "model",
+    "path": "models/bicycle/ov_16bfab70fa29407db9e65e0a4c251e1a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "andreaspawlik",
+    "url": "https://sketchfab.com/3d-models/16bfab70fa29407db9e65e0a4c251e1a",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_17ab00cb733443a2b552a2b620a68087",
     "kind": "model",
     "path": "models/bicycle/ov_17ab00cb733443a2b552a2b620a68087/model.glb",
@@ -1107,6 +1208,29 @@
     }
   },
   {
+    "id": "ov_1898d80f359d46f898b4f81b37312a32",
+    "kind": "model",
+    "path": "models/bicycle/ov_1898d80f359d46f898b4f81b37312a32/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "MrRiskris",
+    "url": "https://sketchfab.com/3d-models/1898d80f359d46f898b4f81b37312a32",
+    "tags": [
+      "bike",
+      "wheels",
+      "bycicle",
+      "fender",
+      "notexture",
+      "ladies",
+      "female"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_197dd882a69846e0825e80566996cbba",
     "kind": "model",
     "path": "models/bicycle/ov_197dd882a69846e0825e80566996cbba/model.glb",
@@ -1148,6 +1272,41 @@
       ],
       "textured": true
     }
+  },
+  {
+    "id": "ov_20a22af7fb314d27b83bc82a8326111e",
+    "kind": "model",
+    "path": "models/bicycle/ov_20a22af7fb314d27b83bc82a8326111e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "psotoc",
+    "url": "https://sketchfab.com/3d-models/20a22af7fb314d27b83bc82a8326111e",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_25d560b92b2d4f00b1ea4b7f91c8112c",
+    "kind": "model",
+    "path": "models/bicycle/ov_25d560b92b2d4f00b1ea4b7f91c8112c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "tykrastagames",
+    "url": "https://sketchfab.com/3d-models/25d560b92b2d4f00b1ea4b7f91c8112c",
+    "tags": [
+      "bike",
+      "wheel",
+      "road",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_283213c2976c4865b9a01fa35a4e9bbf",
@@ -1230,6 +1389,25 @@
     }
   },
   {
+    "id": "ov_2cbadb89676245de801b4d68de8201ec",
+    "kind": "model",
+    "path": "models/bicycle/ov_2cbadb89676245de801b4d68de8201ec/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "NPM8",
+    "url": "https://sketchfab.com/3d-models/2cbadb89676245de801b4d68de8201ec",
+    "tags": [
+      "unity",
+      "unity3d",
+      "maya2020"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_2de69fb8e5e94f0880e4db3e72d53cce",
     "kind": "model",
     "path": "models/bicycle/ov_2de69fb8e5e94f0880e4db3e72d53cce/model.glb",
@@ -1288,6 +1466,96 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_3389dff16c74443289ed3cddabf46bb5",
+    "kind": "model",
+    "path": "models/bicycle/ov_3389dff16c74443289ed3cddabf46bb5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "jsyang",
+    "url": "https://sketchfab.com/3d-models/3389dff16c74443289ed3cddabf46bb5",
+    "tags": [
+      "bike",
+      "bottle-opener",
+      "bikepart",
+      "moulton",
+      "f-frame"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_3b706feb53764c1c82271e02c10f25a8",
+    "kind": "model",
+    "path": "models/bicycle/ov_3b706feb53764c1c82271e02c10f25a8/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "d.giroud.grumley",
+    "url": "https://sketchfab.com/3d-models/3b706feb53764c1c82271e02c10f25a8",
+    "tags": [
+      "bike",
+      "display",
+      "test"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_3bde1ab67c6448169b604dedad6828d8",
+    "kind": "model",
+    "path": "models/bicycle/ov_3bde1ab67c6448169b604dedad6828d8/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Remik.Papaj",
+    "url": "https://sketchfab.com/3d-models/3bde1ab67c6448169b604dedad6828d8",
+    "tags": [
+      "bike",
+      "low-poli",
+      "substancepainter",
+      "substance"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_3c22d7f115a0446c8111e7bb8d45dfb3",
+    "kind": "model",
+    "path": "models/bicycle/ov_3c22d7f115a0446c8111e7bb8d45dfb3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Riltal",
+    "url": "https://sketchfab.com/3d-models/3c22d7f115a0446c8111e7bb8d45dfb3",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_3fb4b128ec7646c08ebb5623aee58d86",
+    "kind": "model",
+    "path": "models/bicycle/ov_3fb4b128ec7646c08ebb5623aee58d86/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Zyryagin",
+    "url": "https://sketchfab.com/3d-models/3fb4b128ec7646c08ebb5623aee58d86",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_430782b214f44b8fb5ef9ea0863f736b",
@@ -1369,6 +1637,23 @@
     }
   },
   {
+    "id": "ov_44bd836ae91f45ac8cf8fbfde32b1b40",
+    "kind": "model",
+    "path": "models/bicycle/ov_44bd836ae91f45ac8cf8fbfde32b1b40/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "bitwit",
+    "url": "https://sketchfab.com/3d-models/44bd836ae91f45ac8cf8fbfde32b1b40",
+    "tags": [
+      "bike"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_46d026c0af64476dbb3226b51fcf7a40",
     "kind": "model",
     "path": "models/bicycle/ov_46d026c0af64476dbb3226b51fcf7a40/model.glb",
@@ -1386,6 +1671,25 @@
     ],
     "status": "rejected",
     "reason": "1547468 triangles",
+    "stats": {}
+  },
+  {
+    "id": "ov_46f6b1cd2d7846a7b9a26b6e4f12e38d",
+    "kind": "model",
+    "path": "models/bicycle/ov_46f6b1cd2d7846a7b9a26b6e4f12e38d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "kreems",
+    "url": "https://sketchfab.com/3d-models/46f6b1cd2d7846a7b9a26b6e4f12e38d",
+    "tags": [
+      "xyz-school",
+      "kreems",
+      "mad-max-bike"
+    ],
+    "status": "pending",
+    "reason": "",
     "stats": {}
   },
   {
@@ -1427,6 +1731,21 @@
       ],
       "textured": false
     }
+  },
+  {
+    "id": "ov_48ecdf7441b6496c97a91c1a87c949e7",
+    "kind": "model",
+    "path": "models/bicycle/ov_48ecdf7441b6496c97a91c1a87c949e7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "gerardo094",
+    "url": "https://sketchfab.com/3d-models/48ecdf7441b6496c97a91c1a87c949e7",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_498702bf390a465893c21a6f9d7b7966",
@@ -1474,6 +1793,65 @@
     }
   },
   {
+    "id": "ov_4b21aa9e643c4987a373d37eadffa464",
+    "kind": "model",
+    "path": "models/bicycle/ov_4b21aa9e643c4987a373d37eadffa464/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "rajeshrathod7862011",
+    "url": "https://sketchfab.com/3d-models/4b21aa9e643c4987a373d37eadffa464",
+    "tags": [
+      "cycle",
+      "cyborg",
+      "artec3d",
+      "cycles"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_50d00dc77b8a493fa447235da2ea0c07",
+    "kind": "model",
+    "path": "models/bicycle/ov_50d00dc77b8a493fa447235da2ea0c07/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "IronEqual",
+    "url": "https://sketchfab.com/3d-models/50d00dc77b8a493fa447235da2ea0c07",
+    "tags": [
+      "google",
+      "video-games",
+      "poly"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_5294696d405a4c49996204267c77e320",
+    "kind": "model",
+    "path": "models/bicycle/ov_5294696d405a4c49996204267c77e320/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "furiadesignerone",
+    "url": "https://sketchfab.com/3d-models/5294696d405a4c49996204267c77e320",
+    "tags": [
+      "bike",
+      "unity",
+      "unity3d",
+      "test"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_5297f7525763435c8ef2e97fd3a6d30d",
     "kind": "model",
     "path": "models/bicycle/ov_5297f7525763435c8ef2e97fd3a6d30d/model.glb",
@@ -1517,6 +1895,38 @@
       ],
       "textured": true
     }
+  },
+  {
+    "id": "ov_5545e230446944ebb432e73826aea606",
+    "kind": "model",
+    "path": "models/bicycle/ov_5545e230446944ebb432e73826aea606/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "budistudios.com",
+    "url": "https://sketchfab.com/3d-models/5545e230446944ebb432e73826aea606",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_571e6c6de43049b49375584fa18abce3",
+    "kind": "model",
+    "path": "models/bicycle/ov_571e6c6de43049b49375584fa18abce3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "maelorn",
+    "url": "https://sketchfab.com/3d-models/571e6c6de43049b49375584fa18abce3",
+    "tags": [
+      "bycicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_5ebd3720da554fa2a60e0fa280c5ae7a",
@@ -1772,6 +2182,24 @@
     }
   },
   {
+    "id": "ov_69cd0639a33945ec824b33ef3bf401ae",
+    "kind": "model",
+    "path": "models/bicycle/ov_69cd0639a33945ec824b33ef3bf401ae/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "zayshaa",
+    "url": "https://sketchfab.com/3d-models/69cd0639a33945ec824b33ef3bf401ae",
+    "tags": [
+      "bike",
+      "garrysmod"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_6d2f4d3e392d4319926bfb178d9de302",
     "kind": "model",
     "path": "models/bicycle/ov_6d2f4d3e392d4319926bfb178d9de302/model.glb",
@@ -1854,6 +2282,59 @@
     }
   },
   {
+    "id": "ov_6f0e8b216aa24776a8ea7a859afa980c",
+    "kind": "model",
+    "path": "models/bicycle/ov_6f0e8b216aa24776a8ea7a859afa980c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "MathiasWaterschoot",
+    "url": "https://sketchfab.com/3d-models/6f0e8b216aa24776a8ea7a859afa980c",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_6ff55560e82c47b98804d0ca3843f7ba",
+    "kind": "model",
+    "path": "models/bicycle/ov_6ff55560e82c47b98804d0ca3843f7ba/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "IronEqual",
+    "url": "https://sketchfab.com/3d-models/6ff55560e82c47b98804d0ca3843f7ba",
+    "tags": [
+      "google",
+      "video-games",
+      "poly"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_75de632d4300496cae0d01c5ad4d8d6a",
+    "kind": "model",
+    "path": "models/bicycle/ov_75de632d4300496cae0d01c5ad4d8d6a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "0101design",
+    "url": "https://sketchfab.com/3d-models/75de632d4300496cae0d01c5ad4d8d6a",
+    "tags": [
+      "gravity",
+      "sketch",
+      "gravitysketch"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_76e5c63c28ee46f8a08650d9540d1609",
     "kind": "model",
     "path": "models/bicycle/ov_76e5c63c28ee46f8a08650d9540d1609/model.glb",
@@ -1900,6 +2381,27 @@
     }
   },
   {
+    "id": "ov_78c531b540c84e9db17e095dd4dbe9a6",
+    "kind": "model",
+    "path": "models/bicycle/ov_78c531b540c84e9db17e095dd4dbe9a6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/78c531b540c84e9db17e095dd4dbe9a6",
+    "tags": [
+      "velo",
+      "bike",
+      "google",
+      "recap360",
+      "3dscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_7b6a036bf0164ca7ab809b1b3ddf4926",
     "kind": "model",
     "path": "models/bicycle/ov_7b6a036bf0164ca7ab809b1b3ddf4926/model.glb",
@@ -1937,6 +2439,21 @@
       ],
       "textured": false
     }
+  },
+  {
+    "id": "ov_84c4f27b8eb84938bfc2cf36944baf3d",
+    "kind": "model",
+    "path": "models/bicycle/ov_84c4f27b8eb84938bfc2cf36944baf3d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Cabritta",
+    "url": "https://sketchfab.com/3d-models/84c4f27b8eb84938bfc2cf36944baf3d",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_89a530d9954b4003b112ffe2aa3b3b92",
@@ -2141,6 +2658,29 @@
     }
   },
   {
+    "id": "ov_966037025d4d41d38e074744f8505484",
+    "kind": "model",
+    "path": "models/bicycle/ov_966037025d4d41d38e074744f8505484/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Jonas Pfeiffer",
+    "url": "https://sketchfab.com/3d-models/966037025d4d41d38e074744f8505484",
+    "tags": [
+      "b3d",
+      "blackandwhite",
+      "low-poly-art",
+      "low-fi",
+      "low-poly-blender",
+      "3dinktober2019",
+      "3dinktober2019-overgrown"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_97174d7983df428ba767514e9e10a475",
     "kind": "model",
     "path": "models/bicycle/ov_97174d7983df428ba767514e9e10a475/model.glb",
@@ -2199,6 +2739,25 @@
     }
   },
   {
+    "id": "ov_9894ad05cba6453383ca1a1f907d5bae",
+    "kind": "model",
+    "path": "models/bicycle/ov_9894ad05cba6453383ca1a1f907d5bae/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "appoyarte",
+    "url": "https://sketchfab.com/3d-models/9894ad05cba6453383ca1a1f907d5bae",
+    "tags": [
+      "bike",
+      "bicicleta",
+      "cicla"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_99d6dce2e49e4ba185ac108ab044524d",
     "kind": "model",
     "path": "models/bicycle/ov_99d6dce2e49e4ba185ac108ab044524d/model.glb",
@@ -2245,6 +2804,63 @@
     }
   },
   {
+    "id": "ov_9d2902a4d3ec4921b3bc9c4eeeb7c13d",
+    "kind": "model",
+    "path": "models/bicycle/ov_9d2902a4d3ec4921b3bc9c4eeeb7c13d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "slimecent",
+    "url": "https://sketchfab.com/3d-models/9d2902a4d3ec4921b3bc9c4eeeb7c13d",
+    "tags": [
+      "bike",
+      "wheel",
+      "bycicle",
+      "transport",
+      "biker",
+      "wheelie",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_a01b4bc9441a441aa2d812eecd2de234",
+    "kind": "model",
+    "path": "models/bicycle/ov_a01b4bc9441a441aa2d812eecd2de234/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Deborah",
+    "url": "https://sketchfab.com/3d-models/a01b4bc9441a441aa2d812eecd2de234",
+    "tags": [
+      "3df-zephyr"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_a18eacf25ab74cfa9d2097755ae52c4c",
+    "kind": "model",
+    "path": "models/bicycle/ov_a18eacf25ab74cfa9d2097755ae52c4c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "srijan09",
+    "url": "https://sketchfab.com/3d-models/a18eacf25ab74cfa9d2097755ae52c4c",
+    "tags": [
+      "cycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_a869c645c3504e93a8b949f647e29970",
     "kind": "model",
     "path": "models/bicycle/ov_a869c645c3504e93a8b949f647e29970/model.glb",
@@ -2260,6 +2876,40 @@
     ],
     "status": "rejected",
     "reason": "1567368 triangles",
+    "stats": {}
+  },
+  {
+    "id": "ov_af09472376fe4fdba06d99ea535c7b57",
+    "kind": "model",
+    "path": "models/bicycle/ov_af09472376fe4fdba06d99ea535c7b57/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Guillaume Deniau",
+    "url": "https://sketchfab.com/3d-models/af09472376fe4fdba06d99ea535c7b57",
+    "tags": [
+      "bike",
+      "vectary",
+      "3d"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_b13f9b0f47d94b17884c995ce4e3ccc2",
+    "kind": "model",
+    "path": "models/bicycle/ov_b13f9b0f47d94b17884c995ce4e3ccc2/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "macarenagomez1",
+    "url": "https://sketchfab.com/3d-models/b13f9b0f47d94b17884c995ce4e3ccc2",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
     "stats": {}
   },
   {
@@ -2392,6 +3042,75 @@
     }
   },
   {
+    "id": "ov_c1137f0fc3524af2a27cb36758a391a5",
+    "kind": "model",
+    "path": "models/bicycle/ov_c1137f0fc3524af2a27cb36758a391a5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "silvana_gb",
+    "url": "https://sketchfab.com/3d-models/c1137f0fc3524af2a27cb36758a391a5",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_c12681f6188a4201a939d46d5fef323f",
+    "kind": "model",
+    "path": "models/bicycle/ov_c12681f6188a4201a939d46d5fef323f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "misha_vaganov",
+    "url": "https://sketchfab.com/3d-models/c12681f6188a4201a939d46d5fef323f",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_c633aa1023ce42daa7380711dab53349",
+    "kind": "model",
+    "path": "models/bicycle/ov_c633aa1023ce42daa7380711dab53349/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "SSister",
+    "url": "https://sketchfab.com/3d-models/c633aa1023ce42daa7380711dab53349",
+    "tags": [
+      "xyzschool"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_c83ec2fa200d4c54a535f96944512297",
+    "kind": "model",
+    "path": "models/bicycle/ov_c83ec2fa200d4c54a535f96944512297/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "YOUSEF DEHGHAN",
+    "url": "https://sketchfab.com/3d-models/c83ec2fa200d4c54a535f96944512297",
+    "tags": [
+      "bike",
+      "vehicles",
+      "bycicle",
+      "maya",
+      "modeling",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_c8d83f0e016b406e8e057e764b29bc06",
     "kind": "model",
     "path": "models/bicycle/ov_c8d83f0e016b406e8e057e764b29bc06/model.glb",
@@ -2428,6 +3147,32 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_caa8abc9ba85433f860010962dd0d91f",
+    "kind": "model",
+    "path": "models/bicycle/ov_caa8abc9ba85433f860010962dd0d91f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "BALI KUNDAL",
+    "url": "https://sketchfab.com/3d-models/caa8abc9ba85433f860010962dd0d91f",
+    "tags": [
+      "cycle",
+      "max",
+      "cyclesbake",
+      "freedownload",
+      "free3dmodels",
+      "free-download",
+      "cycle-walk",
+      "freemodel",
+      "cycles-gal-art-deco",
+      "maya"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_cbc154c33969481b8c04389b8c396948",
@@ -2467,6 +3212,57 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "ov_cf18e56bfdb048a1b648dd2c4d8acbdb",
+    "kind": "model",
+    "path": "models/bicycle/ov_cf18e56bfdb048a1b648dd2c4d8acbdb/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "19344049",
+    "url": "https://sketchfab.com/3d-models/cf18e56bfdb048a1b648dd2c4d8acbdb",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_d1e0d11357e44e3bbd9eae0ad4fef8cc",
+    "kind": "model",
+    "path": "models/bicycle/ov_d1e0d11357e44e3bbd9eae0ad4fef8cc/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "asleshka",
+    "url": "https://sketchfab.com/3d-models/d1e0d11357e44e3bbd9eae0ad4fef8cc",
+    "tags": [
+      "bike",
+      "electro"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_d44124e0b2b9435cada8949d4f445b3a",
+    "kind": "model",
+    "path": "models/bicycle/ov_d44124e0b2b9435cada8949d4f445b3a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "blender.model.3d",
+    "url": "https://sketchfab.com/3d-models/d44124e0b2b9435cada8949d4f445b3a",
+    "tags": [
+      "bicycle",
+      "blender"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_d518e2ce054541e6b329dc2343307462",
@@ -2585,6 +3381,120 @@
     }
   },
   {
+    "id": "ov_de5b245bdc464756864fda7754fcfffc",
+    "kind": "model",
+    "path": "models/bicycle/ov_de5b245bdc464756864fda7754fcfffc/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Dintan",
+    "url": "https://sketchfab.com/3d-models/de5b245bdc464756864fda7754fcfffc",
+    "tags": [
+      "bike",
+      "cinema4d",
+      "basic"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_e202323db0264ef7b1bc278ff73bfed0",
+    "kind": "model",
+    "path": "models/bicycle/ov_e202323db0264ef7b1bc278ff73bfed0/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/e202323db0264ef7b1bc278ff73bfed0",
+    "tags": [
+      "bike",
+      "red",
+      "rusty",
+      "recap360",
+      "3dscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_e624f969b87f496db6fe555ddbaf1691",
+    "kind": "model",
+    "path": "models/bicycle/ov_e624f969b87f496db6fe555ddbaf1691/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "feklo4ka",
+    "url": "https://sketchfab.com/3d-models/e624f969b87f496db6fe555ddbaf1691",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_eaa68bd6375048eb8f159a7f36ae7cc2",
+    "kind": "model",
+    "path": "models/bicycle/ov_eaa68bd6375048eb8f159a7f36ae7cc2/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Nikhil chatla",
+    "url": "https://sketchfab.com/3d-models/eaa68bd6375048eb8f159a7f36ae7cc2",
+    "tags": [
+      "cycle",
+      "props",
+      "props-assets",
+      "kidscycle",
+      "gameasset",
+      "cycles"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_ed0fb900dc4c4fc0ab42969ffe6b15ff",
+    "kind": "model",
+    "path": "models/bicycle/ov_ed0fb900dc4c4fc0ab42969ffe6b15ff/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "goodronx",
+    "url": "https://sketchfab.com/3d-models/ed0fb900dc4c4fc0ab42969ffe6b15ff",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_ee3b649aa5ad4cda9580dc3f4a32bba9",
+    "kind": "model",
+    "path": "models/bicycle/ov_ee3b649aa5ad4cda9580dc3f4a32bba9/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "karinkakravchenko",
+    "url": "https://sketchfab.com/3d-models/ee3b649aa5ad4cda9580dc3f4a32bba9",
+    "tags": [
+      "bicycle",
+      "3ds-max",
+      "3dblender",
+      "sporthobbies",
+      "car",
+      "sport"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_ee74fcdacb694abfb444cbcc5954526a",
     "kind": "model",
     "path": "models/bicycle/ov_ee74fcdacb694abfb444cbcc5954526a/model.glb",
@@ -2665,6 +3575,43 @@
     }
   },
   {
+    "id": "ov_f256203558c24ea09385a861b917c75a",
+    "kind": "model",
+    "path": "models/bicycle/ov_f256203558c24ea09385a861b917c75a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "krichwow",
+    "url": "https://sketchfab.com/3d-models/f256203558c24ea09385a861b917c75a",
+    "tags": [
+      "bike"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ov_f3a18faf9f264eaf8e69caea6a8d174b",
+    "kind": "model",
+    "path": "models/bicycle/ov_f3a18faf9f264eaf8e69caea6a8d174b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Minhuei",
+    "url": "https://sketchfab.com/3d-models/f3a18faf9f264eaf8e69caea6a8d174b",
+    "tags": [
+      "bike",
+      "simple-model",
+      "simple",
+      "simplebike"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
     "id": "ov_f675530c40bd404d8df317c15d0bb55f",
     "kind": "model",
     "path": "models/bicycle/ov_f675530c40bd404d8df317c15d0bb55f/model.glb",
@@ -2704,6 +3651,21 @@
       ],
       "textured": false
     }
+  },
+  {
+    "id": "ov_fb01aad69315400daff108fdea76f361",
+    "kind": "model",
+    "path": "models/bicycle/ov_fb01aad69315400daff108fdea76f361/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Zyryagin",
+    "url": "https://sketchfab.com/3d-models/fb01aad69315400daff108fdea76f361",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "ov_fe10f12853044affbdc9e835eabc2c81",
@@ -2749,6 +3711,126 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_0055d353d5ba4df1bf63e3d747a76f78",
+    "kind": "model",
+    "path": "models/bicycle/sf_0055d353d5ba4df1bf63e3d747a76f78/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Christopher",
+    "url": "https://sketchfab.com/3d-models/none-0055d353d5ba4df1bf63e3d747a76f78",
+    "tags": [
+      "bike",
+      "bicycle",
+      "ebike",
+      "electric"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "E-Bike - Electrify",
+      "faces_src": 98306
+    }
+  },
+  {
+    "id": "sf_00c37f9ff7f942a18596f29d321c0629",
+    "kind": "model",
+    "path": "models/bicycle/sf_00c37f9ff7f942a18596f29d321c0629/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "silodesign3D",
+    "url": "https://sketchfab.com/3d-models/none-00c37f9ff7f942a18596f29d321c0629",
+    "tags": [
+      "bike",
+      "headset",
+      "motion",
+      "handlebar",
+      "3d",
+      "poly",
+      "scan",
+      "electric"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Electric Motion Epure Lite Headset Assembly",
+      "faces_src": 56617
+    }
+  },
+  {
+    "id": "sf_06d4bc8d8bf3468aa5223a4cd81279ab",
+    "kind": "model",
+    "path": "models/bicycle/sf_06d4bc8d8bf3468aa5223a4cd81279ab/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "PhotoPhobia Danmark",
+    "url": "https://sketchfab.com/3d-models/none-06d4bc8d8bf3468aa5223a4cd81279ab",
+    "tags": [
+      "motor",
+      "battery",
+      "dragster",
+      "dragbike"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Electric Dragster Bike",
+      "faces_src": 282768
+    }
+  },
+  {
+    "id": "sf_09ec2c5267b145ccb010026abc03be77",
+    "kind": "model",
+    "path": "models/bicycle/sf_09ec2c5267b145ccb010026abc03be77/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "3DAnimatorX",
+    "url": "https://sketchfab.com/3d-models/none-09ec2c5267b145ccb010026abc03be77",
+    "tags": [
+      "bicycle",
+      "vechicle",
+      "twowheeler",
+      "electric-bike"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "E-BICYCLE(Concept)",
+      "faces_src": 396667
+    }
+  },
+  {
+    "id": "sf_0b88f462765c4f7b8aff5a0c1ed57d11",
+    "kind": "model",
+    "path": "models/bicycle/sf_0b88f462765c4f7b8aff5a0c1ed57d11/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Joshua",
+    "url": "https://sketchfab.com/3d-models/none-0b88f462765c4f7b8aff5a0c1ed57d11",
+    "tags": [
+      "bicycle",
+      "streetart",
+      "lidar-pointcloud",
+      "3dscan",
+      "lidarscanchallenge"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Blue Bike at Starkweather Arts",
+      "faces_src": 0
     }
   },
   {
@@ -2914,6 +3996,31 @@
     }
   },
   {
+    "id": "sf_173b33751cf349b2a61e1e755aa2c47d",
+    "kind": "model",
+    "path": "models/bicycle/sf_173b33751cf349b2a61e1e755aa2c47d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "michaelsheriff584",
+    "url": "https://sketchfab.com/3d-models/none-173b33751cf349b2a61e1e755aa2c47d",
+    "tags": [
+      "bike",
+      "fun",
+      "mountain",
+      "awesome",
+      "3d",
+      "cool"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "mountain bike",
+      "faces_src": 80000
+    }
+  },
+  {
     "id": "sf_1795f6e907634afda88fdaf45f67b279",
     "kind": "model",
     "path": "models/bicycle/sf_1795f6e907634afda88fdaf45f67b279/model.glb",
@@ -2955,6 +4062,24 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_184a5e0ca4164ccfa71282beb66d8b45",
+    "kind": "model",
+    "path": "models/bicycle/sf_184a5e0ca4164ccfa71282beb66d8b45/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "爱好者",
+    "url": "https://sketchfab.com/3d-models/none-184a5e0ca4164ccfa71282beb66d8b45",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Soft tailed mountain bike",
+      "faces_src": 114967
     }
   },
   {
@@ -3128,6 +4253,199 @@
     }
   },
   {
+    "id": "sf_2311fc1597c14168be9c035f4f5427cd",
+    "kind": "model",
+    "path": "models/bicycle/sf_2311fc1597c14168be9c035f4f5427cd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Jacek Jaskólski",
+    "url": "https://sketchfab.com/3d-models/none-2311fc1597c14168be9c035f4f5427cd",
+    "tags": [
+      "bicycle",
+      "snow",
+      "cargobike",
+      "iphonescan",
+      "3dscan",
+      "iphone12pro",
+      "iphonelidar",
+      "scaniverse",
+      "1scanaday"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Babboe Cargo Bike - iPhone Lidar - Scaniverse",
+      "faces_src": 236471
+    }
+  },
+  {
+    "id": "sf_233d4e1432294048ac5f5b36b8a18264",
+    "kind": "model",
+    "path": "models/bicycle/sf_233d4e1432294048ac5f5b36b8a18264/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Photogrammetry_Guest0",
+    "url": "https://sketchfab.com/3d-models/none-233d4e1432294048ac5f5b36b8a18264",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Sharing E-BIKE",
+      "faces_src": 13241
+    }
+  },
+  {
+    "id": "sf_23d8da189f1b47058443c09ca4782cc2",
+    "kind": "model",
+    "path": "models/bicycle/sf_23d8da189f1b47058443c09ca4782cc2/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "hcm b cvmcv mckfchb",
+    "url": "https://sketchfab.com/3d-models/none-23d8da189f1b47058443c09ca4782cc2",
+    "tags": [
+      "bike",
+      "modern",
+      "stealth",
+      "bullet",
+      "wip",
+      "p51",
+      "e-bike",
+      "electric"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "E-Bike P-51 \"BULLET\" | WIP",
+      "faces_src": 37332
+    }
+  },
+  {
+    "id": "sf_25d560b92b2d4f00b1ea4b7f91c8112c",
+    "kind": "model",
+    "path": "models/bicycle/sf_25d560b92b2d4f00b1ea4b7f91c8112c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "tykrastagames",
+    "url": "https://sketchfab.com/3d-models/none-25d560b92b2d4f00b1ea4b7f91c8112c",
+    "tags": [
+      "bike",
+      "wheel",
+      "road",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "bike",
+      "faces_src": 4788
+    }
+  },
+  {
+    "id": "sf_3158d5ab3728468595e328e3001db494",
+    "kind": "model",
+    "path": "models/bicycle/sf_3158d5ab3728468595e328e3001db494/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "sudishkumar",
+    "url": "https://sketchfab.com/3d-models/none-3158d5ab3728468595e328e3001db494",
+    "tags": [
+      "electricvehicle",
+      "electricbike",
+      "fusion-360"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "ADLER (ELECTRIC BIKE)",
+      "faces_src": 242208
+    }
+  },
+  {
+    "id": "sf_3e09e37037e54f4298c6ff1b908f1c60",
+    "kind": "model",
+    "path": "models/bicycle/sf_3e09e37037e54f4298c6ff1b908f1c60/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Abhkur",
+    "url": "https://sketchfab.com/3d-models/none-3e09e37037e54f4298c6ff1b908f1c60",
+    "tags": [
+      "bike",
+      "ice",
+      "cream",
+      "icecream",
+      "ice-cream",
+      "3d",
+      "blender",
+      "3dmodel",
+      "noai"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Ice Cream Truck",
+      "faces_src": 13760
+    }
+  },
+  {
+    "id": "sf_40f2220f5c574f2d961bc3fbbfb5124a",
+    "kind": "model",
+    "path": "models/bicycle/sf_40f2220f5c574f2d961bc3fbbfb5124a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Yevhen Artamonov",
+    "url": "https://sketchfab.com/3d-models/none-40f2220f5c574f2d961bc3fbbfb5124a",
+    "tags": [
+      "bicycle",
+      "frame",
+      "luxury",
+      "urban",
+      "speed",
+      "realtime",
+      "fitness",
+      "vr",
+      "ar",
+      "brand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "High-poly urban bicycle Cannondale Bad Boy",
+      "faces_src": 320738
+    }
+  },
+  {
+    "id": "sf_427e654688434a66b49b9339cc3334c9",
+    "kind": "model",
+    "path": "models/bicycle/sf_427e654688434a66b49b9339cc3334c9/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "bkarc",
+    "url": "https://sketchfab.com/3d-models/none-427e654688434a66b49b9339cc3334c9",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "folding_bike",
+      "faces_src": 57224
+    }
+  },
+  {
     "id": "sf_43860f8a9f174cb9b9cc15a3f6786fbf",
     "kind": "model",
     "path": "models/bicycle/sf_43860f8a9f174cb9b9cc15a3f6786fbf/model.glb",
@@ -3261,6 +4579,32 @@
     }
   },
   {
+    "id": "sf_5297f7525763435c8ef2e97fd3a6d30d",
+    "kind": "model",
+    "path": "models/bicycle/sf_5297f7525763435c8ef2e97fd3a6d30d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "wasabicats",
+    "url": "https://sketchfab.com/3d-models/none-5297f7525763435c8ef2e97fd3a6d30d",
+    "tags": [
+      "bike",
+      "bicycle",
+      "victorian",
+      "vintage",
+      "retro",
+      "transport",
+      "old"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Low-Poly Vintage Bicycle Model",
+      "faces_src": 2656
+    }
+  },
+  {
     "id": "sf_571b8d5c48f54831abc61dbb0088cad4",
     "kind": "model",
     "path": "models/bicycle/sf_571b8d5c48f54831abc61dbb0088cad4/model.glb",
@@ -3358,6 +4702,79 @@
     }
   },
   {
+    "id": "sf_5b123cd398d84ede914a8fcd04887f57",
+    "kind": "model",
+    "path": "models/bicycle/sf_5b123cd398d84ede914a8fcd04887f57/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "FIKA DESIGNS",
+    "url": "https://sketchfab.com/3d-models/none-5b123cd398d84ede914a8fcd04887f57",
+    "tags": [
+      "bikes",
+      "mountainbike",
+      "roadbike",
+      "bikestand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Fika Garmin Short Mount",
+      "faces_src": 9924
+    }
+  },
+  {
+    "id": "sf_5b55b189c3ec4cc3baf427ca937afa84",
+    "kind": "model",
+    "path": "models/bicycle/sf_5b55b189c3ec4cc3baf427ca937afa84/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "stanislau.see",
+    "url": "https://sketchfab.com/3d-models/none-5b55b189c3ec4cc3baf427ca937afa84",
+    "tags": [
+      "bicycle",
+      "realistic",
+      "old",
+      "pbr"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Old bicycle",
+      "faces_src": 45755
+    }
+  },
+  {
+    "id": "sf_5b5a4af99e434eb0913a512a365a53ff",
+    "kind": "model",
+    "path": "models/bicycle/sf_5b5a4af99e434eb0913a512a365a53ff/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "nallic",
+    "url": "https://sketchfab.com/3d-models/none-5b5a4af99e434eb0913a512a365a53ff",
+    "tags": [
+      "bike",
+      "frame",
+      "battery",
+      "jumper",
+      "neo",
+      "ebike",
+      "agisoft",
+      "photoscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "BH neo jumper Emotion Battery mount",
+      "faces_src": 305164
+    }
+  },
+  {
     "id": "sf_5ebd3720da554fa2a60e0fa280c5ae7a",
     "kind": "model",
     "path": "models/bicycle/sf_5ebd3720da554fa2a60e0fa280c5ae7a/model.glb",
@@ -3399,6 +4816,24 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_605ad79beee1414da64f7f012a394610",
+    "kind": "model",
+    "path": "models/bicycle/sf_605ad79beee1414da64f7f012a394610/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "sflyds",
+    "url": "https://sketchfab.com/3d-models/none-605ad79beee1414da64f7f012a394610",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Mountain Bike",
+      "faces_src": 56956
     }
   },
   {
@@ -3447,6 +4882,24 @@
     }
   },
   {
+    "id": "sf_6afba2816e3c4c9ba305deca3c28fbed",
+    "kind": "model",
+    "path": "models/bicycle/sf_6afba2816e3c4c9ba305deca3c28fbed/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Georgios Trichopoulos",
+    "url": "https://sketchfab.com/3d-models/none-6afba2816e3c4c9ba305deca3c28fbed",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike Saddle",
+      "faces_src": 4965
+    }
+  },
+  {
     "id": "sf_6b9ae74cda4d4724b35877dc26c9d884",
     "kind": "model",
     "path": "models/bicycle/sf_6b9ae74cda4d4724b35877dc26c9d884/model.glb",
@@ -3488,6 +4941,91 @@
         "black_plastic"
       ],
       "textured": false
+    }
+  },
+  {
+    "id": "sf_706942da0e3a47fda5f2ea9db83ce50e",
+    "kind": "model",
+    "path": "models/bicycle/sf_706942da0e3a47fda5f2ea9db83ce50e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "thuberchs",
+    "url": "https://sketchfab.com/3d-models/none-706942da0e3a47fda5f2ea9db83ce50e",
+    "tags": [
+      "bike",
+      "bicycle",
+      "yellow",
+      "render",
+      "photogrammetry",
+      "3d",
+      "vehicle",
+      "3dscan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Chinese Rental Bicycle",
+      "faces_src": 325942
+    }
+  },
+  {
+    "id": "sf_7ab1ff651da94546ab19a69524fe319b",
+    "kind": "model",
+    "path": "models/bicycle/sf_7ab1ff651da94546ab19a69524fe319b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "dope render",
+    "url": "https://sketchfab.com/3d-models/none-7ab1ff651da94546ab19a69524fe319b",
+    "tags": [
+      "bike",
+      "mini",
+      "motor",
+      "uno",
+      "honda",
+      "vechiles",
+      "3d",
+      "blender",
+      "racing",
+      "sport"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "HONDA MINI BIKE CONCEPT",
+      "faces_src": 202056
+    }
+  },
+  {
+    "id": "sf_7b62ab794a294553aba84e6259794f8d",
+    "kind": "model",
+    "path": "models/bicycle/sf_7b62ab794a294553aba84e6259794f8d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "jmpreedy",
+    "url": "https://sketchfab.com/3d-models/none-7b62ab794a294553aba84e6259794f8d",
+    "tags": [
+      "bike",
+      "bicycle",
+      "archviz",
+      "ao",
+      "urban",
+      "ground",
+      "mudbox",
+      "biker",
+      "handle",
+      "ride"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike",
+      "faces_src": 107534
     }
   },
   {
@@ -3581,6 +5119,133 @@
     }
   },
   {
+    "id": "sf_889c43a074414453bba3f5b6976ab4c5",
+    "kind": "model",
+    "path": "models/bicycle/sf_889c43a074414453bba3f5b6976ab4c5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "5CNG5",
+    "url": "https://sketchfab.com/3d-models/none-889c43a074414453bba3f5b6976ab4c5",
+    "tags": [
+      "bicycle",
+      "off",
+      "road",
+      "mountain",
+      "suspension",
+      "mtb",
+      "game",
+      "art",
+      "poly",
+      "racing"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike Threaded Pinion",
+      "faces_src": 335314
+    }
+  },
+  {
+    "id": "sf_89c2eba426574f53aaa9a8ee37c60495",
+    "kind": "model",
+    "path": "models/bicycle/sf_89c2eba426574f53aaa9a8ee37c60495/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "pavTiger",
+    "url": "https://sketchfab.com/3d-models/none-89c2eba426574f53aaa9a8ee37c60495",
+    "tags": [
+      "tron",
+      "lightcycle",
+      "bike",
+      "tronlegacy",
+      "art",
+      "encom786"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Tron Legacy: Encom 786 lightcycle",
+      "faces_src": 55013
+    }
+  },
+  {
+    "id": "sf_9178b11770dd49fca81fad6da89caf2b",
+    "kind": "model",
+    "path": "models/bicycle/sf_9178b11770dd49fca81fad6da89caf2b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Rikkizera",
+    "url": "https://sketchfab.com/3d-models/none-9178b11770dd49fca81fad6da89caf2b",
+    "tags": [
+      "bike",
+      "bicycle",
+      "classic",
+      "vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Vintage and Antique Bicycle",
+      "faces_src": 301721
+    }
+  },
+  {
+    "id": "sf_921712309e2d441ea8332f471ade2fcd",
+    "kind": "model",
+    "path": "models/bicycle/sf_921712309e2d441ea8332f471ade2fcd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/none-921712309e2d441ea8332f471ade2fcd",
+    "tags": [
+      "bike",
+      "bicycle",
+      "3dscan",
+      "noai"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Multicolor bike",
+      "faces_src": 131807
+    }
+  },
+  {
+    "id": "sf_973be19e62d94d308b668679d9abacf0",
+    "kind": "model",
+    "path": "models/bicycle/sf_973be19e62d94d308b668679d9abacf0/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Onur",
+    "url": "https://sketchfab.com/3d-models/none-973be19e62d94d308b668679d9abacf0",
+    "tags": [
+      "bicycle",
+      "b3d",
+      "vintage",
+      "retro",
+      "substancepainter",
+      "substance",
+      "blender",
+      "vintagebicycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Vintage Bicycle",
+      "faces_src": 132110
+    }
+  },
+  {
     "id": "sf_9763a64e1c7a4cbf9d61d2605f09aa07",
     "kind": "model",
     "path": "models/bicycle/sf_9763a64e1c7a4cbf9d61d2605f09aa07/model.glb",
@@ -3628,6 +5293,31 @@
     }
   },
   {
+    "id": "sf_a2edb6388eac4edeb20bd20c5f032287",
+    "kind": "model",
+    "path": "models/bicycle/sf_a2edb6388eac4edeb20bd20c5f032287/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "ridoyislamrony2",
+    "url": "https://sketchfab.com/3d-models/none-a2edb6388eac4edeb20bd20c5f032287",
+    "tags": [
+      "bicycle",
+      "my",
+      "baik",
+      "3dhaupt",
+      "risoy",
+      "saikel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Modern Urban Bicycle 3D Model",
+      "faces_src": 108198
+    }
+  },
+  {
     "id": "sf_a4b9d9a237e84e25a7a8b8710a28cfb0",
     "kind": "model",
     "path": "models/bicycle/sf_a4b9d9a237e84e25a7a8b8710a28cfb0/model.glb",
@@ -3668,6 +5358,58 @@
     }
   },
   {
+    "id": "sf_a4bf3bea337045db9e5777ce79ded267",
+    "kind": "model",
+    "path": "models/bicycle/sf_a4bf3bea337045db9e5777ce79ded267/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "MrdT",
+    "url": "https://sketchfab.com/3d-models/none-a4bf3bea337045db9e5777ce79ded267",
+    "tags": [
+      "bike",
+      "electric",
+      "noai",
+      "cargo-carrying"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Cargo-carrying Electric Bike - 载货电动自行车",
+      "faces_src": 140028
+    }
+  },
+  {
+    "id": "sf_a7033e60c059434ab159257d322e3c33",
+    "kind": "model",
+    "path": "models/bicycle/sf_a7033e60c059434ab159257d322e3c33/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "thuberchs",
+    "url": "https://sketchfab.com/3d-models/none-a7033e60c059434ab159257d322e3c33",
+    "tags": [
+      "bike",
+      "bicycle",
+      "chinese",
+      "rental",
+      "e-bike",
+      "photogrammetry",
+      "vehicle",
+      "3dscan",
+      "blue",
+      "electric"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Chinese Blue Rental Bicycle",
+      "faces_src": 270208
+    }
+  },
+  {
     "id": "sf_abf8bb4838eb42629fad86e28e44c7c5",
     "kind": "model",
     "path": "models/bicycle/sf_abf8bb4838eb42629fad86e28e44c7c5/model.glb",
@@ -3689,6 +5431,133 @@
     "stats": {
       "name": "Download MX vs ATV Legends Latest Version 2027",
       "faces_src": 95366
+    }
+  },
+  {
+    "id": "sf_abf96aa58f734875bcacddf9d01d76b1",
+    "kind": "model",
+    "path": "models/bicycle/sf_abf96aa58f734875bcacddf9d01d76b1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/none-abf96aa58f734875bcacddf9d01d76b1",
+    "tags": [
+      "bike",
+      "cargo",
+      "scaniverse",
+      "1scanaday",
+      "babboe",
+      "noai"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Day 249: Babboe cargo bike",
+      "faces_src": 41634
+    }
+  },
+  {
+    "id": "sf_b0069a861981498d943779a92f721ccf",
+    "kind": "model",
+    "path": "models/bicycle/sf_b0069a861981498d943779a92f721ccf/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "rljacobson1",
+    "url": "https://sketchfab.com/3d-models/none-b0069a861981498d943779a92f721ccf",
+    "tags": [
+      "bike",
+      "harley-davidson",
+      "electric-vehicle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "LiveWire S2 Del Mar Base",
+      "faces_src": 300293
+    }
+  },
+  {
+    "id": "sf_b4a9d01678574d3d8a095eb0ff96a809",
+    "kind": "model",
+    "path": "models/bicycle/sf_b4a9d01678574d3d8a095eb0ff96a809/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "kunal.zed",
+    "url": "https://sketchfab.com/3d-models/none-b4a9d01678574d3d8a095eb0ff96a809",
+    "tags": [
+      "bike",
+      "bicycle",
+      "vintage",
+      "proceduraltexture",
+      "enviromentasset"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "bicycle model",
+      "faces_src": 257242
+    }
+  },
+  {
+    "id": "sf_b93cf3c8329e40c2b2b88364ed019b0a",
+    "kind": "model",
+    "path": "models/bicycle/sf_b93cf3c8329e40c2b2b88364ed019b0a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "B L A V E N",
+    "url": "https://sketchfab.com/3d-models/none-b93cf3c8329e40c2b2b88364ed019b0a",
+    "tags": [
+      "bike",
+      "frame",
+      "chassi",
+      "ktm",
+      "austria",
+      "superbike",
+      "superduke",
+      "1290"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "ktm 1290 frame",
+      "faces_src": 18800
+    }
+  },
+  {
+    "id": "sf_bcbfd042719b40bab557c0a50c4aafb7",
+    "kind": "model",
+    "path": "models/bicycle/sf_bcbfd042719b40bab557c0a50c4aafb7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Suraj-456tyu",
+    "url": "https://sketchfab.com/3d-models/none-bcbfd042719b40bab557c0a50c4aafb7",
+    "tags": [
+      "bike",
+      "green",
+      "bicycle",
+      "e",
+      "indian",
+      "sustainable",
+      "transport",
+      "cycling",
+      "automotive",
+      "company"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "E Motorad",
+      "faces_src": 2820
     }
   },
   {
@@ -3740,6 +5609,129 @@
         "body_color"
       ],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_c2634685be8f4040b3786a98a0183d6d",
+    "kind": "model",
+    "path": "models/bicycle/sf_c2634685be8f4040b3786a98a0183d6d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Arya.75",
+    "url": "https://sketchfab.com/3d-models/none-c2634685be8f4040b3786a98a0183d6d",
+    "tags": [
+      "bike",
+      "ben10",
+      "nostalgia",
+      "ben10omniverse"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "ben bike sketchfab share",
+      "faces_src": 97302
+    }
+  },
+  {
+    "id": "sf_c700ad71a8eb4b6ead766ab3f7492bd1",
+    "kind": "model",
+    "path": "models/bicycle/sf_c700ad71a8eb4b6ead766ab3f7492bd1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "JFN",
+    "url": "https://sketchfab.com/3d-models/none-c700ad71a8eb4b6ead766ab3f7492bd1",
+    "tags": [
+      "bicycle",
+      "giant",
+      "mtb",
+      "oss",
+      "mountainbike",
+      "photogrammetry",
+      "hardtail",
+      "twinmotion",
+      "arkitekjfn",
+      "ipadpro2021"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Giant Talon 0 (2021) 29er MTB [RealityScan]",
+      "faces_src": 56200
+    }
+  },
+  {
+    "id": "sf_c9e8d5917d584004a80e97007b21254c",
+    "kind": "model",
+    "path": "models/bicycle/sf_c9e8d5917d584004a80e97007b21254c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Francesco Coldesina",
+    "url": "https://sketchfab.com/3d-models/none-c9e8d5917d584004a80e97007b21254c",
+    "tags": [
+      "old",
+      "velocipede",
+      "bicycle-bicicletta"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Velocipede",
+      "faces_src": 30186
+    }
+  },
+  {
+    "id": "sf_cb03b0657fbc4693b59194124ba713db",
+    "kind": "model",
+    "path": "models/bicycle/sf_cb03b0657fbc4693b59194124ba713db/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Tanya Andreeva",
+    "url": "https://sketchfab.com/3d-models/none-cb03b0657fbc4693b59194124ba713db",
+    "tags": [
+      "bike",
+      "xyz",
+      "roadbike",
+      "xyz-school",
+      "xyzhomework"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Road Bike",
+      "faces_src": 382199
+    }
+  },
+  {
+    "id": "sf_cb74e3c579be44dc9b1872bc3d34a17c",
+    "kind": "model",
+    "path": "models/bicycle/sf_cb74e3c579be44dc9b1872bc3d34a17c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "mmaarriioo",
+    "url": "https://sketchfab.com/3d-models/none-cb74e3c579be44dc9b1872bc3d34a17c",
+    "tags": [
+      "bicycle",
+      "canyon",
+      "endurance",
+      "roadbike",
+      "specialized",
+      "sport"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Roadbike / Bicycle Canyon Endurace CF",
+      "faces_src": 311336
     }
   },
   {
@@ -3803,6 +5795,32 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_d0a9268f7fb24dcd8f77c66f2fee33d9",
+    "kind": "model",
+    "path": "models/bicycle/sf_d0a9268f7fb24dcd8f77c66f2fee33d9/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Eddie Mauro ™",
+    "url": "https://sketchfab.com/3d-models/none-d0a9268f7fb24dcd8f77c66f2fee33d9",
+    "tags": [
+      "bike",
+      "bicycle",
+      "transportation",
+      "wooden",
+      "eco",
+      "mobility",
+      "wood"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Kika. RTA eco bike",
+      "faces_src": 124546
     }
   },
   {
@@ -4217,6 +6235,32 @@
     }
   },
   {
+    "id": "sf_fa6a8586b90b46f1ad8afc8073685086",
+    "kind": "model",
+    "path": "models/bicycle/sf_fa6a8586b90b46f1ad8afc8073685086/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Vijaysarathi",
+    "url": "https://sketchfab.com/3d-models/none-fa6a8586b90b46f1ad8afc8073685086",
+    "tags": [
+      "bike",
+      "rechargeable",
+      "e-bike",
+      "battery-powered",
+      "conceptbike",
+      "vehicle",
+      "electric"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "E-Bike CONCEPT",
+      "faces_src": 26324
+    }
+  },
+  {
     "id": "sf_fb8a56986b024ae9860fc6f2038ba773",
     "kind": "model",
     "path": "models/bicycle/sf_fb8a56986b024ae9860fc6f2038ba773/model.glb",
@@ -4240,6 +6284,30 @@
     "stats": {
       "name": "Bluey’s Quest For The Gold Pen For PC",
       "faces_src": 199757
+    }
+  },
+  {
+    "id": "sf_fe0a6cc81b5f435397456870696ede8d",
+    "kind": "model",
+    "path": "models/bicycle/sf_fe0a6cc81b5f435397456870696ede8d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "mmaarriioo",
+    "url": "https://sketchfab.com/3d-models/none-fe0a6cc81b5f435397456870696ede8d",
+    "tags": [
+      "bike",
+      "bicycle",
+      "fixie",
+      "roadbike",
+      "sport"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bicycle Fixie Inc Peacemaker",
+      "faces_src": 134018
     }
   },
   {
@@ -13928,6 +15996,508 @@
     }
   },
   {
+    "id": "ph_aerial_beach_01",
+    "kind": "texture",
+    "path": "textures/ground/ph_aerial_beach_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/aerial_beach_01",
+    "tags": [
+      "terrain",
+      "sand",
+      "outdoor",
+      "natural",
+      "aerial"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 30.0
+    }
+  },
+  {
+    "id": "ph_aerial_grass_rock",
+    "kind": "texture",
+    "path": "textures/ground/ph_aerial_grass_rock",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/aerial_grass_rock",
+    "tags": [
+      "terrain",
+      "rock",
+      "outdoor",
+      "natural",
+      "aerial"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 15.0
+    }
+  },
+  {
+    "id": "ph_aerial_rocks_02",
+    "kind": "texture",
+    "path": "textures/ground/ph_aerial_rocks_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/aerial_rocks_02",
+    "tags": [
+      "terrain",
+      "outdoor",
+      "natural",
+      "rock",
+      "aerial"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 50.0
+    }
+  },
+  {
+    "id": "ph_aerial_rocks_04",
+    "kind": "texture",
+    "path": "textures/ground/ph_aerial_rocks_04",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/aerial_rocks_04",
+    "tags": [
+      "terrain",
+      "outdoor",
+      "natural",
+      "rock",
+      "aerial"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 80.0
+    }
+  },
+  {
+    "id": "ph_brown_mud_leaves_01",
+    "kind": "texture",
+    "path": "textures/ground/ph_brown_mud_leaves_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/brown_mud_leaves_01",
+    "tags": [
+      "terrain",
+      "natural",
+      "outdoor"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.2999998331069946
+    }
+  },
+  {
+    "id": "ph_coast_sand_rocks_02",
+    "kind": "texture",
+    "path": "textures/ground/ph_coast_sand_rocks_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/coast_sand_rocks_02",
+    "tags": [
+      "outdoor",
+      "natural",
+      "terrain",
+      "aerial",
+      "rock",
+      "collection: smugglers_cove"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 15.0
+    }
+  },
+  {
+    "id": "ph_forest_ground_04",
+    "kind": "texture",
+    "path": "textures/ground/ph_forest_ground_04",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel, Rico Cilliers",
+    "url": "https://polyhaven.com/a/forest_ground_04",
+    "tags": [
+      "outdoor",
+      "natural",
+      "terrain",
+      "rock",
+      "collection: pine_forest",
+      "collection: verdant_trail"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 3.1500000953674316
+    }
+  },
+  {
+    "id": "ph_forrest_ground_01",
+    "kind": "texture",
+    "path": "textures/ground/ph_forrest_ground_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/forrest_ground_01",
+    "tags": [
+      "terrain",
+      "outdoor",
+      "natural"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_rock_face_03",
+    "kind": "texture",
+    "path": "textures/ground/ph_rock_face_03",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Dario Barresi, Rico Cilliers",
+    "url": "https://polyhaven.com/a/rock_face_03",
+    "tags": [
+      "natural",
+      "terrain",
+      "rock",
+      "outdoor",
+      "collection: verdant_trail"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.6999995708465576
+    }
+  },
+  {
+    "id": "ph_rocky_terrain_02",
+    "kind": "texture",
+    "path": "textures/ground/ph_rocky_terrain_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Amal Kumar",
+    "url": "https://polyhaven.com/a/rocky_terrain_02",
+    "tags": [
+      "outdoor",
+      "terrain",
+      "natural",
+      "aerial"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 90.0
+    }
+  },
+  {
+    "id": "ph_snow_02",
+    "kind": "texture",
+    "path": "textures/ground/ph_snow_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "ground",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/snow_02",
+    "tags": [
+      "terrain",
+      "natural",
+      "outdoor",
+      "snow"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_bicolour_gravel",
+    "kind": "texture",
+    "path": "textures/path/ph_bicolour_gravel",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Dimitrios Savva",
+    "url": "https://polyhaven.com/a/bicolour_gravel",
+    "tags": [
+      "floor",
+      "gravel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.8999998569488525
+    }
+  },
+  {
+    "id": "ph_brick_gravel",
+    "kind": "texture",
+    "path": "textures/path/ph_brick_gravel",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Dimitrios Savva",
+    "url": "https://polyhaven.com/a/brick_gravel",
+    "tags": [
+      "outdoor",
+      "gravel",
+      "brick"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_flower_scattered_gravel",
+    "kind": "texture",
+    "path": "textures/path/ph_flower_scattered_gravel",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Dimitrios Savva",
+    "url": "https://polyhaven.com/a/flower_scattered_gravel",
+    "tags": [
+      "floor",
+      "gravel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.8000000715255737
+    }
+  },
+  {
+    "id": "ph_gravel_floor",
+    "kind": "texture",
+    "path": "textures/path/ph_gravel_floor",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Jenelle van Heerden, Matterfield",
+    "url": "https://polyhaven.com/a/gravel_floor",
+    "tags": [
+      "outdoor",
+      "gravel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.25
+    }
+  },
+  {
+    "id": "ph_gravel_floor_02",
+    "kind": "texture",
+    "path": "textures/path/ph_gravel_floor_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Jenelle van Heerden, Dimitrios Savva",
+    "url": "https://polyhaven.com/a/gravel_floor_02",
+    "tags": [
+      "floor",
+      "gravel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_gravel_floor_04",
+    "kind": "texture",
+    "path": "textures/path/ph_gravel_floor_04",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Charlotte Baglioni",
+    "url": "https://polyhaven.com/a/gravel_floor_04",
+    "tags": [
+      "floor",
+      "gravel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.4600000381469727
+    }
+  },
+  {
+    "id": "ph_gravel_stones",
+    "kind": "texture",
+    "path": "textures/path/ph_gravel_stones",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Amal Kumar",
+    "url": "https://polyhaven.com/a/gravel_stones",
+    "tags": [
+      "outdoor",
+      "gravel",
+      "natural"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_gravelly_sand",
+    "kind": "texture",
+    "path": "textures/path/ph_gravelly_sand",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Dario Barresi",
+    "url": "https://polyhaven.com/a/gravelly_sand",
+    "tags": [
+      "outdoor",
+      "natural",
+      "terrain",
+      "sand",
+      "gravel",
+      "collection: namaqualand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.4800000190734863
+    }
+  },
+  {
+    "id": "ph_rocky_gravel",
+    "kind": "texture",
+    "path": "textures/path/ph_rocky_gravel",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Dario Barresi, Dimitrios Savva",
+    "url": "https://polyhaven.com/a/rocky_gravel",
+    "tags": [
+      "outdoor",
+      "floor",
+      "gravel",
+      "dirty"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.809999942779541
+    }
+  },
+  {
+    "id": "ph_sandy_gravel",
+    "kind": "texture",
+    "path": "textures/path/ph_sandy_gravel",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Charlotte Baglioni",
+    "url": "https://polyhaven.com/a/sandy_gravel",
+    "tags": [
+      "outdoor",
+      "sand",
+      "gravel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.09999942779541
+    }
+  },
+  {
+    "id": "ph_sandy_gravel_02",
+    "kind": "texture",
+    "path": "textures/path/ph_sandy_gravel_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Dario Barresi",
+    "url": "https://polyhaven.com/a/sandy_gravel_02",
+    "tags": [
+      "outdoor",
+      "terrain",
+      "natural",
+      "sand",
+      "gravel",
+      "collection: namaqualand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.5299999713897705
+    }
+  },
+  {
+    "id": "ph_tarred_gravel",
+    "kind": "texture",
+    "path": "textures/path/ph_tarred_gravel",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "path",
+    "author": "Dimitrios Savva",
+    "url": "https://polyhaven.com/a/tarred_gravel",
+    "tags": [
+      "asphalt",
+      "gravel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.200000047683716
+    }
+  },
+  {
     "id": "acg_Asphalt031",
     "kind": "texture",
     "path": "textures/road/acg_Asphalt031",
@@ -14164,6 +16734,50 @@
     }
   },
   {
+    "id": "ph_asphalt_02",
+    "kind": "texture",
+    "path": "textures/road/ph_asphalt_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/asphalt_02",
+    "tags": [
+      "terrain",
+      "road",
+      "man made",
+      "outdoor",
+      "floor"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 3.000000238418579
+    }
+  },
+  {
+    "id": "ph_asphalt_04",
+    "kind": "texture",
+    "path": "textures/road/ph_asphalt_04",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Jenelle van Heerden, Sergej Majboroda",
+    "url": "https://polyhaven.com/a/asphalt_04",
+    "tags": [
+      "man made",
+      "outdoor",
+      "road"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 4.039999961853027
+    }
+  },
+  {
     "id": "ph_asphalt_06",
     "kind": "texture",
     "path": "textures/road/ph_asphalt_06",
@@ -14220,6 +16834,123 @@
       "asphalt"
     ],
     "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_brick_moss_001",
+    "kind": "texture",
+    "path": "textures/road/ph_brick_moss_001",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Dimitrios Savva, Rico Cilliers",
+    "url": "https://polyhaven.com/a/brick_moss_001",
+    "tags": [
+      "outdoor",
+      "floor",
+      "man made",
+      "brick",
+      "road"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.239999771118164
+    }
+  },
+  {
+    "id": "ph_ground_grey",
+    "kind": "texture",
+    "path": "textures/road/ph_ground_grey",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/ground_grey",
+    "tags": [
+      "terrain",
+      "outdoor",
+      "natural",
+      "road"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.0
+    }
+  },
+  {
+    "id": "ph_red_laterite_soil_stones",
+    "kind": "texture",
+    "path": "textures/road/ph_red_laterite_soil_stones",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Amal Kumar",
+    "url": "https://polyhaven.com/a/red_laterite_soil_stones",
+    "tags": [
+      "outdoor",
+      "natural",
+      "terrain",
+      "rock",
+      "road",
+      "sand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_sandstone_cracks",
+    "kind": "texture",
+    "path": "textures/road/ph_sandstone_cracks",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/sandstone_cracks",
+    "tags": [
+      "wall",
+      "floor",
+      "natural",
+      "man made",
+      "outdoor",
+      "road",
+      "terrain"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_terrain_red_01",
+    "kind": "texture",
+    "path": "textures/road/ph_terrain_red_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/terrain_red_01",
+    "tags": [
+      "terrain",
+      "natural",
+      "outdoor",
+      "road",
+      "rock"
+    ],
+    "status": "pending",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -14372,6 +17103,29 @@
     }
   },
   {
+    "id": "ph_cobblestone_01",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_cobblestone_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/cobblestone_01",
+    "tags": [
+      "floor",
+      "man made",
+      "outdoor",
+      "dirty",
+      "cobblestone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.4000000953674316
+    }
+  },
+  {
     "id": "ph_cobblestone_color",
     "kind": "texture",
     "path": "textures/sidewalk/ph_cobblestone_color",
@@ -14389,6 +17143,30 @@
       "cobblestone"
     ],
     "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.4000000953674316
+    }
+  },
+  {
+    "id": "ph_cobblestone_floor_001",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_cobblestone_floor_001",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/cobblestone_floor_001",
+    "tags": [
+      "road",
+      "man made",
+      "outdoor",
+      "dirty",
+      "floor",
+      "cobblestone"
+    ],
+    "status": "pending",
     "reason": "",
     "stats": {
       "size_m": 2.4000000953674316
@@ -14418,6 +17196,29 @@
     }
   },
   {
+    "id": "ph_cobblestone_floor_07",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_cobblestone_floor_07",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/cobblestone_floor_07",
+    "tags": [
+      "floor",
+      "outdoor",
+      "man made",
+      "dirty",
+      "cobblestone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
     "id": "ph_cobblestone_floor_08",
     "kind": "texture",
     "path": "textures/sidewalk/ph_cobblestone_floor_08",
@@ -14438,6 +17239,53 @@
     "reason": "",
     "stats": {
       "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_cobblestone_large_01",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_cobblestone_large_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/cobblestone_large_01",
+    "tags": [
+      "floor",
+      "outdoor",
+      "man made",
+      "road",
+      "cobblestone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 4.0
+    }
+  },
+  {
+    "id": "ph_floor_pattern_01",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_floor_pattern_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/floor_pattern_01",
+    "tags": [
+      "floor",
+      "road",
+      "outdoor",
+      "man made",
+      "dirty",
+      "cobblestone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.2000000476837158
     }
   },
   {
@@ -14484,6 +17332,51 @@
     "reason": "",
     "stats": {
       "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_mossy_cobblestone",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_mossy_cobblestone",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Sơn Nguyễn",
+    "url": "https://polyhaven.com/a/mossy_cobblestone",
+    "tags": [
+      "floor",
+      "outdoor",
+      "man made",
+      "cobblestone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_patterned_cobblestone",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_patterned_cobblestone",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/patterned_cobblestone",
+    "tags": [
+      "man made",
+      "outdoor",
+      "cobblestone",
+      "floor",
+      "brick"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.499999523162842
     }
   },
   {
@@ -14839,6 +17732,52 @@
     }
   },
   {
+    "id": "ph_brick_4",
+    "kind": "texture",
+    "path": "textures/wall/ph_brick_4",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/brick_4",
+    "tags": [
+      "wall",
+      "man made",
+      "dirty",
+      "outdoor",
+      "brick"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 0.5
+    }
+  },
+  {
+    "id": "ph_castle_brick_02_red",
+    "kind": "texture",
+    "path": "textures/wall/ph_castle_brick_02_red",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/castle_brick_02_red",
+    "tags": [
+      "brick",
+      "outdoor",
+      "man made",
+      "wall",
+      "dirty"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.5
+    }
+  },
+  {
     "id": "ph_cracked_concrete_wall",
     "kind": "texture",
     "path": "textures/wall/ph_cracked_concrete_wall",
@@ -14888,6 +17827,27 @@
     }
   },
   {
+    "id": "ph_painted_plaster_wall",
+    "kind": "texture",
+    "path": "textures/wall/ph_painted_plaster_wall",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Amal Kumar",
+    "url": "https://polyhaven.com/a/painted_plaster_wall",
+    "tags": [
+      "wall",
+      "plaster-concrete",
+      "outdoor"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
     "id": "ph_red_brick",
     "kind": "texture",
     "path": "textures/wall/ph_red_brick",
@@ -14926,6 +17886,31 @@
       "brick"
     ],
     "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.0
+    }
+  },
+  {
+    "id": "ph_white_plaster_02",
+    "kind": "texture",
+    "path": "textures/wall/ph_white_plaster_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/white_plaster_02",
+    "tags": [
+      "plaster-concrete",
+      "wall",
+      "man made",
+      "outdoor",
+      "indoor",
+      "clean",
+      "floor"
+    ],
+    "status": "pending",
     "reason": "",
     "stats": {
       "size_m": 1.0
