@@ -26,8 +26,26 @@ def _default_camera() -> dict:
     }
 
 
+def _default_scene3d() -> dict:
+    return {
+        "objects_per_image": {"type": "int_uniform", "low": 2, "high": 7},
+        "camera_height": {"type": "uniform", "low": 3.0, "high": 9.0},      # m
+        "camera_pitch": {"type": "uniform", "low": 18.0, "high": 45.0},     # degrés sous l'horizon
+        "camera_yaw": {"type": "uniform", "low": 15.0, "high": 75.0},       # angle avec l'axe de la route (vue 3/4)
+        "camera_roll": {"type": "uniform", "low": -2.0, "high": 2.0},
+        "focal_mm": {"type": "uniform", "low": 20.0, "high": 40.0},         # équivalent 24x36
+        "sun_elevation": {"type": "uniform", "low": 8.0, "high": 65.0},
+        "sun_azimuth": {"type": "uniform", "low": 0.0, "high": 360.0},
+        "overcast": {"type": "uniform", "low": 0.0, "high": 0.85},
+        "exposure_ev": {"type": "uniform", "low": -0.8, "high": 0.6},
+        "bike_lane": {"type": "bernoulli", "p": 0.85},
+        "props_density": {"type": "uniform", "low": 0.3, "high": 1.0},
+    }
+
+
 @dataclass
 class ForgeConfig:
+    engine: str = "2d"  # "2d" (formes procédurales) ou "3d" (Blender)
     resolution: str = "QVGA"
     num_images: int = 100
     seed: int = 42
@@ -49,6 +67,15 @@ class ForgeConfig:
     scenes: dict = field(default_factory=lambda: {"outdoor": 1.0, "indoor": 1.0, "texture": 1.0})
     camera: dict = field(default_factory=_default_camera)
 
+    # Moteur 3D
+    scene3d: dict = field(default_factory=_default_scene3d)
+    scene3d_options: dict = field(default_factory=lambda: {"rider_probability": 0.6})
+    class_zones: dict = field(default_factory=dict)  # ex. {bicycle: {bike_lane: 0.8, road: 0.2}}
+    render3d: dict = field(default_factory=lambda: {
+        "samples": 16, "denoise": True, "max_bounces": 4, "max_distance": 70,
+        "min_visibility": 0.15, "min_box_px": 4, "hdri_dir": None,
+    })
+
     # Anti-redondance
     dedup: dict = field(default_factory=lambda: {"enabled": True, "min_distance": 24, "max_retries": 10})
 
@@ -61,6 +88,8 @@ class ForgeConfig:
 
     def validate(self):
         _ = self.size
+        if self.engine not in ("2d", "3d"):
+            raise ValueError(f"engine doit valoir '2d' ou '3d', pas {self.engine!r}")
         if self.color_mode not in ("rgb", "grayscale"):
             raise ValueError(f"color_mode doit valoir 'rgb' ou 'grayscale', pas {self.color_mode!r}")
         if self.class_weights and len(self.class_weights) != len(self.classes):
@@ -76,6 +105,10 @@ class ForgeConfig:
         data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
         if "camera" in data:
             data["camera"] = {**_default_camera(), **data["camera"]}
+        if "scene3d" in data:
+            data["scene3d"] = {**_default_scene3d(), **data["scene3d"]}
+        if "render3d" in data:
+            data["render3d"] = {**cls().render3d, **data["render3d"]}
         if "dedup" in data:
             data["dedup"] = {**cls().dedup, **data["dedup"]}
         return cls(**data).validate()

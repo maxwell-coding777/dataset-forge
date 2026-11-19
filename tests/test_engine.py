@@ -58,3 +58,15 @@ def test_export_and_report(tmp_path: Path):
     rep = json.loads((tmp_path / "report.json").read_text())
     assert rep["classes_balance"] > 0.95
     assert rep["splits"]["val"] == 6
+
+
+def test_3d_smoke(tmp_path: Path):
+    pytest.importorskip("bpy")
+    cfg = ForgeConfig.from_yaml("configs/street3d.yaml")
+    cfg.num_images, cfg.output_dir, cfg.resolution = 2, str(tmp_path), "QQVGA"
+    cfg.render3d["samples"] = 4
+    export_dataset(cfg)
+    rep = json.loads((tmp_path / "report.json").read_text())
+    assert rep["images"] == 2 and rep["resolution"] == "160x120"
+    coco = json.loads((tmp_path / "annotations_train.json").read_text())
+    assert all("visibility" in a for a in coco["annotations"])

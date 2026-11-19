@@ -17,7 +17,7 @@ size_bins: [0.06, 0.12, 0.22, 0.40]   # bornes de taille (relatives à la hauteu
 size_weights: null          # null = autant d'objets dans chaque tranche de taille
 position_grid: [3, 3]       # la position des objets est équilibrée sur cette grille
 max_iou: 0.3                # chevauchement maximal entre deux objets
-assets_dir: assets/objects  # découpes PNG réelles (optionnel) : assets/objects/<classe>/*.png
+assets_dir: assets/2d    # découpes PNG réelles (optionnel) : assets/2d/<classe>/*.png
 
 # --- Paramètres d'image : stratifiés par hypercube latin -------------------
 # Types : uniform, loguniform, int_uniform, bernoulli, categorical, constant

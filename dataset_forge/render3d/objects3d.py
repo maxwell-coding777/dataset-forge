@@ -1,0 +1,260 @@
+"""Objets 3D procéduraux, enregistrés dans un registre extensible.
+
+Ajouter une classe :
+
+    @register_object("scooter", footprint=0.9)
+    def build_scooter(rng, ctx) -> Built: ...
+
+Chaque constructeur crée l'objet dans son repère local : au sol (z = 0), orienté
+vers +X. Il renvoie la racine et, éventuellement, des sous-objets annotés
+séparément (ex. le cycliste d'un vélo, annoté « person »).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Callable
+
+import numpy as np
+from mathutils import Vector
+
+from . import bl
+
+
+@dataclass
+class Built:
+    root: object  # empty Blender
+    extra: list[tuple[str, object]] = field(default_factory=list)  # (classe, racine) annotés en plus
+
+
+@dataclass
+class ObjectSpec:
+    build: Callable
+    footprint: float  # rayon d'encombrement au sol (m), pour éviter les collisions
+
+
+OBJECTS: dict[str, ObjectSpec] = {}
+
+
+def register_object(name: str, footprint: float):
+    def deco(fn):
+        OBJECTS[name] = ObjectSpec(fn, footprint)
+        return fn
+    return deco
+
+
+# ---------------------------------------------------------------------------
+# Palettes réalistes
+# ---------------------------------------------------------------------------
+
+CAR_PAINT = {
+    (0.85, 0.85, 0.85): 0.25, (0.02, 0.02, 0.02): 0.20, (0.25, 0.26, 0.27): 0.18,
+    (0.55, 0.56, 0.58): 0.12, (0.05, 0.12, 0.35): 0.09, (0.45, 0.03, 0.03): 0.08,
+    (0.10, 0.22, 0.12): 0.03, (0.60, 0.45, 0.20): 0.03, (0.80, 0.55, 0.05): 0.02,
+}
+SKIN = {(0.80, 0.60, 0.48): 1, (0.65, 0.45, 0.32): 1, (0.45, 0.30, 0.20): 1,
+        (0.28, 0.17, 0.11): 1, (0.90, 0.72, 0.60): 1}
+CLOTH_TOP = {(0.05, 0.05, 0.06): 2, (0.8, 0.8, 0.8): 1.5, (0.1, 0.15, 0.35): 1.5, (0.4, 0.05, 0.05): 1,
+             (0.25, 0.3, 0.2): 1, (0.6, 0.5, 0.35): 1, (0.9, 0.6, 0.1): 0.5, (0.35, 0.35, 0.37): 1.5}
+CLOTH_BOTTOM = {(0.05, 0.05, 0.07): 3, (0.1, 0.13, 0.25): 3, (0.35, 0.3, 0.25): 1, (0.3, 0.3, 0.3): 1.5}
+HAIR = {(0.03, 0.02, 0.02): 3, (0.2, 0.1, 0.05): 2, (0.5, 0.35, 0.15): 1, (0.6, 0.6, 0.6): 0.7}
+BIKE_FRAME = {(0.02, 0.02, 0.02): 2, (0.8, 0.8, 0.8): 1, (0.5, 0.05, 0.05): 1, (0.05, 0.15, 0.4): 1,
+              (0.15, 0.3, 0.15): 0.6, (0.6, 0.6, 0.62): 1}
+
+
+def _vary(c, rng, k=0.08):
+    return tuple(float(np.clip(x * rng.uniform(1 - k, 1 + k), 0, 1)) for x in c)
+
+
+# ---------------------------------------------------------------------------
+# Personne (squelette articulé simplifié)
+# ---------------------------------------------------------------------------
+
+def _person_mats(rng):
+    return {
+        "skin": bl.principled("skin", _vary(bl.pick(rng, SKIN), rng), rough=0.6),
+        "top": bl.principled("top", _vary(bl.pick(rng, CLOTH_TOP), rng), rough=0.85),
+        "bottom": bl.principled("bottom", _vary(bl.pick(rng, CLOTH_BOTTOM), rng), rough=0.85),
+        "hair": bl.principled("hair", bl.pick(rng, HAIR), rough=0.7),
+        "shoe": bl.principled("shoe", (0.03, 0.03, 0.03) if rng.random() < 0.6 else (0.85, 0.85, 0.85), rough=0.5),
+    }
+
+
+def _body(root, j: dict, H: float, mats: dict, rng):
+    """Construit le corps à partir de positions d'articulations (repère local de root)."""
+    r_leg, r_arm = 0.055 * H / 1.75, 0.04 * H / 1.75
+    for s in ("l", "r"):
+        bl.tube(j[f"hip_{s}"], j[f"knee_{s}"], r_leg, mats["bottom"], root)
+        bl.tube(j[f"knee_{s}"], j[f"foot_{s}"], r_leg * 0.8, mats["bottom"], root)
+        f = Vector(j[f"foot_{s}"])
+        bl.box((0.26 * H / 1.75, 0.09, 0.07), f + Vector((0.06, 0, -0.01)), mats["shoe"], root)
+        bl.tube(j[f"shoulder_{s}"], j[f"elbow_{s}"], r_arm, mats["top"], root)
+        bl.tube(j[f"elbow_{s}"], j[f"hand_{s}"], r_arm * 0.85, mats["skin"], root)
+        bl.sphere(r_arm * 1.1, j[f"hand_{s}"], mats["skin"], root)
+    pelvis = (Vector(j["hip_l"]) + Vector(j["hip_r"])) / 2
+    neck = (Vector(j["shoulder_l"]) + Vector(j["shoulder_r"])) / 2
+    t = bl.tube(pelvis, neck, 0.15 * H / 1.75, mats["top"], root, verts=12)
+    t.scale = (1.0, 0.65, 1.0) if t else None
+    bl.sphere(0.115 * H / 1.75, pelvis, mats["bottom"], root, scale=(0.9, 1.3, 0.7))
+    head = Vector(j["head"])
+    bl.tube(neck, head, 0.045 * H / 1.75, mats["skin"], root)
+    hr = 0.11 * H / 1.75
+    bl.sphere(hr, head, mats["skin"], root, scale=(1.0, 0.85, 1.1))
+    if rng.random() < 0.85:  # cheveux / casquette
+        bl.sphere(hr * 1.05, head + Vector((-0.01, 0, hr * 0.25)), mats["hair"], root, scale=(1.0, 0.9, 0.8))
+
+
+def _walk_joints(H, phase, stride):
+    hip_z, leg = 0.52 * H, 0.26 * H
+    j = {}
+    for s, sgn, ph in (("l", 1, phase), ("r", -1, phase + np.pi)):
+        y = 0.09 * H * sgn / 1.75 * 1.75 / 1.75
+        swing = np.sin(ph) * stride
+        j[f"hip_{s}"] = (0, y, hip_z)
+        j[f"foot_{s}"] = (swing * leg * 1.6, y, 0.05)
+        bend = max(0.0, np.cos(ph)) * 0.25 * stride
+        j[f"knee_{s}"] = (swing * leg * 0.8 + bend * leg, y, hip_z - leg * 0.98)
+        sy = 0.19 * H * sgn / 1.75
+        sh_z = 0.82 * H
+        j[f"shoulder_{s}"] = (0, sy, sh_z)
+        a = -np.sin(ph) * stride * 0.8
+        j[f"elbow_{s}"] = (np.sin(a) * 0.17 * H, sy * 1.05, sh_z - np.cos(a) * 0.17 * H)
+        j[f"hand_{s}"] = (np.sin(a) * 0.17 * H + 0.05 * H * stride, sy * 1.05, sh_z - 0.34 * H)
+    j["head"] = (0.01 * H, 0, 0.93 * H)
+    return j
+
+
+@register_object("person", footprint=0.45)
+def build_person(rng, ctx=None, joints=None, parent=None) -> Built:
+    H = float(rng.uniform(1.5, 1.95))
+    root = bl.empty("person", (0, 0, 0))
+    if parent is not None:
+        root.parent = parent
+    stride = float(rng.uniform(0.0, 0.6))  # 0 = debout, 0.6 = marche rapide
+    j = joints(H) if joints else _walk_joints(H, rng.uniform(0, 2 * np.pi), stride)
+    _body(root, j, H, _person_mats(rng), rng)
+    return Built(root)
+
+
+# ---------------------------------------------------------------------------
+# Vélo (+ cycliste optionnel)
+# ---------------------------------------------------------------------------
+
+@register_object("bicycle", footprint=1.0)
+def build_bicycle(rng, ctx=None) -> Built:
+    root = bl.empty("bicycle", (0, 0, 0))
+    k = float(rng.uniform(0.92, 1.08))
+    r = 0.34 * k
+    frame = bl.principled("frame", _vary(bl.pick(rng, BIKE_FRAME), rng), rough=0.3, metal=0.4, coat=0.5)
+    rubber = bl.principled("tyre", (0.02, 0.02, 0.02), rough=0.8)
+    steel = bl.principled("steel", (0.6, 0.6, 0.62), rough=0.25, metal=1.0)
+    black = bl.principled("saddle", (0.03, 0.03, 0.03), rough=0.5)
+
+    rear, front = Vector((-0.52 * k, 0, r)), Vector((0.52 * k, 0, r))
+    bb = Vector((-0.05 * k, 0, 0.3 * k))
+    seat_top = Vector((-0.2 * k, 0, 0.84 * k))
+    head_top, head_bot = Vector((0.38 * k, 0, 0.92 * k)), Vector((0.42 * k, 0, 0.74 * k))
+    for c in (rear, front):
+        bl.torus(r, 0.022, c, (np.pi / 2, 0, 0), rubber, root)
+        bl.torus(r * 0.93, 0.008, c, (np.pi / 2, 0, 0), steel, root)  # jante
+        bl.cylinder(0.03, 0.06, c, (np.pi / 2, 0, 0), steel, root)
+        for a in np.linspace(0, np.pi, 6, endpoint=False):  # rayons
+            d = Vector((np.cos(a), 0, np.sin(a))) * r * 0.92
+            bl.tube(c - d, c + d, 0.003, steel, root, verts=4)
+    rt = 0.018
+    for a, b in ((bb, seat_top), (seat_top, head_top), (bb, head_bot), (bb, rear),
+                 (seat_top, rear), (head_bot, front), (head_top, head_bot)):
+        bl.tube(a, b, rt, frame, root)
+    saddle = seat_top + Vector((-0.02, 0, 0.08 * k))
+    bl.tube(seat_top, saddle, 0.013, steel, root)
+    bl.box((0.25, 0.12, 0.05), saddle + Vector((0, 0, 0.02)), black, root, bevel=0.02)
+    bar = head_top + Vector((-0.04, 0, 0.1 * k))
+    bl.tube(head_top, bar, 0.014, steel, root)
+    bl.tube(bar + Vector((0, -0.24, 0)), bar + Vector((0, 0.24, 0)), 0.012, black, root)
+    phase = float(rng.uniform(0, 2 * np.pi))
+    crank = 0.17 * k
+    pedals = {}
+    for s, ph in (("l", phase), ("r", phase + np.pi)):
+        p = bb + Vector((np.cos(ph) * crank, 0.12 if s == "l" else -0.12, np.sin(ph) * crank))
+        bl.tube(bb, p, 0.01, steel, root)
+        pedals[s] = p
+
+    built = Built(root)
+    rider_p = (ctx or {}).get("rider_probability", 0.6)
+    if rng.random() < rider_p:
+        H = float(rng.uniform(1.55, 1.9))
+        lean = float(rng.uniform(0.15, 0.45))
+
+        def joints(H, saddle=saddle, bar=bar, pedals=pedals):
+            hip = saddle + Vector((0, 0, 0.1))
+            sh = hip + Vector((0.38 * H / 1.75 * np.sin(0.4 + lean), 0, 0.5 * H / 1.75 * np.cos(lean)))
+            j = {"head": tuple(sh + Vector((0.12, 0, 0.2 * H / 1.75)))}
+            for s, sg in (("l", 1), ("r", -1)):
+                hp = hip + Vector((0, 0.09 * sg, 0))
+                ft = pedals[s] + Vector((0, 0, 0.04))
+                mid = (hp + ft) / 2
+                j[f"hip_{s}"], j[f"foot_{s}"] = tuple(hp), tuple(ft)
+                j[f"knee_{s}"] = tuple(mid + Vector((0.18, 0, 0.1)))
+                shs = sh + Vector((0, 0.19 * sg * H / 1.75, 0))
+                hand = bar + Vector((0, 0.22 * sg, 0))
+                j[f"shoulder_{s}"], j[f"hand_{s}"] = tuple(shs), tuple(hand)
+                j[f"elbow_{s}"] = tuple((shs + hand) / 2 + Vector((0, 0.03 * sg, -0.06)))
+            return j
+
+        rider = build_person(rng, joints=joints, parent=root).root
+        built.extra.append(("person", rider))
+    return built
+
+
+# ---------------------------------------------------------------------------
+# Voiture (berline, citadine, SUV, utilitaire)
+# ---------------------------------------------------------------------------
+
+CAR_TYPES = {  # longueur, largeur, hauteur, part de cabine, recul de cabine
+    "sedan": ((4.4, 4.9), (1.75, 1.85), (1.40, 1.50), 0.48, -0.05),
+    "hatch": ((3.8, 4.3), (1.68, 1.80), (1.42, 1.55), 0.55, -0.12),
+    "suv": ((4.3, 4.8), (1.80, 1.95), (1.62, 1.80), 0.58, -0.08),
+    "van": ((4.8, 5.4), (1.90, 2.05), (1.90, 2.30), 0.80, -0.05),
+}
+
+
+@register_object("car", footprint=2.6)
+def build_car(rng, ctx=None) -> Built:
+    root = bl.empty("car", (0, 0, 0))
+    kind = bl.pick(rng, {"sedan": 3, "hatch": 3, "suv": 2.5, "van": 1})
+    (l0, l1), (w0, w1), (h0, h1), cab, off = CAR_TYPES[kind]
+    L, W, H = rng.uniform(l0, l1), rng.uniform(w0, w1), rng.uniform(h0, h1)
+    paint = bl.principled("paint", _vary(bl.pick(rng, CAR_PAINT), rng, 0.05), rough=0.25,
+                          metal=float(rng.uniform(0.2, 0.9)), coat=1.0)
+    glass = bl.principled("glass", (0.03, 0.04, 0.05), rough=0.05, metal=0.3)
+    rubber = bl.principled("tyre", (0.02, 0.02, 0.02), rough=0.85)
+    rim = bl.principled("rim", (0.5, 0.5, 0.52), rough=0.3, metal=1.0)
+    plastic = bl.principled("trim", (0.03, 0.03, 0.03), rough=0.6)
+    head = bl.principled("headlight", (1.0, 0.95, 0.85), emission=float(rng.uniform(0, 3)))
+    tail = bl.principled("taillight", (0.8, 0.02, 0.02), rough=0.2, emission=float(rng.uniform(0, 2)))
+
+    clear, wr = 0.16, 0.32
+    body_h = (0.55 if kind != "van" else 0.5) * H
+    bl.box((L, W, body_h), (0, 0, clear + body_h / 2), paint, root, bevel=0.12)
+    cab_h = H - clear - body_h
+    cl = L * cab
+    c = bl.box((cl, W * 0.86, cab_h), (L * off, 0, clear + body_h + cab_h / 2 - 0.02), glass, root, bevel=0.1)
+    # Pente du pare-brise : on rétrécit le haut de la cabine
+    for v in c.data.vertices:
+        if v.co.z > 0:
+            v.co.x *= 0.78 if kind != "van" else 0.92
+            v.co.y *= 0.92
+    roof = bl.box((cl * 0.74, W * 0.8, 0.05), (L * off, 0, H - 0.02), paint, root, bevel=0.02)
+    if kind == "van":
+        roof.scale = (1.2, 1.0, 1.0)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p = (sx * L * 0.34, sy * (W / 2 - 0.1), wr)
+            bl.cylinder(wr, 0.22, p, (np.pi / 2, 0, 0), rubber, root, verts=16)
+            bl.cylinder(wr * 0.62, 0.23, p, (np.pi / 2, 0, 0), rim, root, verts=12)
+        bl.box((0.08, W * 0.9, 0.18), (sx * L / 2, 0, clear + 0.12), plastic, root, bevel=0.03)  # pare-chocs
+        bl.box((0.12, 0.05, 0.03), (L * 0.15, sx * W / 2, clear + body_h * 0.85), plastic, root)  # poignées
+    for sy in (-1, 1):
+        bl.box((0.04, 0.32, 0.1), (L / 2 - 0.02, sy * W * 0.33, clear + body_h * 0.72), head, root)
+        bl.box((0.04, 0.28, 0.1), (-L / 2 + 0.02, sy * W * 0.35, clear + body_h * 0.75), tail, root)
+        bl.box((0.12, 0.04, 0.08), (L * off + cl * 0.42, sy * (W / 2 + 0.06), clear + body_h + 0.05), paint, root)
+    return Built(root)

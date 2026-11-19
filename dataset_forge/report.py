@@ -34,7 +34,10 @@ class ReportBuilder:
         w, h = self.cfg.size
         self.records.append({
             "split": split, "scene": sample.plan.scene, "camera": sample.plan.camera,
-            "boxes": [(b.class_id, b.x, b.y, b.w, b.h) for b in sample.boxes],
+            "params": sample.plan.params,
+            "boxes": [(b.class_id, b.x, b.y, b.w, b.h) for b in sample.boxes if not b.ignore],
+            "ignored": sum(b.ignore for b in sample.boxes),
+            "visibility": [b.visibility for b in sample.boxes if not b.ignore and b.visibility is not None],
             "size_bins": [o.size_bin for o in sample.rendered],
             "cells": [o.cell[1] * self.cfg.position_grid[0] + o.cell[0] for o in sample.rendered],
         })
@@ -54,6 +57,8 @@ class ReportBuilder:
             "splits": dict(Counter(r["split"] for r in recs)),
             "objects": len(boxes),
             "empty_images": sum(1 for r in recs if not r["boxes"]),
+            "ignored_objects": sum(r["ignored"] for r in recs),
+            "visibility": _stats([v for r in recs for v in r["visibility"]]),
             "color_mode": cfg.color_mode,
             "resolution": f"{w}x{h}",
             "classes": {cfg.classes[i]: class_counts.get(i, 0) for i in range(len(cfg.classes))},
@@ -68,6 +73,14 @@ class ReportBuilder:
             "box_area_px": _stats([b[3] * b[4] for b in boxes]),
             "camera": {},
         }
+        if cfg.engine == "3d":
+            rep["scene3d"] = {}
+            for k, spec in cfg.scene3d.items():
+                if spec["type"] in ("uniform", "loguniform", "int_uniform") and k != "objects_per_image":
+                    vals = [r["params"][k] for r in recs if k in r["params"]]
+                    if k == "camera_yaw":
+                        vals = [v % 90 for v in vals]
+                    rep["scene3d"][k] = {**_stats(vals), "coverage_balance": uniformity(vals, spec["low"], spec["high"])}
         for k, spec in cfg.camera.items():
             vals = [r["camera"][k] for r in recs]
             if spec["type"] in ("uniform", "loguniform", "int_uniform"):
@@ -108,7 +121,9 @@ def write_report(rep: dict, out: Path):
     lines = [
         "# Rapport dataset-forge", "",
         f"- Images : **{rep['images']}** {rep['splits']} — {rep['resolution']} {rep['color_mode']}",
-        f"- Objets : **{rep['objects']}** — images vides : {rep['empty_images']}", "",
+        f"- Objets : **{rep['objects']}** — images vides : {rep['empty_images']} — "
+        f"objets ignorés (trop petits/masqués) : {rep['ignored_objects']}",
+        f"- Visibilité des objets annotés : {rep['visibility']}" if rep["visibility"] else "", "",
         "Équilibre (1.0 = parfait) :",
         f"- classes : **{rep['classes_balance']:.3f}**",
         f"- tailles : **{rep['size_balance']:.3f}**",
@@ -119,7 +134,10 @@ def write_report(rep: dict, out: Path):
         "## Scènes", "```", bars(rep["scenes"]), "```",
         "## Grille de positions", "```",
         *["  " + " ".join(f"{c:5d}" for c in row) for row in rep["position_grid"]], "```",
-        "## Caméra", "| paramètre | min | moyenne | max | couverture |", "|---|---|---|---|---|",
+        *(["## Scène 3D", "| paramètre | min | moyenne | max | couverture |", "|---|---|---|---|---|",
+            *[f"| {k} | {v['min']} | {v['mean']} | {v['max']} | {v['coverage_balance']:.3f} |"
+              for k, v in rep.get("scene3d", {}).items() if v]] if rep.get("scene3d") else []),
+        "## Caméra (effets capteur)", "| paramètre | min | moyenne | max | couverture |", "|---|---|---|---|---|",
     ]
     for k, s in rep["camera"].items():
         if "rate" in s:

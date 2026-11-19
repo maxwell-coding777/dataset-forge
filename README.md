@@ -1,8 +1,15 @@
 # dataset-forge
 
-Moteur de génération d'images synthétiques **basse résolution** (QQVGA 160×120, QVGA 320×240) pour entraîner des réseaux convolutionnels à la **détection d'objets**.
+Brique réutilisable pour générer des datasets d'images **réalistes en basse résolution** (QQVGA 160×120, QVGA 320×240), **optimisés pour l'entraînement** de réseaux convolutionnels de **détection d'objets**.
 
-![Aperçu](docs/preview.png)
+Deux moteurs de rendu partagent la même planification ML :
+
+| Moteur | Usage | Rendu |
+|---|---|---|
+| `3d` | cas réels : piétons, vélos, voitures en vue 3/4 haute | Blender Cycles (CPU ou GPU) |
+| `2d` | tests rapides, formes simples | procédural 2D |
+
+![Aperçu 3D](docs/preview3d.png)
 
 ## Conçu pour l'entraînement ML
 
@@ -47,9 +54,56 @@ output/
 └── preview/                        # 16 aperçus agrandis avec les boîtes
 ```
 
-## Utiliser de vrais objets (recommandé pour le réalisme)
+## Moteur 3D
 
-Place des images PNG détourées (avec transparence) dans `assets/objects/<nom_de_classe>/`, puis indique les noms de classes dans `classes:` (fichier `configs/default.yaml`). Pour une classe sans découpe, le moteur utilise une forme procédurale.
+```bash
+uv sync --extra 3d                                    # installe Blender (bpy)
+uv run dataset-forge -c configs/street3d.yaml         # 24 images d'aperçu
+uv run dataset-forge -c configs/street3d.yaml -n 5000 -m grayscale -r QQVGA -o output/street_gray
+```
+
+- **Scène de rue procédurale** : chaussée de 1 à 4 voies, pistes cyclables (rouges, vertes ou en enrobé), trottoirs, bordures, marquages, passages piétons, bâtiments, arbres, poteaux et panneaux. Le décor sert de vrais négatifs.
+- **Caméra** : hauteur, plongée, angle avec la route (3/4), focale et roulis, chacun suivant une distribution déclarée.
+- **Lumière** : ciel physique (hauteur et direction du soleil, temps couvert) ou **HDRI** réels.
+- **Objets** : voitures (berline, citadine, SUV, utilitaire), vélos avec ou sans cycliste, piétons (marche ou à l'arrêt), placés dans les zones plausibles (`class_zones`).
+- **Annotations exactes** : boîtes 2D par projection 3D, **visibilité** (occlusion calculée par lancer de rayons) et **troncature**. Un objet trop masqué ou trop petit est marqué `ignore` dans COCO et retiré du YOLO, pour ne pas apprendre de faux négatifs.
+- **Équilibre** : quotas classe × position dans l'image. En plongée, la position fixe la distance, donc équilibrer les positions équilibre aussi les tailles.
+
+Durée : ~5 s par image en 320×240 sur CPU (16 échantillons + débruitage).
+
+### Réalisme : vrais assets
+
+Le moteur prend automatiquement les vrais assets s'ils sont présents, sinon il utilise les modèles procéduraux :
+
+```
+assets/
+├── 3d/person/*.glb     # modèles 3D (.glb, .gltf, .blend), normalisés automatiquement
+├── 3d/bicycle/*.glb    #   (posés au sol, orientés, mis à l'échelle réelle)
+├── 3d/car/*.glb
+└── hdri/*.hdr          # environnements HDRI (éclairage + reflets)
+```
+
+```bash
+uv run python -m dataset_forge.fetch --hdri 20      # HDRI CC0 depuis Poly Haven
+```
+
+Sources libres conseillées : Poly Haven (HDRI, textures, modèles CC0), Sketchfab (filtrer CC0/CC-BY), Quaternius, Kenney, ainsi que MakeHuman/MPFB pour générer des humains variés.
+
+### Ajouter une classe
+
+```python
+from dataset_forge.render3d.objects3d import register_object, Built
+
+@register_object("scooter", footprint=0.8)
+def build_scooter(rng, ctx=None) -> Built:
+    ...  # objet au sol (z = 0), orienté vers +X
+```
+
+Une autre solution : déposer des modèles dans `assets/3d/scooter/` et ajouter `scooter` à `classes`.
+
+## Utiliser de vrais objets en 2D
+
+Place des images PNG détourées (avec transparence) dans `assets/2d/<nom_de_classe>/`, puis indique les noms de classes dans `classes:` (fichier `configs/default.yaml`). Pour une classe sans découpe, le moteur utilise une forme procédurale.
 
 ## Tests
 

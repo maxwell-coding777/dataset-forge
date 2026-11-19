@@ -77,11 +77,12 @@ class ImagePlan:
     scene: str
     camera: dict[str, Any]
     objects: list[ObjectPlan] = field(default_factory=list)
+    params: dict[str, Any] = field(default_factory=dict)  # paramètres de scène (moteur 3D)
 
     def to_dict(self) -> dict:
         return {
             "index": self.index, "seed": self.seed, "scene": self.scene, "camera": self.camera,
-            "objects": [o.__dict__ | {"cell": list(o.cell)} for o in self.objects],
+            "params": self.params, "objects": [o.__dict__ | {"cell": list(o.cell)} for o in self.objects],
         }
 
 
@@ -161,3 +162,53 @@ class DatasetPlanner:
     def commit(self, plan: ImagePlan):
         gx = self.cfg.position_grid[0]
         self.balancer.commit([(o.class_id, o.size_bin, o.cell[1] * gx + o.cell[0]) for o in plan.objects])
+
+
+class Planner3D(DatasetPlanner):
+    """Planification pour le moteur 3D.
+
+    Paramètres de scène et caméra 3D : hypercube latin (comme en 2D).
+    Objets : quotas sur classe × cellule de l'image. Dans une vue en plongée, la
+    ligne de la cellule fixe la distance, donc la taille apparente : équilibrer les
+    positions équilibre aussi les tailles.
+    """
+
+    def __init__(self, cfg):
+        self.cfg = cfg
+        root = np.random.SeedSequence(cfg.seed)
+        self._plan_rng = np.random.default_rng(root.spawn(1)[0])
+        self._image_seeds = root.spawn(cfg.num_images * (cfg.dedup.get("max_retries", 0) + 1) + 1)
+        s3 = cfg.scene3d
+        self.image_specs = {
+            "n_objects": s3["objects_per_image"],
+            **{f"scene.{k}": v for k, v in s3.items() if k != "objects_per_image"},
+            **{f"camera.{k}": v for k, v in cfg.camera.items()},
+        }
+        self.lhs = latin_hypercube(cfg.num_images, len(self.image_specs), self._plan_rng)
+        class_w = cfg.class_weights or [1.0] * len(cfg.classes)
+        self.balancer = QuotaBalancer(class_w, [1.0], tuple(cfg.position_grid), self._plan_rng)
+        self._seed_cursor = 0
+
+    def plan(self, index: int) -> ImagePlan:
+        row = self.lhs[index]
+        vals = {k: inverse_cdf(spec, row[j]) for j, (k, spec) in enumerate(self.image_specs.items())}
+        camera = {k.split(".", 1)[1]: v for k, v in vals.items() if k.startswith("camera.")}
+        params = {k.split(".", 1)[1]: v for k, v in vals.items() if k.startswith("scene.")}
+        # Vue 3/4 : le lacet est tiré dans un quadrant, puis le quadrant est choisi au hasard
+        if "camera_yaw" in params:
+            params["camera_yaw"] = float(params["camera_yaw"] + 90 * self._plan_rng.integers(4))
+        plan = ImagePlan(index, self._next_seed(), "street", camera, params=params)
+        rng = self._plan_rng
+        gx, gy = self.cfg.position_grid
+        pending = np.zeros_like(self.balancer.counts)
+        for _ in range(int(vals["n_objects"])):
+            c, s, p = self.balancer.pick(pending)
+            pending[c, s, p] += 1
+            col, line = p % gx, p // gx
+            plan.objects.append(ObjectPlan(int(c), 0, (int(col), int(line)), 1.0,
+                                           float((col + rng.random()) / gx), float((line + rng.random()) / gy)))
+        return plan
+
+    def commit(self, plan: ImagePlan):
+        gx = self.cfg.position_grid[0]
+        self.balancer.commit([(o.class_id, 0, o.cell[1] * gx + o.cell[0]) for o in plan.objects])

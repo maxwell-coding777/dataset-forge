@@ -1,0 +1,197 @@
+"""Rendu 3D d'un ImagePlan avec Blender (Cycles) + annotations exactes.
+
+Annotations par objet :
+- boîte 2D : projection de tous les sommets, découpée au cadre de l'image
+- visibility : part des points (dans le cadre) non masqués par un autre objet (lancer de rayons)
+- truncation : part des points hors du cadre
+"""
+from __future__ import annotations
+
+import math
+import tempfile
+from pathlib import Path
+
+import bpy
+import numpy as np
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+from PIL import Image
+
+from ..effects import apply_camera
+from ..engine import BBox, Sample
+from ..sampling import ImagePlan, ObjectPlan
+from . import bl
+from .assets import AssetLibrary3D
+from .objects3d import OBJECTS
+from .scene3d import (build_props, build_street, clear_camera_surroundings, pixel_to_ground,
+                      setup_camera, setup_world)
+
+DEFAULT_ZONES = {
+    "car": {"road": 1.0},
+    "bicycle": {"bike_lane": 0.8, "road": 0.1, "sidewalk": 0.1},
+    "person": {"sidewalk": 0.75, "bike_lane": 0.05, "road": 0.1, "verge": 0.1},
+}
+
+
+class Renderer3D:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        for c in cfg.classes:
+            if c not in OBJECTS and not AssetLibrary3D(cfg.assets_dir, [c]).has(c):
+                raise ValueError(f"Classe 3D inconnue : {c}. Classes procédurales : {list(OBJECTS)}, "
+                                 f"ou ajoute des modèles dans {cfg.assets_dir}/3d/{c}/")
+        self.assets = AssetLibrary3D(cfg.assets_dir, cfg.classes)
+        self.tmp = Path(tempfile.mkdtemp(prefix="forge3d_"))
+
+    # ------------------------------------------------------------------
+    def _setup_render(self, p):
+        sc = bpy.context.scene
+        r = self.cfg.render3d
+        sc.render.engine = "CYCLES"
+        sc.cycles.device = "CPU"
+        sc.cycles.samples = int(r.get("samples", 16))
+        sc.cycles.use_adaptive_sampling = True
+        sc.cycles.use_denoising = bool(r.get("denoise", True))
+        sc.cycles.max_bounces = int(r.get("max_bounces", 4))
+        sc.render.resolution_percentage = 100
+        sc.render.image_settings.file_format = "PNG"
+        sc.render.image_settings.color_mode = "RGB"
+        sc.view_settings.view_transform = "AgX"
+        sc.view_settings.exposure = float(p.get("exposure_ev", 0.0))
+
+    def _place(self, op: ObjectPlan, cls: str, cam, zones, placed, rng):
+        """Position au sol : on vise la cellule planifiée, puis on contraint à une zone autorisée."""
+        allowed = self.cfg.class_zones.get(cls, DEFAULT_ZONES.get(cls, {"road": 1, "sidewalk": 1}))
+        avail = {z: w for z, w in allowed.items() if any(zz.name == z for zz in zones)} or {"road": 1.0}
+        foot = OBJECTS[cls].footprint if cls in OBJECTS else 1.0
+        gx, gy = self.cfg.position_grid
+        max_d = self.cfg.render3d.get("max_distance", 70)
+        for attempt in range(40):
+            if attempt < 25:
+                u = (op.cell[0] + rng.random()) / gx
+                v = (op.cell[1] + rng.random()) / gy
+            else:  # la cellule ne contient pas de sol exploitable : n'importe où
+                u, v = rng.random(), rng.uniform(0.2, 1.0)
+            g = pixel_to_ground(cam, u, v)
+            if g is None or (g - cam.matrix_world.translation).length > max_d or abs(g.x) > 90:
+                continue
+            zname = bl.pick(rng, avail)
+            cands = [z for z in zones if z.name == zname]
+            z = min(cands, key=lambda z: min(abs(g.y - z.y0), abs(g.y - z.y1)))
+            margin = min(foot * 0.5, (z.y1 - z.y0) / 2)
+            y = float(np.clip(g.y, z.y0 + margin, z.y1 - margin)) if z.y1 - z.y0 > 2 * margin else (z.y0 + z.y1) / 2
+            pos = Vector((g.x, y, 0.12 if z.name in ("sidewalk", "verge", "curb") else 0.0))
+            if all((pos - q).length > foot + f for q, f in placed):
+                return pos, z
+        return None, None
+
+    def _annotate(self, parts: list, cam, depsgraph, W: int, H: int):
+        sc = bpy.context.scene
+        names = {o.name for o in parts}
+        pts = []
+        for o in parts:
+            ev = o.evaluated_get(depsgraph)
+            m = ev.to_mesh()
+            mw = ev.matrix_world
+            pts.extend(mw @ v.co for v in m.vertices)
+            ev.to_mesh_clear()
+        if not pts:
+            return None
+        rng = np.random.default_rng(len(pts))
+        sel = pts if len(pts) <= 600 else [pts[i] for i in rng.choice(len(pts), 600, replace=False)]
+        origin = cam.matrix_world.translation
+        xs, ys, inframe, visible = [], [], 0, 0
+        for p in pts:
+            c = world_to_camera_view(sc, cam, p)
+            if c.z > 0:
+                xs.append(c.x * W)
+                ys.append((1 - c.y) * H)
+        for p in sel:
+            c = world_to_camera_view(sc, cam, p)
+            if c.z <= 0 or not (0 <= c.x <= 1 and 0 <= c.y <= 1):
+                continue
+            inframe += 1
+            d = p - origin
+            hit, loc, _, _, obj, _ = sc.ray_cast(depsgraph, origin, d.normalized(), distance=d.length + 0.05)
+            if not hit or obj.name in names or (loc - origin).length >= d.length - 0.03:
+                visible += 1
+        if not xs or inframe == 0:
+            return None
+        x0, x1 = max(0.0, min(xs)), min(float(W), max(xs))
+        y0, y1 = max(0.0, min(ys)), min(float(H), max(ys))
+        if x1 - x0 < 1 or y1 - y0 < 1:
+            return None
+        return (x0, y0, x1, y1), visible / inframe, 1 - inframe / len(sel)
+
+    # ------------------------------------------------------------------
+    def render(self, plan: ImagePlan) -> Sample:
+        cfg = self.cfg
+        W, H = cfg.size
+        p = plan.params
+        rng = np.random.default_rng(plan.seed)
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        self._setup_render(p)
+        setup_world(p, rng, cfg.render3d.get("hdri_dir"))
+        zones = build_street(p, rng)
+        build_props(p, rng, zones)
+        cam = setup_camera(p, rng, zones, (W, H))
+        clear_camera_surroundings(cam)
+
+        placed, labeled = [], []  # labeled : (classe, racine, parties, ObjectPlan)
+        ctx = {"rider_probability": cfg.scene3d_options.get("rider_probability", 0.6)}
+        for op in plan.objects:
+            cls = cfg.classes[op.class_id]
+            pos, zone = self._place(op, cls, cam, zones, placed, rng)
+            if pos is None:
+                continue
+            built = self.assets.build(cls, rng) if self.assets.has(cls) else OBJECTS[cls].build(rng, ctx)
+            root = built.root
+            root.location = pos
+            if zone.direction and cls != "person":
+                yaw = 0.0 if zone.direction > 0 else math.pi
+                yaw += math.radians(rng.normal(0, 6))
+            else:
+                yaw = float(rng.uniform(0, 2 * math.pi))
+            root.rotation_euler[2] += yaw
+            placed.append((pos, OBJECTS[cls].footprint if cls in OBJECTS else 1.0))
+            extra_parts = set()
+            for ecls, eroot in built.extra:
+                eparts = bl.meshes_under(eroot)
+                extra_parts.update(o.name for o in eparts)
+                if ecls in cfg.classes:
+                    labeled.append((ecls, eparts, ObjectPlan(cfg.classes.index(ecls), 0, op.cell, 1.0, op.cx, op.cy)))
+            parts = [o for o in bl.meshes_under(root) if o.name not in extra_parts]
+            labeled.append((cls, parts, op))
+
+        bpy.context.view_layer.update()
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        boxes, rendered, ignored = [], [], 0
+        gx, gy = cfg.position_grid
+        min_vis, min_px = cfg.render3d.get("min_visibility", 0.15), cfg.render3d.get("min_box_px", 4)
+        for cls, parts, op in labeled:
+            ann = self._annotate(parts, cam, depsgraph, W, H)
+            if ann is None:
+                continue
+            (x0, y0, x1, y1), vis, trunc = ann
+            bw, bh = x1 - x0, y1 - y0
+            ok = vis >= min_vis and bw >= min_px and bh >= min_px
+            bx = BBox(cfg.classes.index(cls), int(round(x0)), int(round(y0)), max(1, int(round(bw))),
+                      max(1, int(round(bh))), visibility=round(vis, 3), truncation=round(trunc, 3), ignore=not ok)
+            boxes.append(bx)
+            ignored += not ok
+            if ok:
+                cx, cy = (x0 + x1) / 2 / W, (y0 + y1) / 2 / H
+                size = max(bw, bh) / H
+                sb = int(np.clip(np.searchsorted(cfg.size_bins, size) - 1, 0, len(cfg.size_bins) - 2))
+                rendered.append(ObjectPlan(bx.class_id, sb, (min(int(cx * gx), gx - 1), min(int(cy * gy), gy - 1)),
+                                           round(size, 4), round(cx, 4), round(cy, 4)))
+
+        out = self.tmp / f"{plan.index:06d}.png"
+        bpy.context.scene.render.filepath = str(out)
+        bpy.ops.render.render(write_still=True)
+        arr = np.asarray(Image.open(out).convert("RGB"), dtype=np.float32) / 255.0
+        arr = apply_camera(arr, plan.camera, rng)
+        img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
+        if cfg.color_mode == "grayscale":
+            img = img.convert("L")
+        return Sample(img, boxes, plan, rendered)

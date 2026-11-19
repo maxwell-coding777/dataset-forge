@@ -21,6 +21,9 @@ class BBox:
     y: int
     w: int
     h: int
+    visibility: float | None = None  # part visible (non masquée), moteur 3D
+    truncation: float | None = None  # part hors du cadre
+    ignore: bool = False  # objet présent mais trop petit/masqué : à ignorer à l'évaluation
 
 
 @dataclass
@@ -97,8 +100,12 @@ class DatasetEngine:
 
     def __init__(self, config: ForgeConfig):
         self.cfg = config.validate()
-        self.planner = DatasetPlanner(config)
-        self.renderer = Renderer(config)
+        if config.engine == "3d":
+            from .render3d.renderer import Renderer3D  # nécessite : uv sync --extra 3d
+            from .sampling import Planner3D
+            self.planner, self.renderer = Planner3D(config), Renderer3D(config)
+        else:
+            self.planner, self.renderer = DatasetPlanner(config), Renderer(config)
         d = config.dedup
         self.dedup = DuplicateFilter(d["min_distance"]) if d.get("enabled", True) else None
 

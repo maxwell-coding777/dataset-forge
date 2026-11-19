@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Preset : détection vélo / voiture / piéton en milieu urbain, vue 3/4 haute
+# (caméra de surveillance de rue, mât, bâtiment). Moteur 3D Blender.
+# Installation : uv sync --extra 3d
+# ---------------------------------------------------------------------------
+engine: 3d
+resolution: QVGA            # QQVGA (160x120) ou QVGA (320x240)
+color_mode: rgb             # rgb ou grayscale
+num_images: 24
+seed: 7
+output_dir: output/street3d
+val_split: 0.2
+
+classes: [person, bicycle, car]
+class_weights: null         # null = équilibré
+position_grid: [3, 3]       # équilibrage des positions (et donc des distances) dans l'image
+size_bins: [0.02, 0.05, 0.1, 0.2, 0.5, 1.0]   # tranches de taille mesurées (rapport)
+assets_dir: assets          # modèles réels : assets/3d/<classe>/*.glb ; HDRI : assets/hdri/
+
+# Où chaque classe peut apparaître (poids relatifs par zone de la rue)
+class_zones:
+  car:     {road: 1.0}
+  bicycle: {bike_lane: 0.8, road: 0.1, sidewalk: 0.1}
+  person:  {sidewalk: 0.75, bike_lane: 0.05, road: 0.1, verge: 0.1}
+
+scene3d:
+  objects_per_image: {type: int_uniform, low: 2, high: 7}
+  camera_height: {type: uniform, low: 3.0, high: 9.0}     # m
+  camera_pitch:  {type: uniform, low: 18, high: 45}       # degrés sous l'horizon
+  camera_yaw:    {type: uniform, low: 15, high: 75}       # angle avec la route (3/4), quadrant tiré au hasard
+  camera_roll:   {type: uniform, low: -2, high: 2}
+  focal_mm:      {type: uniform, low: 20, high: 40}
+  sun_elevation: {type: uniform, low: 8, high: 65}
+  sun_azimuth:   {type: uniform, low: 0, high: 360}
+  overcast:      {type: uniform, low: 0.0, high: 0.85}
+  exposure_ev:   {type: uniform, low: -0.8, high: 0.6}
+  bike_lane:     {type: bernoulli, p: 0.85}
+  props_density: {type: uniform, low: 0.3, high: 1.0}
+
+scene3d_options:
+  rider_probability: 0.6    # vélos avec cycliste (le cycliste est annoté "person")
+
+render3d:
+  samples: 16               # échantillons Cycles (débruitage activé)
+  denoise: true
+  max_distance: 70          # m : au-delà, les objets sont trop petits pour être utiles
+  min_visibility: 0.15      # en dessous : objet marqué "ignore" (COCO), absent du YOLO
+  min_box_px: 4
+  hdri_dir: assets/hdri     # si vide/absent : ciel physique procédural
+
+# Effets capteur appliqués après le rendu (bruit, compression...)
+camera:
+  exposure:      {type: constant, value: 1.0}
+  contrast:      {type: uniform, low: 0.9, high: 1.1}
+  white_balance: {type: uniform, low: 0.95, high: 1.05}
+  vignette:      {type: uniform, low: 0.0, high: 0.3}
+  blur_sigma:    {type: uniform, low: 0.0, high: 0.6}
+  motion_blur:   {type: bernoulli, p: 0.05}
+  noise:         {type: loguniform, low: 0.003, high: 0.03}
+  jpeg_quality:  {type: int_uniform, low: 50, high: 95}
+  shadow:        {type: constant, value: false}
+
+dedup:
+  enabled: true
+  min_distance: 16
+  max_retries: 3

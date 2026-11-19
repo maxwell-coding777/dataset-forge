@@ -3,12 +3,16 @@ name = "dataset-forge"
 version = "0.2.0"
 description = "Moteur de génération d'images synthétiques basse résolution pour la détection d'objets, optimisé pour l'entraînement ML"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13,<3.14"  # imposé par bpy (Blender 5.x)
 dependencies = [
     "numpy>=2.0",
     "pillow>=10.0",
     "pyyaml>=6.0",
 ]
+
+[project.optional-dependencies]
+# Moteur 3D (Blender). Installer avec : uv sync --extra 3d
+3d = ["bpy>=5.0"]
 
 [project.scripts]
 dataset-forge = "dataset_forge.cli:main"

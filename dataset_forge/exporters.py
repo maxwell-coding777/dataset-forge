@@ -41,11 +41,19 @@ def export_dataset(cfg: ForgeConfig, preview: bool = True) -> Path:
 
             lines = []
             for b in sample.boxes:
+                if b.ignore:  # présent dans l'image mais trop petit/masqué : signalé en COCO uniquement
+                    coco[split]["annotations"].append({
+                        "id": ann_id, "image_id": idx, "category_id": b.class_id, "bbox": [b.x, b.y, b.w, b.h],
+                        "area": b.w * b.h, "iscrowd": 1, "ignore": 1,
+                        "visibility": b.visibility, "truncation": b.truncation})
+                    ann_id += 1
+                    continue
                 cx, cy = (b.x + b.w / 2) / w, (b.y + b.h / 2) / h
                 lines.append(f"{b.class_id} {cx:.6f} {cy:.6f} {b.w / w:.6f} {b.h / h:.6f}")
                 coco[split]["annotations"].append({
                     "id": ann_id, "image_id": idx, "category_id": b.class_id,
                     "bbox": [b.x, b.y, b.w, b.h], "area": b.w * b.h, "iscrowd": 0,
+                    **({"visibility": b.visibility, "truncation": b.truncation} if b.visibility is not None else {}),
                 })
                 ann_id += 1
             (out / "labels" / split / f"{name}.txt").write_text("\n".join(lines), encoding="utf-8")
@@ -76,7 +84,10 @@ def _save_preview(out: Path, name: str, sample, classes):
     img = sample.image.convert("RGB")
     img = img.resize((img.width * 3, img.height * 3), Image.NEAREST)
     d = ImageDraw.Draw(img)
+    colors = [(255, 60, 60), (60, 200, 255), (255, 210, 0), (120, 255, 120), (255, 120, 255)]
     for b in sample.boxes:
-        d.rectangle([b.x * 3, b.y * 3, (b.x + b.w) * 3, (b.y + b.h) * 3], outline=(255, 0, 0), width=2)
-        d.text((b.x * 3 + 2, b.y * 3 + 2), classes[b.class_id], fill=(255, 255, 0))
+        col = (140, 140, 140) if b.ignore else colors[b.class_id % len(colors)]
+        d.rectangle([b.x * 3, b.y * 3, (b.x + b.w) * 3, (b.y + b.h) * 3], outline=col, width=2)
+        label = classes[b.class_id] + (f" {b.visibility:.0%}" if b.visibility is not None else "")
+        d.text((b.x * 3 + 2, b.y * 3 + 2), label, fill=col)
     img.save(prev_dir / f"{name}.png")
