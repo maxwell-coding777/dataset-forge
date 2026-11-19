@@ -72,3 +72,17 @@ sources:
       path: [Gravel]
       ground: [Leaves, Ground]
       wall: [Bricks, Facade, Plaster]
+
+  # --- HDRI par météo : couvert, aube / crépuscule (scene3d.weather) -----------
+  - provider: polyhaven
+    kind: hdri
+    categories: [overcast]
+    exclude: [night, indoor]
+    count: 25
+    resolution: 1k
+  - provider: polyhaven
+    kind: hdri
+    categories: [sunrise-sunset]
+    exclude: [night, indoor]
+    count: 20
+    resolution: 1k

@@ -15996,6 +15996,386 @@
     }
   },
   {
+    "id": "acg_Gravel042",
+    "kind": "texture",
+    "path": "textures/ground/acg_Gravel042",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Gravel042",
+    "tags": [
+      "42",
+      "gravel",
+      "ground",
+      "leaves",
+      "pebbles",
+      "shore",
+      "stone",
+      "stones"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground023",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground023",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground023",
+    "tags": [
+      "23",
+      "brown",
+      "dirt",
+      "forest",
+      "ground",
+      "leaves",
+      "mud",
+      "sticks"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground035",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground035",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground035",
+    "tags": [
+      "35",
+      "beach",
+      "dirt",
+      "ground",
+      "leaves",
+      "light",
+      "pebbles",
+      "rocks",
+      "sand",
+      "water",
+      "white"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground038",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground038",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground038",
+    "tags": [
+      "38",
+      "branches",
+      "dirt",
+      "forest",
+      "ground",
+      "leaves",
+      "sticks"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground040",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground040",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground040",
+    "tags": [
+      "40",
+      "brown",
+      "dirt",
+      "ground",
+      "leaves",
+      "mud"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground041",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground041",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground041",
+    "tags": [
+      "41",
+      "brown",
+      "dirt",
+      "ground",
+      "leaves",
+      "mud"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground042",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground042",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground042",
+    "tags": [
+      "42",
+      "brown",
+      "dirt",
+      "ground",
+      "leaves",
+      "mud"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground053",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground053",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground053",
+    "tags": [
+      "53",
+      "forest",
+      "ground",
+      "leaves",
+      "sand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground070",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground070",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground070",
+    "tags": [
+      "70",
+      "autumn",
+      "brown",
+      "fall",
+      "forest",
+      "ground",
+      "leaves",
+      "roots"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.6
+    }
+  },
+  {
+    "id": "acg_Ground076",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground076",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground076",
+    "tags": [
+      "076",
+      "76",
+      "forest",
+      "ground",
+      "ground076",
+      "leaves",
+      "roots",
+      "tree"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground077",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground077",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground077",
+    "tags": [
+      "77",
+      "autumn",
+      "brown",
+      "cone",
+      "fall",
+      "forest",
+      "ground",
+      "leaf",
+      "leaves",
+      "pine"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground106",
+    "kind": "texture",
+    "path": "textures/ground/acg_Ground106",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground106",
+    "tags": [
+      "106",
+      "beige",
+      "brown",
+      "dirt",
+      "earth",
+      "forest",
+      "ground",
+      "ground106",
+      "leaves",
+      "mud",
+      "muddy",
+      "natural",
+      "river",
+      "riverbed",
+      "rough",
+      "scattered",
+      "soil",
+      "uneven"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.5
+    }
+  },
+  {
+    "id": "acg_ScatteredLeaves008",
+    "kind": "texture",
+    "path": "textures/ground/acg_ScatteredLeaves008",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=ScatteredLeaves008",
+    "tags": [
+      "8",
+      "autumn",
+      "fall",
+      "fallen",
+      "floor",
+      "forest",
+      "ground",
+      "leaf",
+      "leaves",
+      "scattered",
+      "yellow"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.3
+    }
+  },
+  {
+    "id": "acg_ScatteredLeaves009",
+    "kind": "texture",
+    "path": "textures/ground/acg_ScatteredLeaves009",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "ground",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=ScatteredLeaves009",
+    "tags": [
+      "009",
+      "9",
+      "autumn",
+      "brown",
+      "cover",
+      "dry",
+      "fallen",
+      "forest",
+      "green",
+      "ground",
+      "leaves",
+      "natural",
+      "rough",
+      "scattered",
+      "scatteredleaves009",
+      "yellow"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.7
+    }
+  },
+  {
     "id": "ph_aerial_beach_01",
     "kind": "texture",
     "path": "textures/ground/ph_aerial_beach_01",
@@ -16242,6 +16622,390 @@
     "reason": "",
     "stats": {
       "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Gravel022",
+    "kind": "texture",
+    "path": "textures/path/acg_Gravel022",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Gravel022",
+    "tags": [
+      "22",
+      "dirt",
+      "gravel",
+      "grey",
+      "ground",
+      "pebbles",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.5
+    }
+  },
+  {
+    "id": "acg_Gravel023",
+    "kind": "texture",
+    "path": "textures/path/acg_Gravel023",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Gravel023",
+    "tags": [
+      "23",
+      "bright",
+      "dirt",
+      "gravel",
+      "ground",
+      "light",
+      "pebbles",
+      "stone",
+      "white"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.5
+    }
+  },
+  {
+    "id": "acg_Gravel040",
+    "kind": "texture",
+    "path": "textures/path/acg_Gravel040",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Gravel040",
+    "tags": [
+      "40",
+      "dirt",
+      "floor",
+      "gravel",
+      "gray",
+      "rocks",
+      "rocky",
+      "slate",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Gravel041",
+    "kind": "texture",
+    "path": "textures/path/acg_Gravel041",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Gravel041",
+    "tags": [
+      "41",
+      "beach",
+      "gravel",
+      "ground",
+      "pebbles",
+      "stone",
+      "stones"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Gravel043",
+    "kind": "texture",
+    "path": "textures/path/acg_Gravel043",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Gravel043",
+    "tags": [
+      "043",
+      "43",
+      "fine",
+      "grained",
+      "granular",
+      "gravel",
+      "gravel043",
+      "gray",
+      "ground",
+      "industrial",
+      "natural",
+      "pathway",
+      "rough",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.6
+    }
+  },
+  {
+    "id": "acg_Ground062S",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground062S",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground062S",
+    "tags": [
+      "62",
+      "brown",
+      "dirt",
+      "gravel",
+      "ground",
+      "pebbles",
+      "sand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.6
+    }
+  },
+  {
+    "id": "acg_Ground079L",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground079L",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground079L",
+    "tags": [
+      "79",
+      "brown",
+      "dirt",
+      "gravel",
+      "ground",
+      "rocks",
+      "sand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground079S",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground079S",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground079S",
+    "tags": [
+      "79",
+      "brown",
+      "dirt",
+      "gravel",
+      "ground",
+      "rocks",
+      "sand"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground081",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground081",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground081",
+    "tags": [
+      "81",
+      "brown",
+      "dirt",
+      "gravel",
+      "ground",
+      "path",
+      "rocky",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground091",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground091",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground091",
+    "tags": [
+      "91",
+      "dirt",
+      "fine",
+      "gravel",
+      "grey",
+      "ground"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground108",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground108",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground108",
+    "tags": [
+      "108",
+      "brown",
+      "debris",
+      "dirt",
+      "gravel",
+      "gray",
+      "ground",
+      "ground108",
+      "river",
+      "riverbed",
+      "rocky",
+      "rough",
+      "rubble",
+      "scattered",
+      "uneven"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 1.5
+    }
+  },
+  {
+    "id": "acg_Ground110",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground110",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground110",
+    "tags": [
+      "110",
+      "brown",
+      "dirt",
+      "dry",
+      "gravel",
+      "gray",
+      "ground",
+      "ground110",
+      "rocky",
+      "rough",
+      "scattered",
+      "uneven"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.1
+    }
+  },
+  {
+    "id": "acg_Ground111",
+    "kind": "texture",
+    "path": "textures/path/acg_Ground111",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground111",
+    "tags": [
+      "111",
+      "brick",
+      "brown",
+      "construction",
+      "debris",
+      "dirt",
+      "fragments",
+      "gravel",
+      "gray",
+      "ground",
+      "ground111",
+      "orange",
+      "rock",
+      "rough",
+      "rubble",
+      "scattered",
+      "urban"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.8
+    }
+  },
+  {
+    "id": "acg_Rocks022",
+    "kind": "texture",
+    "path": "textures/path/acg_Rocks022",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "path",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Rocks022",
+    "tags": [
+      "22",
+      "gravel",
+      "pebble",
+      "pebbles",
+      "rocks",
+      "small",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 0.5
     }
   },
   {
@@ -16498,6 +17262,29 @@
     }
   },
   {
+    "id": "acg_Asphalt025C",
+    "kind": "texture",
+    "path": "textures/road/acg_Asphalt025C",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Asphalt025C",
+    "tags": [
+      "25",
+      "asphalt",
+      "dark",
+      "rain",
+      "wet"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
     "id": "acg_Asphalt031",
     "kind": "texture",
     "path": "textures/road/acg_Asphalt031",
@@ -16654,6 +17441,117 @@
     }
   },
   {
+    "id": "acg_Road008B",
+    "kind": "texture",
+    "path": "textures/road/acg_Road008B",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road008B",
+    "tags": [
+      "008",
+      "8",
+      "aged",
+      "asphalt",
+      "black",
+      "cracked",
+      "damaged",
+      "deteriorated",
+      "gray",
+      "modern",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "scratched",
+      "street",
+      "striped",
+      "urban",
+      "worn"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Road009C",
+    "kind": "texture",
+    "path": "textures/road/acg_Road009C",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road009C",
+    "tags": [
+      "009",
+      "9",
+      "asphalt",
+      "black",
+      "cracked",
+      "damaged",
+      "gray",
+      "industrial",
+      "layered",
+      "old",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "rustic",
+      "scratched",
+      "street",
+      "urban",
+      "worn"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Road011A",
+    "kind": "texture",
+    "path": "textures/road/acg_Road011A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road011A",
+    "tags": [
+      "011",
+      "11",
+      "asphalt",
+      "durable",
+      "gray",
+      "infrastructure",
+      "layered",
+      "modern",
+      "outdoor",
+      "pavement",
+      "public",
+      "road",
+      "rough",
+      "street",
+      "striped",
+      "transportation",
+      "urban",
+      "worn",
+      "yellow"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
     "id": "acg_Road012A",
     "kind": "texture",
     "path": "textures/road/acg_Road012A",
@@ -16682,6 +17580,147 @@
       "worn"
     ],
     "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Road012B",
+    "kind": "texture",
+    "path": "textures/road/acg_Road012B",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road012B",
+    "tags": [
+      "012",
+      "12",
+      "asphalt",
+      "black",
+      "cracked",
+      "damaged",
+      "gray",
+      "layered",
+      "old",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "rustic",
+      "scratched",
+      "street",
+      "urban",
+      "worn"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Road012C",
+    "kind": "texture",
+    "path": "textures/road/acg_Road012C",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road012C",
+    "tags": [
+      "012",
+      "12",
+      "asphalt",
+      "black",
+      "cracked",
+      "damaged",
+      "gray",
+      "layered",
+      "old",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "rustic",
+      "scratched",
+      "street",
+      "urban",
+      "worn"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Road013A",
+    "kind": "texture",
+    "path": "textures/road/acg_Road013A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road013A",
+    "tags": [
+      "013",
+      "13",
+      "asphalt",
+      "black",
+      "cracked",
+      "gray",
+      "industrial",
+      "layered",
+      "modern",
+      "old",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "street",
+      "urban",
+      "worn"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Road015C",
+    "kind": "texture",
+    "path": "textures/road/acg_Road015C",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road015C",
+    "tags": [
+      "015",
+      "15",
+      "asphalt",
+      "cracked",
+      "damaged",
+      "dark",
+      "gray",
+      "layered",
+      "old",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "street",
+      "urban",
+      "worn"
+    ],
+    "status": "pending",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16999,6 +18038,30 @@
       "tiles"
     ],
     "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete009",
+    "kind": "texture",
+    "path": "textures/sidewalk/acg_Concrete009",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete009",
+    "tags": [
+      "9",
+      "concrete",
+      "flat",
+      "pattern",
+      "smooth",
+      "tiles"
+    ],
+    "status": "pending",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17574,6 +18637,332 @@
       "winter"
     ],
     "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks105",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks105",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks105",
+    "tags": [
+      "105",
+      "beige",
+      "bricks",
+      "bricks105",
+      "rough",
+      "running",
+      "tan",
+      "urban",
+      "wall"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.4
+    }
+  },
+  {
+    "id": "acg_Bricks106A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks106A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks106A",
+    "tags": [
+      "106",
+      "bricks",
+      "bricks106a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks107A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks107A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks107A",
+    "tags": [
+      "107",
+      "bricks",
+      "bricks107a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks107B",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks107B",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks107B",
+    "tags": [
+      "107",
+      "bricks",
+      "bricks107b",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks108A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks108A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks108A",
+    "tags": [
+      "108",
+      "bricks",
+      "bricks108a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks108B",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks108B",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks108B",
+    "tags": [
+      "108",
+      "bricks",
+      "bricks108b",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks109A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks109A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks109A",
+    "tags": [
+      "109",
+      "bricks",
+      "bricks109a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks109B",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks109B",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks109B",
+    "tags": [
+      "109",
+      "bricks",
+      "bricks109b",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks110A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks110A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks110A",
+    "tags": [
+      "110",
+      "bricks",
+      "bricks110a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks111A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks111A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks111A",
+    "tags": [
+      "111",
+      "bricks",
+      "bricks111a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks111B",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks111B",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks111B",
+    "tags": [
+      "111",
+      "bricks",
+      "bricks111b",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks112A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks112A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks112A",
+    "tags": [
+      "112",
+      "bricks",
+      "bricks112a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks113A",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks113A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks113A",
+    "tags": [
+      "113",
+      "bricks",
+      "bricks113a",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Bricks113B",
+    "kind": "texture",
+    "path": "textures/wall/acg_Bricks113B",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Bricks113B",
+    "tags": [
+      "113",
+      "bricks",
+      "bricks113b",
+      "natural",
+      "stone"
+    ],
+    "status": "pending",
     "reason": "",
     "stats": {
       "size_m": 2.0
