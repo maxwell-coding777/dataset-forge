@@ -113,7 +113,7 @@ camera:
   motion_px:      {type: uniform, low: -4.0, high: 4.0}    # bougé caméra ; < 1 px = aucun
   motion_blur:    {type: constant, value: false}
   exposure:       {type: constant, value: 1.0}
-  ae_target:      {type: uniform, low: 0.32, high: 0.6}
+  ae_target:      {type: uniform, low: 0.32, high: 0.68}   # haut de plage : ciel et sols clairs brûlés, comme le capteur
   white_balance:  {type: constant, value: 1.0}
   noise:          {type: loguniform, low: 0.004, high: 0.02}
   read_noise:     {type: loguniform, low: 0.002, high: 0.008}

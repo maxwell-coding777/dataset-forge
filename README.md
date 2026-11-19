@@ -83,6 +83,10 @@ uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/image
 | Scènes vivantes | 1 à 3 vélos, qui se croisent sur les pistes à double sens ; flou de mouvement | `objects_per_image`, `two_way_probability`, `shutter_ms` |
 | Contexte **non annoté** | piétons (dont certains traversent la piste), voitures en fond, **trottinettes** avec conducteur (négatif difficile) | `scene3d_options.distractors` |
 | Détails | marquages vélo, débris et feuilles au sol, haies, barrières, mobilier urbain réel | — |
+| **Météo** | `clear` (ombres dures), `overcast` (lumière diffuse), `rain` (sol mouillé, flaques, traînées de pluie, voile), `fog` (brouillard selon la profondeur réelle), `dusk` (soleil rasant, scène sombre) ; ciel HDRI choisi par tags, gain capteur plus fort quand il fait sombre | `scene3d.weather`, `scene3d_options.weather_effects` |
+| Vélos variés | ~70 vrais modèles (ville, hollandais, électrique, pliant, cargo, route, VTT, vintage) + vélos procéduraux de 5 types (ville à cadre ouvert, commuter, route, VTT, cargo) avec garde-boue, porte-bagages, sacoche, panier ; cyclistes plus ou moins penchés, casques, sacs à dos | `real_asset_ratio`, `configs/assets_bike.yaml` |
+| Cyclistes en groupe | en file ou côte à côte, même voie et même sens | `group_probability` |
+| Sols photographiques | textures d'allées (gravier) et de sols de parc (feuilles, terre), en plus des routes, trottoirs et façades | rôles `path`, `ground` |
 
 ## Produire à grande échelle et entraîner
 
@@ -196,6 +200,7 @@ Le moteur sert de **base** : le réalisme vient d'assets qui existent déjà, co
 ```bash
 uv sync --extra 3d --extra assets
 uv run dataset-forge-assets fetch -c configs/assets.yaml     # télécharge depuis toutes les sources
+uv run dataset-forge-assets fetch -c configs/assets_bike.yaml  # + vélos, textures de sols, HDRI par météo
 uv run dataset-forge-assets validate                          # contrôle qualité + vignettes
 uv run dataset-forge-assets review                            # planche assets/review.png
 uv run dataset-forge-assets list                              # état du catalogue
