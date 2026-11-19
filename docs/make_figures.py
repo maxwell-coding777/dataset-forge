@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dataset_forge.effects import apply_optics, apply_sensor, downsample  # noqa: E402
@@ -23,6 +23,16 @@ from dataset_forge.effects import apply_optics, apply_sensor, downsample  # noqa
 DOCS = Path(__file__).resolve().parent
 COLORS = [(255, 70, 70), (70, 200, 255), (255, 210, 60), (120, 255, 120)]
 ZOOM = 3
+
+
+def _font(size=13):
+    """Police TrueType (accents) si disponible, sinon police intégrée de PIL."""
+    for name in ("DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "Arial.ttf"):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
 
 
 def load(out: Path):
@@ -72,7 +82,7 @@ def degradation(out: Path, recs, mono: bool):
     step_sensor = apply_sensor(step_opt, cam, rng, mono)
     mono_img = (lambda a: a.mean(axis=2, keepdims=True).repeat(3, 2)) if mono else (lambda a: a)
     panels = [
-        ("1. rendu Cycles (sur-échantillonné)", Image.fromarray((hi * 255).astype(np.uint8)).resize((W * ZOOM, H * ZOOM), Image.LANCZOS)),
+        ("1. rendu Cycles suréchantillonné (480×360)", Image.fromarray((hi * 255).astype(np.uint8)).resize((W * ZOOM, H * ZOOM), Image.LANCZOS)),
         ("2. intégration pixels seule", step_hi),
         ("3. + optique : vignettage, flou, bougé", step_opt),
         ("4. + capteur et ISP (image finale)", step_sensor),
@@ -83,7 +93,7 @@ def degradation(out: Path, recs, mono: bool):
         im = im.convert("RGB").resize((W * ZOOM, H * ZOOM), Image.NEAREST) if im.size != (W * ZOOM, H * ZOOM) else im
         t = Image.new("RGB", (im.width, im.height + 22), (255, 255, 255))
         t.paste(im, (0, 22))
-        ImageDraw.Draw(t).text((4, 5), title, fill=(30, 30, 30))
+        ImageDraw.Draw(t).text((4, 3), title, fill=(30, 30, 30), font=_font())
         tiles.append(t)
     tw, th = tiles[0].size
     sheet = Image.new("RGB", (2 * tw + 6, 2 * th + 6), (255, 255, 255))
