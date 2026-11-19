@@ -63,7 +63,7 @@ render3d:
 # ---------------------------------------------------------------------------
 camera:
   # 1. Optique (à la résolution suréchantillonnée)
-  vignette:       {type: uniform, low: 0.35, high: 0.7}    # coins à 30-65 % du centre (lens shading)
+  vignette:       {type: uniform, low: 0.4, high: 0.8}     # coins à 20-60 % du centre (lens shading)
   vignette_power: {type: uniform, low: 1.6, high: 2.6}     # profil radial
   blur_sigma:     {type: uniform, low: 0.4, high: 1.2}     # optique molle / mise au point approximative
   motion_px:      {type: uniform, low: -4.0, high: 4.0}    # bougé caméra ; < 1 px = aucun (~40 % des images)

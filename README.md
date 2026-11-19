@@ -23,7 +23,7 @@ La scène est rendue à une résolution **suréchantillonnée** (`render3d.super
 
 | Étape | Effet | Paramètre (`camera:`) |
 |---|---|---|
-| Optique | vignettage (*lens shading*) : coins à 30-65 % du centre | `vignette`, `vignette_power` |
+| Optique | vignettage (*lens shading*) : coins à 20-60 % du centre | `vignette`, `vignette_power` |
 | | flou optique, mise au point approximative | `blur_sigma` (px de l'image finale) |
 | | bougé de la caméra | `motion_px`, `motion_angle` |
 | Scène | **flou de mouvement des objets** : temps de pose × vitesse par classe, calculé par Cycles | `scene3d.shutter_ms`, `scene3d_options.object_speed` |
