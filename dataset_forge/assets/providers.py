@@ -272,9 +272,10 @@ SKETCHFAB_LICENSES = {"cc0": "CC0-1.0", "by": "CC-BY-4.0", "by-sa": "CC-BY-SA-4.
 
 
 def fetch_sketchfab(cat: Catalog, src: dict, log=print):
-    token = os.environ.get(src.get("token_env", "SKETCHFAB_API_TOKEN"))
+    token = next((os.environ[k] for k in (src.get("token_env", "SKETCHFAB_API_TOKEN"), "SKETCHFAB_API_TOKEN",
+                                          "SKETCHFAB_TOKEN") if os.environ.get(k)), None)
     if not token:
-        raise RuntimeError("Définir SKETCHFAB_API_TOKEN (https://sketchfab.com/settings/password)")
+        raise RuntimeError("Définir SKETCHFAB_TOKEN ou SKETCHFAB_API_TOKEN (https://sketchfab.com/settings/password)")
     auth = {"Authorization": f"Token {token}"}
     for cls, query in src["classes"].items():
         n = 0
