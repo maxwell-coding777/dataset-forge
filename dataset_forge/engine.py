@@ -109,13 +109,38 @@ class DatasetEngine:
         d = config.dedup
         self.dedup = DuplicateFilter(d["min_distance"]) if d.get("enabled", True) else None
 
+    def _redraw_camera(self, plan, attempt: int):
+        """Nouvelle prise de vue pour la même image : positions tirées à nouveau dans les plages du mode,
+        puis, après deux échecs, un autre mode de caméra (ex. vue basse si la plongée ne permet aucun objet)."""
+        rng = np.random.default_rng(plan.seed + 1000 * attempt)
+        for k in ("camera_height_u", "camera_pitch_u", "camera_yaw_u", "focal_u"):
+            if k in plan.params:
+                plan.params[k] = float(rng.random())
+        spec = self.cfg.scene3d.get("camera_setup")
+        if attempt >= 2 and spec and spec.get("type") == "categorical":
+            names = list(spec["values"])
+            plan.params["camera_setup"] = names[int(rng.integers(len(names)))]
+        plan.params["camera_retries"] = attempt
+
     def generate(self):
         retries = self.cfg.dedup.get("max_retries", 0)
+        # 3D : une image sans objet annoté n'est gardée que dans une part voulue des cas (empty_image_ratio) ;
+        # sinon on retire une prise de vue (la caméra tirée ne permettait aucun objet valide).
+        r3 = self.cfg.render3d if self.cfg.engine == "3d" else {}
+        empty_ratio = r3.get("empty_image_ratio")
+        empty_tries = int(r3.get("empty_retries", 4)) if empty_ratio is not None else 0
+        erng = np.random.default_rng(self.cfg.seed + 101)
         for i in range(self.cfg.num_images):
-            for attempt in range(retries + 1):
-                plan = self.planner.plan(i)
-                sample = self.renderer.render(plan)
-                if self.dedup is None or self.dedup.accept(sample.image) or attempt == retries:
+            allow_empty = empty_ratio is None or erng.random() < empty_ratio
+            for e in range(empty_tries + 1):
+                for attempt in range(retries + 1):
+                    plan = self.planner.plan(i)
+                    if e > 0:
+                        self._redraw_camera(plan, e)
+                    sample = self.renderer.render(plan)
+                    if self.dedup is None or self.dedup.accept(sample.image) or attempt == retries:
+                        break
+                if allow_empty or sample.boxes or e == empty_tries:
                     break
             # Les quotas ne comptent que les objets réellement rendus
             plan.objects = sample.rendered

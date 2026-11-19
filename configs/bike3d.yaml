@@ -23,7 +23,7 @@ class_weights: null
 position_grid: [2, 2]       # équilibrage gauche / droite × haut / bas de l'image (la vue de profil resserre le champ)
 # Tranches de taille (proportion de l'image = max(largeur boîte / W, hauteur boîte / H)) :
 # les vélos sont répartis à parts égales entre ces tranches, dans les bornes de object_size.
-size_bins: [0.3, 0.375, 0.45, 0.525, 0.6]
+size_bins: [0.25, 0.35, 0.45, 0.6]
 assets_dir: assets
 
 class_zones:
@@ -84,12 +84,14 @@ render3d:
   min_box_px: 8
   min_object_px: 12
   object_size:              # proportion de l'image finale = max(largeur / W, hauteur / H) : min, max
-    bicycle: [0.3, 0.6]
+    bicycle: [0.25, 0.6]
   min_box_area:             # surface minimale de la boîte, en proportion de l'aire de l'image
-    bicycle: 0.08           # 8 % = ~1540 px² en QQVGA (ex. 50 x 31, roues ~20 px) ; calibration : 6 à 14 %
+    bicycle: 0.06           # 6 % = ~1150 px² en QQVGA (ex. 47 x 25) ; calibration : 6 à 14 %
   view_angle:               # vu de côté : écart max (degrés) entre la visée et la perpendiculaire au vélo
     bicycle: 25
   min_wheel_visibility: 0.5 # chaque roue visible à 50 % au moins (occlusion, bord d'image)
+  empty_image_ratio: 0.1    # part d'images sans vélo gardées (négatifs) ; sinon nouvelle prise de vue
+  empty_retries: 4
   # Tout vélo hors de ces critères est retiré de l'image (jamais de vélo visible non annoté)
   supersample: 3
   hdri_dir: assets/hdri
