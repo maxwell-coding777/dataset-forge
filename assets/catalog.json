@@ -1,5 +1,30 @@
 [
   {
+    "id": "ph_abandoned_slipway",
+    "kind": "hdri",
+    "path": "hdri/ph_abandoned_slipway_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Philip Modin",
+    "url": "https://polyhaven.com/a/abandoned_slipway",
+    "tags": [
+      "outdoor",
+      "urban",
+      "midday",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5138
+    }
+  },
+  {
     "id": "ph_autumn_field_puresky",
     "kind": "hdri",
     "path": "hdri/ph_autumn_field_puresky_1k.hdr",
@@ -24,6 +49,31 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.2555
+    }
+  },
+  {
+    "id": "ph_autumn_hockey",
+    "kind": "hdri",
+    "path": "hdri/ph_autumn_hockey_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/autumn_hockey",
+    "tags": [
+      "outdoor",
+      "nature",
+      "overcast",
+      "midday",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 2.5483
     }
   },
   {
@@ -151,6 +201,58 @@
     }
   },
   {
+    "id": "ph_cannon",
+    "kind": "hdri",
+    "path": "hdri/ph_cannon_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/cannon",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "midday",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5074
+    }
+  },
+  {
+    "id": "ph_cape_hill",
+    "kind": "hdri",
+    "path": "hdri/ph_cape_hill_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal, Rico Cilliers",
+    "url": "https://polyhaven.com/a/cape_hill",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "high contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3181
+    }
+  },
+  {
     "id": "ph_citrus_orchard_road_puresky",
     "kind": "hdri",
     "path": "hdri/ph_citrus_orchard_road_puresky_1k.hdr",
@@ -178,6 +280,111 @@
     }
   },
   {
+    "id": "ph_drackenstein_quarry",
+    "kind": "hdri",
+    "path": "hdri/ph_drackenstein_quarry_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/drackenstein_quarry",
+    "tags": [
+      "outdoor",
+      "skies",
+      "partly cloudy",
+      "nature",
+      "natural light",
+      "low contrast",
+      "sunrise-sunset"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6994
+    }
+  },
+  {
+    "id": "ph_evening_road_01_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_evening_road_01_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Jarod Guest, Sergej Majboroda",
+    "url": "https://polyhaven.com/a/evening_road_01_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "medium contrast",
+      "natural light",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.7745
+    }
+  },
+  {
+    "id": "ph_fish_hoek_beach",
+    "kind": "hdri",
+    "path": "hdri/ph_fish_hoek_beach_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal, Rico Cilliers",
+    "url": "https://polyhaven.com/a/fish_hoek_beach",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5655
+    }
+  },
+  {
+    "id": "ph_fouriesburg_mountain_cloudy",
+    "kind": "hdri",
+    "path": "hdri/ph_fouriesburg_mountain_cloudy_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Dimitrios Savva, Jarod Guest",
+    "url": "https://polyhaven.com/a/fouriesburg_mountain_cloudy",
+    "tags": [
+      "natural light",
+      "outdoor",
+      "nature",
+      "low contrast",
+      "morning-afternoon",
+      "overcast",
+      "skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.7183
+    }
+  },
+  {
     "id": "ph_golden_gate_hills",
     "kind": "hdri",
     "path": "hdri/ph_golden_gate_hills_1k.hdr",
@@ -202,6 +409,32 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.3262
+    }
+  },
+  {
+    "id": "ph_hilly_terrain_01",
+    "kind": "hdri",
+    "path": "hdri/ph_hilly_terrain_01_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/hilly_terrain_01",
+    "tags": [
+      "outdoor",
+      "nature",
+      "partly cloudy",
+      "sunrise-sunset",
+      "medium contrast",
+      "natural light",
+      "skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3864
     }
   },
   {
@@ -335,6 +568,86 @@
     }
   },
   {
+    "id": "ph_kloofendal_misty_morning_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_kloofendal_misty_morning_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "natural light",
+      "nature",
+      "overcast",
+      "low contrast",
+      "morning-afternoon",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.8193
+    }
+  },
+  {
+    "id": "ph_kloofendal_overcast_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_kloofendal_overcast_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "natural light",
+      "overcast",
+      "low contrast",
+      "morning-afternoon",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.857
+    }
+  },
+  {
+    "id": "ph_kloppenheim_01",
+    "kind": "hdri",
+    "path": "hdri/ph_kloppenheim_01_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/kloppenheim_01",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.4836
+    }
+  },
+  {
     "id": "ph_kloppenheim_06",
     "kind": "hdri",
     "path": "hdri/ph_kloppenheim_06_1k.hdr",
@@ -440,6 +753,31 @@
     }
   },
   {
+    "id": "ph_lythwood_field",
+    "kind": "hdri",
+    "path": "hdri/ph_lythwood_field_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/lythwood_field",
+    "tags": [
+      "outdoor",
+      "nature",
+      "morning-afternoon",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 1.2451
+    }
+  },
+  {
     "id": "ph_meadow_2",
     "kind": "hdri",
     "path": "hdri/ph_meadow_2_1k.hdr",
@@ -463,6 +801,58 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.1946
+    }
+  },
+  {
+    "id": "ph_misty_pines",
+    "kind": "hdri",
+    "path": "hdri/ph_misty_pines_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/misty_pines",
+    "tags": [
+      "outdoor",
+      "nature",
+      "overcast",
+      "morning-afternoon",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 1.481
+    }
+  },
+  {
+    "id": "ph_mud_road_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_mud_road_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergey Rudavin, Jarod Guest",
+    "url": "https://polyhaven.com/a/mud_road_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "midday",
+      "overcast",
+      "low contrast",
+      "natural light",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3895
     }
   },
   {
@@ -539,6 +929,56 @@
     }
   },
   {
+    "id": "ph_pine_picnic",
+    "kind": "hdri",
+    "path": "hdri/ph_pine_picnic_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Jenelle van Heerden, Greg Zaal",
+    "url": "https://polyhaven.com/a/pine_picnic",
+    "tags": [
+      "outdoor",
+      "natural light",
+      "nature",
+      "low contrast",
+      "midday",
+      "overcast"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.7174
+    }
+  },
+  {
+    "id": "ph_potsdamer_platz",
+    "kind": "hdri",
+    "path": "hdri/ph_potsdamer_platz_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/potsdamer_platz",
+    "tags": [
+      "outdoor",
+      "urban",
+      "morning-afternoon",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6821
+    }
+  },
+  {
     "id": "ph_quarry_01",
     "kind": "hdri",
     "path": "hdri/ph_quarry_01.hdr",
@@ -582,6 +1022,32 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.9412
+    }
+  },
+  {
+    "id": "ph_round_platform",
+    "kind": "hdri",
+    "path": "hdri/ph_round_platform_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/round_platform",
+    "tags": [
+      "outdoor",
+      "skies",
+      "urban",
+      "morning-afternoon",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5176
     }
   },
   {
@@ -631,6 +1097,31 @@
     }
   },
   {
+    "id": "ph_schadowplatz",
+    "kind": "hdri",
+    "path": "hdri/ph_schadowplatz_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/schadowplatz",
+    "tags": [
+      "outdoor",
+      "urban",
+      "midday",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 2.5249
+    }
+  },
+  {
     "id": "ph_scythian_tombs_2",
     "kind": "hdri",
     "path": "hdri/ph_scythian_tombs_2_1k.hdr",
@@ -654,6 +1145,134 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.5909
+    }
+  },
+  {
+    "id": "ph_shudu_lake",
+    "kind": "hdri",
+    "path": "hdri/ph_shudu_lake_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Alex Radosnov",
+    "url": "https://polyhaven.com/a/shudu_lake",
+    "tags": [
+      "outdoor",
+      "nature",
+      "overcast",
+      "natural light",
+      "low contrast",
+      "midday"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.4525
+    }
+  },
+  {
+    "id": "ph_snow_field",
+    "kind": "hdri",
+    "path": "hdri/ph_snow_field_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/snow_field",
+    "tags": [
+      "natural light",
+      "outdoor",
+      "skies",
+      "overcast",
+      "low contrast",
+      "nature",
+      "morning-afternoon"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.7247
+    }
+  },
+  {
+    "id": "ph_snowy_park_01",
+    "kind": "hdri",
+    "path": "hdri/ph_snowy_park_01_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Oliksiy Yakovlyev",
+    "url": "https://polyhaven.com/a/snowy_park_01",
+    "tags": [
+      "outdoor",
+      "nature",
+      "midday",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 1.1521
+    }
+  },
+  {
+    "id": "ph_soliltude",
+    "kind": "hdri",
+    "path": "hdri/ph_soliltude_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/soliltude",
+    "tags": [
+      "natural light",
+      "outdoor",
+      "nature",
+      "urban",
+      "low contrast",
+      "overcast",
+      "morning-afternoon"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.7004
+    }
+  },
+  {
+    "id": "ph_spaichingen_hill",
+    "kind": "hdri",
+    "path": "hdri/ph_spaichingen_hill_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/spaichingen_hill",
+    "tags": [
+      "outdoor",
+      "nature",
+      "natural light",
+      "sunrise-sunset",
+      "morning-afternoon",
+      "partly cloudy",
+      "high contrast"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3245
     }
   },
   {
@@ -758,6 +1377,56 @@
     }
   },
   {
+    "id": "ph_sunset_in_the_chalk_quarry",
+    "kind": "hdri",
+    "path": "hdri/ph_sunset_in_the_chalk_quarry_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/sunset_in_the_chalk_quarry",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "medium contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3949
+    }
+  },
+  {
+    "id": "ph_sunset_jhbcentral",
+    "kind": "hdri",
+    "path": "hdri/ph_sunset_jhbcentral_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal, Dimitrios Savva",
+    "url": "https://polyhaven.com/a/sunset_jhbcentral",
+    "tags": [
+      "outdoor",
+      "sunrise-sunset",
+      "urban",
+      "low contrast",
+      "partly cloudy"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6132
+    }
+  },
+  {
     "id": "ph_symmetrical_garden_02",
     "kind": "hdri",
     "path": "hdri/ph_symmetrical_garden_02_1k.hdr",
@@ -809,6 +1478,133 @@
     }
   },
   {
+    "id": "ph_tiergarten",
+    "kind": "hdri",
+    "path": "hdri/ph_tiergarten_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/tiergarten",
+    "tags": [
+      "outdoor",
+      "nature",
+      "midday",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.9128
+    }
+  },
+  {
+    "id": "ph_umhlanga_sunrise",
+    "kind": "hdri",
+    "path": "hdri/ph_umhlanga_sunrise_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/umhlanga_sunrise",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "natural light",
+      "low contrast",
+      "collection: smugglers_cove"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6242
+    }
+  },
+  {
+    "id": "ph_urban_courtyard_02",
+    "kind": "hdri",
+    "path": "hdri/ph_urban_courtyard_02_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/urban_courtyard_02",
+    "tags": [
+      "outdoor",
+      "urban",
+      "morning-afternoon",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6109
+    }
+  },
+  {
+    "id": "ph_urban_street_01",
+    "kind": "hdri",
+    "path": "hdri/ph_urban_street_01_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/urban_street_01",
+    "tags": [
+      "outdoor",
+      "urban",
+      "morning-afternoon",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5999
+    }
+  },
+  {
+    "id": "ph_urban_street_03",
+    "kind": "hdri",
+    "path": "hdri/ph_urban_street_03_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/urban_street_03",
+    "tags": [
+      "outdoor",
+      "urban",
+      "morning-afternoon",
+      "overcast",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6642
+    }
+  },
+  {
     "id": "ph_venice_sunset",
     "kind": "hdri",
     "path": "hdri/ph_venice_sunset.hdr",
@@ -827,6 +1623,31 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.4171
+    }
+  },
+  {
+    "id": "ph_whipple_creek_regional_park_04",
+    "kind": "hdri",
+    "path": "hdri/ph_whipple_creek_regional_park_04_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Philip Modin",
+    "url": "https://polyhaven.com/a/whipple_creek_regional_park_04",
+    "tags": [
+      "outdoor",
+      "nature",
+      "midday",
+      "overcast",
+      "medium contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 2.2892
     }
   },
   {
@@ -908,9 +1729,31 @@
     "tags": [
       "bicycle"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 153758,
+      "dims_raw": [
+        1.0667,
+        0.3749,
+        0.7457
+      ],
+      "rot90": false,
+      "lo": [
+        -0.41156074553728106,
+        -0.8506612181663513,
+        -0.48166133612394335
+      ],
+      "hi": [
+        0.6551829159259799,
+        -0.47580328583717346,
+        0.26400325000286134
+      ],
+      "paint_materials": [
+        "material_28"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_08d23d386ea54399bf56e5f01a392674",
@@ -958,9 +1801,29 @@
     "author": "Laura_Coppers",
     "url": "https://sketchfab.com/3d-models/0c790db61dab44e3bd7eef87771c78a7",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.86 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 8013,
+      "dims_raw": [
+        305.9998,
+        164.0813,
+        181.8428
+      ],
+      "rot90": false,
+      "lo": [
+        -145.4137725830078,
+        -80.57301330566406,
+        -0.6012601256370544
+      ],
+      "hi": [
+        160.5860137939453,
+        83.5082936859131,
+        181.24156188964844
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_0d4592517dd0436a8c9bcddb63099659",
@@ -1014,9 +1877,31 @@
       "homework",
       "xyz-draftpunk-4"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/hauteur = 4.25 hors (1.1, 2.8)",
+    "stats": {
+      "tris": 203356,
+      "dims_raw": [
+        26.8078,
+        8.8511,
+        6.3031
+      ],
+      "rot90": true,
+      "lo": [
+        -4.285183906555176,
+        -16.018845520019532,
+        0.1429601013660431
+      ],
+      "hi": [
+        4.565908908843994,
+        10.78900290489196,
+        6.446089267730713
+      ],
+      "paint_materials": [
+        "31811f0a59c740b99e74e716ab17bad2.fbx"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_1139ae9eaa494ae98dc39ab87b2e6eac",
@@ -1125,9 +2010,29 @@
       "scandypro",
       "3dscan"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 70924,
+      "dims_raw": [
+        1.33,
+        0.3964,
+        0.9115
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8300759142637253,
+        -0.37292473077774047,
+        -0.30488582581281665
+      ],
+      "hi": [
+        0.49990788415074316,
+        0.02345956783741694,
+        0.606650173664093
+      ],
+      "paint_materials": [],
+      "textured": false
+    }
   },
   {
     "id": "ov_1638b8d4c254406c8d0c201a614034f0",
@@ -1140,9 +2045,31 @@
     "author": "Jonathanlampel",
     "url": "https://sketchfab.com/3d-models/1638b8d4c254406c8d0c201a614034f0",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 364512,
+      "dims_raw": [
+        9.6456,
+        1.6861,
+        5.7479
+      ],
+      "rot90": false,
+      "lo": [
+        -4.829358716011047,
+        -0.8462478044629097,
+        0.14222221985459327
+      ],
+      "hi": [
+        4.816241466999053,
+        0.8398307806253431,
+        5.890145859718323
+      ],
+      "paint_materials": [
+        "Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_16bfab70fa29407db9e65e0a4c251e1a",
@@ -1155,9 +2082,37 @@
     "author": "andreaspawlik",
     "url": "https://sketchfab.com/3d-models/16bfab70fa29407db9e65e0a4c251e1a",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 424718,
+      "dims_raw": [
+        1.5842,
+        0.3522,
+        0.968
+      ],
+      "rot90": false,
+      "lo": [
+        -0.34773004055023193,
+        0.26280823066830633,
+        0.048111435025930405
+      ],
+      "hi": [
+        1.236472725868225,
+        0.6149857509136196,
+        1.0160964393615721
+      ],
+      "paint_materials": [
+        "Paint_Matte_Black_7",
+        "Paint_Matte_Grey_1",
+        "Paint_Matte_Black_3",
+        "Paint_Matte_Orange_2",
+        "Paint_Matte_White_1",
+        "Paint_Matte_Orange_3",
+        "Paint_Matte_Yellow_1"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_17ab00cb733443a2b552a2b620a68087",
@@ -1226,8 +2181,8 @@
       "ladies",
       "female"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "2050808 triangles",
     "stats": {}
   },
   {
@@ -1284,9 +2239,29 @@
     "author": "psotoc",
     "url": "https://sketchfab.com/3d-models/20a22af7fb314d27b83bc82a8326111e",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
+    "stats": {
+      "tris": 978217,
+      "dims_raw": [
+        2409.9378,
+        1062.5151,
+        1096.299
+      ],
+      "rot90": false,
+      "lo": [
+        -1635.006693725586,
+        -2650.533203125,
+        -613.1618670654296
+      ],
+      "hi": [
+        774.9310913085938,
+        -1588.0181237792967,
+        483.1371154785156
+      ],
+      "paint_materials": [],
+      "textured": false
+    }
   },
   {
     "id": "ov_25d560b92b2d4f00b1ea4b7f91c8112c",
@@ -1304,9 +2279,31 @@
       "road",
       "vehicle"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 8839,
+      "dims_raw": [
+        9.2659,
+        2.8623,
+        5.7474
+      ],
+      "rot90": true,
+      "lo": [
+        -1.4311504364013672,
+        -4.660946369171143,
+        -2.7816617488861084
+      ],
+      "hi": [
+        1.4311530590057373,
+        4.604991912841797,
+        2.965701103210449
+      ],
+      "paint_materials": [
+        "Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_283213c2976c4865b9a01fa35a4e9bbf",
@@ -1403,9 +2400,31 @@
       "unity3d",
       "maya2020"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 20635,
+      "dims_raw": [
+        1.4538,
+        0.6364,
+        0.9327
+      ],
+      "rot90": false,
+      "lo": [
+        -0.45280441850423814,
+        0.7444608211517334,
+        0.10202749758958816
+      ],
+      "hi": [
+        1.0009556031227114,
+        1.380886435508728,
+        1.03475663125515
+      ],
+      "paint_materials": [
+        "RED_Metal"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_2de69fb8e5e94f0880e4db3e72d53cce",
@@ -1484,9 +2503,31 @@
       "moulton",
       "f-frame"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 29.67 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 1094,
+      "dims_raw": [
+        7.8971,
+        0.2662,
+        4.6717
+      ],
+      "rot90": true,
+      "lo": [
+        -209.71859741210938,
+        326.2039794921875,
+        -129.80251098632812
+      ],
+      "hi": [
+        -209.45240783691406,
+        334.1011047363281,
+        -125.13076782226562
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_3b706feb53764c1c82271e02c10f25a8",
@@ -1503,9 +2544,31 @@
       "display",
       "test"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 8516,
+      "dims_raw": [
+        3.0892,
+        1.176,
+        1.9951
+      ],
+      "rot90": true,
+      "lo": [
+        -0.7696412116289139,
+        -1.36882826089859,
+        0.1291913039982319
+      ],
+      "hi": [
+        0.4063110649585724,
+        1.7203534841537476,
+        2.124324703216552
+      ],
+      "paint_materials": [
+        "Tire1"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_3bde1ab67c6448169b604dedad6828d8",
@@ -1523,9 +2586,29 @@
       "substancepainter",
       "substance"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 40290,
+      "dims_raw": [
+        1.8004,
+        0.4668,
+        1.089
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8953223383426666,
+        -0.22407413728535175,
+        -0.5148651003837585
+      ],
+      "hi": [
+        0.905059706568718,
+        0.24273705981671811,
+        0.5741516283154489
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_3c22d7f115a0446c8111e7bb8d45dfb3",
@@ -1538,9 +2621,31 @@
     "author": "Riltal",
     "url": "https://sketchfab.com/3d-models/3c22d7f115a0446c8111e7bb8d45dfb3",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
+    "stats": {
+      "tris": 98043,
+      "dims_raw": [
+        20.7292,
+        8.8466,
+        15.654
+      ],
+      "rot90": true,
+      "lo": [
+        -5.4225699329376225,
+        -10.950095176696777,
+        -0.07359802514314652
+      ],
+      "hi": [
+        3.4240100383758545,
+        9.779151916503906,
+        15.5804443359375
+      ],
+      "paint_materials": [
+        "phong1"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_3fb4b128ec7646c08ebb5623aee58d86",
@@ -1553,9 +2658,31 @@
     "author": "Zyryagin",
     "url": "https://sketchfab.com/3d-models/3fb4b128ec7646c08ebb5623aee58d86",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.61 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 96320,
+      "dims_raw": [
+        19.4289,
+        12.0935,
+        6.6057
+      ],
+      "rot90": true,
+      "lo": [
+        -4.254308168888092,
+        -10.381538391113281,
+        0.11510774493217468
+      ],
+      "hi": [
+        7.839195251464844,
+        9.047394838333132,
+        6.7207962059974715
+      ],
+      "paint_materials": [
+        "metal"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_430782b214f44b8fb5ef9ea0863f736b",
@@ -1649,9 +2776,31 @@
     "tags": [
       "bike"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 3540,
+      "dims_raw": [
+        27.7284,
+        4.1504,
+        14.6809
+      ],
+      "rot90": false,
+      "lo": [
+        -13.80544376373291,
+        7.096736907958984,
+        0.5080980062484741
+      ],
+      "hi": [
+        13.922937393188477,
+        11.247186660766602,
+        15.189026832580566
+      ],
+      "paint_materials": [
+        "Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_46d026c0af64476dbb3226b51fcf7a40",
@@ -1688,9 +2837,31 @@
       "kreems",
       "mad-max-bike"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 121868,
+      "dims_raw": [
+        360.7256,
+        118.3565,
+        274.2789
+      ],
+      "rot90": false,
+      "lo": [
+        -157.78451538085938,
+        -59.21236755371093,
+        2.272188186645508
+      ],
+      "hi": [
+        202.9410400390625,
+        59.144107818603516,
+        276.5510726928706
+      ],
+      "paint_materials": [
+        "Material"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_47476acd32244cd090e6c8b8decb2be6",
@@ -1743,9 +2914,31 @@
     "author": "gerardo094",
     "url": "https://sketchfab.com/3d-models/48ecdf7441b6496c97a91c1a87c949e7",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 6893,
+      "dims_raw": [
+        5.3888,
+        1.828,
+        3.1654
+      ],
+      "rot90": true,
+      "lo": [
+        -0.9175558686256409,
+        -2.450986623764038,
+        0.0425676666200161
+      ],
+      "hi": [
+        0.9104540348052979,
+        2.9378602504730225,
+        3.207946538925171
+      ],
+      "paint_materials": [
+        "Silver"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_498702bf390a465893c21a6f9d7b7966",
@@ -1808,9 +3001,31 @@
       "artec3d",
       "cycles"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 149512,
+      "dims_raw": [
+        0.6348,
+        0.1244,
+        0.368
+      ],
+      "rot90": false,
+      "lo": [
+        -0.32282596826553345,
+        -0.3005911409854889,
+        -0.01030126734636724
+      ],
+      "hi": [
+        0.3119497299194336,
+        -0.17621144652366638,
+        0.3577387034893036
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_50d00dc77b8a493fa447235da2ea0c07",
@@ -1827,9 +3042,31 @@
       "video-games",
       "poly"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 1714,
+      "dims_raw": [
+        3.5253,
+        1.2425,
+        2.076
+      ],
+      "rot90": false,
+      "lo": [
+        -1.7599949836730957,
+        -0.6212481260299683,
+        -0.002299000509083271
+      ],
+      "hi": [
+        1.7653520107269287,
+        0.6212481260299683,
+        2.073691422939301
+      ],
+      "paint_materials": [
+        "Bike_mat1"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_5294696d405a4c49996204267c77e320",
@@ -1847,9 +3084,31 @@
       "unity3d",
       "test"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 429724,
+      "dims_raw": [
+        3.6488,
+        0.7602,
+        1.9271
+      ],
+      "rot90": false,
+      "lo": [
+        -17.809254312515257,
+        -0.3588800638914108,
+        0.14426064491271973
+      ],
+      "hi": [
+        -14.160490989685059,
+        0.40130913257598877,
+        2.071393288373947
+      ],
+      "paint_materials": [
+        "Mat.99"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_5297f7525763435c8ef2e97fd3a6d30d",
@@ -1907,9 +3166,29 @@
     "author": "budistudios.com",
     "url": "https://sketchfab.com/3d-models/5545e230446944ebb432e73826aea606",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 88200,
+      "dims_raw": [
+        213.1493,
+        78.8709,
+        130.4685
+      ],
+      "rot90": true,
+      "lo": [
+        -39.73299789428711,
+        -107.65677864074706,
+        -74.8286510848999
+      ],
+      "hi": [
+        39.1379239845276,
+        105.49254058837892,
+        55.63985824584961
+      ],
+      "paint_materials": [],
+      "textured": false
+    }
   },
   {
     "id": "ov_571e6c6de43049b49375584fa18abce3",
@@ -1924,9 +3203,31 @@
     "tags": [
       "bycicle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 5452,
+      "dims_raw": [
+        159.3773,
+        55.0,
+        97.3238
+      ],
+      "rot90": true,
+      "lo": [
+        -27.500003814697266,
+        -92.1762924194336,
+        -84.88960266113281
+      ],
+      "hi": [
+        27.500003814697266,
+        67.20098114013672,
+        12.434212684631348
+      ],
+      "paint_materials": [
+        "Material.001"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_5ebd3720da554fa2a60e0fa280c5ae7a",
@@ -2195,9 +3496,29 @@
       "bike",
       "garrysmod"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 7575,
+      "dims_raw": [
+        72.5027,
+        32.5059,
+        45.678
+      ],
+      "rot90": true,
+      "lo": [
+        -16.409799575805664,
+        -36.853309631347656,
+        0.2635039687156677
+      ],
+      "hi": [
+        16.096084079742436,
+        35.649410247802734,
+        45.941527690887455
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_6d2f4d3e392d4319926bfb178d9de302",
@@ -2292,9 +3613,29 @@
     "author": "MathiasWaterschoot",
     "url": "https://sketchfab.com/3d-models/6f0e8b216aa24776a8ea7a859afa980c",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 1682,
+      "dims_raw": [
+        222.3447,
+        64.3573,
+        129.8925
+      ],
+      "rot90": true,
+      "lo": [
+        -30.66734504699707,
+        -107.68455345153808,
+        -5.522690773010254
+      ],
+      "hi": [
+        33.689979553222656,
+        114.66014175415039,
+        124.36976402282707
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_6ff55560e82c47b98804d0ca3843f7ba",
@@ -2311,9 +3652,31 @@
       "video-games",
       "poly"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 121692,
+      "dims_raw": [
+        79.9627,
+        16.8118,
+        41.9083
+      ],
+      "rot90": false,
+      "lo": [
+        -38.44940185546875,
+        -5.753661575317382,
+        1.1241002082824707
+      ],
+      "hi": [
+        41.513301849365234,
+        11.05817100524903,
+        43.03240966796875
+      ],
+      "paint_materials": [
+        "03___Default"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_75de632d4300496cae0d01c5ad4d8d6a",
@@ -2330,9 +3693,31 @@
       "sketch",
       "gravitysketch"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 30336,
+      "dims_raw": [
+        6.4208,
+        1.9636,
+        4.1294
+      ],
+      "rot90": false,
+      "lo": [
+        -0.6380917429924011,
+        -1.924881100654602,
+        -1.583989143371582
+      ],
+      "hi": [
+        5.782670974731445,
+        0.0386822447180748,
+        2.545459508895874
+      ],
+      "paint_materials": [
+        "BaseMaterial0"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_76e5c63c28ee46f8a08650d9540d1609",
@@ -2397,9 +3782,31 @@
       "recap360",
       "3dscan"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.64 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 50434,
+      "dims_raw": [
+        18.2423,
+        11.1022,
+        14.058
+      ],
+      "rot90": false,
+      "lo": [
+        -8.195760154724121,
+        -12.594160232543945,
+        -10.668555870056153
+      ],
+      "hi": [
+        10.046551666259766,
+        -1.4920084047317508,
+        3.3894259452819813
+      ],
+      "paint_materials": [
+        "material_2"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_7b6a036bf0164ca7ab809b1b3ddf4926",
@@ -2451,9 +3858,31 @@
     "author": "Cabritta",
     "url": "https://sketchfab.com/3d-models/84c4f27b8eb84938bfc2cf36944baf3d",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
+    "stats": {
+      "tris": 744,
+      "dims_raw": [
+        945.4223,
+        310.044,
+        586.2863
+      ],
+      "rot90": false,
+      "lo": [
+        -422.3560791015625,
+        -181.84722900390625,
+        -34.87345504760742
+      ],
+      "hi": [
+        523.0661791992189,
+        128.1967315673828,
+        551.4128100585938
+      ],
+      "paint_materials": [
+        "PNEU"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_89a530d9954b4003b112ffe2aa3b3b92",
@@ -2676,9 +4105,31 @@
       "3dinktober2019",
       "3dinktober2019-overgrown"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.32 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 2190,
+      "dims_raw": [
+        245.1928,
+        185.5632,
+        146.5986
+      ],
+      "rot90": false,
+      "lo": [
+        -108.18289184570312,
+        -86.71168594360351,
+        -6.3164137236526585e-06
+      ],
+      "hi": [
+        137.00995376586897,
+        98.85150146484375,
+        146.59863952636718
+      ],
+      "paint_materials": [
+        "14Overgrown"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_97174d7983df428ba767514e9e10a475",
@@ -2753,9 +4204,31 @@
       "bicicleta",
       "cicla"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.74 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 383768,
+      "dims_raw": [
+        2.1453,
+        1.2327,
+        1.6151
+      ],
+      "rot90": true,
+      "lo": [
+        -0.0742087323963642,
+        -0.8556312257051468,
+        0.014958382286131382
+      ],
+      "hi": [
+        1.1584606170654297,
+        1.2896783721446983,
+        1.630087000131607
+      ],
+      "paint_materials": [
+        "wire_228153184"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_99d6dce2e49e4ba185ac108ab044524d",
@@ -2822,9 +4295,31 @@
       "wheelie",
       "vehicle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 16204,
+      "dims_raw": [
+        8.6217,
+        2.4733,
+        6.1041
+      ],
+      "rot90": false,
+      "lo": [
+        -4.4891786813735965,
+        -1.2072176551818847,
+        0.18559474393725395
+      ],
+      "hi": [
+        4.132490940093995,
+        1.266047585010529,
+        6.289700508117676
+      ],
+      "paint_materials": [
+        "Chain"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_a01b4bc9441a441aa2d812eecd2de234",
@@ -2839,9 +4334,31 @@
     "tags": [
       "3df-zephyr"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.05 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 139981,
+      "dims_raw": [
+        807.0496,
+        767.0591,
+        520.5895
+      ],
+      "rot90": true,
+      "lo": [
+        -320.6241802978516,
+        -437.86619384765623,
+        -273.4346778869629
+      ],
+      "hi": [
+        446.4349182128901,
+        369.1833840942373,
+        247.15478347778287
+      ],
+      "paint_materials": [
+        "Material1"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_a18eacf25ab74cfa9d2097755ae52c4c",
@@ -2856,9 +4373,31 @@
     "tags": [
       "cycle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 196258,
+      "dims_raw": [
+        65.3608,
+        6.0766,
+        41.4059
+      ],
+      "rot90": false,
+      "lo": [
+        -34.58243942260742,
+        -34.94363784790039,
+        5.172470018863677
+      ],
+      "hi": [
+        30.77836036682129,
+        -28.867084503173828,
+        46.578342971801774
+      ],
+      "paint_materials": [
+        "01_-_Default"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_a869c645c3504e93a8b949f647e29970",
@@ -2893,9 +4432,29 @@
       "vectary",
       "3d"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
+    "stats": {
+      "tris": 128563,
+      "dims_raw": [
+        167.5571,
+        22.4561,
+        86.3341
+      ],
+      "rot90": false,
+      "lo": [
+        -1.0967064338922496,
+        -13.86366289138794,
+        -49.52899530410767
+      ],
+      "hi": [
+        166.4603672027588,
+        8.592474474906929,
+        36.80506498336794
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_b13f9b0f47d94b17884c995ce4e3ccc2",
@@ -2908,9 +4467,29 @@
     "author": "macarenagomez1",
     "url": "https://sketchfab.com/3d-models/b13f9b0f47d94b17884c995ce4e3ccc2",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.59 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 151305,
+      "dims_raw": [
+        2.2143,
+        1.3957,
+        1.1519
+      ],
+      "rot90": false,
+      "lo": [
+        -2.2824515998363495,
+        -16.26662943840027,
+        -6.347535610198975
+      ],
+      "hi": [
+        -0.0681595024839056,
+        -14.870885705947876,
+        -5.195613489151001
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_b2cf1d7d284f46e4b90def4889c4da24",
@@ -3052,8 +4631,8 @@
     "author": "silvana_gb",
     "url": "https://sketchfab.com/3d-models/c1137f0fc3524af2a27cb36758a391a5",
     "tags": [],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "2313668 triangles",
     "stats": {}
   },
   {
@@ -3067,9 +4646,31 @@
     "author": "misha_vaganov",
     "url": "https://sketchfab.com/3d-models/c12681f6188a4201a939d46d5fef323f",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 127338,
+      "dims_raw": [
+        1579.4374,
+        376.6485,
+        929.4836
+      ],
+      "rot90": false,
+      "lo": [
+        -670.4563467407227,
+        49.26677110671997,
+        -484.2645562744141
+      ],
+      "hi": [
+        908.9810375976563,
+        425.9152571105957,
+        445.21901062011705
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_c633aa1023ce42daa7380711dab53349",
@@ -3084,9 +4685,31 @@
     "tags": [
       "xyzschool"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 2236,
+      "dims_raw": [
+        6.7219,
+        2.5582,
+        3.9108
+      ],
+      "rot90": false,
+      "lo": [
+        -5.526709907054901,
+        -1.3028721809387207,
+        -1.3240939378738403
+      ],
+      "hi": [
+        1.1951419478654761,
+        1.2552837133407593,
+        2.586678981781006
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_c83ec2fa200d4c54a535f96944512297",
@@ -3106,9 +4729,31 @@
       "modeling",
       "vehicle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 206752,
+      "dims_raw": [
+        12.46,
+        2.5838,
+        8.3113
+      ],
+      "rot90": false,
+      "lo": [
+        -6.0419464111328125,
+        7.197425544261932,
+        12.37657082080841
+      ],
+      "hi": [
+        6.418085098266602,
+        9.781232237815857,
+        20.68783688545227
+      ],
+      "paint_materials": [
+        "body"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_c8d83f0e016b406e8e057e764b29bc06",
@@ -3170,9 +4815,31 @@
       "cycles-gal-art-deco",
       "maya"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.94 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 647078,
+      "dims_raw": [
+        11.9324,
+        6.1473,
+        8.7481
+      ],
+      "rot90": false,
+      "lo": [
+        -6.179512023925781,
+        -3.207242250442505,
+        0.25979801222682
+      ],
+      "hi": [
+        5.752896623611453,
+        2.9400434494018555,
+        9.007853331565856
+      ],
+      "paint_materials": [
+        "Material.003"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_cbc154c33969481b8c04389b8c396948",
@@ -3224,9 +4891,31 @@
     "author": "19344049",
     "url": "https://sketchfab.com/3d-models/cf18e56bfdb048a1b648dd2c4d8acbdb",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 271694,
+      "dims_raw": [
+        24.8921,
+        3.7884,
+        14.4165
+      ],
+      "rot90": false,
+      "lo": [
+        -12.458072662353516,
+        -1.8941887617111206,
+        0.7431845664978027
+      ],
+      "hi": [
+        12.434067726135254,
+        1.8941887617111206,
+        15.159714698791504
+      ],
+      "paint_materials": [
+        "lambert1"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_d1e0d11357e44e3bbd9eae0ad4fef8cc",
@@ -3242,9 +4931,31 @@
       "bike",
       "electro"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 681695,
+      "dims_raw": [
+        1.8906,
+        0.7222,
+        1.1774
+      ],
+      "rot90": false,
+      "lo": [
+        4.759727313518524,
+        -44.81631851196289,
+        0.05130512120202184
+      ],
+      "hi": [
+        6.650278244018555,
+        -44.094093322753906,
+        1.2287239968776702
+      ],
+      "paint_materials": [
+        "allumine"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_d44124e0b2b9435cada8949d4f445b3a",
@@ -3260,9 +4971,31 @@
       "bicycle",
       "blender"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 28932,
+      "dims_raw": [
+        38.5329,
+        15.3119,
+        20.9171
+      ],
+      "rot90": true,
+      "lo": [
+        -8.855562567710876,
+        -46.82273483276367,
+        -5.843038558959961
+      ],
+      "hi": [
+        6.456324577331543,
+        -8.289874582290649,
+        15.074078693389897
+      ],
+      "paint_materials": [
+        "Material.002"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_d518e2ce054541e6b329dc2343307462",
@@ -3395,9 +5128,31 @@
       "cinema4d",
       "basic"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 106846,
+      "dims_raw": [
+        2.6961,
+        0.6677,
+        1.5667
+      ],
+      "rot90": true,
+      "lo": [
+        -0.33772706985473633,
+        0.14376924753189088,
+        0.056215427815914154
+      ],
+      "hi": [
+        0.3300090168416487,
+        2.839902410507202,
+        1.622880646586418
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_e202323db0264ef7b1bc278ff73bfed0",
@@ -3416,9 +5171,31 @@
       "recap360",
       "3dscan"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.01 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 96758,
+      "dims_raw": [
+        9.268,
+        9.1355,
+        8.0499
+      ],
+      "rot90": true,
+      "lo": [
+        -2.4636003375053406,
+        -15.20242805480957,
+        -5.457779972553253
+      ],
+      "hi": [
+        6.671914911270142,
+        -5.934391498565674,
+        2.592167682647705
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_e624f969b87f496db6fe555ddbaf1691",
@@ -3431,9 +5208,31 @@
     "author": "feklo4ka",
     "url": "https://sketchfab.com/3d-models/e624f969b87f496db6fe555ddbaf1691",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/hauteur = 3.36 hors (1.1, 2.8)",
+    "stats": {
+      "tris": 131704,
+      "dims_raw": [
+        367.987,
+        40.0956,
+        109.4701
+      ],
+      "rot90": false,
+      "lo": [
+        -264.5080871582031,
+        -31.407424926757812,
+        5.724007606506348
+      ],
+      "hi": [
+        103.47887420654297,
+        8.688213348388672,
+        115.1941146850586
+      ],
+      "paint_materials": [
+        "Metall"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_eaa68bd6375048eb8f159a7f36ae7cc2",
@@ -3453,9 +5252,31 @@
       "gameasset",
       "cycles"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "tris": 395579,
+      "dims_raw": [
+        18.863,
+        3.1516,
+        11.0719
+      ],
+      "rot90": true,
+      "lo": [
+        -1.5726656997203827,
+        -7.671331796646118,
+        -6.23328357219696
+      ],
+      "hi": [
+        1.578935980796814,
+        11.191658020019531,
+        4.8386030197143555
+      ],
+      "paint_materials": [
+        "cycle_Unwrappedblinn1SG"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_ed0fb900dc4c4fc0ab42969ffe6b15ff",
@@ -3468,9 +5289,31 @@
     "author": "goodronx",
     "url": "https://sketchfab.com/3d-models/ed0fb900dc4c4fc0ab42969ffe6b15ff",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 434536,
+      "dims_raw": [
+        11.4014,
+        3.3999,
+        6.9823
+      ],
+      "rot90": false,
+      "lo": [
+        -6.596572897434235,
+        -1.7079716318845748,
+        -2.0421300601959227
+      ],
+      "hi": [
+        4.804807326793671,
+        1.691962361931801,
+        4.940182023048401
+      ],
+      "paint_materials": [
+        "lambert4"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_ee3b649aa5ad4cda9580dc3f4a32bba9",
@@ -3490,9 +5333,31 @@
       "car",
       "sport"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.01 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 205833,
+      "dims_raw": [
+        1521.5684,
+        1502.464,
+        765.8175
+      ],
+      "rot90": true,
+      "lo": [
+        -695.7620239257812,
+        -732.6063842773438,
+        -316.29034423828125
+      ],
+      "hi": [
+        806.7019812011719,
+        788.9620361328125,
+        449.5271911621094
+      ],
+      "paint_materials": [
+        "wire_228153184"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_ee74fcdacb694abfb444cbcc5954526a",
@@ -3587,9 +5452,29 @@
     "tags": [
       "bike"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 40488,
+      "dims_raw": [
+        1.8667,
+        0.4788,
+        1.1494
+      ],
+      "rot90": true,
+      "lo": [
+        -0.24515569001436233,
+        -0.33920902013778687,
+        -0.33921059235930445
+      ],
+      "hi": [
+        0.2336156161874458,
+        1.5275264525413506,
+        0.8102120161056519
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_f3a18faf9f264eaf8e69caea6a8d174b",
@@ -3607,9 +5492,31 @@
       "simple",
       "simplebike"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 23096,
+      "dims_raw": [
+        4.4987,
+        1.1106,
+        2.677
+      ],
+      "rot90": false,
+      "lo": [
+        -2.9381229877471924,
+        -0.4789294612407685,
+        0.3441886007785797
+      ],
+      "hi": [
+        1.560552716255188,
+        0.6316214069724083,
+        3.021206855773926
+      ],
+      "paint_materials": [
+        "wire_012012012"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_f675530c40bd404d8df317c15d0bb55f",
@@ -3663,9 +5570,31 @@
     "author": "Zyryagin",
     "url": "https://sketchfab.com/3d-models/fb01aad69315400daff108fdea76f361",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.51 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 96002,
+      "dims_raw": [
+        21.3242,
+        14.1447,
+        6.6193
+      ],
+      "rot90": true,
+      "lo": [
+        -6.305468692779541,
+        -10.668653774261475,
+        0.10336408019065857
+      ],
+      "hi": [
+        7.839195251464844,
+        10.65556859016414,
+        6.7226453590393
+      ],
+      "paint_materials": [
+        "metal"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_fe10f12853044affbdc9e835eabc2c81",
@@ -3729,11 +5658,32 @@
       "ebike",
       "electric"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 26.93 hors (2.2, 12.0)",
     "stats": {
       "name": "E-Bike - Electrify",
-      "faces_src": 98306
+      "faces_src": 98306,
+      "tris": 97924,
+      "dims_raw": [
+        46.6122,
+        1.7311,
+        13.2474
+      ],
+      "rot90": false,
+      "lo": [
+        -31.623279571533203,
+        -0.8169429302215576,
+        0.010693440213799477
+      ],
+      "hi": [
+        14.988945007324219,
+        0.9141220450401306,
+        13.258049011230469
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
     }
   },
   {
@@ -3756,11 +5706,30 @@
       "scan",
       "electric"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.25 hors (2.2, 12.0)",
     "stats": {
       "name": "Electric Motion Epure Lite Headset Assembly",
-      "faces_src": 56617
+      "faces_src": 56617,
+      "tris": 56617,
+      "dims_raw": [
+        0.0023,
+        0.0019,
+        0.0025
+      ],
+      "rot90": true,
+      "lo": [
+        -0.0005221317740506492,
+        -0.00021756953297881408,
+        0.0015374015783891082
+      ],
+      "hi": [
+        0.0013489876571111383,
+        0.002115238887490705,
+        0.004028236977756023
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -3779,11 +5748,32 @@
       "dragster",
       "dragbike"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/hauteur = 5.16 hors (1.1, 2.8)",
     "stats": {
       "name": "Electric Dragster Bike",
-      "faces_src": 282768
+      "faces_src": 282768,
+      "tris": 282222,
+      "dims_raw": [
+        15.5197,
+        2.1912,
+        3.0059
+      ],
+      "rot90": true,
+      "lo": [
+        -1.7839683228731156,
+        -6.639102935791016,
+        0.25628799200057983
+      ],
+      "hi": [
+        0.40719980567693737,
+        8.880615234375,
+        3.2621751224994666
+      ],
+      "paint_materials": [
+        "chain2.068"
+      ],
+      "textured": true
     }
   },
   {
@@ -3802,11 +5792,33 @@
       "twowheeler",
       "electric-bike"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.19 hors (2.2, 12.0)",
     "stats": {
       "name": "E-BICYCLE(Concept)",
-      "faces_src": 396667
+      "faces_src": 396667,
+      "tris": 396264,
+      "dims_raw": [
+        16.5748,
+        13.9512,
+        12.1812
+      ],
+      "rot90": false,
+      "lo": [
+        -20.053654174804688,
+        -0.2364271879196167,
+        -31.4995059967041
+      ],
+      "hi": [
+        -3.4788806438446045,
+        13.71479606628418,
+        -19.318273620605467
+      ],
+      "paint_materials": [
+        "BODY",
+        "Black.paint.001"
+      ],
+      "textured": false
     }
   },
   {
@@ -3826,8 +5838,8 @@
       "3dscan",
       "lidarscanchallenge"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "0 triangles",
     "stats": {
       "name": "Blue Bike at Starkweather Arts",
       "faces_src": 0
@@ -4013,11 +6025,32 @@
       "3d",
       "cool"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/hauteur = 1.00 hors (1.1, 2.8)",
     "stats": {
       "name": "mountain bike",
-      "faces_src": 80000
+      "faces_src": 80000,
+      "tris": 80000,
+      "dims_raw": [
+        1.9072,
+        0.8268,
+        1.9096
+      ],
+      "rot90": true,
+      "lo": [
+        -0.4223173260688782,
+        -0.960172199010849,
+        -0.9523201584815979
+      ],
+      "hi": [
+        0.40446490645408634,
+        0.9470293521881104,
+        0.9573010438680649
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": false
     }
   },
   {
@@ -4075,11 +6108,32 @@
     "author": "爱好者",
     "url": "https://sketchfab.com/3d-models/none-184a5e0ca4164ccfa71282beb66d8b45",
     "tags": [],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "name": "Soft tailed mountain bike",
-      "faces_src": 114967
+      "faces_src": 114967,
+      "tris": 114967,
+      "dims_raw": [
+        27.1245,
+        4.1204,
+        11.4807
+      ],
+      "rot90": false,
+      "lo": [
+        -22.99070930480957,
+        -2.285768747329712,
+        0.14296186640858652
+      ],
+      "hi": [
+        4.13375997543335,
+        1.8346587419509888,
+        11.623620986938477
+      ],
+      "paint_materials": [
+        "Tire"
+      ],
+      "textured": false
     }
   },
   {
@@ -4273,11 +6327,30 @@
       "scaniverse",
       "1scanaday"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.00 hors (2.2, 12.0)",
     "stats": {
       "name": "Babboe Cargo Bike - iPhone Lidar - Scaniverse",
-      "faces_src": 236471
+      "faces_src": 236471,
+      "tris": 236471,
+      "dims_raw": [
+        3.0804,
+        3.0777,
+        1.2269
+      ],
+      "rot90": false,
+      "lo": [
+        -1.6160940963029862,
+        -1.7142575019598008,
+        0.016566902631893754
+      ],
+      "hi": [
+        1.4642995685338973,
+        1.3634414684772491,
+        1.2434366667270658
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -4291,11 +6364,30 @@
     "author": "Photogrammetry_Guest0",
     "url": "https://sketchfab.com/3d-models/none-233d4e1432294048ac5f5b36b8a18264",
     "tags": [],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "Sharing E-BIKE",
-      "faces_src": 13241
+      "faces_src": 13241,
+      "tris": 13241,
+      "dims_raw": [
+        0.9543,
+        0.3866,
+        0.7523
+      ],
+      "rot90": false,
+      "lo": [
+        -0.47556940019130706,
+        -0.1916230171918869,
+        -0.37298967480659484
+      ],
+      "hi": [
+        0.4787557025253774,
+        0.19495188541710398,
+        0.37927210330963135
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -4318,11 +6410,32 @@
       "e-bike",
       "electric"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "name": "E-Bike P-51 \"BULLET\" | WIP",
-      "faces_src": 37332
+      "faces_src": 37332,
+      "tris": 37194,
+      "dims_raw": [
+        4.7727,
+        1.9569,
+        2.797
+      ],
+      "rot90": false,
+      "lo": [
+        -2.3655908799171446,
+        -0.9783731114864349,
+        -1.5345302820205688
+      ],
+      "hi": [
+        2.407149076461792,
+        0.9785677671432496,
+        1.2624981874227523
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": false
     }
   },
   {
@@ -4341,11 +6454,32 @@
       "road",
       "vehicle"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "name": "bike",
-      "faces_src": 4788
+      "faces_src": 4788,
+      "tris": 8839,
+      "dims_raw": [
+        9.2659,
+        2.8623,
+        5.7474
+      ],
+      "rot90": true,
+      "lo": [
+        -1.4311504364013672,
+        -4.660946369171143,
+        -2.7816617488861084
+      ],
+      "hi": [
+        1.4311530590057373,
+        4.604991912841797,
+        2.965701103210449
+      ],
+      "paint_materials": [
+        "Root"
+      ],
+      "textured": false
     }
   },
   {
@@ -4363,11 +6497,30 @@
       "electricbike",
       "fusion-360"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "ADLER (ELECTRIC BIKE)",
-      "faces_src": 242208
+      "faces_src": 242208,
+      "tris": 242208,
+      "dims_raw": [
+        191.0657,
+        67.693,
+        99.0804
+      ],
+      "rot90": true,
+      "lo": [
+        -34.29506938934326,
+        -85.28038230895996,
+        -48.573883380889896
+      ],
+      "hi": [
+        33.39790014266966,
+        105.78528129577633,
+        50.506526947021484
+      ],
+      "paint_materials": [],
+      "textured": false
     }
   },
   {
@@ -4391,11 +6544,32 @@
       "3dmodel",
       "noai"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "Ice Cream Truck",
-      "faces_src": 13760
+      "faces_src": 13760,
+      "tris": 13752,
+      "dims_raw": [
+        9.0968,
+        2.0583,
+        5.7214
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0,
+        -5.686737747192383,
+        -1.2005513906478882
+      ],
+      "hi": [
+        1.0583206415176392,
+        3.410022735595703,
+        4.520822505950928
+      ],
+      "paint_materials": [
+        "Material.002"
+      ],
+      "textured": true
     }
   },
   {
@@ -4420,11 +6594,32 @@
       "ar",
       "brand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "High-poly urban bicycle Cannondale Bad Boy",
-      "faces_src": 320738
+      "faces_src": 320738,
+      "tris": 320482,
+      "dims_raw": [
+        1.6188,
+        0.4623,
+        0.9404
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8099681735038757,
+        -0.23290386624634266,
+        0.057367149740457535
+      ],
+      "hi": [
+        0.8088424158096307,
+        0.2294301688671112,
+        0.9977636843919752
+      ],
+      "paint_materials": [
+        "steel_black"
+      ],
+      "textured": true
     }
   },
   {
@@ -4438,11 +6633,32 @@
     "author": "bkarc",
     "url": "https://sketchfab.com/3d-models/none-427e654688434a66b49b9339cc3334c9",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "folding_bike",
-      "faces_src": 57224
+      "faces_src": 57224,
+      "tris": 56927,
+      "dims_raw": [
+        1.2888,
+        0.5224,
+        1.0111
+      ],
+      "rot90": true,
+      "lo": [
+        -0.5782576751708984,
+        -1.154268503189087,
+        -0.8434583067893981
+      ],
+      "hi": [
+        -0.05582049861550331,
+        0.13453702628612518,
+        0.16768188774585724
+      ],
+      "paint_materials": [
+        "material"
+      ],
+      "textured": false
     }
   },
   {
@@ -4597,11 +6813,32 @@
       "transport",
       "old"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Low-Poly Vintage Bicycle Model",
-      "faces_src": 2656
+      "faces_src": 2656,
+      "tris": 2644,
+      "dims_raw": [
+        1.568,
+        0.2991,
+        0.8941
+      ],
+      "rot90": true,
+      "lo": [
+        -0.14646430611610411,
+        -0.7929510474205017,
+        -0.047210097312927246
+      ],
+      "hi": [
+        0.1526532749086598,
+        0.7750459313392639,
+        0.8469254970550537
+      ],
+      "paint_materials": [
+        "Material.003"
+      ],
+      "textured": true
     }
   },
   {
@@ -4717,11 +6954,30 @@
       "roadbike",
       "bikestand"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.19 hors (2.2, 12.0)",
     "stats": {
       "name": "Fika Garmin Short Mount",
-      "faces_src": 9924
+      "faces_src": 9924,
+      "tris": 9924,
+      "dims_raw": [
+        57.2614,
+        48.1571,
+        40.0857
+      ],
+      "rot90": true,
+      "lo": [
+        -16.157146453857422,
+        -28.622205142974853,
+        -0.5856549143791199
+      ],
+      "hi": [
+        32.0,
+        28.63916778564453,
+        39.500003814697266
+      ],
+      "paint_materials": [],
+      "textured": false
     }
   },
   {
@@ -4740,11 +6996,30 @@
       "old",
       "pbr"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Old bicycle",
-      "faces_src": 45755
+      "faces_src": 45755,
+      "tris": 45755,
+      "dims_raw": [
+        2.0926,
+        0.4248,
+        1.0066
+      ],
+      "rot90": true,
+      "lo": [
+        -0.20569484546780586,
+        -1.0909673875570298,
+        0.5299137830734253
+      ],
+      "hi": [
+        0.21909977205097675,
+        1.0016504526138306,
+        1.5365585088729858
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -4767,11 +7042,32 @@
       "agisoft",
       "photoscan"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/hauteur = 1.09 hors (1.1, 2.8)",
     "stats": {
       "name": "BH neo jumper Emotion Battery mount",
-      "faces_src": 305164
+      "faces_src": 305164,
+      "tris": 305164,
+      "dims_raw": [
+        27.3001,
+        4.4854,
+        24.9718
+      ],
+      "rot90": false,
+      "lo": [
+        -13.653340635299683,
+        -2.462875771522522,
+        -12.404553713798522
+      ],
+      "hi": [
+        13.646808881759657,
+        2.0225256061553956,
+        12.567291069030764
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
     }
   },
   {
@@ -4829,11 +7125,32 @@
     "author": "sflyds",
     "url": "https://sketchfab.com/3d-models/none-605ad79beee1414da64f7f012a394610",
     "tags": [],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "name": "Mountain Bike",
-      "faces_src": 56956
+      "faces_src": 56956,
+      "tris": 56956,
+      "dims_raw": [
+        469.2023,
+        137.2044,
+        257.067
+      ],
+      "rot90": true,
+      "lo": [
+        -68.53882598876953,
+        -236.5960693359375,
+        -148.7796630859375
+      ],
+      "hi": [
+        68.66554035186768,
+        232.60621643066406,
+        108.28729907989502
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
     }
   },
   {
@@ -4892,11 +7209,32 @@
     "author": "Georgios Trichopoulos",
     "url": "https://sketchfab.com/3d-models/none-6afba2816e3c4c9ba305deca3c28fbed",
     "tags": [],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 2.05 hors (2.2, 12.0)",
     "stats": {
       "name": "Bike Saddle",
-      "faces_src": 4965
+      "faces_src": 4965,
+      "tris": 9861,
+      "dims_raw": [
+        737.1112,
+        359.6895,
+        186.9462
+      ],
+      "rot90": true,
+      "lo": [
+        -109.8274959564209,
+        -372.48583908081054,
+        104.3157283782959
+      ],
+      "hi": [
+        249.86197280883786,
+        364.6253662109375,
+        291.26190185546875
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
     }
   },
   {
@@ -4963,11 +7301,32 @@
       "vehicle",
       "3dscan"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.11 hors (2.2, 12.0)",
     "stats": {
       "name": "Chinese Rental Bicycle",
-      "faces_src": 325942
+      "faces_src": 325942,
+      "tris": 325942,
+      "dims_raw": [
+        2.5078,
+        2.2505,
+        0.4823
+      ],
+      "rot90": true,
+      "lo": [
+        -1.1305139529705048,
+        -1.2798434084653854,
+        0.0479216568171978
+      ],
+      "hi": [
+        1.1200008755922362,
+        1.2279812389612204,
+        0.5302364701032641
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
     }
   },
   {
@@ -4992,11 +7351,30 @@
       "racing",
       "sport"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "HONDA MINI BIKE CONCEPT",
-      "faces_src": 202056
+      "faces_src": 202056,
+      "tris": 202056,
+      "dims_raw": [
+        0.9332,
+        0.4012,
+        0.5497
+      ],
+      "rot90": true,
+      "lo": [
+        -0.21392078422009944,
+        -0.45895347878336906,
+        0.022785803005099296
+      ],
+      "hi": [
+        0.18724798396229744,
+        0.47423857465386393,
+        0.5725110831856727
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -5021,11 +7399,32 @@
       "handle",
       "ride"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
     "stats": {
       "name": "Bike",
-      "faces_src": 107534
+      "faces_src": 107534,
+      "tris": 107502,
+      "dims_raw": [
+        1.5665,
+        0.4914,
+        0.9879
+      ],
+      "rot90": true,
+      "lo": [
+        -1.36397232234478,
+        -1.4324002963304518,
+        0.03566926218569279
+      ],
+      "hi": [
+        -0.8725607922673225,
+        0.1340979228168726,
+        1.023582113981247
+      ],
+      "paint_materials": [
+        "Default_Material"
+      ],
+      "textured": false
     }
   },
   {
@@ -5140,11 +7539,32 @@
       "poly",
       "racing"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/hauteur = 1.00 hors (1.1, 2.8)",
     "stats": {
       "name": "Bike Threaded Pinion",
-      "faces_src": 335314
+      "faces_src": 335314,
+      "tris": 335314,
+      "dims_raw": [
+        0.3177,
+        0.0477,
+        0.3188
+      ],
+      "rot90": false,
+      "lo": [
+        -0.1428608512878418,
+        -0.01241800284013152,
+        -0.18973802655935287
+      ],
+      "hi": [
+        0.17480907194316384,
+        0.035327851790934804,
+        0.12903858073055743
+      ],
+      "paint_materials": [
+        "Material.001"
+      ],
+      "textured": false
     }
   },
   {
@@ -5165,11 +7585,32 @@
       "art",
       "encom786"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 22.34 hors (2.2, 12.0)",
     "stats": {
       "name": "Tron Legacy: Encom 786 lightcycle",
-      "faces_src": 55013
+      "faces_src": 55013,
+      "tris": 52253,
+      "dims_raw": [
+        1661.7677,
+        74.3996,
+        151.4228
+      ],
+      "rot90": true,
+      "lo": [
+        -37.744998931884766,
+        -218.1930110168457,
+        -23.6219704914093
+      ],
+      "hi": [
+        36.654634456634554,
+        1443.57470703125,
+        127.80078632354743
+      ],
+      "paint_materials": [
+        "bright_trail"
+      ],
+      "textured": false
     }
   },
   {
@@ -5188,11 +7629,32 @@
       "classic",
       "vehicle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Vintage and Antique Bicycle",
-      "faces_src": 301721
+      "faces_src": 301721,
+      "tris": 301721,
+      "dims_raw": [
+        4.6793,
+        0.9766,
+        2.8666
+      ],
+      "rot90": false,
+      "lo": [
+        -2.4411279594898225,
+        -0.48102225676178934,
+        0.3005124019086361
+      ],
+      "hi": [
+        2.238166270256041,
+        0.49556148052215576,
+        3.1670702064037317
+      ],
+      "paint_materials": [
+        "chain"
+      ],
+      "textured": true
     }
   },
   {
@@ -5211,11 +7673,32 @@
       "3dscan",
       "noai"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.30 hors (2.2, 12.0)",
     "stats": {
       "name": "Multicolor bike",
-      "faces_src": 131807
+      "faces_src": 131807,
+      "tris": 131807,
+      "dims_raw": [
+        3.7404,
+        2.8667,
+        2.0307
+      ],
+      "rot90": true,
+      "lo": [
+        6.686526198387146,
+        -9.190207862854004,
+        44.05674295425415
+      ],
+      "hi": [
+        9.553234100341797,
+        -5.4498372077941895,
+        46.08746503829956
+      ],
+      "paint_materials": [
+        "material_2"
+      ],
+      "textured": true
     }
   },
   {
@@ -5238,11 +7721,30 @@
       "blender",
       "vintagebicycle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Vintage Bicycle",
-      "faces_src": 132110
+      "faces_src": 132110,
+      "tris": 132110,
+      "dims_raw": [
+        1.593,
+        0.3597,
+        0.9428
+      ],
+      "rot90": true,
+      "lo": [
+        -0.17496482357382775,
+        -0.7981500807404518,
+        -0.4567022068798542
+      ],
+      "hi": [
+        0.18468542397022247,
+        0.7948488026857375,
+        0.48606102809309953
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -5310,11 +7812,32 @@
       "risoy",
       "saikel"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "Modern Urban Bicycle 3D Model",
-      "faces_src": 108198
+      "faces_src": 108198,
+      "tris": 107950,
+      "dims_raw": [
+        24.6434,
+        5.5181,
+        12.4616
+      ],
+      "rot90": false,
+      "lo": [
+        -12.607207298278809,
+        -6.272336483001709,
+        -2.7016000747680664
+      ],
+      "hi": [
+        12.036185264587402,
+        -0.7542124390602112,
+        9.759997367858887
+      ],
+      "paint_materials": [
+        "Material.013"
+      ],
+      "textured": false
     }
   },
   {
@@ -5373,11 +7896,32 @@
       "noai",
       "cargo-carrying"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.02 hors (2.2, 12.0)",
     "stats": {
       "name": "Cargo-carrying Electric Bike - 载货电动自行车",
-      "faces_src": 140028
+      "faces_src": 140028,
+      "tris": 139997,
+      "dims_raw": [
+        2600.9089,
+        2552.5518,
+        938.9021
+      ],
+      "rot90": true,
+      "lo": [
+        -7586.3935546875,
+        -3078.733154296875,
+        161.9474334716797
+      ],
+      "hi": [
+        -5033.841796875,
+        -477.8242492675781,
+        1100.8494873046875
+      ],
+      "paint_materials": [
+        "FrontCol"
+      ],
+      "textured": true
     }
   },
   {
@@ -5402,11 +7946,32 @@
       "blue",
       "electric"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.03 hors (2.2, 12.0)",
     "stats": {
       "name": "Chinese Blue Rental Bicycle",
-      "faces_src": 270208
+      "faces_src": 270208,
+      "tris": 270208,
+      "dims_raw": [
+        2.178,
+        2.1118,
+        0.4332
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0849078553915024,
+        -1.0903663033246993,
+        0.02490479066967964
+      ],
+      "hi": [
+        1.0268799030780786,
+        1.0876795232295955,
+        0.4581182572245598
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
     }
   },
   {
@@ -5451,11 +8016,32 @@
       "babboe",
       "noai"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Day 249: Babboe cargo bike",
-      "faces_src": 41634
+      "faces_src": 41634,
+      "tris": 41600,
+      "dims_raw": [
+        2.12,
+        0.8457,
+        1.0471
+      ],
+      "rot90": false,
+      "lo": [
+        -1.1027099949121475,
+        -0.07200295962393284,
+        0.07279994335025548
+      ],
+      "hi": [
+        1.0173010098934174,
+        0.7737011775374413,
+        1.1199006074666977
+      ],
+      "paint_materials": [
+        "main"
+      ],
+      "textured": true
     }
   },
   {
@@ -5473,11 +8059,32 @@
       "harley-davidson",
       "electric-vehicle"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "LiveWire S2 Del Mar Base",
-      "faces_src": 300293
+      "faces_src": 300293,
+      "tris": 300139,
+      "dims_raw": [
+        1.7156,
+        0.32,
+        0.943
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8212103247642517,
+        -0.1538370344787836,
+        0.186457097530365
+      ],
+      "hi": [
+        0.8944013923406595,
+        0.16614376939833156,
+        1.1294376850128174
+      ],
+      "paint_materials": [
+        "Glass_Clear_Base"
+      ],
+      "textured": true
     }
   },
   {
@@ -5497,11 +8104,32 @@
       "proceduraltexture",
       "enviromentasset"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "bicycle model",
-      "faces_src": 257242
+      "faces_src": 257242,
+      "tris": 255942,
+      "dims_raw": [
+        2.2001,
+        0.5138,
+        1.2564
+      ],
+      "rot90": true,
+      "lo": [
+        -0.2582264019548893,
+        -1.064927561879158,
+        0.02631247229874134
+      ],
+      "hi": [
+        0.25559207141399376,
+        1.13514244556427,
+        1.2827401870489121
+      ],
+      "paint_materials": [
+        "Material.006"
+      ],
+      "textured": false
     }
   },
   {
@@ -5524,11 +8152,32 @@
       "superduke",
       "1290"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "ktm 1290 frame",
-      "faces_src": 18800
+      "faces_src": 18800,
+      "tris": 18800,
+      "dims_raw": [
+        3.4187,
+        0.652,
+        1.9668
+      ],
+      "rot90": true,
+      "lo": [
+        -0.598280668258667,
+        -1.3617521524429321,
+        1.1312437057495117
+      ],
+      "hi": [
+        0.053681060671806335,
+        2.056988477706909,
+        3.098085403442383
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
     }
   },
   {
@@ -5553,11 +8202,32 @@
       "automotive",
       "company"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "longueur/largeur = 22.48 hors (2.2, 12.0)",
     "stats": {
       "name": "E Motorad",
-      "faces_src": 2820
+      "faces_src": 2820,
+      "tris": 2798,
+      "dims_raw": [
+        1.7782,
+        0.0791,
+        0.6713
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8169379234313965,
+        0.061310093849897385,
+        -0.30172452330589294
+      ],
+      "hi": [
+        0.9612507224082947,
+        0.14041082561016083,
+        0.3695865869522095
+      ],
+      "paint_materials": [
+        "SVGMat.002"
+      ],
+      "textured": false
     }
   },
   {
@@ -5627,11 +8297,32 @@
       "nostalgia",
       "ben10omniverse"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "ben bike sketchfab share",
-      "faces_src": 97302
+      "faces_src": 97302,
+      "tris": 97302,
+      "dims_raw": [
+        3.649,
+        0.8109,
+        1.5517
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3813167214393616,
+        -1.9584628450870514,
+        -0.6943403002619744
+      ],
+      "hi": [
+        0.429587185382843,
+        1.6904935216903687,
+        0.8573111295700073
+      ],
+      "paint_materials": [
+        "Cube.003__0"
+      ],
+      "textured": false
     }
   },
   {
@@ -5656,11 +8347,32 @@
       "arkitekjfn",
       "ipadpro2021"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Giant Talon 0 (2021) 29er MTB [RealityScan]",
-      "faces_src": 56200
+      "faces_src": 56200,
+      "tris": 56200,
+      "dims_raw": [
+        1.8493,
+        0.4972,
+        0.9983
+      ],
+      "rot90": false,
+      "lo": [
+        -0.9934884870052337,
+        -0.2811465047299862,
+        0.002806361324619502
+      ],
+      "hi": [
+        0.8557851856946944,
+        0.21607924774289058,
+        1.001133616566658
+      ],
+      "paint_materials": [
+        "tex_u1_v1"
+      ],
+      "textured": true
     }
   },
   {
@@ -5678,11 +8390,30 @@
       "velocipede",
       "bicycle-bicicletta"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "Velocipede",
-      "faces_src": 30186
+      "faces_src": 30186,
+      "tris": 60365,
+      "dims_raw": [
+        102.1829,
+        24.0724,
+        71.2498
+      ],
+      "rot90": true,
+      "lo": [
+        -10.087951135635375,
+        -48.2617419052124,
+        -32.89449728012085
+      ],
+      "hi": [
+        13.984456391334541,
+        53.9211343765259,
+        38.35530776977539
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -5702,11 +8433,32 @@
       "xyz-school",
       "xyzhomework"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Road Bike",
-      "faces_src": 382199
+      "faces_src": 382199,
+      "tris": 382203,
+      "dims_raw": [
+        3.8688,
+        0.9775,
+        2.2613
+      ],
+      "rot90": false,
+      "lo": [
+        -1.932109341621399,
+        -0.4887573432922363,
+        0.011078908108174801
+      ],
+      "hi": [
+        1.9367122793197635,
+        0.4887567770481116,
+        2.272344245910646
+      ],
+      "paint_materials": [
+        "seat.skin"
+      ],
+      "textured": false
     }
   },
   {
@@ -5727,11 +8479,32 @@
       "specialized",
       "sport"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Roadbike / Bicycle Canyon Endurace CF",
-      "faces_src": 311336
+      "faces_src": 311336,
+      "tris": 307209,
+      "dims_raw": [
+        1.546,
+        0.4233,
+        0.967
+      ],
+      "rot90": true,
+      "lo": [
+        -0.21163002751767634,
+        -0.766495943069458,
+        0.01864466443657875
+      ],
+      "hi": [
+        0.21167230978608131,
+        0.7794922590255737,
+        0.985609769821167
+      ],
+      "paint_materials": [
+        "Black_Matt"
+      ],
+      "textured": true
     }
   },
   {
@@ -5816,11 +8589,32 @@
       "mobility",
       "wood"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Kika. RTA eco bike",
-      "faces_src": 124546
+      "faces_src": 124546,
+      "tris": 105758,
+      "dims_raw": [
+        1298.2059,
+        375.753,
+        1082.7599
+      ],
+      "rot90": true,
+      "lo": [
+        -178.2830047607422,
+        -549.8740234375,
+        19.010250091552734
+      ],
+      "hi": [
+        197.47000122070312,
+        748.3318267822256,
+        1101.7701416015625
+      ],
+      "paint_materials": [
+        "Color_M08"
+      ],
+      "textured": true
     }
   },
   {
@@ -6253,11 +9047,30 @@
       "vehicle",
       "electric"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : pas un vélo représentatif (moto, cyclomoteur, concept, cadre seul, tricycle, plusieurs vélos)",
     "stats": {
       "name": "E-Bike CONCEPT",
-      "faces_src": 26324
+      "faces_src": 26324,
+      "tris": 26319,
+      "dims_raw": [
+        1.8522,
+        0.2065,
+        1.2164
+      ],
+      "rot90": true,
+      "lo": [
+        -0.10266861721873283,
+        -0.9253805360198021,
+        -0.6042891144752502
+      ],
+      "hi": [
+        0.10378800332546234,
+        0.9268434539437297,
+        0.6120840907096863
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -6303,11 +9116,32 @@
       "roadbike",
       "sport"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "name": "Bicycle Fixie Inc Peacemaker",
-      "faces_src": 134018
+      "faces_src": 134018,
+      "tris": 133287,
+      "dims_raw": [
+        1.6147,
+        0.1743,
+        0.9539
+      ],
+      "rot90": true,
+      "lo": [
+        -0.08554422605782747,
+        -0.8133176690340043,
+        0.008758119191043079
+      ],
+      "hi": [
+        0.08878820322453976,
+        0.8013593700528143,
+        0.9626594448089599
+      ],
+      "paint_materials": [
+        "Material.001"
+      ],
+      "textured": false
     }
   },
   {
@@ -16015,7 +18849,7 @@
       "stone",
       "stones"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16041,7 +18875,7 @@
       "mud",
       "sticks"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16070,7 +18904,7 @@
       "water",
       "white"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16095,7 +18929,7 @@
       "leaves",
       "sticks"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16119,7 +18953,7 @@
       "leaves",
       "mud"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16143,7 +18977,7 @@
       "leaves",
       "mud"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16167,7 +19001,7 @@
       "leaves",
       "mud"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16190,7 +19024,7 @@
       "leaves",
       "sand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16216,7 +19050,7 @@
       "leaves",
       "roots"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.6
@@ -16242,7 +19076,7 @@
       "roots",
       "tree"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16270,7 +19104,7 @@
       "leaves",
       "pine"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16306,7 +19140,7 @@
       "soil",
       "uneven"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.5
@@ -16335,7 +19169,7 @@
       "scattered",
       "yellow"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.3
@@ -16369,7 +19203,7 @@
       "scatteredleaves009",
       "yellow"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.7
@@ -16392,7 +19226,7 @@
       "natural",
       "aerial"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 30.0
@@ -16415,7 +19249,7 @@
       "natural",
       "aerial"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 15.0
@@ -16438,7 +19272,7 @@
       "rock",
       "aerial"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 50.0
@@ -16461,7 +19295,7 @@
       "rock",
       "aerial"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 80.0
@@ -16482,7 +19316,7 @@
       "natural",
       "outdoor"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.2999998331069946
@@ -16506,7 +19340,7 @@
       "rock",
       "collection: smugglers_cove"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 15.0
@@ -16530,7 +19364,7 @@
       "collection: pine_forest",
       "collection: verdant_trail"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 3.1500000953674316
@@ -16551,7 +19385,7 @@
       "outdoor",
       "natural"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16574,7 +19408,7 @@
       "outdoor",
       "collection: verdant_trail"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.6999995708465576
@@ -16596,7 +19430,7 @@
       "natural",
       "aerial"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 90.0
@@ -16618,7 +19452,7 @@
       "outdoor",
       "snow"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16643,7 +19477,7 @@
       "pebbles",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.5
@@ -16670,7 +19504,7 @@
       "stone",
       "white"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.5
@@ -16697,7 +19531,7 @@
       "slate",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16722,7 +19556,7 @@
       "stone",
       "stones"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16754,7 +19588,7 @@
       "rough",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.6
@@ -16779,7 +19613,7 @@
       "pebbles",
       "sand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.6
@@ -16804,7 +19638,7 @@
       "rocks",
       "sand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16829,7 +19663,7 @@
       "rocks",
       "sand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16855,7 +19689,7 @@
       "rocky",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16879,7 +19713,7 @@
       "grey",
       "ground"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -16912,7 +19746,7 @@
       "scattered",
       "uneven"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.5
@@ -16942,7 +19776,7 @@
       "scattered",
       "uneven"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.1
@@ -16977,7 +19811,7 @@
       "scattered",
       "urban"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.8
@@ -17002,7 +19836,7 @@
       "small",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 0.5
@@ -17022,7 +19856,7 @@
       "floor",
       "gravel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.8999998569488525
@@ -17043,7 +19877,7 @@
       "gravel",
       "brick"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17063,7 +19897,7 @@
       "floor",
       "gravel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.8000000715255737
@@ -17083,7 +19917,7 @@
       "outdoor",
       "gravel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.25
@@ -17103,7 +19937,7 @@
       "floor",
       "gravel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17123,7 +19957,7 @@
       "floor",
       "gravel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.4600000381469727
@@ -17144,7 +19978,7 @@
       "gravel",
       "natural"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17168,7 +20002,7 @@
       "gravel",
       "collection: namaqualand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.4800000190734863
@@ -17190,7 +20024,7 @@
       "gravel",
       "dirty"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.809999942779541
@@ -17211,7 +20045,7 @@
       "sand",
       "gravel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.09999942779541
@@ -17235,7 +20069,7 @@
       "gravel",
       "collection: namaqualand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.5299999713897705
@@ -17255,7 +20089,7 @@
       "asphalt",
       "gravel"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.200000047683716
@@ -17278,7 +20112,7 @@
       "rain",
       "wet"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17471,7 +20305,7 @@
       "urban",
       "worn"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17508,7 +20342,7 @@
       "urban",
       "worn"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17545,7 +20379,7 @@
       "worn",
       "yellow"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17615,7 +20449,7 @@
       "urban",
       "worn"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17651,7 +20485,7 @@
       "urban",
       "worn"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17686,7 +20520,7 @@
       "urban",
       "worn"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17720,7 +20554,7 @@
       "urban",
       "worn"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17789,7 +20623,7 @@
       "outdoor",
       "floor"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 3.000000238418579
@@ -17810,7 +20644,7 @@
       "outdoor",
       "road"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 4.039999961853027
@@ -17895,7 +20729,7 @@
       "brick",
       "road"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.239999771118164
@@ -17917,7 +20751,7 @@
       "natural",
       "road"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.0
@@ -17941,7 +20775,7 @@
       "road",
       "sand"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17966,7 +20800,7 @@
       "road",
       "terrain"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -17989,7 +20823,7 @@
       "road",
       "rock"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18061,7 +20895,7 @@
       "smooth",
       "tiles"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18182,7 +21016,7 @@
       "dirty",
       "cobblestone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.4000000953674316
@@ -18229,7 +21063,7 @@
       "floor",
       "cobblestone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.4000000953674316
@@ -18275,7 +21109,7 @@
       "dirty",
       "cobblestone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18321,7 +21155,7 @@
       "road",
       "cobblestone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 4.0
@@ -18345,7 +21179,7 @@
       "dirty",
       "cobblestone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.2000000476837158
@@ -18413,7 +21247,7 @@
       "man made",
       "cobblestone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18436,7 +21270,7 @@
       "floor",
       "brick"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.499999523162842
@@ -18663,7 +21497,7 @@
       "urban",
       "wall"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.4
@@ -18686,7 +21520,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18709,7 +21543,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18732,7 +21566,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18755,7 +21589,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18778,7 +21612,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18801,7 +21635,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18824,7 +21658,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18847,7 +21681,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18870,7 +21704,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18893,7 +21727,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18916,7 +21750,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18939,7 +21773,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -18962,7 +21796,7 @@
       "natural",
       "stone"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -19137,7 +21971,7 @@
       "outdoor",
       "brick"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 0.5
@@ -19160,7 +21994,7 @@
       "wall",
       "dirty"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.5
@@ -19230,7 +22064,7 @@
       "plaster-concrete",
       "outdoor"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
@@ -19299,7 +22133,7 @@
       "clean",
       "floor"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 1.0
