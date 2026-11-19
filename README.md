@@ -86,13 +86,13 @@ uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/image
 | Vélos variés | ~70 vrais modèles (ville, hollandais, électrique, pliant, cargo, route, VTT, vintage) + vélos procéduraux de 5 types (ville à cadre ouvert, commuter, route, VTT, cargo) avec garde-boue, porte-bagages, sacoche, panier ; cyclistes plus ou moins penchés, casques, sacs à dos | `real_asset_ratio`, `configs/assets_bike.yaml` |
 | Cyclistes en groupe | en file ou côte à côte, même voie et même sens | `group_probability` |
 | Sols photographiques | textures d'allées (gravier) et de sols de parc (feuilles, terre), en plus des routes, trottoirs et façades | rôles `path`, `ground` |
-| **Cyclistes réalistes** | vrais scans de personnes riggés (squelettes Renderpeople ou Mixamo) posés sur le vélo par cinématique inverse : bassin sur la selle, pieds sur les pédales, mains au guidon, buste penché selon le vélo. Une pose est rejetée si un pied ou une main reste à plus de 6 cm de sa cible. Sinon, cycliste procédural | `render3d.real_rider_ratio` |
+| **Cyclistes réalistes** | vrais scans de personnes riggés (squelettes Renderpeople ou Mixamo) posés sur le vélo par un **calcul analytique** : chaque membre est résolu en deux segments (genou vers l'avant, coude vers le bas et l'arrière), et chaque os est orienté en espace monde vers l'articulation suivante, indépendamment des axes propres au squelette. Bassin sur la selle, pieds sur les pédales, mains au guidon, buste penché selon le vélo, regard vers l'avant. Contrôle qualité : la pose est rejetée si un pied ou une main manque sa cible, si la taille debout sort de 1,45-2,1 m, ou si un genou est mal placé. Dans ce cas, cycliste procédural | `render3d.real_rider_ratio` (0,85) |
 
 **Météo** : une image finale par météo (clear, overcast, rain, fog, dusk).
 
 ![Météo](docs/weather.png)
 
-**Cyclistes** : gros plans dans le rendu avant dégradation. Vrais scans posés par IK, ou cyclistes procéduraux, sur des vélos réels ou procéduraux.
+**Cyclistes** : vrais scans posés sur des vélos réels et procéduraux, rendus avant dégradation.
 
 ![Cyclistes](docs/riders.png)
 

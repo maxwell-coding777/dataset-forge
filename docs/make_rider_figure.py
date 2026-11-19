@@ -2,7 +2,7 @@
 
     uv run python docs/make_rider_figure.py
 
-Même chemin que le rendu (AssetLibrary3D.rider : IK + contrôle qualité) ; seules les poses acceptées
+Même chemin que le rendu (AssetLibrary3D.rider : pose analytique + contrôle qualité) ; seules les poses acceptées
 apparaissent. Rendu propre, avant dégradation capteur, vue de profil.
 """
 from __future__ import annotations
@@ -70,7 +70,7 @@ def main(n=8, seed=4):
     sheet = Image.new("RGB", (len(tiles) * 306 - 6, 300), (255, 255, 255))
     for i, t in enumerate(tiles):
         sheet.paste(t, (i * 306, 0))
-    ImageDraw.Draw(sheet).text((6, 4), "vrais scans posés par IK (avant dégradation)", fill=(20, 20, 20), font=font)
+    ImageDraw.Draw(sheet).text((6, 4), "vrais scans, pose calculée sur le vélo (avant dégradation)", fill=(20, 20, 20), font=font)
     sheet.save(DOCS / "riders.png", optimize=True)
     print(f"docs/riders.png : {len(tiles)} cyclistes ({tries} essais)")
 

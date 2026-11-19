@@ -6,7 +6,9 @@ si. Pour chaque cycliste :
 2. orientation du scan dans le sens du vélo (d'après les hanches) ;
 3. mise à l'échelle sur la longueur de jambe nécessaire (bassin sur la selle, pied à la pédale basse) ;
 4. bassin posé sur la selle, buste penché selon le type de vélo ;
-5. IK : pieds sur les pédales, mains au guidon, cibles de genou (devant) et de coude (derrière, dehors).
+5. pose analytique de chaque membre (deux segments) : genou vers l'avant et le haut, coude vers le bas,
+   l'arrière et l'extérieur ; chaque os est orienté en espace monde vers l'articulation suivante, donc
+   indépendamment des axes propres au squelette ; pieds à plat sur les pédales, tête redressée.
 """
 from __future__ import annotations
 
@@ -46,6 +48,10 @@ def find_rig(arm) -> dict | None:
             if not cands:
                 return None
             out[f"{kind}_{side}"] = min(cands, key=len)
+    heads = [n for n in names if re.search(r"head", n.lower()) and not re.search(r"end|top", n.lower())]
+    out["head"] = min(heads, key=len) if heads else None
+    necks = [n for n in names if "neck" in n.lower()]
+    out["neck"] = min(necks, key=len) if necks else None
     hips = [n for n in names if re.search(r"hips|pelvis", n.lower())]
     out["hips"] = min(hips, key=len) if hips else arm.data.bones[out["thigh_l"]].parent.name
     out["spine"] = [n for n in names if "spine" in n.lower() and "twist" not in n.lower()]
@@ -57,165 +63,171 @@ def _bone_world(arm, name, tail=False):
     return arm.matrix_world @ (b.tail if tail else b.head)
 
 
-_POLES: dict = {}  # angles de pôle retenus par squelette (clé : id de l'asset), réutilisés d'une image à l'autre
+def _joints(rig, limb: str, s: str):
+    """(os haut, os bas, os extrémité) d'un membre : les articulations sont les TÊTES de ces os
+    (hanche, genou, cheville / épaule, coude, poignet). Les os de certains squelettes ne vont pas
+    jusqu'à l'articulation suivante (os de torsion) : on ne se fie jamais à leur longueur."""
+    return ((rig[f"thigh_{s}"], rig[f"shin_{s}"], rig[f"foot_{s}"]) if limb == "leg"
+            else (rig[f"upperarm_{s}"], rig[f"forearm_{s}"], rig[f"hand_{s}"]))
+
+
+def _span(arm, a: str, b: str) -> float:
+    return (_bone_world(arm, b) - _bone_world(arm, a)).length
+
+
+def _aim(arm, name, direction: Vector, ref: str | None = None):
+    """Tourne l'os `name` autour de sa tête pour que le vecteur tête -> `ref` (tête d'un os enfant ; à défaut
+    la queue de l'os) pointe selon `direction` (espace monde). Indépendant des axes propres au squelette."""
+    pb = arm.pose.bones[name]
+    inv = arm.matrix_world.inverted()
+    want = (inv.to_3x3() @ direction)
+    ref_pt = arm.pose.bones[ref].head if ref else pb.tail
+    cur = ref_pt - pb.head
+    if cur.length < 1e-9 or want.length < 1e-9:
+        return
+    rot = cur.normalized().rotation_difference(want.normalized()).to_matrix().to_4x4()
+    h = pb.head.copy()
+    pb.matrix = Matrix.Translation(h) @ rot @ Matrix.Translation(-h) @ pb.matrix
+    bpy.context.view_layer.update()
+
+
+def _rotate(arm, name, axis_world: Vector, angle: float):
+    """Tourne l'os `name` autour de sa tête, d'un angle donné autour d'un axe en espace monde."""
+    pb = arm.pose.bones[name]
+    axis = (arm.matrix_world.inverted().to_3x3() @ axis_world).normalized()
+    h = pb.head.copy()
+    pb.matrix = Matrix.Translation(h) @ Matrix.Rotation(angle, 4, axis) @ Matrix.Translation(-h) @ pb.matrix
+    bpy.context.view_layer.update()
+
+
+def _two_bone(arm, upper: str, lower: str, end: str, target: Vector, hint: Vector) -> float:
+    """Pose analytique d'un membre à deux segments (articulations = têtes de `upper`, `lower`, `end`) :
+    articulation du milieu dans le plan (racine, cible, `hint`), côté `hint`. Renvoie l'écart restant (m)."""
+    root = _bone_world(arm, upper)
+    la, lb = _span(arm, upper, lower), _span(arm, lower, end)
+    to = target - root
+    d = float(np.clip(to.length, abs(la - lb) + 1e-4, la + lb - 1e-4))
+    u = to.normalized()
+    v = hint - u * hint.dot(u)
+    v = v.normalized() if v.length > 1e-6 else Vector((0, 0, 1)).cross(u).normalized()
+    cos_a = float(np.clip((la * la + d * d - lb * lb) / (2 * la * d), -1.0, 1.0))
+    joint = root + la * (cos_a * u + math.sqrt(max(0.0, 1 - cos_a * cos_a)) * v)
+    _aim(arm, upper, joint - root, ref=lower)
+    _aim(arm, lower, target - _bone_world(arm, lower), ref=end)
+    return (_bone_world(arm, end) - target).length
+
+
+def _reach(arm, rig, limb: str, s: str, target: Vector) -> float:
+    a, b, c = _joints(rig, limb, s)
+    return (target - _bone_world(arm, a)).length / (_span(arm, a, b) + _span(arm, b, c))
 
 
 def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, crank: float,
                phase: float, lean: float, rng, key: str | None = None):
     """Pose un scan riggé importé (`objs`) sur un vélo orienté vers +X dans le repère de `root`.
 
-    Renvoie (racine du cycliste, cibles IK créées, écart max entre membres et cibles en m).
-    """
+    Renvoie (racine du cycliste, objets auxiliaires créés, écart max entre membres et cibles en m ;
+    1.0 si un contrôle de vraisemblance échoue)."""
     if isinstance(lean, (tuple, list)):  # plage (min, max) selon le type de vélo
         lean = float(rng.uniform(*lean))
-    lean = 0.55 * lean  # le buste du scan part de la verticale : inclinaison plus douce que le modèle procédural
+    lean = 0.55 * lean
     arm = next(o for o in objs if o.type == "ARMATURE")
     if arm.animation_data:  # scans « Animated » : on retire le cycle de marche
         arm.animation_data_clear()
     for pb in arm.pose.bones:
         pb.matrix_basis = Matrix.Identity(4)
+        for c in list(pb.constraints):
+            pb.constraints.remove(c)
     bpy.context.view_layer.update()
-    zs = [(o.matrix_world @ Vector(c)).z for o in objs if o.type == "MESH" for c in o.bound_box]
-    rest_h = (max(zs) - min(zs)) if zs else 0.0  # taille debout (T-pose) dans les unités du scan
-    top = [o for o in objs if o.parent is None]
+    # Taille debout, mesurée sur le squelette (la boîte du maillage peut contenir autre chose que le corps) :
+    # base du cou au-dessus des chevilles ≈ 0,82 x la taille
+    top_b = rig.get("neck") or rig.get("head")
+    ankles = (_bone_world(arm, rig["foot_l"]).z + _bone_world(arm, rig["foot_r"]).z) / 2
+    rest_h = ((_bone_world(arm, top_b).z - ankles) / 0.82) if top_b else 0.0
     holder = bl.empty("rider_scan")
-    for o in top:
+    for o in [o for o in objs if o.parent is None]:
         o.parent = holder
     bpy.context.view_layer.update()
 
-    # 1. Orientation : avant = gauche × verticale (gauche = hanche droite -> hanche gauche), vers +X.
-    #    Plus fiable que l'os du pied, dont le sens varie selon les squelettes.
+    # 1. Orientation : avant = gauche × verticale (gauche = hanche droite -> hanche gauche), vers +X
     left = _bone_world(arm, rig["thigh_l"]) - _bone_world(arm, rig["thigh_r"])
     fwd = left.cross(Vector((0, 0, 1)))
     fwd.z = 0
     if fwd.length < 1e-6:
-        fwd = Vector((0, -1, 0))  # glTF : face vers -Y
+        fwd = Vector((0, -1, 0))
     holder.rotation_euler[2] = -math.atan2(fwd.y, fwd.x)
     bpy.context.view_layer.update()
 
-    # 2. Échelle : jambe (bassin -> cheville) = distance selle -> pédale basse, avec un genou un peu plié
-    hip = _bone_world(arm, rig["thigh_l"])
-    ankle = _bone_world(arm, rig["foot_l"])
-    leg = (hip - ankle).length
-    low_pedal = bb + Vector((0, 0, -crank))
-    need = ((saddle + Vector((0, 0, 0.06))) - low_pedal).length * 1.1
-    k = float(np.clip(need / max(leg, 1e-3), 0.002, 200.0))
-    holder.scale = (k, k, k)
-    bpy.context.view_layer.update()
-
-    # 3. Bassin sur la selle, buste penché (rotation autour de l'axe des hanches)
-    hips_c = (_bone_world(arm, rig["thigh_l"]) + _bone_world(arm, rig["thigh_r"])) / 2
-    seat = saddle + Vector((-0.03, 0, 0.07))
-    holder.location += seat - hips_c
-    bpy.context.view_layer.update()
-    hips_c = (_bone_world(arm, rig["thigh_l"]) + _bone_world(arm, rig["thigh_r"])) / 2
-    rot = Matrix.Translation(hips_c) @ Matrix.Rotation(lean, 4, "Y") @ Matrix.Translation(-hips_c)
-    holder.matrix_world = rot @ holder.matrix_world
-    bpy.context.view_layer.update()
-    holder.parent = root
-    holder.matrix_parent_inverse = root.matrix_world.inverted()
-
-    # 4. IK : cibles (pédales, guidon) et pôles (genoux devant, coudes derrière / dehors)
-    empties = []
-
-    def target(name, loc):
-        e = bl.empty(name, loc)
-        e.parent = root
-        e.matrix_parent_inverse = root.matrix_world.inverted()
-        empties.append(e)
-        return e
-
-    poles = _POLES.get(key, {}) if key else {}
-
-    for s, sg, ph in (("l", 1, phase), ("r", -1, phase + math.pi)):
-        pedal = bb + Vector((math.cos(ph) * crank, 0.13 * sg, math.sin(ph) * crank + 0.03))
-        hipw = _bone_world(arm, rig[f"thigh_{s}"])
-        knee_pole = target(f"knee_{s}", (hipw + pedal) / 2 + Vector((0.6, 0.05 * sg, 0.2)))
-        c = arm.pose.bones[rig[f"shin_{s}"]].constraints.new("IK")
-        c.target, c.pole_target, c.chain_count = target(f"pedal_{s}", pedal), knee_pole, 2
-        if f"shin_{s}" in poles:
-            c.pole_angle = poles[f"shin_{s}"]
-        else:
-            _best_pole(arm, c, rig[f"shin_{s}"], lambda knee: knee.x)  # genou le plus en avant
-            poles[f"shin_{s}"] = c.pole_angle
-        grip = bar + Vector((0, 0.22 * sg, 0))
-        shw = _bone_world(arm, rig[f"upperarm_{s}"])
-        elbow_pole = target(f"elbow_{s}", (shw + grip) / 2 + Vector((-0.4, 0.35 * sg, -0.25)))
-        c = arm.pose.bones[rig[f"forearm_{s}"]].constraints.new("IK")
-        c.target, c.pole_target, c.chain_count = target(f"grip_{s}", grip), elbow_pole, 2
-        if f"forearm_{s}" in poles:
-            c.pole_angle = poles[f"forearm_{s}"]
-        else:
-            _best_pole(arm, c, rig[f"forearm_{s}"], lambda elbow: -elbow.z - 0.5 * elbow.x)  # coude bas, en arrière
-            poles[f"forearm_{s}"] = c.pole_angle
-    if key:
-        _POLES[key] = poles
-    bpy.context.view_layer.update()
-    _fit(arm, rig, holder)
-    miss = _miss(arm, rig, ["shin", "forearm"])
-    # Contrôles de vraisemblance : taille debout, genoux au-dessus des chevilles et devant les hanches
-    height = rest_h * holder.matrix_world.to_scale().x
-    if not 1.45 <= height <= 2.0:
-        miss = max(miss, 1.0)
-    ev = arm.evaluated_get(bpy.context.evaluated_depsgraph_get())
-    hips_x = ((ev.matrix_world @ ev.pose.bones[rig["thigh_l"]].head).x + (ev.matrix_world @ ev.pose.bones[rig["thigh_r"]].head).x) / 2
-    for s in ("l", "r"):
-        knee = ev.matrix_world @ ev.pose.bones[rig[f"shin_{s}"]].head
-        ankle = ev.matrix_world @ ev.pose.bones[rig[f"shin_{s}"]].tail
-        if knee.z < ankle.z + 0.12 or knee.x < hips_x - 0.05:
-            miss = max(miss, 1.0)
-    return holder, empties, miss
-
-
-def _miss(arm, rig, kinds) -> float:
-    ev = arm.evaluated_get(bpy.context.evaluated_depsgraph_get())
-    out = 0.0
-    for k in kinds:
-        for s in ("l", "r"):
-            pb = ev.pose.bones[rig[f"{k}_{s}"]]
-            tgt = arm.pose.bones[rig[f"{k}_{s}"]].constraints[0].target.matrix_world.translation
-            out = max(out, ((ev.matrix_world @ pb.tail) - tgt).length)
-    return out
-
-
-def _fit(arm, rig, holder, tol: float = 0.03):
-    """Ajuste le cycliste tant que l'IK n'atteint pas ses cibles (sinon il tend les membres tout droits) :
-    jambes trop courtes -> on agrandit autour des hanches ; bras trop courts -> on penche le buste."""
     def hips():
         return (_bone_world(arm, rig["thigh_l"]) + _bone_world(arm, rig["thigh_r"])) / 2
 
-    for _ in range(6):  # jambes
-        m = _miss(arm, rig, ["shin"])
-        if m <= tol:
-            break
+    def transform(m):  # transformation monde appliquée au cycliste autour des hanches
         c = hips()
-        f = 1.0 + 1.1 * m
-        holder.matrix_world = Matrix.Translation(c) @ Matrix.Scale(f, 4) @ Matrix.Translation(-c) @ holder.matrix_world
+        holder.matrix_world = Matrix.Translation(c) @ m @ Matrix.Translation(-c) @ holder.matrix_world
         bpy.context.view_layer.update()
+
+    # 2. Échelle initiale : jambe (hanche -> cheville) = selle -> pédale basse, genou un peu plié
+    leg = _span(arm, rig["thigh_l"], rig["shin_l"]) + _span(arm, rig["shin_l"], rig["foot_l"])
+    low_pedal = bb + Vector((0, 0, -crank))
+    need = ((saddle + Vector((0, 0, 0.06))) - low_pedal).length * 1.0
+    k = float(np.clip(need / max(leg, 1e-6), 1e-4, 1e4))
+    holder.scale = (k, k, k)
+    bpy.context.view_layer.update()
+
+    # 3. Bassin sur la selle, buste penché
+    holder.location += saddle + Vector((-0.03, 0, 0.08)) - hips()
+    bpy.context.view_layer.update()
+    transform(Matrix.Rotation(lean, 4, "Y"))
+    holder.parent = root
+    holder.matrix_parent_inverse = root.matrix_world.inverted()
+
+    w = root.matrix_world
+    pedals = {s: w @ (bb + Vector((math.cos(ph) * crank, 0.12 * sg, math.sin(ph) * crank + 0.04)))
+              for s, sg, ph in (("l", 1, phase), ("r", -1, phase + math.pi))}
+    grips = {s: w @ (bar + Vector((-0.02, 0.21 * sg, 0.01))) for s, sg in (("l", 1), ("r", -1))}
+    fwd_w = (w.to_3x3() @ Vector((1, 0, 0))).normalized()
+    up_w = (w.to_3x3() @ Vector((0, 0, 1))).normalized()
+    side_w = up_w.cross(fwd_w).normalized()  # vers la gauche du cycliste
+
+    # 4. Ajustements calculés : jambes trop courtes -> on agrandit ; bras trop courts -> buste plus penché
+    for _ in range(4):
+        reach = max(_reach(arm, rig, "leg", s, pedals[s]) for s in "lr")
+        if reach <= 0.985:
+            break
+        transform(Matrix.Scale(reach / 0.98, 4))
     total = 0.0
-    while total < math.radians(45):  # bras : buste penché pas à pas
-        if _miss(arm, rig, ["forearm"]) <= tol:
+    while total < math.radians(40):
+        reach = max(_reach(arm, rig, "arm", s, grips[s]) for s in "lr")
+        if reach <= 0.95:
             break
-        c = hips()
-        step = math.radians(4)
-        holder.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(step, 4, "Y") @ Matrix.Translation(-c) @ holder.matrix_world
+        step = math.radians(3)
+        transform(Matrix.Rotation(step, 4, "Y"))  # vélo construit à l'origine, vers +X : +Y = pencher vers l'avant
         total += step
-        bpy.context.view_layer.update()
 
+    # 5. Pose analytique des membres (parents d'abord : jambes, puis bras), pieds, tête
+    miss = 0.0
+    for s, sg in (("l", 1), ("r", -1)):
+        knee_hint = fwd_w * 1.0 + up_w * 0.35 + side_w * 0.08 * sg
+        miss = max(miss, _two_bone(arm, *_joints(rig, "leg", s), pedals[s], knee_hint))
+        _aim(arm, rig[f"foot_{s}"], fwd_w - up_w * 0.2)
+    for s, sg in (("l", 1), ("r", -1)):
+        elbow_hint = -fwd_w * 0.35 - up_w * 1.0 + side_w * 0.55 * sg
+        miss = max(miss, _two_bone(arm, *_joints(rig, "arm", s), grips[s], elbow_hint))
+        _aim(arm, rig[f"hand_{s}"], fwd_w - up_w * 0.25)
+    # Tête : on compense l'inclinaison du buste (cou 60 %, tête 35 %) pour garder le regard vers l'avant.
+    # Rotation relative autour de l'axe des épaules : indépendante de l'orientation propre des os.
+    tilt = lean + total
+    for name, part in ((rig.get("neck"), 0.6), (rig.get("head"), 0.35)):
+        if name:
+            _rotate(arm, name, side_w, -tilt * part)  # axe = gauche du cycliste : angle négatif = redresser
 
-def _best_pole(arm, con, bone: str, score):
-    """Angle de pôle selon le squelette (axes des os propres à chaque rig) : on garde l'angle qui place
-    l'articulation (tête de `bone` : genou ou coude) le mieux selon `score`, cible atteinte."""
-    res = []
-    for deg in (-180, -135, -90, -45, 0, 45, 90, 135):
-        con.pole_angle = math.radians(deg)
-        bpy.context.view_layer.update()
-        ev = arm.evaluated_get(bpy.context.evaluated_depsgraph_get())
-        pb = ev.pose.bones[bone]
-        joint, tip = ev.matrix_world @ pb.head, ev.matrix_world @ pb.tail
-        res.append(((tip - con.target.matrix_world.translation).length, score(joint), deg))
-    # D'abord atteindre la cible (pédale, poignée), ensuite la meilleure flexion
-    reach = min(r[0] for r in res)
-    ok = [r for r in res if r[0] <= reach + 0.02]
-    best = (0.0, max(ok, key=lambda r: r[1])[2])
-    con.pole_angle = math.radians(best[1])
+    # 6. Vraisemblance : taille debout, genoux au-dessus des chevilles et devant les hanches
+    height = rest_h * holder.matrix_world.to_scale().x
+    if not 1.45 <= height <= 2.1:
+        miss = 1.0
+    hips_f = hips().dot(fwd_w)
+    for s in ("l", "r"):
+        knee, ankle = _bone_world(arm, rig[f"shin_{s}"]), _bone_world(arm, rig[f"foot_{s}"])
+        if knee.dot(up_w) < ankle.dot(up_w) + 0.12 or knee.dot(fwd_w) < hips_f - 0.05:
+            miss = 1.0
+    return holder, [], miss
