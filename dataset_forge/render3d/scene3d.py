@@ -467,7 +467,10 @@ def resolve_camera_setup(p: dict, setups: dict | None):
         if key in st:
             lo, hi = st[key]
             u = float(p.get(f"camera_{key}_u", 0.5))
-            p[f"camera_{key}"] = float(lo + u * (hi - lo)) + (90.0 * int(p.get("camera_yaw_quadrant", 0)) if key == "yaw" else 0.0)
+            v = float(lo + u * (hi - lo))
+            if key == "yaw":  # symétries qui conservent l'angle avec l'axe de la voie (et non +90°)
+                v = (v, 180.0 - v, 180.0 + v, -v)[int(p.get("camera_yaw_quadrant", 0)) % 4]
+            p[f"camera_{key}"] = v
     if "focal" in st:
         lo, hi = st["focal"]
         p["focal_mm"] = float(lo + float(p.get("focal_u", 0.5)) * (hi - lo))

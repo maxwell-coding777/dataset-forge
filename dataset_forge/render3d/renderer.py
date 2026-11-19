@@ -335,11 +335,12 @@ class Renderer3D:
                 built = OBJECTS[cls].build(rng, ctx)
             root = built.root
             root.location = pos
+            jitter = 3.0 if cfg.render3d.get("view_angle", {}).get(cls) is not None else 6.0  # vue de profil : écart réduit
             if zone.direction and cls != "person":
                 d = zone.direction * (-1 if rng.random() < two_way and zone.name == "bike_lane" else 1)
-                yaw = (0.0 if d > 0 else math.pi) + math.radians(rng.normal(0, 6))
+                yaw = (0.0 if d > 0 else math.pi) + math.radians(rng.normal(0, jitter))
             elif cls != "person" and zone.name in ("bike_lane", "road"):  # voie sans sens : suit l'axe
-                yaw = (0.0 if rng.random() < 0.5 else math.pi) + math.radians(rng.normal(0, 6))
+                yaw = (0.0 if rng.random() < 0.5 else math.pi) + math.radians(rng.normal(0, jitter))
             elif cls == "person" and zone.name == "bike_lane" and rng.random() < 0.6:  # piéton qui traverse
                 yaw = (math.pi / 2 if rng.random() < 0.5 else -math.pi / 2) + math.radians(rng.normal(0, 15))
             else:
