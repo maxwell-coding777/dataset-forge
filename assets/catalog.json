@@ -869,9 +869,31 @@
       "video-games",
       "poly"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 27921,
+      "dims_raw": [
+        966.8906,
+        401.8252,
+        654.0598
+      ],
+      "rot90": false,
+      "lo": [
+        94799.4609375,
+        -74290.5927734375,
+        1.2569003105163574
+      ],
+      "hi": [
+        95766.3515625,
+        -73888.767578125,
+        655.316650390625
+      ],
+      "paint_materials": [
+        "Bike02___Default"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_08d23d386ea54399bf56e5f01a392674",
@@ -919,9 +941,31 @@
     "author": "Jonefv",
     "url": "https://sketchfab.com/3d-models/0d4592517dd0436a8c9bcddb63099659",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 361620,
+      "dims_raw": [
+        4.3882,
+        0.6372,
+        2.6588
+      ],
+      "rot90": false,
+      "lo": [
+        -2.2068090438842773,
+        -0.3495138883590698,
+        -0.010509551502764225
+      ],
+      "hi": [
+        2.181386079788208,
+        0.2876506447792053,
+        2.6483371257781982
+      ],
+      "paint_materials": [
+        "setting"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_1139ae9eaa494ae98dc39ab87b2e6eac",
@@ -940,9 +984,31 @@
       "xyzhomework",
       "draftpunk-2"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.37 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 124551,
+      "dims_raw": [
+        65.9796,
+        48.0208,
+        14.6131
+      ],
+      "rot90": false,
+      "lo": [
+        7.874288392066956,
+        -9.152144289016723,
+        -2.9829626083374023
+      ],
+      "hi": [
+        73.85387420654297,
+        38.868614196777344,
+        11.63011360168457
+      ],
+      "paint_materials": [
+        "Khaki"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_121523fb980a4f44b51525ef3a4ec968",
@@ -966,9 +1032,31 @@
       "blender3d",
       "sport"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 177832,
+      "dims_raw": [
+        6.5554,
+        2.3547,
+        4.6757
+      ],
+      "rot90": true,
+      "lo": [
+        -1.176967978477478,
+        -3.415595598220825,
+        -1.4614787739515305
+      ],
+      "hi": [
+        1.1777725219726562,
+        3.1397905349731445,
+        3.2141788005828857
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_17ab00cb733443a2b552a2b620a68087",
@@ -1031,9 +1119,35 @@
     "tags": [
       "bicycle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 39940,
+      "dims_raw": [
+        2.0177,
+        0.4986,
+        1.197
+      ],
+      "rot90": false,
+      "lo": [
+        -0.936105489730835,
+        -0.24928160667419433,
+        0.011243581771850586
+      ],
+      "hi": [
+        1.0815600156784058,
+        0.24934854924678804,
+        1.2082916116714477
+      ],
+      "paint_materials": [
+        "bicycle_body_forward_painted",
+        "bicycle_body_forward_bright",
+        "bicycle_body_forward_connection",
+        "bicycle_body_main_painted",
+        "bicycle_body_main_bright"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_283213c2976c4865b9a01fa35a4e9bbf",
@@ -1046,9 +1160,31 @@
     "author": "Sunesta",
     "url": "https://sketchfab.com/3d-models/283213c2976c4865b9a01fa35a4e9bbf",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/hauteur = 2.82 hors (1.1, 2.8)",
+    "stats": {
+      "tris": 240688,
+      "dims_raw": [
+        80.6687,
+        36.2059,
+        28.5698
+      ],
+      "rot90": true,
+      "lo": [
+        -17.87386703491211,
+        -39.15070331573485,
+        -0.8114933109283446
+      ],
+      "hi": [
+        18.332050323486328,
+        41.51799774169922,
+        27.758312225341797
+      ],
+      "paint_materials": [
+        "stone3"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_28653c6cc47940a8aca65745a700eda3",
@@ -1108,8 +1244,8 @@
       "transportation",
       "bicycles"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "2083599 triangles",
     "stats": {}
   },
   {
@@ -1129,9 +1265,29 @@
       "game-model",
       "low-poly"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 4370,
+      "dims_raw": [
+        95.812,
+        42.8643,
+        65.0929
+      ],
+      "rot90": false,
+      "lo": [
+        -48.45603942871094,
+        -21.432170867919922,
+        -14.625726461410522
+      ],
+      "hi": [
+        47.35594285964968,
+        21.432170867919922,
+        50.46719923019409
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_430782b214f44b8fb5ef9ea0863f736b",
@@ -1146,9 +1302,31 @@
     "tags": [
       "bicycle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 305006,
+      "dims_raw": [
+        1986.0921,
+        242.4879,
+        1129.6761
+      ],
+      "rot90": false,
+      "lo": [
+        -1002.7656143188476,
+        -11.376320304870603,
+        -443.5570399475098
+      ],
+      "hi": [
+        983.3265127563476,
+        231.111616821289,
+        686.1190454101558
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_43860f8a9f174cb9b9cc15a3f6786fbf",
@@ -1206,8 +1384,8 @@
       "niervebike",
       "americanchoperbikes"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "1547468 triangles",
     "stats": {}
   },
   {
@@ -1224,9 +1402,31 @@
       "bicycle",
       "bicycles"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/hauteur = 5.87 hors (1.1, 2.8)",
+    "stats": {
+      "tris": 106245,
+      "dims_raw": [
+        46.1884,
+        12.7173,
+        7.8736
+      ],
+      "rot90": true,
+      "lo": [
+        -6.379743576049805,
+        -22.763194274902343,
+        0.1489945501089096
+      ],
+      "hi": [
+        6.337575435638428,
+        23.425180435180664,
+        8.0225830078125
+      ],
+      "paint_materials": [
+        "metal"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_498702bf390a465893c21a6f9d7b7966",
@@ -1247,9 +1447,31 @@
       "maya2019",
       "maya"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 2.02 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 82382,
+      "dims_raw": [
+        0.3595,
+        0.1781,
+        0.2057
+      ],
+      "rot90": true,
+      "lo": [
+        -0.0888710168004036,
+        -0.17924880981445312,
+        0.007686098606791347
+      ],
+      "hi": [
+        0.08924074005335568,
+        0.18028807640075684,
+        0.21333913668990134
+      ],
+      "paint_materials": [
+        "Plastic"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_5297f7525763435c8ef2e97fd3a6d30d",
@@ -1270,9 +1492,31 @@
       "transport",
       "old"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 2644,
+      "dims_raw": [
+        1.568,
+        0.2991,
+        0.8941
+      ],
+      "rot90": true,
+      "lo": [
+        -0.14646430611610411,
+        -0.7929510474205017,
+        -0.047210097312927246
+      ],
+      "hi": [
+        0.1526532749086598,
+        0.7750459313392639,
+        0.8469254970550537
+      ],
+      "paint_materials": [
+        "Material.003"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_5ebd3720da554fa2a60e0fa280c5ae7a",
@@ -1377,9 +1621,29 @@
       "substancepainter",
       "substance"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 48426,
+      "dims_raw": [
+        19.642,
+        5.5915,
+        10.1277
+      ],
+      "rot90": false,
+      "lo": [
+        -10.98582935333252,
+        -2.797785755395889,
+        0.10139502584934235
+      ],
+      "hi": [
+        8.656196594238281,
+        2.793681678771972,
+        10.22910213470459
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_6822503876f04df79de2c3ab2277f6e6",
@@ -1402,9 +1666,31 @@
       "futuristic",
       "gameready"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 3159,
+      "dims_raw": [
+        511.2372,
+        202.8686,
+        299.129
+      ],
+      "rot90": true,
+      "lo": [
+        -101.86336269378663,
+        -251.36134338378906,
+        -161.28123474121094
+      ],
+      "hi": [
+        101.00526428222656,
+        259.8758850097656,
+        137.8477306365968
+      ],
+      "paint_materials": [
+        "body"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_684c85c249b54a6f84aae2caa29a8bf7",
@@ -1417,9 +1703,31 @@
     "author": "araiguma",
     "url": "https://sketchfab.com/3d-models/684c85c249b54a6f84aae2caa29a8bf7",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 112188,
+      "dims_raw": [
+        12.6257,
+        3.7141,
+        6.7246
+      ],
+      "rot90": false,
+      "lo": [
+        -8.180513381958008,
+        -1.8585572862625122,
+        0.21790504455566406
+      ],
+      "hi": [
+        4.445158004760742,
+        1.8555497217178332,
+        6.942516155242918
+      ],
+      "paint_materials": [
+        "initialShadingGroup"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_692d4d1536f647acb6c7f652a99ecca7",
@@ -1476,9 +1784,31 @@
     "tags": [
       "bicycle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 49833,
+      "dims_raw": [
+        2.3057,
+        0.8792,
+        1.4267
+      ],
+      "rot90": false,
+      "lo": [
+        -2.1350347995758057,
+        -0.44629889726638794,
+        -0.6420700550079346
+      ],
+      "hi": [
+        0.17062294483184814,
+        0.43292185038328174,
+        0.7846418619155884
+      ],
+      "paint_materials": [
+        "Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_6da9fd8b9d224e1c8a346f397396623a",
@@ -1499,9 +1829,29 @@
       "balkan",
       "yugoslav"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 6244,
+      "dims_raw": [
+        5.0395,
+        1.9885,
+        3.9211
+      ],
+      "rot90": false,
+      "lo": [
+        -2.583220583200455,
+        -1.1021664935350417,
+        0.009049993008375168
+      ],
+      "hi": [
+        2.4562690258026123,
+        0.8863260743021965,
+        3.930107593536377
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_76e5c63c28ee46f8a08650d9540d1609",
@@ -1562,9 +1912,31 @@
     "tags": [
       "beginner"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 9268,
+      "dims_raw": [
+        50.1962,
+        17.8599,
+        28.6872
+      ],
+      "rot90": true,
+      "lo": [
+        134.399169921875,
+        -33.10702896118164,
+        17.926391010284423
+      ],
+      "hi": [
+        152.259033203125,
+        17.08915224075318,
+        46.61363220214844
+      ],
+      "paint_materials": [
+        "09_-_Default"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_89a530d9954b4003b112ffe2aa3b3b92",
@@ -1580,9 +1952,29 @@
       "bicycle",
       "hongkong"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 1343,
+      "dims_raw": [
+        2.5066,
+        0.8113,
+        1.6475
+      ],
+      "rot90": true,
+      "lo": [
+        -0.407574325799942,
+        -1.2796807289123535,
+        -1.084717035293579
+      ],
+      "hi": [
+        0.403681218624115,
+        1.226916790008545,
+        0.5627963542938232
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_8d43846e85c749ccbc43991ef90af168",
@@ -1595,9 +1987,31 @@
     "author": "Khorasan",
     "url": "https://sketchfab.com/3d-models/8d43846e85c749ccbc43991ef90af168",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 513148,
+      "dims_raw": [
+        4.4152,
+        1.265,
+        2.8034
+      ],
+      "rot90": false,
+      "lo": [
+        -1.9276515692472458,
+        -0.6335121989250183,
+        -0.7728590413928031
+      ],
+      "hi": [
+        2.4875442743301392,
+        0.631516841053963,
+        2.0305044651031494
+      ],
+      "paint_materials": [
+        "bicycle_initialShadingGroup1"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_9178b11770dd49fca81fad6da89caf2b",
@@ -1615,9 +2029,31 @@
       "classic",
       "vehicle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 301721,
+      "dims_raw": [
+        4.6793,
+        0.9766,
+        2.8666
+      ],
+      "rot90": false,
+      "lo": [
+        -2.4411279594898225,
+        -0.48102225676178934,
+        0.3005124019086361
+      ],
+      "hi": [
+        2.238166270256041,
+        0.49556148052215576,
+        3.1670702064037317
+      ],
+      "paint_materials": [
+        "chain"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_921712309e2d441ea8332f471ade2fcd",
@@ -1634,9 +2070,31 @@
       "bicycle",
       "3dscan"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.30 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 131807,
+      "dims_raw": [
+        3.7404,
+        2.8667,
+        2.0307
+      ],
+      "rot90": true,
+      "lo": [
+        6.686526198387146,
+        -9.190207862854004,
+        44.05674295425415
+      ],
+      "hi": [
+        9.553234100341797,
+        -5.4498372077941895,
+        46.08746503829956
+      ],
+      "paint_materials": [
+        "material_2"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_961ee6ba573c4844bdd15818ea43b42b",
@@ -1656,9 +2114,31 @@
       "sketch",
       "gravitysketch"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 35832,
+      "dims_raw": [
+        6.3632,
+        2.8918,
+        4.6179
+      ],
+      "rot90": false,
+      "lo": [
+        -0.6134307384490967,
+        -2.3824820518493652,
+        -1.5740514993667603
+      ],
+      "hi": [
+        5.749722003936768,
+        0.509350061416626,
+        3.0438563597202304
+      ],
+      "paint_materials": [
+        "BaseMaterial0"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_97174d7983df428ba767514e9e10a475",
@@ -1673,8 +2153,8 @@
     "tags": [
       "bicycle-classic"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "1959270 triangles",
     "stats": {}
   },
   {
@@ -1692,9 +2172,31 @@
       "video-games",
       "poly"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 4792,
+      "dims_raw": [
+        835.6143,
+        246.784,
+        501.0501
+      ],
+      "rot90": true,
+      "lo": [
+        -123.39199829101562,
+        -432.93021209716795,
+        -225.3950653076172
+      ],
+      "hi": [
+        123.39199829101562,
+        402.68408203125,
+        275.6550598144531
+      ],
+      "paint_materials": [
+        "Mat.2"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_99d6dce2e49e4ba185ac108ab044524d",
@@ -1782,9 +2284,31 @@
       "3d",
       "vehicle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 903670,
+      "dims_raw": [
+        4.49,
+        1.1812,
+        2.6604
+      ],
+      "rot90": false,
+      "lo": [
+        -2.350536550283432,
+        -0.6175348973274231,
+        -2.0418928623199464
+      ],
+      "hi": [
+        2.139446837902069,
+        0.5636712312698364,
+        0.6185215297341342
+      ],
+      "paint_materials": [
+        "Material"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_b56b81331886482a9da2126d2d9e1125",
@@ -1801,9 +2325,31 @@
       "bicycle",
       "mountainbike"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 182341,
+      "dims_raw": [
+        1.3291,
+        0.476,
+        0.9662
+      ],
+      "rot90": true,
+      "lo": [
+        -0.5162926316261292,
+        -0.656764566898346,
+        -0.44913656264543533
+      ],
+      "hi": [
+        -0.040331712923943996,
+        0.6723368167877197,
+        0.5170445069670677
+      ],
+      "paint_materials": [
+        "PaintBlack_MAT"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_c0b36cf117a044f0b1817e4819f2f441",
@@ -1819,9 +2365,31 @@
       "bicycle",
       "blender"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 551142,
+      "dims_raw": [
+        5.3464,
+        1.6194,
+        3.2483
+      ],
+      "rot90": false,
+      "lo": [
+        -4.644906544685364,
+        -0.8430543464422225,
+        -1.4006519985198975
+      ],
+      "hi": [
+        0.7014871704578397,
+        0.7763122534751892,
+        1.8476532912254333
+      ],
+      "paint_materials": [
+        "Root"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_c8d83f0e016b406e8e057e764b29bc06",
@@ -1837,9 +2405,29 @@
       "metashape",
       "agisoft"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.85 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 249753,
+      "dims_raw": [
+        2.118,
+        1.1434,
+        0.9941
+      ],
+      "rot90": false,
+      "lo": [
+        0.035653095915913584,
+        -2.669303265810013,
+        -0.6093630820512772
+      ],
+      "hi": [
+        2.153657950162888,
+        -1.5259014087915415,
+        0.3847391745448114
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_cbc154c33969481b8c04389b8c396948",
@@ -1856,9 +2444,29 @@
       "bicycle",
       "cycle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 10068,
+      "dims_raw": [
+        0.889,
+        0.1389,
+        0.4943
+      ],
+      "rot90": true,
+      "lo": [
+        -0.10752682372927666,
+        -0.9118182289600372,
+        -0.12400959633290767
+      ],
+      "hi": [
+        0.03142276115715504,
+        -0.022789722532033912,
+        0.370241074860096
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_d518e2ce054541e6b329dc2343307462",
@@ -1871,9 +2479,31 @@
     "author": "exotic_infinity",
     "url": "https://sketchfab.com/3d-models/d518e2ce054541e6b329dc2343307462",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 76953,
+      "dims_raw": [
+        441.6894,
+        159.5006,
+        239.9674
+      ],
+      "rot90": true,
+      "lo": [
+        277.43328857421875,
+        -211.23674194335936,
+        3.1412315368652344
+      ],
+      "hi": [
+        436.93389892578125,
+        230.452628326416,
+        243.108642578125
+      ],
+      "paint_materials": [
+        "Material.017"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_d748a1de73e24c188123c86ec5ed9212",
@@ -1886,9 +2516,29 @@
     "author": "cuzi",
     "url": "https://sketchfab.com/3d-models/d748a1de73e24c188123c86ec5ed9212",
     "tags": [],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.02 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 323642,
+      "dims_raw": [
+        7.7482,
+        7.5845,
+        5.1265
+      ],
+      "rot90": true,
+      "lo": [
+        -2.14693546295166,
+        5.781719837188721,
+        0.3915623165667057
+      ],
+      "hi": [
+        5.437570579051972,
+        13.52992515563965,
+        5.5180891585350045
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_d9c4d3b44b2e4e4aa24e360c9830c0a1",
@@ -1953,9 +2603,29 @@
       "old-school",
       "peugot"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 254137,
+      "dims_raw": [
+        4.5164,
+        1.0226,
+        2.424
+      ],
+      "rot90": false,
+      "lo": [
+        -2.2240359783172607,
+        -0.5154140591621399,
+        0.11735325306653976
+      ],
+      "hi": [
+        2.2923176300525667,
+        0.5071460258960733,
+        2.5413491690158843
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_f033545bb7d94595ac010d132f8761af",
@@ -1968,9 +2638,31 @@
     "author": "AlpacPoly",
     "url": "https://sketchfab.com/3d-models/f033545bb7d94595ac010d132f8761af",
     "tags": [],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 3217,
+      "dims_raw": [
+        21.1797,
+        7.2665,
+        11.5369
+      ],
+      "rot90": false,
+      "lo": [
+        -10.534099578857422,
+        -3.6332295536994934,
+        0.31283697485923767
+      ],
+      "hi": [
+        10.645626068115234,
+        3.633229553699494,
+        11.84974892616272
+      ],
+      "paint_materials": [
+        "standardSurface8"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_f675530c40bd404d8df317c15d0bb55f",
@@ -1987,9 +2679,31 @@
       "bicycle",
       "highpoly"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 640984,
+      "dims_raw": [
+        10.2614,
+        1.4384,
+        5.7934
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0224685680866241,
+        -4.859444890022278,
+        0.2729883962869644
+      ],
+      "hi": [
+        0.4159548282623291,
+        5.401956000328061,
+        6.0664143562316895
+      ],
+      "paint_materials": [
+        "metal"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_fe10f12853044affbdc9e835eabc2c81",
@@ -2108,6 +2822,33 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_163434395a0e4ab38c12ae195e978a0d",
+    "kind": "model",
+    "path": "models/bicycle/sf_163434395a0e4ab38c12ae195e978a0d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "PatrickGoud",
+    "url": "https://sketchfab.com/3d-models/none-163434395a0e4ab38c12ae195e978a0d",
+    "tags": [
+      "bicycle",
+      "dutch",
+      "rental",
+      "grandma",
+      "substancepainter",
+      "substance",
+      "commuting",
+      "grandmoth"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Swapfiets",
+      "faces_src": 126403
     }
   },
   {
@@ -2238,6 +2979,47 @@
         "Scene_-_Root"
       ],
       "textured": false
+    }
+  },
+  {
+    "id": "sf_197dd882a69846e0825e80566996cbba",
+    "kind": "model",
+    "path": "models/bicycle/sf_197dd882a69846e0825e80566996cbba/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "TheDrone",
+    "url": "https://sketchfab.com/3d-models/none-197dd882a69846e0825e80566996cbba",
+    "tags": [
+      "bicycle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bicycle",
+      "faces_src": 39940
+    }
+  },
+  {
+    "id": "sf_21f21053bdd1495c96cfe23b5cd9a1c6",
+    "kind": "model",
+    "path": "models/bicycle/sf_21f21053bdd1495c96cfe23b5cd9a1c6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "BrushDip",
+    "url": "https://sketchfab.com/3d-models/none-21f21053bdd1495c96cfe23b5cd9a1c6",
+    "tags": [
+      "bicycle",
+      "sketchfabweeklychallenge2023"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bicycle - Sketchfab Weekly - 09 Apr 23",
+      "faces_src": 83035
     }
   },
   {
@@ -2414,6 +3196,63 @@
     }
   },
   {
+    "id": "sf_571b8d5c48f54831abc61dbb0088cad4",
+    "kind": "model",
+    "path": "models/bicycle/sf_571b8d5c48f54831abc61dbb0088cad4/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "RayznGames",
+    "url": "https://sketchfab.com/3d-models/none-571b8d5c48f54831abc61dbb0088cad4",
+    "tags": [
+      "bike",
+      "bicycle",
+      "bycicle",
+      "cycle",
+      "new",
+      "glossy",
+      "animatable",
+      "vehicle",
+      "gameasset",
+      "simple"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bicycle Game Asset",
+      "faces_src": 17138
+    }
+  },
+  {
+    "id": "sf_577376dfd2f142359dbac143a49a2489",
+    "kind": "model",
+    "path": "models/bicycle/sf_577376dfd2f142359dbac143a49a2489/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "patrakeevasveta",
+    "url": "https://sketchfab.com/3d-models/none-577376dfd2f142359dbac143a49a2489",
+    "tags": [
+      "bike",
+      "wheel",
+      "bicycle",
+      "rust",
+      "cycle",
+      "vechicle",
+      "pbr-texturing",
+      "low-poly",
+      "noai"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Old red bicycle",
+      "faces_src": 17956
+    }
+  },
+  {
     "id": "sf_5ebd3720da554fa2a60e0fa280c5ae7a",
     "kind": "model",
     "path": "models/bicycle/sf_5ebd3720da554fa2a60e0fa280c5ae7a/model.glb",
@@ -2458,6 +3297,55 @@
     }
   },
   {
+    "id": "sf_62a27ccc79d64ea7ae35bd7dc050c69c",
+    "kind": "model",
+    "path": "models/bicycle/sf_62a27ccc79d64ea7ae35bd7dc050c69c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Yanez Designs",
+    "url": "https://sketchfab.com/3d-models/none-62a27ccc79d64ea7ae35bd7dc050c69c",
+    "tags": [
+      "bike",
+      "duel",
+      "yugioh",
+      "patreon",
+      "patron",
+      "3d",
+      "3dsmax"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bike (Yugioh)",
+      "faces_src": 5248
+    }
+  },
+  {
+    "id": "sf_6b9ae74cda4d4724b35877dc26c9d884",
+    "kind": "model",
+    "path": "models/bicycle/sf_6b9ae74cda4d4724b35877dc26c9d884/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "rummsfeld",
+    "url": "https://sketchfab.com/3d-models/none-6b9ae74cda4d4724b35877dc26c9d884",
+    "tags": [
+      "tier",
+      "ebike",
+      "e-bike",
+      "citybike"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "city E-bike",
+      "faces_src": 226805
+    }
+  },
+  {
     "id": "sf_7d2bc0668aa2473f8810191745d72aa4",
     "kind": "model",
     "path": "models/bicycle/sf_7d2bc0668aa2473f8810191745d72aa4/model.glb",
@@ -2487,6 +3375,28 @@
     }
   },
   {
+    "id": "sf_7e060cee0b244102a2af79448b13fb01",
+    "kind": "model",
+    "path": "models/bicycle/sf_7e060cee0b244102a2af79448b13fb01/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Anton.Danilov",
+    "url": "https://sketchfab.com/3d-models/none-7e060cee0b244102a2af79448b13fb01",
+    "tags": [
+      "bicycle",
+      "hub",
+      "bicycle_parts"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "XYZ School Homework 6 - Coaster Hub(mechanics)",
+      "faces_src": 165062
+    }
+  },
+  {
     "id": "sf_83cde414ea4e452a960b5ac025e5c019",
     "kind": "model",
     "path": "models/bicycle/sf_83cde414ea4e452a960b5ac025e5c019/model.glb",
@@ -2502,6 +3412,53 @@
     "stats": {
       "name": "Bike Chain",
       "faces_src": 133500
+    }
+  },
+  {
+    "id": "sf_9763a64e1c7a4cbf9d61d2605f09aa07",
+    "kind": "model",
+    "path": "models/bicycle/sf_9763a64e1c7a4cbf9d61d2605f09aa07/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "nickheitzman",
+    "url": "https://sketchfab.com/3d-models/none-9763a64e1c7a4cbf9d61d2605f09aa07",
+    "tags": [
+      "bicycle",
+      "futuristic-vehicle",
+      "maya",
+      "3d",
+      "futuristic",
+      "noai",
+      "sketchfabweeklychallenge2023"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Electromagnetic Bicycle",
+      "faces_src": 9909
+    }
+  },
+  {
+    "id": "sf_a4b9d9a237e84e25a7a8b8710a28cfb0",
+    "kind": "model",
+    "path": "models/bicycle/sf_a4b9d9a237e84e25a7a8b8710a28cfb0/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "vladimirts290",
+    "url": "https://sketchfab.com/3d-models/none-a4b9d9a237e84e25a7a8b8710a28cfb0",
+    "tags": [
+      "bicycle",
+      "mtb"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Mountain Bike",
+      "faces_src": 193040
     }
   },
   {
@@ -2601,6 +3558,100 @@
     }
   },
   {
+    "id": "sf_cde6e3836f7a4ac19e361010fc49751e",
+    "kind": "model",
+    "path": "models/bicycle/sf_cde6e3836f7a4ac19e361010fc49751e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Kyler Michaelson",
+    "url": "https://sketchfab.com/3d-models/none-cde6e3836f7a4ac19e361010fc49751e",
+    "tags": [
+      "tree",
+      "bike",
+      "bicycle",
+      "trail"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Mountain Bike",
+      "faces_src": 206627
+    }
+  },
+  {
+    "id": "sf_d426ae1445834c18a02862449ae3e0e8",
+    "kind": "model",
+    "path": "models/bicycle/sf_d426ae1445834c18a02862449ae3e0e8/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "mcskinssketchfab",
+    "url": "https://sketchfab.com/3d-models/none-d426ae1445834c18a02862449ae3e0e8",
+    "tags": [
+      "bicycle",
+      "mountainbike",
+      "blockbench",
+      "minecraft-models",
+      "ascend-bikes"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Ascend Mud Creek Mountain Bike",
+      "faces_src": 816
+    }
+  },
+  {
+    "id": "sf_d5c7ab157aa84eb08e2deaee6165e764",
+    "kind": "model",
+    "path": "models/bicycle/sf_d5c7ab157aa84eb08e2deaee6165e764/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Saushkin",
+    "url": "https://sketchfab.com/3d-models/none-d5c7ab157aa84eb08e2deaee6165e764",
+    "tags": [
+      "bike",
+      "bicycle",
+      "mtb",
+      "mongoose",
+      "foton",
+      "tyax"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "MTB Mongoose Tyax",
+      "faces_src": 75969
+    }
+  },
+  {
+    "id": "sf_d62834a0bdc64949b7b2ce56de22a57f",
+    "kind": "model",
+    "path": "models/bicycle/sf_d62834a0bdc64949b7b2ce56de22a57f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Ye Hang",
+    "url": "https://sketchfab.com/3d-models/none-d62834a0bdc64949b7b2ce56de22a57f",
+    "tags": [
+      "bike",
+      "pbr",
+      "scan"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Blue Bike 3D Scan",
+      "faces_src": 79896
+    }
+  },
+  {
     "id": "sf_dedd3332233b48ab8e4e64749b1092c5",
     "kind": "model",
     "path": "models/bicycle/sf_dedd3332233b48ab8e4e64749b1092c5/model.glb",
@@ -2659,6 +3710,127 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_e21cbbee70924977809639512e12209b",
+    "kind": "model",
+    "path": "models/bicycle/sf_e21cbbee70924977809639512e12209b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "dino213dz",
+    "url": "https://sketchfab.com/3d-models/none-e21cbbee70924977809639512e12209b",
+    "tags": [
+      "bicycle",
+      "vehicles",
+      "mountainbike",
+      "cycles"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "VTT Cyclomotiv 213DZ",
+      "faces_src": 167574
+    }
+  },
+  {
+    "id": "sf_e256f6fea3ea468f9710a97cb2f1f274",
+    "kind": "model",
+    "path": "models/bicycle/sf_e256f6fea3ea468f9710a97cb2f1f274/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Azanureed",
+    "url": "https://sketchfab.com/3d-models/none-e256f6fea3ea468f9710a97cb2f1f274",
+    "tags": [
+      "bicycle",
+      "polygonmodeling",
+      "gameasset",
+      "3dmodel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Bicycle",
+      "faces_src": 122308
+    }
+  },
+  {
+    "id": "sf_e3e715b022d84bd59d602eedf003dcab",
+    "kind": "model",
+    "path": "models/bicycle/sf_e3e715b022d84bd59d602eedf003dcab/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "rhcreations",
+    "url": "https://sketchfab.com/3d-models/none-e3e715b022d84bd59d602eedf003dcab",
+    "tags": [
+      "bike",
+      "bicycle",
+      "brakes",
+      "cycle",
+      "brake",
+      "lever",
+      "brake-lever"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Mountain Bike Brake Lever",
+      "faces_src": 1701
+    }
+  },
+  {
+    "id": "sf_e559f6bccecf44a2b73e1da8ffce6b66",
+    "kind": "model",
+    "path": "models/bicycle/sf_e559f6bccecf44a2b73e1da8ffce6b66/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "CvO",
+    "url": "https://sketchfab.com/3d-models/none-e559f6bccecf44a2b73e1da8ffce6b66",
+    "tags": [
+      "bicycle",
+      "dounlode",
+      "vehicle",
+      "animation"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "bicycle",
+      "faces_src": 20407
+    }
+  },
+  {
+    "id": "sf_ee74fcdacb694abfb444cbcc5954526a",
+    "kind": "model",
+    "path": "models/bicycle/sf_ee74fcdacb694abfb444cbcc5954526a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "flewfatoo",
+    "url": "https://sketchfab.com/3d-models/none-ee74fcdacb694abfb444cbcc5954526a",
+    "tags": [
+      "bike",
+      "bicycle",
+      "vintage",
+      "retro",
+      "bikes",
+      "old-school",
+      "peugot"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Retro Peugot Bicycle",
+      "faces_src": 254137
     }
   },
   {
@@ -2733,6 +3905,32 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_ffc1f4ab87524114a85f36063e6fb43e",
+    "kind": "model",
+    "path": "models/bicycle/sf_ffc1f4ab87524114a85f36063e6fb43e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Satendra Saraswat",
+    "url": "https://sketchfab.com/3d-models/none-ffc1f4ab87524114a85f36063e6fb43e",
+    "tags": [
+      "bike",
+      "firehydrant",
+      "kidcharacter",
+      "character",
+      "blender",
+      "blender3d",
+      "environment"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "In the Air",
+      "faces_src": 163880
     }
   },
   {
@@ -2828,9 +4026,31 @@
       "ford",
       "suv"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 233614,
+      "dims_raw": [
+        17.0996,
+        6.9196,
+        5.3875
+      ],
+      "rot90": true,
+      "lo": [
+        -3.637806086540222,
+        -8.433685302734375,
+        -2.899900031089783
+      ],
+      "hi": [
+        3.2817800045013428,
+        8.665905685424805,
+        2.487565279006958
+      ],
+      "paint_materials": [
+        "Siege"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_033c0d7ca2bd4236a72de5f9ce7ac110",
@@ -2850,9 +4070,31 @@
       "suv",
       "1969"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.09 hors (1.6, 3.6)",
+    "stats": {
+      "tris": 148484,
+      "dims_raw": [
+        236.0781,
+        216.1452,
+        67.7739
+      ],
+      "rot90": false,
+      "lo": [
+        37.37932586669922,
+        -155.09140014648438,
+        4.7427978515625
+      ],
+      "hi": [
+        273.45745849609375,
+        61.05376434326172,
+        72.5167236328125
+      ],
+      "paint_materials": [
+        "Black"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_08ccb25dce7d4ec080686557676ca382",
@@ -2873,9 +4115,31 @@
       "1995",
       "police-car"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 141648,
+      "dims_raw": [
+        169.6914,
+        63.6206,
+        50.2455
+      ],
+      "rot90": true,
+      "lo": [
+        54.9063720703125,
+        33.949440002441406,
+        3.1334913253784187
+      ],
+      "hi": [
+        118.52696228027344,
+        203.64088439941406,
+        53.37903594970703
+      ],
+      "paint_materials": [
+        "body2"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_1cd8895e61bd40409e70330e9807cd12",
@@ -2944,9 +4208,29 @@
       "sheriff",
       "cvpi"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 43262,
+      "dims_raw": [
+        6.4692,
+        2.3525,
+        2.021
+      ],
+      "rot90": true,
+      "lo": [
+        -1.1754377126693725,
+        -3.596386671066284,
+        -0.8657107949256897
+      ],
+      "hi": [
+        1.17702109336853,
+        2.8728227615356445,
+        1.1552793979644775
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_23f50f0a6962457191db7a88dbca7d10",
@@ -2970,9 +4254,31 @@
       "jurassicpark",
       "land-rover"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 287454,
+      "dims_raw": [
+        3.9607,
+        2.2368,
+        2.0305
+      ],
+      "rot90": true,
+      "lo": [
+        -1.1853252053260803,
+        -1.4260302412509918,
+        0.2697972422838211
+      ],
+      "hi": [
+        1.051522706747054,
+        2.534648478031158,
+        2.3002864670753467
+      ],
+      "paint_materials": [
+        "tex_u1_v1"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_3af71e6dcc464d06ab264ab4085fee21",
@@ -3041,9 +4347,31 @@
       "1969",
       "1995"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 699349,
+      "dims_raw": [
+        176.6158,
+        71.5452,
+        61.0256
+      ],
+      "rot90": true,
+      "lo": [
+        7.30072021484375,
+        18.377016067504883,
+        0.3591419458389282
+      ],
+      "hi": [
+        78.84593200683594,
+        194.99281311035156,
+        61.38478088378906
+      ],
+      "paint_materials": [
+        "Charcoal_2"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_3d85e608d2c847c58577074faa134cbc",
@@ -3067,9 +4395,31 @@
       "duty",
       "patrol"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 12164,
+      "dims_raw": [
+        6.6714,
+        2.3513,
+        2.0918
+      ],
+      "rot90": true,
+      "lo": [
+        -1.6065000295639038,
+        -3.276980400085449,
+        -0.0350002758204937
+      ],
+      "hi": [
+        0.7448400259017944,
+        3.394392094612124,
+        2.0568301677703857
+      ],
+      "paint_materials": [
+        "glass.001"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_43819752da2e4346a8696f4e8802a1f7",
@@ -3139,9 +4489,29 @@
       "car",
       "cities-skylines"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 3723,
+      "dims_raw": [
+        206.5407,
+        79.3539,
+        75.0775
+      ],
+      "rot90": true,
+      "lo": [
+        -39.67597961425781,
+        -96.56697849273682,
+        -29.315076684951784
+      ],
+      "hi": [
+        39.67789840698242,
+        109.97367401123047,
+        45.76243209838867
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_47e5891cf0cb4f22ae2619afcbea30fd",
@@ -3161,9 +4531,31 @@
       "suv",
       "1969"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 297086,
+      "dims_raw": [
+        188.0644,
+        67.2139,
+        60.6823
+      ],
+      "rot90": true,
+      "lo": [
+        -64.15214538574219,
+        -100.42049407958984,
+        46.334678649902344
+      ],
+      "hi": [
+        3.0617876052856445,
+        87.64386749267578,
+        107.01695583343506
+      ],
+      "paint_materials": [
+        "material"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_48d65eb7fe5d41b8b5befcf1a41b9cca",
@@ -3183,9 +4575,31 @@
       "ford",
       "suv"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 49547,
+      "dims_raw": [
+        14.6198,
+        5.8598,
+        5.9533
+      ],
+      "rot90": true,
+      "lo": [
+        -2.9232752323150635,
+        -7.382009029388428,
+        -2.8408913612365723
+      ],
+      "hi": [
+        2.9365007877349854,
+        7.23778697013855,
+        3.112445831298828
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_4ecdf690559b4222b1f638ad18264ace",
@@ -3209,9 +4623,29 @@
       "korben",
       "sci-fi"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 16402,
+      "dims_raw": [
+        15.5605,
+        6.2401,
+        4.8481
+      ],
+      "rot90": false,
+      "lo": [
+        -8.0530424118042,
+        -3.1200408935546875,
+        -2.1029765605926514
+      ],
+      "hi": [
+        7.50749397277832,
+        3.1200411319732666,
+        2.7451729774475098
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_509f7dbf94514d1f9b91b188e1084436",
@@ -3231,9 +4665,31 @@
       "suv",
       "chevrolet"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 315440,
+      "dims_raw": [
+        372.5847,
+        144.5553,
+        113.2237
+      ],
+      "rot90": false,
+      "lo": [
+        42.1675910949707,
+        22.26875114440918,
+        9.477326393127441
+      ],
+      "hi": [
+        414.7523193359375,
+        166.82400512695312,
+        122.70099639892578
+      ],
+      "paint_materials": [
+        "Body"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_5773ec04488b46148816b5f7a9f3f44f",
@@ -3257,9 +4713,31 @@
       "car",
       "interior"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.01 hors (1.6, 3.6)",
+    "stats": {
+      "tris": 687662,
+      "dims_raw": [
+        37.3528,
+        36.8799,
+        17.2072
+      ],
+      "rot90": false,
+      "lo": [
+        -29.61705627441406,
+        -11.602928161621094,
+        -2.476294994354248
+      ],
+      "hi": [
+        7.735785007476807,
+        25.276962509155222,
+        14.730920791625977
+      ],
+      "paint_materials": [
+        "Material.024"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_578e2bfb9c8f415d932527a938e2fc64",
@@ -3279,9 +4757,31 @@
       "chevrolet",
       "4x4"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 31382,
+      "dims_raw": [
+        16.1489,
+        5.9564,
+        5.0351
+      ],
+      "rot90": true,
+      "lo": [
+        -2.9782087206840515,
+        -7.879875183105469,
+        -2.465311050415039
+      ],
+      "hi": [
+        2.9782087206840515,
+        8.268977594375619,
+        2.569748878479004
+      ],
+      "paint_materials": [
+        "Body"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_5cd3ea8eb94c4f5597cc086b2df40e58",
@@ -3393,9 +4893,29 @@
       "game",
       "vehicle"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 1660,
+      "dims_raw": [
+        544.9487,
+        218.4387,
+        183.6132
+      ],
+      "rot90": true,
+      "lo": [
+        -109.21842193603516,
+        -260.6577003479004,
+        -0.31780245900154114
+      ],
+      "hi": [
+        109.22029113769531,
+        284.2910461425781,
+        183.29537963867188
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_6c34e43b6f01492b9d336e4228deee62",
@@ -3419,9 +4939,31 @@
       "followers",
       "gamecar"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 68012,
+      "dims_raw": [
+        5.0688,
+        2.1547,
+        1.507
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0852409601211548,
+        -2.4248595237731934,
+        0.020338589772582055
+      ],
+      "hi": [
+        1.0694515752792357,
+        2.6439497470855713,
+        1.5273130702972408
+      ],
+      "paint_materials": [
+        "None_black.png.001"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_6e9adfb45e3248f6ba3a9ad735b2caab",
@@ -3440,9 +4982,31 @@
       "vehicle",
       "car"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 26539,
+      "dims_raw": [
+        16.0929,
+        6.4036,
+        4.9562
+      ],
+      "rot90": true,
+      "lo": [
+        -3.2023241353034972,
+        -8.166958808898926,
+        -2.905355215072632
+      ],
+      "hi": [
+        3.2012900578975674,
+        7.925960063934326,
+        2.050795316696167
+      ],
+      "paint_materials": [
+        "material_9"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_6f2f754c78794734b794237913ba97cc",
@@ -3462,9 +5026,29 @@
       "ford",
       "suv"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 53155,
+      "dims_raw": [
+        14.7572,
+        6.4325,
+        4.9615
+      ],
+      "rot90": true,
+      "lo": [
+        -3.2273401379585267,
+        -7.47596549987793,
+        -2.6186094284057617
+      ],
+      "hi": [
+        3.205169181823731,
+        7.281246590614319,
+        2.3428893089294434
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_795fa0620bc44db8afcb06720a4dadd7",
@@ -3532,9 +5116,31 @@
       "suv",
       "dodge"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 94426,
+      "dims_raw": [
+        221.8602,
+        80.1936,
+        67.3488
+      ],
+      "rot90": false,
+      "lo": [
+        12.706232242584228,
+        29.714459686279298,
+        -3.591810703277588
+      ],
+      "hi": [
+        234.56639099121094,
+        109.90802764892578,
+        63.756980895996094
+      ],
+      "paint_materials": [
+        "Charcoal"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_9166b13b6ae341f4bfc093edb71d74f4",
@@ -3604,9 +5210,31 @@
       "chevrolet",
       "uk"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 271460,
+      "dims_raw": [
+        344.4814,
+        144.4167,
+        114.8539
+      ],
+      "rot90": false,
+      "lo": [
+        6.904541492462158,
+        26.519760131835938,
+        0.3537842035293579
+      ],
+      "hi": [
+        351.385986328125,
+        170.93649291992188,
+        115.20765686035156
+      ],
+      "paint_materials": [
+        "body__spec_2"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_9e8f92a215784f3d8aaaaeab1bef54c4",
@@ -3721,9 +5349,29 @@
       "cvpi",
       "p71"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 42362,
+      "dims_raw": [
+        6.4738,
+        2.3542,
+        1.9627
+      ],
+      "rot90": true,
+      "lo": [
+        -1.175704241991043,
+        -3.595623731613159,
+        -0.8548996067047119
+      ],
+      "hi": [
+        1.178460990190506,
+        2.878133535385132,
+        1.1077982187271118
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_a5343a9ea9094fdc99e5602c3ce9d501",
@@ -3741,9 +5389,31 @@
       "yellow",
       "3dscan"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.21 hors (1.6, 3.6)",
+    "stats": {
+      "tris": 114825,
+      "dims_raw": [
+        7.1743,
+        5.9529,
+        3.6767
+      ],
+      "rot90": true,
+      "lo": [
+        -6.182287831306457,
+        -32.77434101104736,
+        3.5324248671531677
+      ],
+      "hi": [
+        -0.22934642702341107,
+        -25.60007791519165,
+        7.20909786939621
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_a5d4f141ecec45b3a7e4f3a632e9cdc4",
@@ -3808,9 +5478,29 @@
       "ford",
       "suv"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 32342,
+      "dims_raw": [
+        15.8516,
+        6.0371,
+        5.229
+      ],
+      "rot90": true,
+      "lo": [
+        -3.0195374488830566,
+        -7.980401039123535,
+        -2.891308546066284
+      ],
+      "hi": [
+        3.0175929069519043,
+        7.871206855773928,
+        2.3376970291137695
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_a860d3dda964454f8fc3c692bfd8cf08",
@@ -3830,9 +5520,31 @@
       "suv",
       "chevy"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 182129,
+      "dims_raw": [
+        246.6296,
+        98.5213,
+        81.4887
+      ],
+      "rot90": true,
+      "lo": [
+        32.61110918045044,
+        -48.042776908874515,
+        1.7963049137592346
+      ],
+      "hi": [
+        131.1324063873291,
+        198.58685302734375,
+        83.28502754211426
+      ],
+      "paint_materials": [
+        "material_7"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_ab29b0d3386549ea948568a07fb18d3a",
@@ -3852,9 +5564,31 @@
       "ford",
       "suv"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 158784,
+      "dims_raw": [
+        13.7773,
+        5.4365,
+        4.685
+      ],
+      "rot90": true,
+      "lo": [
+        -2.705479447841644,
+        -6.257707118988037,
+        -2.544632499217987
+      ],
+      "hi": [
+        2.7309999465942383,
+        7.5195891499519325,
+        2.1404168605804443
+      ],
+      "paint_materials": [
+        "Body"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_b3e5e287aab5488aaac32c6e089e5357",
@@ -3874,9 +5608,31 @@
       "suv",
       "chevrolet"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 242175,
+      "dims_raw": [
+        164.9762,
+        68.5845,
+        57.0296
+      ],
+      "rot90": true,
+      "lo": [
+        30.888181686401367,
+        14.48820972442627,
+        2.9212725162506104
+      ],
+      "hi": [
+        99.4726333618164,
+        179.46441650390625,
+        59.95092010498047
+      ],
+      "paint_materials": [
+        "0135_DarkGray_1"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_bb46f193682645f9bc714cafadba5dad",
@@ -3896,9 +5652,31 @@
       "ford",
       "suv"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 3725,
+      "dims_raw": [
+        520.5769,
+        180.9721,
+        164.2338
+      ],
+      "rot90": true,
+      "lo": [
+        -90.94453430175781,
+        -259.56736450195314,
+        -165.80511474609375
+      ],
+      "hi": [
+        90.0275650024414,
+        261.009521484375,
+        -1.571283257007606
+      ],
+      "paint_materials": [
+        "material_3"
+      ],
+      "textured": false
+    }
   },
   {
     "id": "ov_bfa3b87b097548fc8ad6dcfae9db4dda",
@@ -3915,9 +5693,31 @@
       "trnio",
       "3dscan"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 1160504,
+      "dims_raw": [
+        5456.4316,
+        2289.0783,
+        2010.5554
+      ],
+      "rot90": false,
+      "lo": [
+        -4499.605771484375,
+        -2298.6988037109377,
+        -10164.5560546875
+      ],
+      "hi": [
+        956.8258227539062,
+        -9.620508880615304,
+        -8154.000620117187
+      ],
+      "paint_materials": [
+        "Mat_1"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_c58df40e5b62490e8d59e8035e4826d2",
@@ -3941,9 +5741,31 @@
       "jurassicpark",
       "junkpile"
     ],
-    "status": "pending",
-    "reason": "",
-    "stats": {}
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.48 hors (1.6, 3.6)",
+    "stats": {
+      "tris": 114460,
+      "dims_raw": [
+        35.466,
+        23.9599,
+        11.6701
+      ],
+      "rot90": true,
+      "lo": [
+        -12.205521583557129,
+        -22.71947431564331,
+        0.4324758256971836
+      ],
+      "hi": [
+        11.754349708557129,
+        12.746546998023941,
+        12.102598218917835
+      ],
+      "paint_materials": [
+        "mesh_Model_3_u1_v1"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_d1eb3e8ae2a04b0dbcfbf87d0015d974",
@@ -3960,9 +5782,31 @@
       "omega",
       "intruder"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 33682,
+      "dims_raw": [
+        70.281,
+        26.548,
+        20.424
+      ],
+      "rot90": true,
+      "lo": [
+        -13.15999984741211,
+        0.7899997234344482,
+        -8.890008926391602
+      ],
+      "hi": [
+        13.387999534606934,
+        71.07100677490234,
+        11.533995628356934
+      ],
+      "paint_materials": [
+        "material_16fc012c-58cf-4d45-9dbb-093583763329"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_d44ffc8c4e254e2bb87041c2540f8dc3",
@@ -4025,9 +5869,29 @@
       "american",
       "taxicab"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 85368,
+      "dims_raw": [
+        1074.9733,
+        363.3609,
+        300.5989
+      ],
+      "rot90": true,
+      "lo": [
+        -181.76019287109375,
+        -505.90020751953125,
+        14.328739166259766
+      ],
+      "hi": [
+        181.60068099975587,
+        569.0731423950195,
+        314.92764938354486
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
   },
   {
     "id": "ov_f045413d71d743c58682881cb7421d64",
@@ -4051,8 +5915,8 @@
       "offroader",
       "mahindrasuv"
     ],
-    "status": "pending",
-    "reason": "",
+    "status": "rejected",
+    "reason": "3844775 triangles",
     "stats": {}
   },
   {
@@ -4122,9 +5986,31 @@
       "dodge",
       "gmc"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 284807,
+      "dims_raw": [
+        205.9109,
+        76.9481,
+        59.8268
+      ],
+      "rot90": false,
+      "lo": [
+        -13.636619567871094,
+        4.623306751251221,
+        1.3032187223434448
+      ],
+      "hi": [
+        192.2742919921875,
+        81.57142639160156,
+        61.130027770996094
+      ],
+      "paint_materials": [
+        "material_27"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_fd67f7bfe86f4060a3057d2ebbfe1a48",
@@ -4144,9 +6030,31 @@
       "suv",
       "sedan"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "tris": 135952,
+      "dims_raw": [
+        191.99,
+        80.6034,
+        54.6977
+      ],
+      "rot90": true,
+      "lo": [
+        114.03959655761719,
+        -0.5821943879127502,
+        5.760234832763672
+      ],
+      "hi": [
+        194.6430206298828,
+        191.40785217285156,
+        60.4578971862793
+      ],
+      "paint_materials": [
+        "material_15"
+      ],
+      "textured": true
+    }
   },
   {
     "id": "ov_ff2a0433d7544fb6b1e23b719fe72e7f",
@@ -4170,9 +6078,58 @@
       "strangerthings",
       "cities_skylines"
     ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 1504,
+      "dims_raw": [
+        5.3564,
+        2.1882,
+        1.5662
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0534161150455477,
+        -2.645561695098877,
+        0.001060317736119032
+      ],
+      "hi": [
+        1.134736180305481,
+        2.71083927154541,
+        1.567240834236145
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_08f7bba0268640f695384ad1d78533aa",
+    "kind": "model",
+    "path": "models/car/sf_08f7bba0268640f695384ad1d78533aa/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Mrxxx",
+    "url": "https://sketchfab.com/3d-models/none-08f7bba0268640f695384ad1d78533aa",
+    "tags": [
+      "modern",
+      "sedan",
+      "luxury",
+      "photorealistic",
+      "generic",
+      "sports",
+      "mid",
+      "ready",
+      "automotive",
+      "vr"
+    ],
     "status": "pending",
     "reason": "",
-    "stats": {}
+    "stats": {
+      "name": "Modern Luxury Sports Sedan 3D Model | Car",
+      "faces_src": 97648
+    }
   },
   {
     "id": "sf_10cb9037136c4d6a996d8a49e668b511",
@@ -4273,6 +6230,35 @@
     }
   },
   {
+    "id": "sf_192f7e81dce84c6780434f692a0f96c5",
+    "kind": "model",
+    "path": "models/car/sf_192f7e81dce84c6780434f692a0f96c5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Jose Bronze",
+    "url": "https://sketchfab.com/3d-models/none-192f7e81dce84c6780434f692a0f96c5",
+    "tags": [
+      "vehicles",
+      "suv",
+      "transport",
+      "medium",
+      "jeep",
+      "compact",
+      "renegade",
+      "crossover",
+      "transports",
+      "low-poly"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Jeep Renegade 2016",
+      "faces_src": 4734
+    }
+  },
+  {
     "id": "sf_1d0d9705159543bb9993bb34bc7684b6",
     "kind": "model",
     "path": "models/car/sf_1d0d9705159543bb9993bb34bc7684b6/model.glb",
@@ -4291,6 +6277,35 @@
     "stats": {
       "name": "Second Forms [XYZ]",
       "faces_src": 57913
+    }
+  },
+  {
+    "id": "sf_1fb770eeb4304125a8c39333c05d201e",
+    "kind": "model",
+    "path": "models/car/sf_1fb770eeb4304125a8c39333c05d201e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "bovee.senne",
+    "url": "https://sketchfab.com/3d-models/none-1fb770eeb4304125a8c39333c05d201e",
+    "tags": [
+      "automobile",
+      "transportation",
+      "drive",
+      "sedan",
+      "luxury",
+      "vintage",
+      "retro",
+      "antique",
+      "classic",
+      "detailed"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "1972 SAAB 99 - high poly",
+      "faces_src": 93374
     }
   },
   {
@@ -4458,6 +6473,102 @@
     }
   },
   {
+    "id": "sf_5fc4effcf14b4ae4b990e04a83abedb5",
+    "kind": "model",
+    "path": "models/car/sf_5fc4effcf14b4ae4b990e04a83abedb5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "solid3DDD",
+    "url": "https://sketchfab.com/3d-models/none-5fc4effcf14b4ae4b990e04a83abedb5",
+    "tags": [
+      "taxi",
+      "crownvictoria"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Taxi 1",
+      "faces_src": 18016
+    }
+  },
+  {
+    "id": "sf_60be2868b10147d48b421f261a5b3fed",
+    "kind": "model",
+    "path": "models/car/sf_60be2868b10147d48b421f261a5b3fed/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "S.K.",
+    "url": "https://sketchfab.com/3d-models/none-60be2868b10147d48b421f261a5b3fed",
+    "tags": [
+      "sedan",
+      "taxi",
+      "hyundai",
+      "sonata",
+      "self-driving",
+      "car",
+      "robot"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "'20 Hyundai Sonata | Rover",
+      "faces_src": 25448
+    }
+  },
+  {
+    "id": "sf_657b24114a3240b190bc49bceedf5a60",
+    "kind": "model",
+    "path": "models/car/sf_657b24114a3240b190bc49bceedf5a60/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "maregajavier",
+    "url": "https://sketchfab.com/3d-models/none-657b24114a3240b190bc49bceedf5a60",
+    "tags": [
+      "vehicles",
+      "delivery",
+      "dh_age"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "DHL Delivery Van",
+      "faces_src": 2018
+    }
+  },
+  {
+    "id": "sf_65f8f21ef0824e62b9fe36d17ebd8b99",
+    "kind": "model",
+    "path": "models/car/sf_65f8f21ef0824e62b9fe36d17ebd8b99/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Libau Media",
+    "url": "https://sketchfab.com/3d-models/none-65f8f21ef0824e62b9fe36d17ebd8b99",
+    "tags": [
+      "vintage",
+      "retro",
+      "antique",
+      "volvo",
+      "downloadable",
+      "vehicle",
+      "car",
+      "free"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Volvo PV654 Sedan Free v2",
+      "faces_src": 47458
+    }
+  },
+  {
     "id": "sf_66bd2476a59346f6b367377b7e9eedab",
     "kind": "model",
     "path": "models/car/sf_66bd2476a59346f6b367377b7e9eedab/model.glb",
@@ -4529,6 +6640,34 @@
     "stats": {
       "name": "Roblox station wagon",
       "faces_src": 12643
+    }
+  },
+  {
+    "id": "sf_6c741775861b40178d610af25e64710a",
+    "kind": "model",
+    "path": "models/car/sf_6c741775861b40178d610af25e64710a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "rodrigoscar",
+    "url": "https://sketchfab.com/3d-models/none-6c741775861b40178d610af25e64710a",
+    "tags": [
+      "gaming",
+      "transport",
+      "wagon",
+      "family",
+      "station",
+      "refraction",
+      "vehicle",
+      "car",
+      "fallout"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Station Wagon New",
+      "faces_src": 55714
     }
   },
   {
@@ -4624,6 +6763,35 @@
     }
   },
   {
+    "id": "sf_7e4171a38afb406681ae5e74db56fa99",
+    "kind": "model",
+    "path": "models/car/sf_7e4171a38afb406681ae5e74db56fa99/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Abram",
+    "url": "https://sketchfab.com/3d-models/none-7e4171a38afb406681ae5e74db56fa99",
+    "tags": [
+      "high",
+      "sedan",
+      "soviet",
+      "garage",
+      "retro",
+      "taz",
+      "lada",
+      "classic",
+      "russian",
+      "modified"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Lada VAZ 2106 AZELOW Style Classic Soviet Car 3D",
+      "faces_src": 277189
+    }
+  },
+  {
     "id": "sf_7f2e518643c047cfb3224e8c6d18b6c5",
     "kind": "model",
     "path": "models/car/sf_7f2e518643c047cfb3224e8c6d18b6c5/model.glb",
@@ -4673,6 +6841,35 @@
     }
   },
   {
+    "id": "sf_815ca9e4e85844d6b702cb65ebc7dac8",
+    "kind": "model",
+    "path": "models/car/sf_815ca9e4e85844d6b702cb65ebc7dac8/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "britdawgmasterfunk",
+    "url": "https://sketchfab.com/3d-models/none-815ca9e4e85844d6b702cb65ebc7dac8",
+    "tags": [
+      "bench",
+      "drone",
+      "road",
+      "taxi",
+      "cc0",
+      "phonebox",
+      "waterfountain",
+      "road-sign",
+      "model",
+      "free"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "london_mobile_game_assets_(CC0)",
+      "faces_src": 8957
+    }
+  },
+  {
     "id": "sf_833978396ea94be1af30c377ec48cfea",
     "kind": "model",
     "path": "models/car/sf_833978396ea94be1af30c377ec48cfea/model.glb",
@@ -4719,6 +6916,28 @@
     }
   },
   {
+    "id": "sf_83f196f4ee894527b6d6d8655dab657b",
+    "kind": "model",
+    "path": "models/car/sf_83f196f4ee894527b6d6d8655dab657b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "drcrazzie",
+    "url": "https://sketchfab.com/3d-models/none-83f196f4ee894527b6d6d8655dab657b",
+    "tags": [
+      "blender-3d",
+      "blender3dmodel",
+      "blender3d"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Hybrid taxi",
+      "faces_src": 56083
+    }
+  },
+  {
     "id": "sf_8e1ecdb8c34e45389642d0af43f5c67d",
     "kind": "model",
     "path": "models/car/sf_8e1ecdb8c34e45389642d0af43f5c67d/model.glb",
@@ -4736,6 +6955,60 @@
     "stats": {
       "name": "Steampunk Taxi - XYZ Homework",
       "faces_src": 13852
+    }
+  },
+  {
+    "id": "sf_8e30578aaa3349f58b7e30359afbce56",
+    "kind": "model",
+    "path": "models/car/sf_8e30578aaa3349f58b7e30359afbce56/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Daniel Zhabotinsky",
+    "url": "https://sketchfab.com/3d-models/none-8e30578aaa3349f58b7e30359afbce56",
+    "tags": [
+      "van",
+      "minivan",
+      "retro",
+      "automotive",
+      "80s",
+      "ps1",
+      "retrogaming",
+      "ps1-graphics"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Cosmos '85 - Retro Styled model",
+      "faces_src": 2289
+    }
+  },
+  {
+    "id": "sf_8eebf01fb1c14f6d88ddd47fa77f5ccb",
+    "kind": "model",
+    "path": "models/car/sf_8eebf01fb1c14f6d88ddd47fa77f5ccb/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Dodocaedro",
+    "url": "https://sketchfab.com/3d-models/none-8eebf01fb1c14f6d88ddd47fa77f5ccb",
+    "tags": [
+      "ford",
+      "sedan",
+      "vintage",
+      "country",
+      "realistic",
+      "old",
+      "realism",
+      "car"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Ford Country Sedan 1962",
+      "faces_src": 214831
     }
   },
   {
@@ -4877,6 +7150,33 @@
     }
   },
   {
+    "id": "sf_ac3c7013434e403e8faff87948caf422",
+    "kind": "model",
+    "path": "models/car/sf_ac3c7013434e403e8faff87948caf422/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Martin Trafas",
+    "url": "https://sketchfab.com/3d-models/none-ac3c7013434e403e8faff87948caf422",
+    "tags": [
+      "bmw",
+      "vintage",
+      "sports",
+      "m3",
+      "e30",
+      "classic",
+      "blender",
+      "car"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "[FREE] BMW M3 E30",
+      "faces_src": 117261
+    }
+  },
+  {
     "id": "sf_bca38be0e8ce4798931ff75c406a5637",
     "kind": "model",
     "path": "models/car/sf_bca38be0e8ce4798931ff75c406a5637/model.glb",
@@ -4948,6 +7248,64 @@
     }
   },
   {
+    "id": "sf_c14f271c9d414b8e8d25e7cec3bb44f5",
+    "kind": "model",
+    "path": "models/car/sf_c14f271c9d414b8e8d25e7cec3bb44f5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Anserkon",
+    "url": "https://sketchfab.com/3d-models/none-c14f271c9d414b8e8d25e7cec3bb44f5",
+    "tags": [
+      "untextured",
+      "suv",
+      "exterior",
+      "euro",
+      "road",
+      "generic",
+      "detailed",
+      "dynamic",
+      "civilian",
+      "free-download"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Generic USA/EU Station wagon",
+      "faces_src": 18481
+    }
+  },
+  {
+    "id": "sf_d1b10defaed94a1094419e84ca9b0bf1",
+    "kind": "model",
+    "path": "models/car/sf_d1b10defaed94a1094419e84ca9b0bf1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Libau Media",
+    "url": "https://sketchfab.com/3d-models/none-d1b10defaed94a1094419e84ca9b0bf1",
+    "tags": [
+      "blend",
+      "vintage",
+      "retro",
+      "cab",
+      "taxi",
+      "gamedev",
+      "50s",
+      "60s",
+      "70s",
+      "1970s"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "FREE 1950s American Taxi (based on Checker)",
+      "faces_src": 68936
+    }
+  },
+  {
     "id": "sf_e7588bfef885465b91ce28e4813f17d1",
     "kind": "model",
     "path": "models/car/sf_e7588bfef885465b91ce28e4813f17d1/model.glb",
@@ -4993,6 +7351,103 @@
         "Material_0"
       ],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_ed2a0b37a01e4e51ba5b82c35d4a9dae",
+    "kind": "model",
+    "path": "models/car/sf_ed2a0b37a01e4e51ba5b82c35d4a9dae/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Ddiaz Design",
+    "url": "https://sketchfab.com/3d-models/none-ed2a0b37a01e4e51ba5b82c35d4a9dae",
+    "tags": [
+      "chevrolet",
+      "express",
+      "2003",
+      "gmc",
+      "2500",
+      "need-for-speed",
+      "savana",
+      "cargo-van",
+      "chevrolet-express",
+      "gmc-savana"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "2003 Chevrolet Express GMC Savana 2500 Cargo Van",
+      "faces_src": 31252
+    }
+  },
+  {
+    "id": "sf_ee2fd85ef1994c00b6de0e93a019901b",
+    "kind": "model",
+    "path": "models/car/sf_ee2fd85ef1994c00b6de0e93a019901b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Doz3",
+    "url": "https://sketchfab.com/3d-models/none-ee2fd85ef1994c00b6de0e93a019901b",
+    "tags": [],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Chevrolet Caprice Station Wagon 1998",
+      "faces_src": 63335
+    }
+  },
+  {
+    "id": "sf_f77bb455ad644776ac67dd4cf523c049",
+    "kind": "model",
+    "path": "models/car/sf_f77bb455ad644776ac67dd4cf523c049/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Mona x Supercars",
+    "url": "https://sketchfab.com/3d-models/none-f77bb455ad644776ac67dd4cf523c049",
+    "tags": [
+      "unity",
+      "unity3d"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Subaru Impreza WRX STi Hatchback (GRF-B)",
+      "faces_src": 13132
+    }
+  },
+  {
+    "id": "sf_fa70ea228e5749c2b4951a895385b055",
+    "kind": "model",
+    "path": "models/car/sf_fa70ea228e5749c2b4951a895385b055/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "pranav27",
+    "url": "https://sketchfab.com/3d-models/none-fa70ea228e5749c2b4951a895385b055",
+    "tags": [
+      "4x4",
+      "jeep",
+      "benz",
+      "logo",
+      "mercedes",
+      "amg",
+      "mercedes-benz",
+      "off-road",
+      "mercedes-amg",
+      "mercedes-benz-car-models"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Mercedes-Benz G-Class G63 AMG",
+      "faces_src": 187912
     }
   },
   {
@@ -6021,6 +8476,35 @@
     }
   },
   {
+    "id": "sf_1490ccfda3034d618283c05216226822",
+    "kind": "model",
+    "path": "models/person/sf_1490ccfda3034d618283c05216226822/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-1490ccfda3034d618283c05216226822",
+    "tags": [
+      "tropical",
+      "studio",
+      "standing",
+      "sexy",
+      "photorealistic",
+      "hot",
+      "summer",
+      "beach",
+      "teen",
+      "woman"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Tropical Confidence",
+      "faces_src": 217059
+    }
+  },
+  {
     "id": "sf_2167ea12cc2c4e9495a1a20f1d2edadb",
     "kind": "model",
     "path": "models/person/sf_2167ea12cc2c4e9495a1a20f1d2edadb/model.glb",
@@ -6057,6 +8541,35 @@
         "modddif_material_0"
       ],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_3a32b7f494b948c99cd4aba840023f83",
+    "kind": "model",
+    "path": "models/person/sf_3a32b7f494b948c99cd4aba840023f83/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-3a32b7f494b948c99cd4aba840023f83",
+    "tags": [
+      "archviz",
+      "studio",
+      "standing",
+      "walking",
+      "photorealistic",
+      "global",
+      "jeans",
+      "smile",
+      "casual",
+      "polo"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Casual Confidence",
+      "faces_src": 147854
     }
   },
   {
@@ -6147,6 +8660,35 @@
     }
   },
   {
+    "id": "sf_63ba08be14154815a9b0db79c301e2c6",
+    "kind": "model",
+    "path": "models/person/sf_63ba08be14154815a9b0db79c301e2c6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-63ba08be14154815a9b0db79c301e2c6",
+    "tags": [
+      "shirt",
+      "standing",
+      "walking",
+      "photorealistic",
+      "jeans",
+      "casual",
+      "fullbody",
+      "ai",
+      "outfit",
+      "lifestyle"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Casual Stride",
+      "faces_src": 231001
+    }
+  },
+  {
     "id": "sf_6698bd7508e5455792727db127ae02a3",
     "kind": "model",
     "path": "models/person/sf_6698bd7508e5455792727db127ae02a3/model.glb",
@@ -6192,6 +8734,33 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_6e1bbd3c7aee4f3a81140801655f278d",
+    "kind": "model",
+    "path": "models/person/sf_6e1bbd3c7aee4f3a81140801655f278d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "danteg",
+    "url": "https://sketchfab.com/3d-models/none-6e1bbd3c7aee4f3a81140801655f278d",
+    "tags": [
+      "wip",
+      "phone",
+      "oneplus",
+      "character",
+      "photogrammetry",
+      "3d",
+      "scan",
+      "person"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Character photogrammetry scan #2 [WIP]",
+      "faces_src": 27939
     }
   },
   {
@@ -6243,6 +8812,144 @@
     }
   },
   {
+    "id": "sf_76b94edd6770459b8ae144ba11135775",
+    "kind": "model",
+    "path": "models/person/sf_76b94edd6770459b8ae144ba11135775/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "ddd",
+    "url": "https://sketchfab.com/3d-models/none-76b94edd6770459b8ae144ba11135775",
+    "tags": [
+      "japan",
+      "people",
+      "walking",
+      "freemodel",
+      "maya",
+      "man"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Walk-japanese-man",
+      "faces_src": 21962
+    }
+  },
+  {
+    "id": "sf_7a21d9571e714c5fadeb18b7aa11bb70",
+    "kind": "model",
+    "path": "models/person/sf_7a21d9571e714c5fadeb18b7aa11bb70/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-7a21d9571e714c5fadeb18b7aa11bb70",
+    "tags": [
+      "archviz",
+      "shirt",
+      "fashion",
+      "walking",
+      "photorealistic",
+      "buffalo",
+      "casual",
+      "ai",
+      "blackandwhite",
+      "plaid"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Buffalo Plaid Casual",
+      "faces_src": 268039
+    }
+  },
+  {
+    "id": "sf_84e69466beb84260b22a1530f462d851",
+    "kind": "model",
+    "path": "models/person/sf_84e69466beb84260b22a1530f462d851/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-84e69466beb84260b22a1530f462d851",
+    "tags": [
+      "minimal",
+      "walking",
+      "solo",
+      "jeans",
+      "casual",
+      "ai",
+      "sneakers",
+      "profile",
+      "streetwear",
+      "man"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Profile in Motion",
+      "faces_src": 238091
+    }
+  },
+  {
+    "id": "sf_8629bada3a2344d8b03214f7dde44693",
+    "kind": "model",
+    "path": "models/person/sf_8629bada3a2344d8b03214f7dde44693/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "ddd",
+    "url": "https://sketchfab.com/3d-models/none-8629bada3a2344d8b03214f7dde44693",
+    "tags": [
+      "people",
+      "posed",
+      "senior",
+      "man",
+      "free",
+      "male",
+      "person"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Free 049 Ken",
+      "faces_src": 34999
+    }
+  },
+  {
+    "id": "sf_89a61745a84e44d4aecda661062d2c93",
+    "kind": "model",
+    "path": "models/person/sf_89a61745a84e44d4aecda661062d2c93/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-89a61745a84e44d4aecda661062d2c93",
+    "tags": [
+      "archviz",
+      "shirt",
+      "studio",
+      "pose",
+      "walking",
+      "photorealistic",
+      "photography",
+      "jeans",
+      "casual",
+      "ai"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Casual Stroll",
+      "faces_src": 209490
+    }
+  },
+  {
     "id": "sf_8c9bfd4fb8a444b3a42a4fc31935a2fb",
     "kind": "model",
     "path": "models/person/sf_8c9bfd4fb8a444b3a42a4fc31935a2fb/model.glb",
@@ -6291,6 +8998,93 @@
     }
   },
   {
+    "id": "sf_9270163d74134f8fb20ab5e936154921",
+    "kind": "model",
+    "path": "models/person/sf_9270163d74134f8fb20ab5e936154921/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-9270163d74134f8fb20ab5e936154921",
+    "tags": [
+      "red",
+      "tshirt",
+      "people",
+      "fashion",
+      "casual",
+      "fullbody",
+      "ai",
+      "outfit",
+      "man",
+      "walk"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Walking in a Red T‑Shirt",
+      "faces_src": 273962
+    }
+  },
+  {
+    "id": "sf_957b330c167d4dcaa33710f239ff3a27",
+    "kind": "model",
+    "path": "models/person/sf_957b330c167d4dcaa33710f239ff3a27/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-957b330c167d4dcaa33710f239ff3a27",
+    "tags": [
+      "archviz",
+      "white",
+      "tshirt",
+      "pose",
+      "walking",
+      "photorealistic",
+      "jeans",
+      "casual",
+      "fullbody",
+      "ai"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Man in White T-Shirt and Jeans Walking",
+      "faces_src": 227437
+    }
+  },
+  {
+    "id": "sf_959be15799394dcd9bb770347f6912a5",
+    "kind": "model",
+    "path": "models/person/sf_959be15799394dcd9bb770347f6912a5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-959be15799394dcd9bb770347f6912a5",
+    "tags": [
+      "archviz",
+      "shirt",
+      "studio",
+      "fashion",
+      "walking",
+      "photorealistic",
+      "casual",
+      "ai",
+      "denim",
+      "apparel"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Denim Shirt Walk",
+      "faces_src": 202098
+    }
+  },
+  {
     "id": "sf_9e87ace9913b41009622d6e6b464f505",
     "kind": "model",
     "path": "models/person/sf_9e87ace9913b41009622d6e6b464f505/model.glb",
@@ -6336,6 +9130,35 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_9fadf250831d40fd88e43824f497eb35",
+    "kind": "model",
+    "path": "models/person/sf_9fadf250831d40fd88e43824f497eb35/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "XRProfXR",
+    "url": "https://sketchfab.com/3d-models/none-9fadf250831d40fd88e43824f497eb35",
+    "tags": [
+      "office",
+      "modern",
+      "pencil",
+      "studio",
+      "fashion",
+      "realtime",
+      "ivory",
+      "ready",
+      "skirt",
+      "business"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Ivory Steele – Corporate Precision",
+      "faces_src": 174229
     }
   },
   {
@@ -6432,6 +9255,31 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_bfbb95c3cb2b4e89a20d3d201b05045f",
+    "kind": "model",
+    "path": "models/person/sf_bfbb95c3cb2b4e89a20d3d201b05045f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "1-3D.com",
+    "url": "https://sketchfab.com/3d-models/none-bfbb95c3cb2b4e89a20d3d201b05045f",
+    "tags": [
+      "walking",
+      "reality",
+      "real",
+      "scan",
+      "man",
+      "animated"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Scanned animated walking man",
+      "faces_src": 21506
     }
   },
   {
@@ -6616,6 +9464,31 @@
     }
   },
   {
+    "id": "sf_d9ee4f1001af42c0a071a390ba187287",
+    "kind": "model",
+    "path": "models/person/sf_d9ee4f1001af42c0a071a390ba187287/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "1-3D.com",
+    "url": "https://sketchfab.com/3d-models/none-d9ee4f1001af42c0a071a390ba187287",
+    "tags": [
+      "scanned",
+      "real",
+      "eric",
+      "scan",
+      "man",
+      "rigged"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Scanned rigged man Eric",
+      "faces_src": 20542
+    }
+  },
+  {
     "id": "sf_dc448c3be0e74f96a55fb475a13433cf",
     "kind": "model",
     "path": "models/person/sf_dc448c3be0e74f96a55fb475a13433cf/model.glb",
@@ -6709,6 +9582,122 @@
       ],
       "paint_materials": [],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_e22dbadc81b34b3eb0900edd88eb6cf3",
+    "kind": "model",
+    "path": "models/person/sf_e22dbadc81b34b3eb0900edd88eb6cf3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-e22dbadc81b34b3eb0900edd88eb6cf3",
+    "tags": [
+      "archviz",
+      "pose",
+      "fashion",
+      "walking",
+      "photorealistic",
+      "jeans",
+      "casual",
+      "ai",
+      "sneakers",
+      "blueshirt"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Casual Stride",
+      "faces_src": 207085
+    }
+  },
+  {
+    "id": "sf_f2c29b6947f34237a0bfdc777120ef28",
+    "kind": "model",
+    "path": "models/person/sf_f2c29b6947f34237a0bfdc777120ef28/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "deep3dstudio",
+    "url": "https://sketchfab.com/3d-models/none-f2c29b6947f34237a0bfdc777120ef28",
+    "tags": [
+      "archviz",
+      "scanning",
+      "people",
+      "sexy",
+      "fashion",
+      "young",
+      "dress",
+      "african",
+      "traditional",
+      "woman"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "FREE DOWNLOAD: Attractive African woman 236",
+      "faces_src": 100004
+    }
+  },
+  {
+    "id": "sf_f315bcbab76a4165bcdb0f7398eb487e",
+    "kind": "model",
+    "path": "models/person/sf_f315bcbab76a4165bcdb0f7398eb487e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-f315bcbab76a4165bcdb0f7398eb487e",
+    "tags": [
+      "archviz",
+      "standing",
+      "fashion",
+      "walking",
+      "photorealistic",
+      "jeans",
+      "casual",
+      "ai",
+      "sneakers",
+      "sweatshirt"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Blue Crewneck Walk",
+      "faces_src": 222435
+    }
+  },
+  {
+    "id": "sf_f441195585384403abad37d088d836ea",
+    "kind": "model",
+    "path": "models/person/sf_f441195585384403abad37d088d836ea/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-f441195585384403abad37d088d836ea",
+    "tags": [
+      "office",
+      "walking",
+      "portfolio",
+      "business",
+      "tie",
+      "professional",
+      "ai",
+      "executive",
+      "formal",
+      "man"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Executive On the Move",
+      "faces_src": 264025
     }
   },
   {
@@ -6851,6 +9840,479 @@
       "paint_materials": [],
       "textured": true
     }
+  },
+  {
+    "id": "sf_fc25681c505e44e98d82644e60650687",
+    "kind": "model",
+    "path": "models/person/sf_fc25681c505e44e98d82644e60650687/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-fc25681c505e44e98d82644e60650687",
+    "tags": [
+      "police",
+      "archviz",
+      "standing",
+      "photorealistic",
+      "boots",
+      "officer",
+      "realistic",
+      "uniform",
+      "woman",
+      "badge"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {
+      "name": "Police Officer in Uniform",
+      "faces_src": 290337
+    }
+  },
+  {
+    "id": "ph_barrel_03",
+    "kind": "model",
+    "path": "models/prop/clutter/ph_barrel_03/barrel_03_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "clutter",
+    "author": "Serhii Khromov",
+    "url": "https://polyhaven.com/a/barrel_03",
+    "tags": [
+      "industrial",
+      "containers"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_cardboard_box_01",
+    "kind": "model",
+    "path": "models/prop/clutter/ph_cardboard_box_01/cardboard_box_01_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "clutter",
+    "author": "Rahul Chaudhary",
+    "url": "https://polyhaven.com/a/cardboard_box_01",
+    "tags": [
+      "industrial",
+      "containers",
+      "collection: the_shed"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_concrete_road_barrier",
+    "kind": "model",
+    "path": "models/prop/barrier/ph_concrete_road_barrier/concrete_road_barrier_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "barrier",
+    "author": "Amal Kumar",
+    "url": "https://polyhaven.com/a/concrete_road_barrier",
+    "tags": [
+      "industrial",
+      "structures",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_concrete_road_barrier_02",
+    "kind": "model",
+    "path": "models/prop/barrier/ph_concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "barrier",
+    "author": "Amal Kumar",
+    "url": "https://polyhaven.com/a/concrete_road_barrier_02",
+    "tags": [
+      "industrial",
+      "structures",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_fire_hydrant",
+    "kind": "model",
+    "path": "models/prop/hydrant/ph_fire_hydrant/fire_hydrant_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "hydrant",
+    "author": "Gonçalo Felício",
+    "url": "https://polyhaven.com/a/fire_hydrant",
+    "tags": [
+      "industrial",
+      "structures",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_island_tree_02",
+    "kind": "model",
+    "path": "models/prop/tree/ph_island_tree_02/island_tree_02_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "tree",
+    "author": "Rob Tuytel, Rico Cilliers",
+    "url": "https://polyhaven.com/a/island_tree_02",
+    "tags": [
+      "nature",
+      "plants",
+      "trees"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_jacaranda_tree",
+    "kind": "model",
+    "path": "models/prop/tree/ph_jacaranda_tree/jacaranda_tree_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "tree",
+    "author": "Rob Tuytel, Rico Cilliers",
+    "url": "https://polyhaven.com/a/jacaranda_tree",
+    "tags": [
+      "nature",
+      "plants",
+      "trees",
+      "collection: verdant_trail"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_metal_trash_can",
+    "kind": "model",
+    "path": "models/prop/trash_can/ph_metal_trash_can/metal_trash_can_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "trash_can",
+    "author": "GurJas Studios",
+    "url": "https://polyhaven.com/a/metal_trash_can",
+    "tags": [
+      "industrial",
+      "containers",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_modular_street_seating",
+    "kind": "model",
+    "path": "models/prop/bench/ph_modular_street_seating/modular_street_seating_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "bench",
+    "author": "Stuart Attenborrow",
+    "url": "https://polyhaven.com/a/modular_street_seating",
+    "tags": [
+      "furniture",
+      "seating",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_painted_wooden_bench",
+    "kind": "model",
+    "path": "models/prop/bench/ph_painted_wooden_bench/painted_wooden_bench_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "bench",
+    "author": "Kirill Sannikov",
+    "url": "https://polyhaven.com/a/painted_wooden_bench",
+    "tags": [
+      "furniture",
+      "seating"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_planter_box_01",
+    "kind": "model",
+    "path": "models/prop/planter/ph_planter_box_01/planter_box_01_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "planter",
+    "author": "James Ray Cock",
+    "url": "https://polyhaven.com/a/planter_box_01",
+    "tags": [
+      "decorative",
+      "containers",
+      "potted plants",
+      "collection: the_shed"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_planter_box_02",
+    "kind": "model",
+    "path": "models/prop/planter/ph_planter_box_02/planter_box_02_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "planter",
+    "author": "James Ray Cock",
+    "url": "https://polyhaven.com/a/planter_box_02",
+    "tags": [
+      "containers",
+      "decorative",
+      "potted plants",
+      "collection: the_shed"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_planter_box_03",
+    "kind": "model",
+    "path": "models/prop/planter/ph_planter_box_03/planter_box_03_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "planter",
+    "author": "James Ray Cock",
+    "url": "https://polyhaven.com/a/planter_box_03",
+    "tags": [
+      "containers",
+      "decorative",
+      "potted plants",
+      "collection: the_shed"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_potted_plant_01",
+    "kind": "model",
+    "path": "models/prop/planter/ph_potted_plant_01/potted_plant_01_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "planter",
+    "author": "Rico Cilliers",
+    "url": "https://polyhaven.com/a/potted_plant_01",
+    "tags": [
+      "decorative",
+      "plants",
+      "potted plants",
+      "nature"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_potted_plant_02",
+    "kind": "model",
+    "path": "models/prop/planter/ph_potted_plant_02/potted_plant_02_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "planter",
+    "author": "Rico Cilliers",
+    "url": "https://polyhaven.com/a/potted_plant_02",
+    "tags": [
+      "decorative",
+      "plants",
+      "potted plants",
+      "nature"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_shrub_01",
+    "kind": "model",
+    "path": "models/prop/shrub/ph_shrub_01/shrub_01_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "shrub",
+    "author": "Rico Cilliers",
+    "url": "https://polyhaven.com/a/shrub_01",
+    "tags": [
+      "nature",
+      "plants",
+      "ground cover",
+      "flowers",
+      "collection: verdant_trail"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_shrub_02",
+    "kind": "model",
+    "path": "models/prop/shrub/ph_shrub_02/shrub_02_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "shrub",
+    "author": "Rico Cilliers",
+    "url": "https://polyhaven.com/a/shrub_02",
+    "tags": [
+      "nature",
+      "plants",
+      "ground cover",
+      "collection: verdant_trail"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_shrub_03",
+    "kind": "model",
+    "path": "models/prop/shrub/ph_shrub_03/shrub_03_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "shrub",
+    "author": "Rico Cilliers",
+    "url": "https://polyhaven.com/a/shrub_03",
+    "tags": [
+      "nature",
+      "plants",
+      "ground cover",
+      "collection: verdant_trail"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_street_lamp_01",
+    "kind": "model",
+    "path": "models/prop/street_lamp/ph_street_lamp_01/street_lamp_01_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "street_lamp",
+    "author": "Josh Dean",
+    "url": "https://polyhaven.com/a/street_lamp_01",
+    "tags": [
+      "lighting",
+      "industrial",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_street_lamp_02",
+    "kind": "model",
+    "path": "models/prop/street_lamp/ph_street_lamp_02/street_lamp_02_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "street_lamp",
+    "author": "Josh Dean",
+    "url": "https://polyhaven.com/a/street_lamp_02",
+    "tags": [
+      "lighting",
+      "industrial",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_trashbag",
+    "kind": "model",
+    "path": "models/prop/clutter/ph_trashbag/trashbag_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "clutter",
+    "author": "Benny Weimer",
+    "url": "https://polyhaven.com/a/trashbag",
+    "tags": [
+      "collection: project_lighthouse",
+      "props"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_utility_box_01",
+    "kind": "model",
+    "path": "models/prop/utility_box/ph_utility_box_01/utility_box_01_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "utility_box",
+    "author": "James Ray Cock",
+    "url": "https://polyhaven.com/a/utility_box_01",
+    "tags": [
+      "industrial",
+      "structures",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
+  },
+  {
+    "id": "ph_utility_box_02",
+    "kind": "model",
+    "path": "models/prop/utility_box/ph_utility_box_02/utility_box_02_1k.gltf",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": "prop",
+    "role": "utility_box",
+    "author": "James Ray Cock",
+    "url": "https://polyhaven.com/a/utility_box_02",
+    "tags": [
+      "structures",
+      "industrial",
+      "collection: hidden_alley"
+    ],
+    "status": "pending",
+    "reason": "",
+    "stats": {}
   },
   {
     "id": "acg_Concrete034",
@@ -7782,7 +11244,7 @@
       "grass",
       "lawn"
     ],
-    "status": "pending",
+    "status": "ok",
     "reason": "",
     "stats": {
       "size_m": 2.0
