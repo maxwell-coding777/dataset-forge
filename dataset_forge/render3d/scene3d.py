@@ -26,6 +26,7 @@ class Zone:
     y0: float
     y1: float
     direction: int = 0  # sens de circulation : +1 (vers +X), -1, 0 (indifférent)
+    z: float = 0.0  # hauteur de la surface (trottoir surélevé : 0,12 m)
 
 
 # ---------------------------------------------------------------------------
@@ -95,8 +96,42 @@ def setup_world(p: dict, rng, hdri_dir: str | None, hdri_assets=None, hdri_proba
 # Route et décor
 # ---------------------------------------------------------------------------
 
+def build_park(p: dict, rng, tex=None) -> list[Zone]:
+    """Environnement non urbain : allée cyclable (asphalte, ou couverte de feuilles) entre deux bandes de sol
+    (feuilles mortes ou herbe), parfois une allée piétonne parallèle. Pas de chaussée ni de bordure."""
+    tex = tex or (lambda role: None)
+    path_w = float(rng.uniform(2.0, 4.0))
+    zones = [Zone("bike_lane", -path_w / 2, path_w / 2, 0)]
+    for side in (-1, 1):
+        edge = side * path_w / 2
+        seq = []
+        if rng.random() < 0.3:
+            seq += [("verge", float(rng.uniform(0.5, 3.0))), ("sidewalk", float(rng.uniform(1.5, 2.5)))]
+        seq.append(("verge", float(rng.uniform(8.0, 16.0))))
+        for name, wdt in seq:
+            a, b = (edge, edge + wdt) if side > 0 else (edge - wdt, edge)
+            zones.append(Zone(name, a, b, 0))
+            edge = b if side > 0 else a
+    zones.sort(key=lambda z: z.y0)
+    leafy = float(rng.uniform(0.0, 1.0))  # automne : feuilles partout ; été : herbe
+    ground = mt.leaf_litter(rng, density=leafy) if rng.random() < 0.65 else mt.grass(rng, tex=tex("verge"))
+    if rng.random() < 0.5:
+        path = mt.asphalt(rng, float(rng.uniform(0.08, 0.16)), lane=False, tex=tex("road"))
+    else:  # allée en terre battue / gravillons, souvent couverte de feuilles
+        path = mt.leaf_litter(rng, density=float(rng.uniform(0.5, 1.0)),
+                              base=tuple(rng.uniform(0.18, 0.3) * np.array((1.0, 0.95, 0.85))))
+    walk = mt.pavers(rng, tuple(rng.uniform(0.35, 0.55) * rng.uniform(0.92, 1.05, 3)), tex=tex("sidewalk"))
+    mats = {"bike_lane": path, "verge": ground, "sidewalk": walk}
+    for z in zones:
+        bl.box((ROAD_LENGTH, z.y1 - z.y0, 0.1), (0, (z.y0 + z.y1) / 2, -0.05), mats[z.name], name=z.name)
+    bl.plane((600, 600), (0, 0, -0.06), ground)
+    return zones
+
+
 def build_street(p: dict, rng, tex=None) -> list[Zone]:
     """`tex(role)` -> (dict de cartes PBR, id) ou None : textures du catalogue par rôle."""
+    if p.get("environment") == "park":
+        return build_park(p, rng, tex)
     tex = tex or (lambda role: None)
     lane_w = float(rng.uniform(2.9, 3.5))
     n_lanes = int(rng.choice([1, 2, 2, 2, 3, 4]))
@@ -125,6 +160,8 @@ def build_street(p: dict, rng, tex=None) -> list[Zone]:
             zones.append(Zone(name, a, b, side if name == "bike_lane" else 0))
             edge = b if side > 0 else a
     zones.sort(key=lambda z: z.y0)
+    for z in zones:
+        z.z = 0.12 if z.name in ("curb", "sidewalk", "verge") else 0.0
 
     tone = float(rng.uniform(0.07, 0.15))
     wet = float(max(0.0, p["overcast"] - 0.5) * 2 * rng.uniform(0, 1))  # flaques par temps couvert
@@ -141,7 +178,7 @@ def build_street(p: dict, rng, tex=None) -> list[Zone]:
         "verge": mt.grass(rng, tex=verge_tex),
     }
     for z in zones:
-        h = 0.12 if z.name in ("curb", "sidewalk", "verge") else 0.0
+        h = z.z
         bl.box((ROAD_LENGTH, z.y1 - z.y0, 0.1 + h), (0, (z.y0 + z.y1) / 2, -0.05 + h / 2), mats[z.name], name=z.name)
     # Sol lointain
     far = mt.grass(rng, tex=verge_tex) if rng.random() < 0.4 else (mt.pavers(rng, side_col, kind="concrete") if rng.random() < 0.5
@@ -169,7 +206,51 @@ def build_street(p: dict, rng, tex=None) -> list[Zone]:
         for yy in np.arange(r0 + 0.3, r1, 1.0):
             bl.box((3.0, 0.5, 0.01), (x0, yy + 0.25, 0.006), white)
     build_road_details(rng, zones, tone)
+    build_lane_markings(rng, zones, white)
+    scatter_debris(rng, zones, p)
     return zones
+
+
+def _bike_pictogram(x, y, size, mat, flip):
+    """Pictogramme vélo peint au sol : deux roues, cadre, guidon (vue de dessus, à plat)."""
+    s = size
+    for dx in (-0.45 * s, 0.45 * s):
+        bl.torus(0.28 * s, 0.035 * s, (x + dx, y, 0.006), (0, 0, 0), mat)
+    for a, b in (((-0.45, 0), (-0.05, 0.35)), ((-0.05, 0.35), (0.35, 0.35)), ((-0.45, 0), (0.05, 0)),
+                 ((0.05, 0), (0.35, 0.35)), ((0.35, 0.35), (0.45, 0))):
+        p0 = Vector((x + a[0] * s, y + (a[1] * s if not flip else -a[1] * s), 0.006))
+        p1 = Vector((x + b[0] * s, y + (b[1] * s if not flip else -b[1] * s), 0.006))
+        bl.tube(p0, p1, 0.035 * s, mat, verts=4)
+
+
+def build_lane_markings(rng, zones, white):
+    """Marquages des pistes cyclables : groupes de bandes transversales et pictogrammes vélo, plus ou moins usés."""
+    for z in [zz for zz in zones if zz.name == "bike_lane"]:
+        w = z.y1 - z.y0
+        yc = (z.y0 + z.y1) / 2
+        x = float(rng.uniform(-60, -40))
+        while x < 60:
+            r = rng.random()
+            if r < 0.45:  # bandes « ||| »
+                for k in range(3):
+                    bl.box((0.12, w * 0.35, 0.01), (x + k * 0.45, yc + float(rng.uniform(-0.1, 0.1)), 0.005), white)
+            elif r < 0.8:
+                _bike_pictogram(x, yc, float(rng.uniform(0.9, 1.4)), white, flip=rng.random() < 0.5)
+            x += float(rng.uniform(8, 30))
+
+
+def scatter_debris(rng, zones, p):
+    """Feuilles, papiers, taches sur les trottoirs et les pistes : le sol n'est jamais propre."""
+    n = int(rng.integers(20, 160))
+    leaf = bl.principled("debris_leaf", tuple(rng.uniform(0.25, 0.5) * np.array((1.0, 0.8, 0.5))), rough=0.9)
+    dark = bl.principled("debris_dark", (0.04, 0.04, 0.04), rough=0.6)
+    cands = [z for z in zones if z.name in ("sidewalk", "bike_lane", "verge", "road")]
+    for _ in range(n):
+        z = cands[rng.integers(len(cands))]
+        x, y = float(rng.uniform(-35, 35)), float(rng.uniform(z.y0, z.y1))
+        sz = float(rng.uniform(0.05, 0.25))
+        o = bl.box((sz, sz * float(rng.uniform(0.4, 1.0)), 0.004), (x, y, z.z + 0.003), leaf if rng.random() < 0.75 else dark)
+        o.rotation_euler[2] = float(rng.uniform(0, np.pi))
 
 
 def build_road_details(rng, zones, tone):
@@ -219,6 +300,14 @@ PROP_SLOTS = {
     "hydrant": (0.03, "curb"), "barrier": (0.02, "curb"),
     "bench": (0.07, "back"), "trash_can": (0.07, "back"), "utility_box": (0.05, "back"), "planter": (0.05, "back"),
     "shrub": (0.04, "back"), "bike_rack": (0.03, "back"), "clutter": (0.02, "back"),
+    "hedge": (0.05, "back"), "fence": (0.04, "curb"),
+}
+
+# Parc : surtout des arbres, des bancs, des poubelles et des bornes ; pas de signalisation routière
+PARK_SLOTS = {
+    "tree": (0.45, "both"), "bollard": (0.12, "curb"), "street_lamp": (0.08, "curb"), "bench": (0.12, "back"),
+    "trash_can": (0.1, "back"), "shrub": (0.08, "back"), "planter": (0.03, "back"), "clutter": (0.02, "back"),
+    "hedge": (0.08, "back"), "fence": (0.06, "curb"),
 }
 
 
@@ -239,10 +328,22 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
     sign_mats = [bl.principled(f"sign{i}", c, rough=0.4) for i, c in
                  enumerate([(0.05, 0.15, 0.5), (0.6, 0.03, 0.03), (0.8, 0.8, 0.8), (0.8, 0.6, 0.0)])]
 
+    park = p.get("environment") == "park"
+    slots = PARK_SLOTS if park else PROP_SLOTS
     for side, edge in ((-1, ymin), (1, ymax)):
+        if park:  # sous-bois : rangées d'arbres irrégulières derrière l'allée
+            vz = zones[-1] if side > 0 else zones[0]  # bande de sol extérieure
+            start = vz.y0 if side > 0 else vz.y1  # son bord côté allée
+            for row in range(int(rng.integers(2, 5))):
+                for x in np.arange(-50, 50, float(rng.uniform(3.5, 8.0))):
+                    yy = start + side * (float(rng.uniform(1.0, 4.0)) + row * float(rng.uniform(4, 8)))
+                    pos = Vector((float(x + rng.uniform(-2, 2)), yy, 0.0))
+                    if (real_prop("tree", pos, -float(side)) if real_prop else None) is None:
+                        _tree(rng, pos.x, pos.y, trunk, leaves[rng.integers(3)])
+                    footprints.append((pos, 0.4))
         # Bâtiments en retrait
         x = -ROAD_LENGTH / 2
-        while x < ROAD_LENGTH / 2:
+        while not park and x < ROAD_LENGTH / 2:
             wdt = float(rng.uniform(8, 25))
             if rng.random() < 0.7 + 0.3 * dens:
                 depth, h = float(rng.uniform(8, 15)), float(rng.uniform(4, 22))
@@ -265,16 +366,16 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
         y_curb = inner.y0 + 0.45 if side > 0 else inner.y1 - 0.45
         y_back = outer.y1 - 0.6 if side > 0 else outer.y0 + 0.6
         toward = -float(side)  # direction Y vers la chaussée
-        roles = list(PROP_SLOTS)
-        w = np.array([PROP_SLOTS[r][0] for r in roles])
+        roles = list(slots)
+        w = np.array([slots[r][0] for r in roles])
         for x in np.arange(-80, 80, float(rng.uniform(7, 16) / max(dens, 0.2))):
             role = roles[rng.choice(len(roles), p=w / w.sum())]
-            line = PROP_SLOTS[role][1]
+            line = slots[role][1]
             yy = y_curb if line == "curb" or (line == "both" and rng.random() < 0.5) else y_back
             px = float(x + rng.uniform(-2, 2))
             n = int(rng.integers(2, 5)) if role == "bollard" else 1
             for k in range(n):
-                pos = Vector((px + k * 1.2, yy, 0.12))
+                pos = Vector((px + k * 1.2, yy, (inner if yy == y_curb else outer).z))
                 r = real_prop(role, pos, toward) if real_prop else None
                 if r is None:
                     r = _procedural_prop(role, rng, pos, side, trunk, leaves, metal, sign_mats)
@@ -290,7 +391,7 @@ def _procedural_prop(role, rng, pos, side, trunk, leaves, metal, sign_mats) -> f
             _tree(rng, px, yy, trunk, leaves[rng.integers(3)])
             return 0.4
         r = float(rng.uniform(0.4, 0.9))
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=(px, yy, 0.12 + r * 0.7))
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=(px, yy, pos.z + r * 0.7))
         o = bpy.context.active_object
         o.name = "shrub"
         o.data.materials.append(leaves[rng.integers(3)])
@@ -318,9 +419,26 @@ def _procedural_prop(role, rng, pos, side, trunk, leaves, metal, sign_mats) -> f
         return 0.3
     if role == "utility_box":
         h = float(rng.uniform(1.0, 1.5))
-        bl.box((float(rng.uniform(0.5, 1.0)), 0.4, h), (px, yy, 0.12 + h / 2),
+        bl.box((float(rng.uniform(0.5, 1.0)), 0.4, h), (px, yy, pos.z + h / 2),
                bl.principled("ubox", tuple(rng.uniform(0.2, 0.5, 3)), 0.6))
         return 0.6
+    if role == "hedge":  # haie taillée, le long du trottoir ou de l'allée
+        ln, h = float(rng.uniform(2.5, 9.0)), float(rng.uniform(0.7, 1.6))
+        o = bl.box((ln, float(rng.uniform(0.5, 0.9)), h), (px + ln / 2, yy, pos.z + h / 2), leaves[rng.integers(3)])
+        d = o.modifiers.new("disp", "DISPLACE")
+        tex = bpy.data.textures.new("hedge", "CLOUDS")
+        tex.noise_scale = 0.3
+        d.texture, d.strength = tex, 0.12
+        o.modifiers.new("sub", "SUBSURF").levels = 2
+        o.modifiers.move(1, 0)
+        return 0.6
+    if role == "fence":  # barrière basse : poteaux et deux lisses
+        ln, h = float(rng.uniform(3.0, 12.0)), float(rng.uniform(0.8, 1.1))
+        for x in np.arange(0, ln + 0.01, float(rng.uniform(1.2, 2.2))):
+            bl.cylinder(0.03, h, (px + x, yy, pos.z + h / 2), mat=metal)
+        for zz in (h * 0.45, h * 0.95):
+            bl.tube(Vector((px, yy, pos.z + zz)), Vector((px + ln, yy, pos.z + zz)), 0.022, metal)
+        return 0.3
     if role == "barrier":
         bl.box((float(rng.uniform(1.5, 3.0)), 0.5, 0.9), (px, yy, 0.57), bl.principled("barrier", (0.55, 0.54, 0.5), 0.9))
         return 0.9
@@ -329,13 +447,32 @@ def _procedural_prop(role, rng, pos, side, trunk, leaves, metal, sign_mats) -> f
         return 0.6
     # poubelle, borne d'incendie, arceau, encombrants : volume simple
     h = 0.7 if role == "hydrant" else 0.9
-    bl.cylinder(0.25, h, (px, yy, 0.12 + h / 2), mat=bl.principled("bin", tuple(rng.uniform(0.05, 0.4, 3)), 0.6))
+    bl.cylinder(0.25, h, (px, yy, pos.z + h / 2), mat=bl.principled("bin", tuple(rng.uniform(0.05, 0.4, 3)), 0.6))
     return 0.35
 
 
 # ---------------------------------------------------------------------------
 # Caméra
 # ---------------------------------------------------------------------------
+
+def resolve_camera_setup(p: dict, setups: dict | None):
+    """Mode de prise de vue (`camera_setup`, ex. plongée / caméra basse) : la hauteur et la plongée sont
+    tirées dans les plages du mode à partir des tirages stratifiés `camera_height_u` / `camera_pitch_u` ∈ [0, 1].
+    Les valeurs réelles sont réécrites dans `p` (donc dans manifest.jsonl)."""
+    name = p.get("camera_setup")
+    if not name or not setups or name not in setups:
+        return
+    st = setups[name]
+    for key in ("height", "pitch", "yaw"):
+        if key in st:
+            lo, hi = st[key]
+            u = float(p.get(f"camera_{key}_u", 0.5))
+            p[f"camera_{key}"] = float(lo + u * (hi - lo)) + (90.0 * int(p.get("camera_yaw_quadrant", 0)) if key == "yaw" else 0.0)
+    if "focal" in st:
+        lo, hi = st["focal"]
+        p["focal_mm"] = float(lo + float(p.get("focal_u", 0.5)) * (hi - lo))
+    p["camera_aim"] = st.get("aim", "any")
+
 
 def setup_camera(p: dict, rng, zones: list[Zone], res: tuple[int, int]):
     sc = bpy.context.scene
@@ -347,9 +484,14 @@ def setup_camera(p: dict, rng, zones: list[Zone], res: tuple[int, int]):
     sc.collection.objects.link(cam)
     sc.camera = cam
 
-    # Point visé : un point de la chaussée ou des pistes, près de l'origine
+    # Point visé : la piste cyclable si le mode le demande, sinon un point de la chaussée ou des pistes
     y0, y1 = zones[0].y0, zones[-1].y1
-    target = Vector((float(rng.uniform(-5, 5)), float(rng.uniform(y0 * 0.6, y1 * 0.6)), 0.0))
+    lanes = [z for z in zones if z.name == "bike_lane"]
+    if p.get("camera_aim") == "bike_lane" and lanes:
+        z = lanes[rng.integers(len(lanes))]
+        target = Vector((float(rng.uniform(-5, 5)), float(rng.uniform(z.y0, z.y1)), 0.0))
+    else:
+        target = Vector((float(rng.uniform(-5, 5)), float(rng.uniform(y0 * 0.6, y1 * 0.6)), 0.0))
     pitch = math.radians(p["camera_pitch"])
     yaw = math.radians(p["camera_yaw"])
     dist = p["camera_height"] / math.tan(pitch)

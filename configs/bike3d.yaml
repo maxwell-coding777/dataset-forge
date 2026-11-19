@@ -1,0 +1,119 @@
+# ---------------------------------------------------------------------------
+# Preset : détection de VÉLOS sur pistes cyclables, en ville ou en parc.
+# Calé sur le capteur cible (petite caméra N&B, QQVGA, grand angle).
+#
+#   uv run dataset-forge -c configs/bike3d.yaml                  # 24 images d'aperçu
+#   uv run dataset-forge -c configs/bike3d.yaml -n 10000 -o output/bike_qqvga
+#   uv run dataset-forge-sensor --ref <images capteur> --gen output/bike3d/images
+#
+# - Une seule classe annotée : `bicycle`. La boîte couvre le VÉLO SEUL.
+# - Chaque vélo porte toujours un cycliste (non annoté, il masque une partie du vélo).
+# - Taille des vélos bornée : `render3d.object_size` (proportion de l'image finale).
+# ---------------------------------------------------------------------------
+engine: 3d
+resolution: QQVGA           # 160x120 : résolution du capteur cible
+color_mode: grayscale       # capteur N&B
+num_images: 24
+seed: 11
+output_dir: output/bike3d
+val_split: 0.2
+
+classes: [bicycle]
+class_weights: null
+position_grid: [3, 2]       # équilibrage gauche / centre / droite × haut / bas de l'image
+# Tranches de taille (proportion de l'image = max(largeur boîte / W, hauteur boîte / H)) :
+# les vélos sont répartis à parts égales entre ces tranches, dans les bornes de object_size.
+size_bins: [0.2, 0.3, 0.4, 0.5, 0.6]
+assets_dir: assets
+
+class_zones:
+  bicycle: {bike_lane: 0.9, road: 0.1}   # surtout sur la piste ; parfois sur la chaussée en ville
+
+scene3d:
+  objects_per_image: {type: int_uniform, low: 1, high: 3}   # vélos annotés (ils peuvent se croiser)
+  environment:   {type: categorical, values: {urban: 0.55, park: 0.45}}  # rue avec piste, ou allée de parc
+  # Deux points de vue, comme le jeu de calibration (plages par mode dans scene3d_options.camera_setups) :
+  camera_setup:  {type: categorical, values: {high: 0.5, low: 0.5}}
+  camera_height_u: {type: uniform, low: 0.0, high: 1.0}  # position dans la plage du mode (stratifiée)
+  camera_pitch_u:  {type: uniform, low: 0.0, high: 1.0}
+  camera_yaw_u:    {type: uniform, low: 0.0, high: 1.0}
+  focal_u:         {type: uniform, low: 0.0, high: 1.0}
+  camera_roll:   {type: uniform, low: -4, high: 4}
+  sun_elevation: {type: uniform, low: 5, high: 65}
+  sun_azimuth:   {type: uniform, low: 0, high: 360}
+  overcast:      {type: uniform, low: 0.0, high: 0.95}
+  exposure_ev:   {type: uniform, low: -1.0, high: 0.8}
+  bike_lane:     {type: constant, value: true}
+  props_density: {type: uniform, low: 0.3, high: 1.0}
+  shutter_ms:    {type: loguniform, low: 2, high: 20}     # temps de pose : flou des vélos en mouvement
+
+scene3d_options:
+  rider_probability: 1.0    # toujours un cycliste sur le vélo (et un conducteur sur les trottinettes)
+  two_way_probability: 0.35 # vélo à contresens sur la piste : deux vélos qui se croisent
+  # Contexte NON annoté : rend les scènes réalistes et apprend au modèle ce qui n'est pas un vélo.
+  # count : [min, max] par image ; zones : où ils apparaissent (poids relatifs)
+  distractors:
+    person:  {count: [0, 3], zones: {sidewalk: 0.55, verge: 0.2, bike_lane: 0.25}}   # sur la piste : il traverse
+    car:     {count: [0, 3], zones: {road: 1.0}}                                       # en fond, en ville
+    scooter: {count: [0, 1], zones: {bike_lane: 0.7, road: 0.15, sidewalk: 0.15}}     # trottinette : négatif difficile
+  object_speed:             # (probabilité d'être en mouvement, vitesse min, max en m/s)
+    bicycle: [0.85, 1.5, 6.0]
+    person: [0.7, 0.8, 1.8]
+    car: [0.5, 2.0, 12.0]
+    scooter: [0.85, 2.0, 6.0]
+  camera_setups:
+    high:                   # plongée au-dessus de la piste (mât, façade)
+      height: [2.2, 4.0]    # m
+      pitch: [35, 65]       # degrés sous l'horizon
+      yaw: [10, 90]         # angle avec l'axe de la piste
+      focal: [16, 26]       # mm équivalent 24x36 : grand angle
+      aim: bike_lane
+    low:                    # caméra basse, presque horizontale (borne, poteau)
+      height: [0.7, 1.8]
+      pitch: [8, 28]
+      yaw: [45, 90]
+      focal: [16, 26]
+      aim: bike_lane
+
+render3d:
+  samples: 16
+  denoise: true
+  max_distance: 40
+  min_visibility: 0.25      # vélo masqué à plus de 75 % (cycliste compris) : "ignore"
+  min_box_px: 8
+  min_object_px: 12
+  object_size:              # proportion de l'image finale : min, max
+    bicycle: [0.2, 0.6]     # en dessous : vélo non compté (pas placé, ou "ignore" s'il est tronqué)
+  supersample: 3
+  hdri_dir: assets/hdri
+  hdri_probability: 0.7
+  texture_probability: 0.85
+  real_asset_ratio: 0.85
+  real_prop_ratio: 0.8
+
+# Dégradation capteur (voir README, « Dégradation capteur ») : tailles en px de l'image finale
+camera:
+  distortion:     {type: uniform, low: 0.1, high: 0.45}    # barillet de l'objectif grand angle
+  vignette:       {type: uniform, low: 0.4, high: 0.8}
+  vignette_power: {type: uniform, low: 1.6, high: 2.6}
+  blur_sigma:     {type: uniform, low: 0.4, high: 1.2}
+  motion_px:      {type: uniform, low: -4.0, high: 4.0}    # bougé caméra ; < 1 px = aucun
+  motion_blur:    {type: constant, value: false}
+  exposure:       {type: constant, value: 1.0}
+  ae_target:      {type: uniform, low: 0.32, high: 0.6}
+  white_balance:  {type: constant, value: 1.0}
+  noise:          {type: loguniform, low: 0.004, high: 0.02}
+  read_noise:     {type: loguniform, low: 0.002, high: 0.008}
+  row_noise:      {type: loguniform, low: 0.0005, high: 0.004}
+  gamma:          {type: uniform, low: 1.0, high: 1.7}
+  contrast:       {type: uniform, low: 1.15, high: 1.7}
+  black_level:    {type: uniform, low: 0.05, high: 0.13}
+  sharpen:        {type: uniform, low: 0.3, high: 1.0}
+  sharpen_radius: {type: uniform, low: 0.8, high: 1.4}
+  jpeg_quality:   {type: int_uniform, low: 60, high: 95}
+  shadow:         {type: constant, value: false}
+
+dedup:
+  enabled: true
+  min_distance: 16
+  max_retries: 3

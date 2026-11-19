@@ -1265,8 +1265,8 @@
       "game-model",
       "low-poly"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : tricycle",
     "stats": {
       "tris": 4370,
       "dims_raw": [

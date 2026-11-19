@@ -290,6 +290,27 @@ def grass(rng, tex: dict | None = None):
     return g.out(col, 0.95, 0.0, g.bump(g.math("ADD", fine, clumps), 0.8, 0.03))
 
 
+def leaf_litter(rng, density: float = 0.5, base=None):
+    """Sol couvert de feuilles mortes (allées de parc) : fond sombre, feuilles claires en taches.
+
+    `density` : 0 = quelques feuilles éparses, 1 = tapis de feuilles. En N&B, les feuilles sèches
+    ressortent nettement plus claires que la terre ou l'herbe en dessous.
+    """
+    g = G("leaves")
+    base = np.array(base if base is not None else (0.05, 0.045, 0.035)) * rng.uniform(0.7, 1.3)
+    leaf_a = _c(np.array((0.55, 0.45, 0.3)) * rng.uniform(0.8, 1.15))
+    leaf_b = _c(np.array((0.35, 0.25, 0.14)) * rng.uniform(0.8, 1.15))
+    big = g.voronoi(float(rng.uniform(9, 16)), "F1")[0]      # feuilles (5-10 cm)
+    small = g.voronoi(float(rng.uniform(22, 35)), "F1")[0]   # débris
+    t = 0.12 + 0.3 * float(density)
+    leaves = g.ramp(g.math("MINIMUM", big, g.math("ADD", small, 0.12)), [(t, 1.0), (t + 0.05, 0.0)])
+    patches = g.ramp(g.noise(float(rng.uniform(0.15, 0.4)), detail=3), [(0.35, 0.15), (0.65, 1.0)])
+    cover = g.math("MULTIPLY", leaves, patches)
+    leaf_col = g.mix(g.ramp(g.noise(8, detail=2), [(0.45, 0.0), (0.55, 1.0)]), leaf_a, leaf_b)
+    soil = g.ramp(g.noise(40, detail=4), [(0.3, _c(base * 0.7)), (0.7, _c(base * 1.3))])
+    return g.out(g.mix(cover, soil, leaf_col), 0.9, 0.0, g.bump(cover, 0.5, 0.01))
+
+
 def concrete(rng, color, tex: dict | None = None):
     if tex:
         return _textured_simple("concrete_tex", tex)

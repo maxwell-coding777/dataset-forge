@@ -3,7 +3,7 @@
 Chaque effet reçoit une valeur explicite issue du plan (`camera:` dans la config),
 ce qui rend chaque image traçable dans manifest.jsonl. Ordre physique :
 
-1. optique      vignettage (lens shading), flou optique, bougé caméra
+1. optique      distorsion en barillet, vignettage (lens shading), flou optique, bougé caméra
                 -> appliqués à la résolution de rendu (suréchantillonnée)
 2. pixels       intégration sur la surface du pixel : réduction par moyenne
                 vers la résolution cible (160x120 ou 320x240)
@@ -68,6 +68,43 @@ def _line_blur(a: np.ndarray, length: float, angle_deg: float) -> np.ndarray:
     return acc / n
 
 
+def _bilinear(a: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    h, w = a.shape[:2]
+    x, y = np.clip(x, 0, w - 1), np.clip(y, 0, h - 1)
+    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
+    x1, y1 = np.minimum(x0 + 1, w - 1), np.minimum(y0 + 1, h - 1)
+    fx, fy = (x - x0)[..., None], (y - y0)[..., None]
+    return ((a[y0, x0] * (1 - fx) + a[y0, x1] * fx) * (1 - fy) + (a[y1, x0] * (1 - fx) + a[y1, x1] * fx) * fy)
+
+
+# Distorsion radiale (barillet, k > 0), coordonnées normalisées par la demi-diagonale :
+#   source = d (1 + k |d|²) / (1 + k)   -> les coins restent aux coins, les bords se courbent.
+def distort_image(a: np.ndarray, k: float) -> np.ndarray:
+    if k <= 0:
+        return a
+    h, w = a.shape[:2]
+    R = np.hypot(w / 2, h / 2)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx, dy = (xx + 0.5 - w / 2) / R, (yy + 0.5 - h / 2) / R
+    f = (1 + k * (dx * dx + dy * dy)) / (1 + k)
+    return _bilinear(a, dx * f * R + w / 2 - 0.5, dy * f * R + h / 2 - 0.5)
+
+
+def distort_points(x: np.ndarray, y: np.ndarray, size: tuple[int, int], k: float):
+    """Position dans l'image distordue d'un point projeté (pixels, sans distorsion) : inverse de distort_image."""
+    if k <= 0:
+        return x, y
+    w, h = size
+    R = np.hypot(w / 2, h / 2)
+    ux, uy = (np.asarray(x, float) - w / 2) / R, (np.asarray(y, float) - h / 2) / R
+    ru = np.hypot(ux, uy) * (1 + k)
+    rd = ru.copy()
+    for _ in range(20):  # Newton : rd + k rd³ = ru (1 + k)
+        rd = rd - (rd + k * rd ** 3 - ru) / (1 + 3 * k * rd ** 2)
+    s = np.where(ru > 1e-9, rd / np.maximum(np.hypot(ux, uy), 1e-12), 1 + k)  # au centre : grandissement 1 + k
+    return ux * s * R + w / 2, uy * s * R + h / 2
+
+
 def downsample(a: np.ndarray, size: tuple[int, int]) -> np.ndarray:
     """Intégration sur la surface du pixel : moyenne par blocs (BOX), pas d'anticrénelage « parfait »."""
     w, h = size
@@ -84,6 +121,7 @@ def downsample(a: np.ndarray, size: tuple[int, int]) -> np.ndarray:
 
 def apply_optics(a: np.ndarray, cam: dict, rng: np.random.Generator, scale: float = 1.0) -> np.ndarray:
     """Les tailles (flou, bougé) sont exprimées en pixels de l'image FINALE."""
+    a = distort_image(a, float(cam.get("distortion", 0.0)))  # objectif grand angle
     v = float(cam.get("vignette", 0.0))
     if v > 0:  # lens shading : atténuation radiale, coins à (1 - v) du centre
         h, w = a.shape[:2]

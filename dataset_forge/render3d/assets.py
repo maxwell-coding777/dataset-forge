@@ -18,7 +18,7 @@ from mathutils import Matrix, Vector
 from ..assets.catalog import AssetEntry, Catalog
 from ..assets.validate import import_model
 from . import bl
-from .objects3d import CAR_PAINT, Built
+from .objects3d import CAR_PAINT, Built, mount_rider
 
 # Dimension de référence (m) : (axe, min, max) — "x" longueur, "z" hauteur
 REAL_SIZE = {
@@ -207,7 +207,7 @@ class AssetLibrary3D:
         return bool(self.models.get(cls))
 
     # ------------------------------------------------------------------
-    def build(self, cls: str, rng) -> tuple[Built, str]:
+    def build(self, cls: str, rng, ctx: dict | None = None) -> tuple[Built, str]:
         e = self.models[cls][rng.integers(len(self.models[cls]))]
         objs = import_model(self.catalog.abspath(e))
         root = bl.empty(cls)
@@ -239,7 +239,48 @@ class AssetLibrary3D:
         inner.scale = (k, k, k)
         inner.rotation_euler[2] = (math.pi / 2 if rot90 else 0.0) + (math.pi if rng.random() < 0.5 else 0.0)
         self._recolor(objs, st.get("paint_materials", []), cls, rng)
-        return Built(root), e.id
+        built = Built(root)
+        if cls == "bicycle" and rng.random() < (ctx or {}).get("rider_probability", 0.6):
+            built.extra.append(("person", self._mount(root, inner, rng)))
+        return built, e.id
+
+    @staticmethod
+    def _mount(root, inner, rng):
+        """Cycliste sur un vrai modèle : selle et guidon = sommets les plus hauts de chaque moitié du vélo.
+
+        Le guidon est le plus éloigné du centre ; s'il est vers -X, le vélo est retourné pour
+        rouler vers +X (repère attendu par mount_rider).
+        """
+        bpy.context.view_layer.update()
+        pts = []
+        for o in bl.meshes_under(root):
+            n = len(o.data.vertices)
+            if not n:
+                continue
+            co = np.empty(n * 3)
+            o.data.vertices.foreach_get("co", co)
+            co = co.reshape(-1, 3)[:: max(1, n // 4000)]
+            mw = np.array(o.matrix_world)
+            pts.append(co @ mw[:3, :3].T + mw[:3, 3])
+        a = np.concatenate(pts)
+        x0, x1 = np.percentile(a[:, 0], [1, 99])
+        mid, L = (x0 + x1) / 2, max(x1 - x0, 1e-3)
+
+        def top(sel):
+            q = a[sel]
+            t = q[q[:, 2] >= np.percentile(q[:, 2], 97)]
+            return float(t[:, 0].mean()), float(t[:, 2].max())
+
+        (xf, zf), (xr, zr) = top(a[:, 0] >= mid), top(a[:, 0] < mid)
+        if abs(xr - mid) > abs(xf - mid):  # guidon à l'arrière du repère : on retourne le vélo
+            inner.rotation_euler[2] += math.pi
+            (xb, zb), (xs, zs) = (-xr, zr), (-xf, zf)  # rotation de 180° autour de l'origine
+        else:
+            (xb, zb), (xs, zs) = (xf, zf), (xr, zr)
+        saddle = Vector((xs, 0.0, zs - 0.03))
+        bar = Vector((xb - 0.04, 0.0, zb - 0.02))
+        bb = Vector((xs + 0.1 * L, 0.0, 0.17 * L))
+        return mount_rider(rng, root, saddle, bar, bb, 0.1 * L)
 
     @staticmethod
     def _recolor(objs, names: list[str], cls: str, rng):

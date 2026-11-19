@@ -17,13 +17,13 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 from PIL import Image
 
-from ..effects import apply_camera
+from ..effects import apply_camera, distort_points
 from ..engine import BBox, Sample
 from ..sampling import ImagePlan, ObjectPlan
 from . import bl
 from .assets import AssetLibrary3D
 from .objects3d import OBJECTS
-from .scene3d import (build_props, build_street, clear_camera_surroundings, pixel_to_ground,
+from .scene3d import (build_props, build_street, clear_camera_surroundings, pixel_to_ground, resolve_camera_setup,
                       setup_camera, setup_world)
 
 DEFAULT_ZONES = {
@@ -34,7 +34,8 @@ DEFAULT_ZONES = {
 
 
 # Vitesse des objets pendant la pose : (probabilité d'être en mouvement, vitesse min, max en m/s)
-DEFAULT_SPEEDS = {"person": (0.7, 0.8, 2.0), "bicycle": (0.75, 2.5, 7.0), "car": (0.6, 2.0, 14.0)}
+DEFAULT_SPEEDS = {"person": (0.7, 0.8, 2.0), "bicycle": (0.75, 2.5, 7.0), "car": (0.6, 2.0, 14.0),
+                  "scooter": (0.85, 2.0, 6.0)}
 
 
 # Dimensions typiques (hauteur, longueur en m) pour estimer la taille apparente avant de placer un objet
@@ -49,7 +50,8 @@ class Renderer3D:
             if c not in OBJECTS and not AssetLibrary3D(cfg.assets_dir, [c]).has(c):
                 raise ValueError(f"Classe 3D inconnue : {c}. Classes procédurales : {list(OBJECTS)}, "
                                  f"ou ajoute des modèles dans {cfg.assets_dir}/3d/{c}/")
-        self.assets = AssetLibrary3D(cfg.assets_dir, cfg.classes)
+        distr = [c for c in cfg.scene3d_options.get("distractors", {}) if c not in cfg.classes]
+        self.assets = AssetLibrary3D(cfg.assets_dir, list(cfg.classes) + distr)
         if self.assets.missing:
             print(f"  ! {len(self.assets.missing)} modèle(s) catalogué(s) sans fichier local, ignoré(s) : "
                   "lancer `dataset-forge-assets fetch` pour les récupérer")
@@ -71,14 +73,35 @@ class Renderer3D:
         sc.view_settings.view_transform = "AgX"
         sc.view_settings.exposure = float(p.get("exposure_ev", 0.0))
 
-    def _place(self, op: ObjectPlan, cls: str, cam, zones, placed, rng):
-        """Position au sol : on vise la cellule planifiée, puis on contraint à une zone autorisée."""
-        allowed = self.cfg.class_zones.get(cls, DEFAULT_ZONES.get(cls, {"road": 1, "sidewalk": 1}))
-        avail = {z: w for z, w in allowed.items() if any(zz.name == z for zz in zones)} or {"road": 1.0}
+    def _place(self, op: ObjectPlan, cls: str, cam, zones, placed, rng, zone_w: dict | None = None,
+               distractor: bool = False):
+        """Position au sol : on vise la cellule planifiée, puis on contraint à une zone autorisée.
+
+        `distractor` : objet de contexte non annoté (piéton, voiture, trottinette) : ni taille minimale
+        ni bornes de taille, et pas de repli sur la chaussée si ses zones n'existent pas dans la scène.
+        """
+        allowed = zone_w or self.cfg.class_zones.get(cls, DEFAULT_ZONES.get(cls, {"road": 1, "sidewalk": 1}))
+        avail = {z: w for z, w in allowed.items() if any(zz.name == z for zz in zones)}
+        if not avail:
+            if distractor:
+                return None, None
+            avail = {"road": 1.0}
         foot = OBJECTS[cls].footprint if cls in OBJECTS else 1.0
         gx, gy = self.cfg.position_grid
         max_d = self.cfg.render3d.get("max_distance", 70)
-        for attempt in range(40):
+        # Taille admise (proportion de l'image) : plage de la classe, resserrée sur la tranche planifiée
+        size_rng = None if distractor else self.cfg.render3d.get("object_size", {}).get(cls)
+        bins = self.cfg.size_bins
+        band = None
+        if size_rng:
+            mn, mx = size_rng
+            sb = min(op.size_bin, len(bins) - 2)
+            band = (max(mn, bins[sb]), min(mx, bins[sb + 1]))
+            if band[0] >= band[1]:
+                band = (mn, mx)
+        for attempt in range(80):
+            if band and attempt == 50:
+                band = tuple(size_rng)  # la tranche est introuvable depuis cette caméra : toute la plage
             if attempt < 25:
                 u = (op.cell[0] + rng.random()) / gx
                 v = (op.cell[1] + rng.random()) / gy
@@ -92,26 +115,50 @@ class Renderer3D:
             z = min(cands, key=lambda z: min(abs(g.y - z.y0), abs(g.y - z.y1)))
             margin = min(foot * 0.5, (z.y1 - z.y0) / 2)
             y = float(np.clip(g.y, z.y0 + margin, z.y1 - margin)) if z.y1 - z.y0 > 2 * margin else (z.y0 + z.y1) / 2
-            pos = Vector((g.x, y, 0.12 if z.name in ("sidewalk", "verge", "curb") else 0.0))
+            pos = Vector((g.x, y, z.z))
             # Le mobilier n'occupe que trottoirs et accotements : inutile de l'éviter sur la chaussée
             on_side = z.name in ("sidewalk", "verge", "curb")
-            if self._apparent_px(cls, pos, cam) < self.cfg.render3d.get("min_object_px", 0):
+            px, frac, inside = self._apparent_size(cls, pos, cam)
+            if band and not inside:
+                continue  # taille contrainte : l'objet doit tenir dans le cadre (troncature < 10 %)
+            if not distractor and px < self.cfg.render3d.get("min_object_px", 0):
                 continue  # trop loin : illisible à cette résolution, et non annotable sans faux négatif
+            if band and not band[0] <= frac <= band[1]:
+                continue
             if all((pos - q).length > foot + f for q, f, *prop in placed if on_side or not prop):
                 return pos, z
+        if band:  # dernier recours : points tirés directement sur les zones admises, filtrés par taille et cadre
+            cands = [zz for zz in zones if zz.name in avail]
+            c0 = cam.matrix_world.translation
+            for _ in range(300):
+                z = cands[rng.integers(len(cands))]
+                margin = min(foot * 0.5, (z.y1 - z.y0) / 2)
+                pos = Vector((float(c0.x + rng.uniform(-25, 25)), float(rng.uniform(z.y0 + margin, z.y1 - margin)), z.z))
+                px, frac, inside = self._apparent_size(cls, pos, cam)
+                if not inside or px < self.cfg.render3d.get("min_object_px", 0) or not size_rng[0] <= frac <= size_rng[1]:
+                    continue
+                on_side = z.name in ("sidewalk", "verge", "curb")
+                if all((pos - q).length > foot + f for q, f, *prop in placed if on_side or not prop):
+                    return pos, z
         return None, None
 
-    def _apparent_px(self, cls: str, pos, cam) -> float:
-        """Taille apparente estimée (px, plus grande dimension de la boîte) d'un objet posé en `pos`."""
+    def _apparent_size(self, cls: str, pos, cam) -> tuple[float, float]:
+        """Taille apparente estimée d'un objet posé en `pos` : (px, proportion de l'image, dans le cadre).
+
+        px = plus grande dimension de la boîte ; proportion = max(largeur / W, hauteur / H) ;
+        dans le cadre = la boîte déborde de moins de 10 % de sa taille.
+        """
         h, length = APPROX_DIMS.get(cls, (1.5, 1.5))
         W, H = self.cfg.size
         sc = bpy.context.scene
         pts = [pos, pos + Vector((0, 0, h)), pos + Vector((length / 2, 0, h / 2)), pos - Vector((length / 2, 0, h / 2))]
         uv = [world_to_camera_view(sc, cam, q) for q in pts]
         if any(c.z <= 0 for c in uv):
-            return 0.0
-        xs, ys = [c.x * W for c in uv], [c.y * H for c in uv]
-        return max(max(xs) - min(xs), max(ys) - min(ys))
+            return 0.0, 0.0, False
+        dx, dy = max(c.x for c in uv) - min(c.x for c in uv), max(c.y for c in uv) - min(c.y for c in uv)
+        m = 0.1 * max(dx, dy)
+        inside = all(-m <= c.x <= 1 + m and -m <= c.y <= 1 + m for c in uv)
+        return max(dx * W, dy * H), max(dx, dy), inside
 
     @staticmethod
     def _animate(root, speed: float, shutter: float) -> int:
@@ -162,6 +209,8 @@ class Renderer3D:
                 visible += 1
         if not xs or inframe == 0:
             return None
+        if self._distortion > 0:  # même distorsion que l'image (effects.distort_image)
+            xs, ys = (list(v) for v in distort_points(np.array(xs), np.array(ys), (W, H), self._distortion))
         x0, x1 = max(0.0, min(xs)), min(float(W), max(xs))
         y0, y1 = max(0.0, min(ys)), min(float(H), max(ys))
         if x1 - x0 < 1 or y1 - y0 < 1:
@@ -175,6 +224,7 @@ class Renderer3D:
         p = plan.params
         rng = np.random.default_rng(plan.seed)
         bpy.ops.wm.read_factory_settings(use_empty=True)
+        self._distortion = float(plan.camera.get("distortion", 0.0))
         self._setup_render(p)
         used: list[str] = []
         lib = self.assets
@@ -213,6 +263,7 @@ class Renderer3D:
             return radius
 
         footprints = build_props(p, rng, zones, tex, real_prop)
+        resolve_camera_setup(p, cfg.scene3d_options.get("camera_setups"))
         cam = setup_camera(p, rng, zones, (W, H))
         clear_camera_surroundings(cam)
         # Suréchantillonnage : l'optique est simulée à haute résolution, puis l'image est
@@ -220,43 +271,75 @@ class Renderer3D:
         ss = max(1, int(cfg.render3d.get("supersample", 1)))
         bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = W * ss, H * ss
         shutter = float(p.get("shutter_ms", 0.0)) / 1000.0
+        gxp, gyp = cfg.position_grid
         speeds = cfg.scene3d_options.get("object_speed", DEFAULT_SPEEDS)
         moving = 0
 
         # labeled : (classe, racine, parties, ObjectPlan) ; placed : emprises au sol, mobilier compris
         placed, labeled = [(q, r, "prop") for q, r in footprints], []
-        ctx = {"rider_probability": cfg.scene3d_options.get("rider_probability", 0.6)}
-        for op in plan.objects:
-            cls = cfg.classes[op.class_id]
-            pos, zone = self._place(op, cls, cam, zones, placed, rng)
-            if pos is None:
-                continue
+        opts = cfg.scene3d_options
+        ctx = {"rider_probability": opts.get("rider_probability", 0.6)}
+        two_way = float(opts.get("two_way_probability", 0.0))  # pistes à double sens : vélos qui se croisent
+        moving_ref = [0]
+
+        def spawn(cls, pos, zone):
+            """Construit, oriente et anime un objet ; renvoie (racine, parties des sous-objets annotés)."""
             real = self.assets.has(cls) and (cls not in OBJECTS or rng.random() < cfg.render3d.get("real_asset_ratio", 0.85))
             if real:
-                built, aid = self.assets.build(cls, rng)
+                built, aid = self.assets.build(cls, rng, ctx)
                 used.append(aid)
             else:
                 built = OBJECTS[cls].build(rng, ctx)
             root = built.root
             root.location = pos
             if zone.direction and cls != "person":
-                yaw = 0.0 if zone.direction > 0 else math.pi
-                yaw += math.radians(rng.normal(0, 6))
+                d = zone.direction * (-1 if rng.random() < two_way and zone.name == "bike_lane" else 1)
+                yaw = (0.0 if d > 0 else math.pi) + math.radians(rng.normal(0, 6))
+            elif cls != "person" and zone.name in ("bike_lane", "road"):  # voie sans sens : suit l'axe
+                yaw = (0.0 if rng.random() < 0.5 else math.pi) + math.radians(rng.normal(0, 6))
+            elif cls == "person" and zone.name == "bike_lane" and rng.random() < 0.6:  # piéton qui traverse
+                yaw = (math.pi / 2 if rng.random() < 0.5 else -math.pi / 2) + math.radians(rng.normal(0, 15))
             else:
                 yaw = float(rng.uniform(0, 2 * math.pi))
             root.rotation_euler[2] += yaw
             spd = speeds.get(cls)
             if shutter > 0 and spd and rng.random() < spd[0]:
-                moving += self._animate(root, float(rng.uniform(spd[1], spd[2])), shutter)
+                moving_ref[0] += self._animate(root, float(rng.uniform(spd[1], spd[2])), shutter)
             placed.append((pos, OBJECTS[cls].footprint if cls in OBJECTS else 1.0))
+            return built
+
+        for op in plan.objects:
+            cls = cfg.classes[op.class_id]
+            pos, zone = self._place(op, cls, cam, zones, placed, rng)
+            if pos is None:
+                continue
+            built = spawn(cls, pos, zone)
+            root = built.root
             extra_parts = set()
             for ecls, eroot in built.extra:
                 eparts = bl.meshes_under(eroot)
                 extra_parts.update(o.name for o in eparts)
                 if ecls in cfg.classes:
-                    labeled.append((ecls, eparts, ObjectPlan(cfg.classes.index(ecls), 0, op.cell, 1.0, op.cx, op.cy)))
+                    labeled.append((ecls, eparts, ObjectPlan(cfg.classes.index(ecls), 0, op.cell, 1.0, op.cx, op.cy),
+                                    eroot))
             parts = [o for o in bl.meshes_under(root) if o.name not in extra_parts]
-            labeled.append((cls, parts, op))
+            labeled.append((cls, parts, op, root))
+
+        # Distracteurs : contexte NON annoté (piétons, voitures, trottinettes...), placés après les objets annotés
+        n_distr = 0
+        for dcls, spec in opts.get("distractors", {}).items():
+            if dcls in cfg.classes or dcls not in OBJECTS and not self.assets.has(dcls):
+                continue
+            lo, hi = spec.get("count", [0, 1])
+            for _ in range(int(rng.integers(lo, hi + 1))):
+                cell = (int(rng.integers(gxp)), int(rng.integers(gyp)))
+                dop = ObjectPlan(-1, 0, cell, 1.0, (cell[0] + rng.random()) / gxp, (cell[1] + rng.random()) / gyp)
+                pos, zone = self._place(dop, dcls, cam, zones, placed, rng, zone_w=spec.get("zones"), distractor=True)
+                if pos is not None:
+                    spawn(dcls, pos, zone)
+                    n_distr += 1
+        p["distractors"] = n_distr
+        moving = moving_ref[0]
 
         sc = bpy.context.scene
         sc.render.use_motion_blur = moving > 0
@@ -268,20 +351,30 @@ class Renderer3D:
         boxes, rendered, ignored = [], [], 0
         gx, gy = cfg.position_grid
         min_vis, min_px = cfg.render3d.get("min_visibility", 0.15), cfg.render3d.get("min_box_px", 4)
-        for cls, parts, op in labeled:
+        drop = cfg.render3d.get("drop_ignored", True)
+        for cls, parts, op, oroot in labeled:
             ann = self._annotate(parts, cam, depsgraph, W, H)
             if ann is None:
                 continue
             (x0, y0, x1, y1), vis, trunc = ann
             bw, bh = x1 - x0, y1 - y0
-            ok = vis >= min_vis and bw >= min_px and bh >= min_px
+            frac = max(bw / W, bh / H)  # proportion de l'image (taille comptée)
+            size_rng = cfg.render3d.get("object_size", {}).get(cls)
+            ok = (vis >= min_vis and bw >= min_px and bh >= min_px
+                  and (not size_rng or size_rng[0] <= frac <= size_rng[1] * 1.05))
             bx = BBox(cfg.classes.index(cls), int(round(x0)), int(round(y0)), max(1, int(round(bw))),
                       max(1, int(round(bh))), visibility=round(vis, 3), truncation=round(trunc, 3), ignore=not ok)
-            boxes.append(bx)
             ignored += not ok
+            if not ok and drop:
+                # Objet trop petit, trop masqué ou trop tronqué pour être compté : retiré de l'image plutôt
+                # que laissé visible sans annotation (faux négatif pour YOLO, qui ne connaît pas « ignore »).
+                for o in [oroot, *bl.meshes_under(oroot)]:
+                    o.hide_render = True
+                continue
+            boxes.append(bx)
             if ok:
                 cx, cy = (x0 + x1) / 2 / W, (y0 + y1) / 2 / H
-                size = max(bw, bh) / H
+                size = frac
                 sb = int(np.clip(np.searchsorted(cfg.size_bins, size) - 1, 0, len(cfg.size_bins) - 2))
                 rendered.append(ObjectPlan(bx.class_id, sb, (min(int(cx * gx), gx - 1), min(int(cy * gy), gy - 1)),
                                            round(size, 4), round(cx, 4), round(cy, 4)))

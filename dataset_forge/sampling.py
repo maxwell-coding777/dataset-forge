@@ -186,7 +186,10 @@ class Planner3D(DatasetPlanner):
         }
         self.lhs = latin_hypercube(cfg.num_images, len(self.image_specs), self._plan_rng)
         class_w = cfg.class_weights or [1.0] * len(cfg.classes)
-        self.balancer = QuotaBalancer(class_w, [1.0], tuple(cfg.position_grid), self._plan_rng)
+        # Taille contrainte (render3d.object_size) : quotas aussi sur les tranches de taille (size_bins)
+        n_size = len(cfg.size_bins) - 1 if cfg.render3d.get("object_size") else 1
+        size_w = (cfg.size_weights or [1.0] * n_size) if n_size > 1 else [1.0]
+        self.balancer = QuotaBalancer(class_w, size_w, tuple(cfg.position_grid), self._plan_rng)
         self._seed_cursor = 0
 
     def plan(self, index: int) -> ImagePlan:
@@ -195,8 +198,10 @@ class Planner3D(DatasetPlanner):
         camera = {k.split(".", 1)[1]: v for k, v in vals.items() if k.startswith("camera.")}
         params = {k.split(".", 1)[1]: v for k, v in vals.items() if k.startswith("scene.")}
         # Vue 3/4 : le lacet est tiré dans un quadrant, puis le quadrant est choisi au hasard
+        quadrant = int(self._plan_rng.integers(4))
+        params["camera_yaw_quadrant"] = quadrant
         if "camera_yaw" in params:
-            params["camera_yaw"] = float(params["camera_yaw"] + 90 * self._plan_rng.integers(4))
+            params["camera_yaw"] = float(params["camera_yaw"] + 90 * quadrant)
         plan = ImagePlan(index, self._next_seed(), "street", camera, params=params)
         rng = self._plan_rng
         gx, gy = self.cfg.position_grid
@@ -205,10 +210,12 @@ class Planner3D(DatasetPlanner):
             c, s, p = self.balancer.pick(pending)
             pending[c, s, p] += 1
             col, line = p % gx, p // gx
-            plan.objects.append(ObjectPlan(int(c), 0, (int(col), int(line)), 1.0,
+            plan.objects.append(ObjectPlan(int(c), int(s), (int(col), int(line)), 1.0,
                                            float((col + rng.random()) / gx), float((line + rng.random()) / gy)))
         return plan
 
     def commit(self, plan: ImagePlan):
         gx = self.cfg.position_grid[0]
-        self.balancer.commit([(o.class_id, 0, o.cell[1] * gx + o.cell[0]) for o in plan.objects])
+        ns = self.balancer.counts.shape[1]  # 1 tranche si la taille n'est pas contrainte
+        self.balancer.commit([(o.class_id, min(o.size_bin, ns - 1), o.cell[1] * gx + o.cell[0])
+                              for o in plan.objects])

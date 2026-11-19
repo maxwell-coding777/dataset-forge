@@ -80,7 +80,7 @@ def _person_mats(rng):
     }
 
 
-def _body(root, j: dict, H: float, mats: dict, rng):
+def _body(root, j: dict, H: float, mats: dict, rng, riding: bool = False):
     """Construit le corps à partir de positions d'articulations (repère local de root)."""
     r_leg, r_arm = 0.055 * H / 1.75, 0.04 * H / 1.75
     for s in ("l", "r"):
@@ -108,7 +108,7 @@ def _body(root, j: dict, H: float, mats: dict, rng):
         bag = mt.fabric(rng, _vary(bl.pick(rng, CLOTH_TOP), rng))
         o = bl.box((0.14 * H / 1.75, 0.3 * H / 1.75, 0.4 * H / 1.75), back - fwd * 0.14 * H / 1.75, bag, root, bevel=0.04)
         o.rotation_euler[2] = float(np.arctan2(fwd.y, fwd.x))
-    elif rng.random() < 0.25:  # sac à main / sac de courses
+    elif not riding and rng.random() < 0.25:  # sac à main / sac de courses (pas à vélo)
         side = Vector(j["hand_r"])
         bl.box((0.25, 0.08, 0.3), side + Vector((0, 0, -0.15)), mats["bottom"], root, bevel=0.02)
 
@@ -141,7 +141,7 @@ def build_person(rng, ctx=None, joints=None, parent=None) -> Built:
         root.parent = parent
     stride = float(rng.uniform(0.0, 0.6))  # 0 = debout, 0.6 = marche rapide
     j = joints(H) if joints else _walk_joints(H, rng.uniform(0, 2 * np.pi), stride)
-    _body(root, j, H, _person_mats(rng), rng)
+    _body(root, j, H, _person_mats(rng), rng, riding=joints is not None)
     return Built(root)
 
 
@@ -182,37 +182,42 @@ def build_bicycle(rng, ctx=None) -> Built:
     bl.tube(bar + Vector((0, -0.24, 0)), bar + Vector((0, 0.24, 0)), 0.012, black, root)
     phase = float(rng.uniform(0, 2 * np.pi))
     crank = 0.17 * k
-    pedals = {}
-    for s, ph in (("l", phase), ("r", phase + np.pi)):
-        p = bb + Vector((np.cos(ph) * crank, 0.12 if s == "l" else -0.12, np.sin(ph) * crank))
-        bl.tube(bb, p, 0.01, steel, root)
-        pedals[s] = p
+    for ph, sy in ((phase, 0.12), (phase + np.pi, -0.12)):  # manivelles
+        bl.tube(bb, bb + Vector((np.cos(ph) * crank, sy, np.sin(ph) * crank)), 0.01, steel, root)
 
     built = Built(root)
-    rider_p = (ctx or {}).get("rider_probability", 0.6)
-    if rng.random() < rider_p:
-        H = float(rng.uniform(1.55, 1.9))
-        lean = float(rng.uniform(0.15, 0.45))
-
-        def joints(H, saddle=saddle, bar=bar, pedals=pedals):
-            hip = saddle + Vector((0, 0, 0.1))
-            sh = hip + Vector((0.38 * H / 1.75 * np.sin(0.4 + lean), 0, 0.5 * H / 1.75 * np.cos(lean)))
-            j = {"head": tuple(sh + Vector((0.12, 0, 0.2 * H / 1.75)))}
-            for s, sg in (("l", 1), ("r", -1)):
-                hp = hip + Vector((0, 0.09 * sg, 0))
-                ft = pedals[s] + Vector((0, 0, 0.04))
-                mid = (hp + ft) / 2
-                j[f"hip_{s}"], j[f"foot_{s}"] = tuple(hp), tuple(ft)
-                j[f"knee_{s}"] = tuple(mid + Vector((0.18, 0, 0.1)))
-                shs = sh + Vector((0, 0.19 * sg * H / 1.75, 0))
-                hand = bar + Vector((0, 0.22 * sg, 0))
-                j[f"shoulder_{s}"], j[f"hand_{s}"] = tuple(shs), tuple(hand)
-                j[f"elbow_{s}"] = tuple((shs + hand) / 2 + Vector((0, 0.03 * sg, -0.06)))
-            return j
-
-        rider = build_person(rng, joints=joints, parent=root).root
-        built.extra.append(("person", rider))
+    if rng.random() < (ctx or {}).get("rider_probability", 0.6):
+        built.extra.append(("person", mount_rider(rng, root, saddle, bar, bb, crank, phase)))
     return built
+
+
+def mount_rider(rng, root, saddle: Vector, bar: Vector, bb: Vector, crank: float, phase: float | None = None):
+    """Cycliste assis sur un vélo orienté vers +X (repère local de `root`) ; renvoie la racine du cycliste.
+
+    Sert pour le vélo procédural et pour les vrais modèles (selle et guidon repérés dans le maillage).
+    """
+    phase = float(rng.uniform(0, 2 * np.pi)) if phase is None else phase
+    pedals = {s: bb + Vector((np.cos(ph) * crank, 0.12 if s == "l" else -0.12, np.sin(ph) * crank))
+              for s, ph in (("l", phase), ("r", phase + np.pi))}
+    lean = float(rng.uniform(0.15, 0.45))
+
+    def joints(H):
+        hip = saddle + Vector((0, 0, 0.1))
+        sh = hip + Vector((0.38 * H / 1.75 * np.sin(0.4 + lean), 0, 0.5 * H / 1.75 * np.cos(lean)))
+        j = {"head": tuple(sh + Vector((0.12, 0, 0.2 * H / 1.75)))}
+        for s, sg in (("l", 1), ("r", -1)):
+            hp = hip + Vector((0, 0.09 * sg, 0))
+            ft = pedals[s] + Vector((0, 0, 0.04))
+            mid = (hp + ft) / 2
+            j[f"hip_{s}"], j[f"foot_{s}"] = tuple(hp), tuple(ft)
+            j[f"knee_{s}"] = tuple(mid + Vector((0.18, 0, 0.1)))
+            shs = sh + Vector((0, 0.19 * sg * H / 1.75, 0))
+            hand = bar + Vector((0, 0.22 * sg, 0))
+            j[f"shoulder_{s}"], j[f"hand_{s}"] = tuple(shs), tuple(hand)
+            j[f"elbow_{s}"] = tuple((shs + hand) / 2 + Vector((0, 0.03 * sg, -0.06)))
+        return j
+
+    return build_person(rng, joints=joints, parent=root).root
 
 
 # ---------------------------------------------------------------------------
@@ -279,3 +284,49 @@ def build_car(rng, ctx=None) -> Built:
         bl.box((0.04, 0.28, 0.1), (-L / 2 + 0.02, sy * W * 0.35, clear + body_h * 0.75), tail, root)
         bl.box((0.12, 0.04, 0.08), (L * off + cl * 0.42, sy * (W / 2 + 0.06), clear + body_h + 0.05), paint, root)
     return Built(root)
+
+
+# ---------------------------------------------------------------------------
+# Trottinette électrique (+ conducteur debout) : négatif difficile pour un détecteur de vélos
+# ---------------------------------------------------------------------------
+
+@register_object("scooter", footprint=0.6)
+def build_scooter(rng, ctx=None) -> Built:
+    root = bl.empty("scooter", (0, 0, 0))
+    k = float(rng.uniform(0.92, 1.08))
+    r = 0.1 * k
+    body = bl.principled("scooter_body", _vary(bl.pick(rng, BIKE_FRAME), rng), rough=0.35, metal=0.3)
+    rubber = bl.principled("tyre", (0.02, 0.02, 0.02), rough=0.8)
+    dark = bl.principled("deck", (0.04, 0.04, 0.045), rough=0.7)
+    rear, front = Vector((-0.42 * k, 0, r)), Vector((0.42 * k, 0, r))
+    for c in (rear, front):
+        bl.torus(r, 0.028, c, (np.pi / 2, 0, 0), rubber, root)
+        bl.cylinder(r * 0.6, 0.05, c, (np.pi / 2, 0, 0), body, root)
+    deck_z = 0.12 * k
+    bl.box((0.62 * k, 0.15, 0.05), Vector((-0.02, 0, deck_z)), dark, root, bevel=0.015)
+    stem_bot, stem_top = front + Vector((-0.04, 0, 0.05)), Vector((0.32 * k, 0, 1.05 * k))
+    bl.tube(stem_bot, stem_top, 0.022, body, root)
+    bl.tube(stem_top + Vector((0, -0.23, 0)), stem_top + Vector((0, 0.23, 0)), 0.014, dark, root)
+    bl.tube(rear + Vector((0, 0, 0.03)), Vector((-0.3 * k, 0, deck_z + 0.03)), 0.015, body, root)  # garde-boue
+    built = Built(root)
+    if rng.random() < (ctx or {}).get("rider_probability", 1.0):
+        stagger = float(rng.uniform(0.08, 0.18))
+
+        def joints(H, top=stem_top, deck=deck_z + 0.03):
+            j = {}
+            hip_z, sh_z = deck + 0.5 * H, deck + 0.8 * H
+            lean = float(rng.uniform(0.0, 0.08)) * H
+            for s, sg, dx in (("l", 1, stagger), ("r", -1, -stagger)):
+                j[f"foot_{s}"] = (-0.05 + dx, 0.06 * sg, deck)
+                j[f"hip_{s}"] = (-0.08, 0.09 * sg * H / 1.75, hip_z)
+                j[f"knee_{s}"] = ((-0.05 + dx - 0.08) / 2 + 0.03, 0.08 * sg, deck + 0.27 * H)
+                j[f"shoulder_{s}"] = (-0.06 + lean, 0.19 * sg * H / 1.75, sh_z)
+                hand = top + Vector((0, 0.2 * sg, 0))
+                j[f"hand_{s}"] = tuple(hand)
+                j[f"elbow_{s}"] = tuple((Vector(j[f"shoulder_{s}"]) + hand) / 2 + Vector((-0.05, 0.03 * sg, -0.08)))
+            j["head"] = (-0.04 + lean, 0, deck + 0.93 * H)
+            return j
+
+        rider = build_person(rng, joints=joints, parent=root).root
+        built.extra.append(("person", rider))
+    return built
