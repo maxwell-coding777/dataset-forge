@@ -70,10 +70,11 @@ def texture_scene(rng, w, h):
     return a * (1 - n) + b * n
 
 
-SCENES = [outdoor_scene, indoor_scene, texture_scene]
+SCENES = {"outdoor": outdoor_scene, "indoor": indoor_scene, "texture": texture_scene}
 
 
-def random_background(rng: np.random.Generator, w: int, h: int) -> np.ndarray:
-    """Renvoie un fond float32 (h, w, 3) dans [0, 1]."""
-    scene = SCENES[rng.integers(len(SCENES))]
-    return np.clip(scene(rng, w, h), 0, 1).astype(np.float32)
+def render_background(scene: str, rng: np.random.Generator, w: int, h: int) -> np.ndarray:
+    """Renvoie un fond float32 (h, w, 3) dans [0, 1] pour la scène demandée."""
+    if scene not in SCENES:
+        raise ValueError(f"Scène inconnue : {scene} (choix : {list(SCENES)})")
+    return np.clip(SCENES[scene](rng, w, h), 0, 1).astype(np.float32)

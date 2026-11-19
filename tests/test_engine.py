@@ -1,27 +1,60 @@
+import json
+from collections import Counter
 from pathlib import Path
 
+import numpy as np
+import pytest
+
 from dataset_forge import DatasetEngine, ForgeConfig, export_dataset
+from dataset_forge.sampling import inverse_cdf, latin_hypercube
 
 
 def test_sizes_and_boxes():
     for res, size in (("QQVGA", (160, 120)), ("QVGA", (320, 240))):
-        cfg = ForgeConfig(resolution=res, num_images=5, seed=1)
-        for s in DatasetEngine(cfg).generate():
+        for s in DatasetEngine(ForgeConfig(resolution=res, num_images=5, seed=1)).generate():
             assert s.image.size == size
             for b in s.boxes:
-                assert 0 <= b.x and 0 <= b.y
-                assert b.x + b.w <= size[0] and b.y + b.h <= size[1]
+                assert 0 <= b.x and 0 <= b.y and b.x + b.w <= size[0] and b.y + b.h <= size[1]
 
 
-def test_export(tmp_path: Path):
-    cfg = ForgeConfig(resolution="QQVGA", num_images=10, seed=3, output_dir=str(tmp_path))
-    export_dataset(cfg)
-    assert len(list(tmp_path.glob("images/*/*.png"))) == 10
-    assert (tmp_path / "data.yaml").exists()
-    assert (tmp_path / "annotations_train.json").exists()
+def test_grayscale():
+    s = next(DatasetEngine(ForgeConfig(num_images=1, color_mode="grayscale")).generate())
+    assert s.image.mode == "L"
+    with pytest.raises(ValueError):
+        ForgeConfig(color_mode="sepia").validate()
 
 
 def test_reproducible():
-    a = DatasetEngine(ForgeConfig(num_images=1, seed=7)).generate_one()
-    b = DatasetEngine(ForgeConfig(num_images=1, seed=7)).generate_one()
+    a = next(DatasetEngine(ForgeConfig(num_images=1, seed=7)).generate())
+    b = next(DatasetEngine(ForgeConfig(num_images=1, seed=7)).generate())
     assert a.image.tobytes() == b.image.tobytes()
+
+
+def test_latin_hypercube_stratification():
+    u = latin_hypercube(50, 3, np.random.default_rng(0))
+    for j in range(3):
+        assert sorted(np.floor(u[:, j] * 50).astype(int)) == list(range(50))
+
+
+def test_categorical_exact_proportions():
+    spec = {"type": "categorical", "values": {"a": 1, "b": 1, "c": 2}}
+    u = (np.arange(400) + 0.5) / 400
+    c = Counter(inverse_cdf(spec, x) for x in u)
+    assert c == {"a": 100, "b": 100, "c": 200}
+
+
+def test_class_balance():
+    cfg = ForgeConfig(num_images=120, seed=3, resolution="QQVGA")
+    counts = Counter(b.class_id for s in DatasetEngine(cfg).generate() for b in s.boxes)
+    assert max(counts.values()) - min(counts.values()) <= max(3, 0.05 * sum(counts.values()))
+
+
+def test_export_and_report(tmp_path: Path):
+    cfg = ForgeConfig(resolution="QQVGA", num_images=30, seed=3, output_dir=str(tmp_path))
+    export_dataset(cfg)
+    assert len(list(tmp_path.glob("images/*/*.png"))) == 30
+    for f in ("data.yaml", "annotations_train.json", "manifest.jsonl", "report.md"):
+        assert (tmp_path / f).exists()
+    rep = json.loads((tmp_path / "report.json").read_text())
+    assert rep["classes_balance"] > 0.95
+    assert rep["splits"]["val"] == 6

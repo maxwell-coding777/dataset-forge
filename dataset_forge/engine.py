@@ -1,4 +1,4 @@
-"""Moteur principal : compose les scènes et produit images + annotations."""
+"""Rendu : transforme un ImagePlan en image + boîtes englobantes."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,10 +6,12 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageFilter
 
-from .backgrounds import random_background
+from .backgrounds import render_background
 from .config import ForgeConfig
-from .effects import apply_camera_effects
+from .dedup import DuplicateFilter
+from .effects import apply_camera
 from .objects import AssetLibrary, make_object
+from .sampling import DatasetPlanner, ImagePlan
 
 
 @dataclass
@@ -25,56 +27,90 @@ class BBox:
 class Sample:
     image: Image.Image
     boxes: list[BBox]
+    plan: ImagePlan
+    rendered: list  # ObjectPlan effectivement rendus (pour les quotas)
 
 
-class DatasetEngine:
-    def __init__(self, config: ForgeConfig):
-        self.cfg = config
-        self.rng = np.random.default_rng(config.seed)
-        self.assets = AssetLibrary(config.assets_dir, config.classes)
+def _iou(a, b) -> float:
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union if union else 0.0
 
-    def _paste_shadow(self, canvas: Image.Image, obj: Image.Image, x: int, y: int):
-        alpha = obj.getchannel("A")
+
+class Renderer:
+    def __init__(self, cfg: ForgeConfig):
+        self.cfg = cfg
+        self.assets = AssetLibrary(cfg.assets_dir, cfg.classes)
+
+    def _shadow(self, canvas, obj, x, y, rng):
         shadow = Image.new("RGBA", obj.size, (0, 0, 0, 0))
-        shadow.putalpha(alpha.point(lambda v: int(v * self.rng.uniform(0.3, 0.55))))
+        k = rng.uniform(0.3, 0.55)
+        shadow.putalpha(obj.getchannel("A").point(lambda v: int(v * k)))
         shadow = shadow.filter(ImageFilter.GaussianBlur(max(1, obj.width // 12)))
-        dx = int(obj.width * self.rng.uniform(-0.15, 0.15))
-        dy = int(obj.height * self.rng.uniform(0.03, 0.12))
-        canvas.alpha_composite(shadow, (x + dx, y + dy))
+        dx = int(obj.width * rng.uniform(-0.15, 0.15))
+        dy = int(obj.height * rng.uniform(0.03, 0.12))
+        canvas.alpha_composite(shadow, (max(x + dx, 0), max(y + dy, 0)),
+                               source=(max(-(x + dx), 0), max(-(y + dy), 0)))
 
-    def generate_one(self) -> Sample:
-        w, h = self.cfg.size
-        rng = self.rng
-        bg = random_background(rng, w, h)
+    def render(self, plan: ImagePlan) -> Sample:
+        cfg, (w, h) = self.cfg, self.cfg.size
+        rng = np.random.default_rng(plan.seed)
+        bg = render_background(plan.scene, rng, w, h)
         canvas = Image.fromarray((bg * 255).astype(np.uint8), "RGB").convert("RGBA")
+        cast_shadows = bool(plan.camera.get("shadow", False))
 
         boxes: list[BBox] = []
-        n = int(rng.integers(self.cfg.objects_per_image[0], self.cfg.objects_per_image[1] + 1))
-        for _ in range(n):
-            cid = int(rng.integers(len(self.cfg.classes)))
-            size = int(h * rng.uniform(*self.cfg.object_scale))
-            obj = make_object(self.cfg.classes[cid], size, rng, self.assets)
-            # Position : l'objet peut dépasser légèrement du bord (cas réaliste)
-            x = int(rng.integers(-obj.width // 4, w - obj.width * 3 // 4 + 1))
-            y = int(rng.integers(-obj.height // 4, h - obj.height * 3 // 4 + 1))
-            if rng.random() < self.cfg.effects.get("shadow", 0):
-                self._paste_shadow(canvas, obj, x, y)
-            canvas.alpha_composite(obj, (max(x, 0), max(y, 0)),
-                                   source=(max(-x, 0), max(-y, 0)))
-            # Boîte englobante réelle (pixels visibles), découpée aux bords de l'image
+        rendered = []
+        placed: list[tuple] = []
+        # Les grands objets d'abord : ils passent en arrière-plan
+        for op in sorted(plan.objects, key=lambda o: -o.scale):
+            obj = make_object(cfg.classes[op.class_id], max(4, int(h * op.scale)), rng, self.assets)
             bb = obj.getchannel("A").point(lambda v: 255 if v > 64 else 0).getbbox()
             if not bb:
                 continue
-            x0, y0 = max(x + bb[0], 0), max(y + bb[1], 0)
-            x1, y1 = min(x + bb[2], w), min(y + bb[3], h)
-            if x1 - x0 >= 2 and y1 - y0 >= 2:
-                boxes.append(BBox(cid, x0, y0, x1 - x0, y1 - y0))
+            x = int(op.cx * w - obj.width / 2)
+            y = int(op.cy * h - obj.height / 2)
+            box = (max(x + bb[0], 0), max(y + bb[1], 0), min(x + bb[2], w), min(y + bb[3], h))
+            if box[2] - box[0] < 2 or box[3] - box[1] < 2:
+                continue
+            if any(_iou(box, p) > cfg.max_iou for p in placed):
+                continue  # chevauchement trop fort : on ignore l'objet plutôt que de créer une occlusion non maîtrisée
+            if cast_shadows:
+                self._shadow(canvas, obj, x, y, rng)
+            canvas.alpha_composite(obj, (max(x, 0), max(y, 0)), source=(max(-x, 0), max(-y, 0)))
+            placed.append(box)
+            boxes.append(BBox(op.class_id, box[0], box[1], box[2] - box[0], box[3] - box[1]))
+            rendered.append(op)
 
         arr = np.asarray(canvas.convert("RGB"), dtype=np.float32) / 255.0
-        arr = apply_camera_effects(arr, rng, self.cfg.effects)
+        arr = apply_camera(arr, plan.camera, rng)
         img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
-        return Sample(img, boxes)
+        if cfg.color_mode == "grayscale":
+            img = img.convert("L")  # luminance ITU-R 601, 1 canal
+        return Sample(img, boxes, plan, rendered)
+
+
+class DatasetEngine:
+    """Planification + rendu + filtre anti-doublons."""
+
+    def __init__(self, config: ForgeConfig):
+        self.cfg = config.validate()
+        self.planner = DatasetPlanner(config)
+        self.renderer = Renderer(config)
+        d = config.dedup
+        self.dedup = DuplicateFilter(d["min_distance"]) if d.get("enabled", True) else None
 
     def generate(self):
-        for _ in range(self.cfg.num_images):
-            yield self.generate_one()
+        retries = self.cfg.dedup.get("max_retries", 0)
+        for i in range(self.cfg.num_images):
+            for attempt in range(retries + 1):
+                plan = self.planner.plan(i)
+                sample = self.renderer.render(plan)
+                if self.dedup is None or self.dedup.accept(sample.image) or attempt == retries:
+                    break
+            # Les quotas ne comptent que les objets réellement rendus
+            plan.objects = sample.rendered
+            self.planner.commit(plan)
+            yield sample
