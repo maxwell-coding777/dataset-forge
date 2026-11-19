@@ -1,0 +1,104 @@
+# ---------------------------------------------------------------------------
+# Sources d'assets pour le preset street3d.
+#   uv sync --extra 3d --extra assets
+#   uv run dataset-forge-assets fetch -c configs/assets.yaml
+#   uv run dataset-forge-assets validate && uv run dataset-forge-assets review
+#
+# Chaque source est indépendante : si un site est inaccessible, les autres
+# continuent. Seules les licences permissives (CC0, CC-BY, CC-BY-SA, MIT)
+# passent la validation ; les crédits CC-BY sont générés à l'export.
+# ---------------------------------------------------------------------------
+root: assets
+
+sources:
+  # --- Fichiers hébergés sur GitHub (toujours accessibles) -------------------
+  - provider: url
+    kind: model
+    class: car
+    id: khronos_car_concept
+    url: https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb
+    page: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+    license: CC-BY-4.0
+    author: Eric Chadwick, Khronos Group
+
+  - provider: url
+    kind: model
+    class: car
+    id: ferrari_458
+    url: https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari.glb
+    page: https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6
+    license: CC-BY-4.0          # licence de la page Sketchfab d'origine : à vérifier avant diffusion
+    author: vicent091036
+
+  # HDRI Poly Haven (CC0) redistribués dans le dépôt three.js
+  - {provider: url, kind: hdri, id: ph_pedestrian_overpass, license: CC0-1.0, author: Poly Haven, tags: [urban],
+     url: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/pedestrian_overpass_1k.hdr",
+     page: "https://polyhaven.com/a/pedestrian_overpass"}
+  - {provider: url, kind: hdri, id: ph_venice_sunset, license: CC0-1.0, author: Poly Haven, tags: [urban, sunset],
+     url: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/venice_sunset_1k.hdr",
+     page: "https://polyhaven.com/a/venice_sunset"}
+  - {provider: url, kind: hdri, id: ph_quarry_01, license: CC0-1.0, author: Poly Haven, tags: [outdoor],
+     url: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/quarry_01_1k.hdr",
+     page: "https://polyhaven.com/a/quarry_01"}
+  - {provider: url, kind: hdri, id: ph_blouberg_sunrise_2, license: CC0-1.0, author: Poly Haven, tags: [outdoor, sunrise],
+     url: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/blouberg_sunrise_2_1k.hdr",
+     page: "https://polyhaven.com/a/blouberg_sunrise_2"}
+  - {provider: url, kind: hdri, id: ph_san_giuseppe_bridge, license: CC0-1.0, author: Poly Haven, tags: [urban],
+     url: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/san_giuseppe_bridge_2k.hdr",
+     page: "https://polyhaven.com/a/san_giuseppe_bridge"}
+  - {provider: url, kind: hdri, id: ph_spruit_sunrise, license: CC0-1.0, author: Poly Haven, tags: [outdoor, sunrise],
+     url: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/spruit_sunrise_1k.hdr",
+     page: "https://polyhaven.com/a/spruit_sunrise"}
+
+  # --- Poly Haven (CC0) : HDRI urbains + textures photoscannées --------------
+  - provider: polyhaven
+    kind: hdri
+    categories: [urban, outdoor]
+    exclude: [night, indoor]
+    count: 30
+    resolution: 1k
+
+  - provider: polyhaven
+    kind: texture
+    resolution: 1k
+    per_role: 5
+    roles:                       # rôle dans la scène -> catégories Poly Haven
+      road: [asphalt]
+      sidewalk: [pavement, cobblestone]
+      curb: [concrete]
+      verge: [grass]
+      wall: [plaster, brick]
+
+  # --- ambientCG (CC0) : plus de variété de matériaux -------------------------
+  - provider: ambientcg
+    kind: texture
+    resolution: 1K-JPG
+    per_role: 6
+    roles:
+      road: [Asphalt, Road]
+      sidewalk: [PavingStones, Tiles concrete]
+      curb: [Concrete]
+      verge: [Grass]
+      wall: [Plaster, Bricks, Facade]
+
+  # --- Objaverse : vrais modèles de véhicules et de personnes ---------------
+  # Catégories LVIS ; licences filtrées ; les plus appréciés d'abord.
+  - provider: objaverse
+    kind: model
+    per_class: 40
+    licenses: [CC0-1.0, CC-BY-4.0]
+    classes:
+      car: ["car_(automobile)", "cab_(taxi)", "minivan", "jeep", "police_cruiser", "pickup_truck"]
+      bicycle: ["bicycle"]
+      person: ["person", "mannequin"]
+
+  # --- Sketchfab (token API requis : SKETCHFAB_API_TOKEN) --------------------
+  - provider: sketchfab
+    kind: model
+    per_class: 15
+    licenses: [cc0, by]
+    max_faces: 300000
+    classes:
+      car: "car realistic"
+      bicycle: "bicycle"
+      person: "scanned person standing"

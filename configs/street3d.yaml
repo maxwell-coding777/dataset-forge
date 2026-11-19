@@ -15,7 +15,7 @@ classes: [person, bicycle, car]
 class_weights: null         # null = équilibré
 position_grid: [3, 3]       # équilibrage des positions (et donc des distances) dans l'image
 size_bins: [0.02, 0.05, 0.1, 0.2, 0.5, 1.0]   # tranches de taille mesurées (rapport)
-assets_dir: assets          # modèles réels : assets/3d/<classe>/*.glb ; HDRI : assets/hdri/
+assets_dir: assets          # catalogue d'assets réels (dataset-forge-assets) ; ou assets/3d/<classe>/*.glb
 
 # Où chaque classe peut apparaître (poids relatifs par zone de la rue)
 class_zones:
@@ -46,7 +46,10 @@ render3d:
   max_distance: 70          # m : au-delà, les objets sont trop petits pour être utiles
   min_visibility: 0.15      # en dessous : objet marqué "ignore" (COCO), absent du YOLO
   min_box_px: 4
-  hdri_dir: assets/hdri     # si vide/absent : ciel physique procédural
+  hdri_dir: assets/hdri     # HDRI déposés à la main (en plus de ceux du catalogue)
+  hdri_probability: 0.7     # part des images éclairées par un HDRI réel (sinon ciel physique)
+  texture_probability: 0.85 # part des surfaces texturées par une photo du catalogue (sinon procédural)
+  real_asset_ratio: 0.85    # part des objets issus de vrais modèles 3D quand le catalogue en a
 
 # Effets capteur appliqués après le rendu (bruit, compression...)
 camera:

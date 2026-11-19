@@ -1,0 +1,198 @@
+[
+  {
+    "id": "ph_blouberg_sunrise_2",
+    "kind": "hdri",
+    "path": "hdri/ph_blouberg_sunrise_2.hdr",
+    "license": "CC0-1.0",
+    "source": "url",
+    "cls": null,
+    "role": null,
+    "author": "Poly Haven",
+    "url": "https://polyhaven.com/a/blouberg_sunrise_2",
+    "tags": [
+      "outdoor",
+      "sunrise"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5232
+    }
+  },
+  {
+    "id": "ph_pedestrian_overpass",
+    "kind": "hdri",
+    "path": "hdri/ph_pedestrian_overpass.hdr",
+    "license": "CC0-1.0",
+    "source": "url",
+    "cls": null,
+    "role": null,
+    "author": "Poly Haven",
+    "url": "https://polyhaven.com/a/pedestrian_overpass",
+    "tags": [
+      "urban"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2475
+    }
+  },
+  {
+    "id": "ph_quarry_01",
+    "kind": "hdri",
+    "path": "hdri/ph_quarry_01.hdr",
+    "license": "CC0-1.0",
+    "source": "url",
+    "cls": null,
+    "role": null,
+    "author": "Poly Haven",
+    "url": "https://polyhaven.com/a/quarry_01",
+    "tags": [
+      "outdoor"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3901
+    }
+  },
+  {
+    "id": "ph_san_giuseppe_bridge",
+    "kind": "hdri",
+    "path": "hdri/ph_san_giuseppe_bridge.hdr",
+    "license": "CC0-1.0",
+    "source": "url",
+    "cls": null,
+    "role": null,
+    "author": "Poly Haven",
+    "url": "https://polyhaven.com/a/san_giuseppe_bridge",
+    "tags": [
+      "urban"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 2048,
+      "mean_luminance": 0.4232
+    }
+  },
+  {
+    "id": "ph_spruit_sunrise",
+    "kind": "hdri",
+    "path": "hdri/ph_spruit_sunrise.hdr",
+    "license": "CC0-1.0",
+    "source": "url",
+    "cls": null,
+    "role": null,
+    "author": "Poly Haven",
+    "url": "https://polyhaven.com/a/spruit_sunrise",
+    "tags": [
+      "outdoor",
+      "sunrise"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2223
+    }
+  },
+  {
+    "id": "ph_venice_sunset",
+    "kind": "hdri",
+    "path": "hdri/ph_venice_sunset.hdr",
+    "license": "CC0-1.0",
+    "source": "url",
+    "cls": null,
+    "role": null,
+    "author": "Poly Haven",
+    "url": "https://polyhaven.com/a/venice_sunset",
+    "tags": [
+      "urban",
+      "sunset"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.4171
+    }
+  },
+  {
+    "id": "ferrari_458",
+    "kind": "model",
+    "path": "models/car/ferrari_458/ferrari.glb",
+    "license": "CC-BY-4.0",
+    "source": "url",
+    "cls": "car",
+    "role": null,
+    "author": "vicent091036",
+    "url": "https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6",
+    "tags": [],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 358788,
+      "dims_raw": [
+        4.4362,
+        1.9315,
+        1.1203
+      ],
+      "rot90": true,
+      "lo": [
+        -0.9687007665634155,
+        -2.259981393814087,
+        0.0763414204120636
+      ],
+      "hi": [
+        0.9628380537033081,
+        2.1761948490142813,
+        1.196620225906372
+      ],
+      "paint_materials": [
+        "Body_Color"
+      ]
+    }
+  },
+  {
+    "id": "khronos_car_concept",
+    "kind": "model",
+    "path": "models/car/khronos_car_concept/CarConcept.glb",
+    "license": "CC-BY-4.0",
+    "source": "url",
+    "cls": "car",
+    "role": null,
+    "author": "Eric Chadwick, Khronos Group",
+    "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+    "tags": [],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 213347,
+      "dims_raw": [
+        4.295,
+        2.3662,
+        1.0447
+      ],
+      "rot90": true,
+      "lo": [
+        -1.1825953209400177,
+        -2.3762595653533936,
+        0.09339391440153122
+      ],
+      "hi": [
+        1.1836444520950313,
+        1.9187360996007918,
+        1.1381088131666184
+      ],
+      "paint_materials": [
+        "Paint 1 Carmine",
+        "Paint 2 Carmine"
+      ]
+    }
+  }
+]

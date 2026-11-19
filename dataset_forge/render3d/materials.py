@@ -112,6 +112,37 @@ class G:
             self.link(normal, b.inputs["Normal"])
         return b.outputs["Normal"]
 
+    def pbr(self, maps: dict, vec=None):
+        """Textures photo (albedo / normal / roughness) plaquées à leur taille réelle (m)."""
+        size = maps.get("size_m", 2.0)
+        v = self.scaled(1 / size, 1 / size, 1 / size, vec=vec)
+        res = {}
+        for key in ("albedo", "roughness", "normal"):
+            if key not in maps:
+                continue
+            t = self.node("ShaderNodeTexImage")
+            t.image = bpy.data.images.load(maps[key], check_existing=True)
+            t.projection = "BOX"
+            t.projection_blend = 0.2
+            if key != "albedo":
+                t.image.colorspace_settings.name = "Non-Color"
+            self.link(v, t.inputs["Vector"])
+            if key == "normal":
+                nm = self.node("ShaderNodeNormalMap")
+                self.link(t.outputs["Color"], nm.inputs["Color"])
+                res["normal"] = nm.outputs["Normal"]
+            else:
+                res[key] = t.outputs["Color"]
+        # Variation macro pour casser la répétition visible des textures
+        if "albedo" in res:
+            res["albedo"] = self.mix(self.ramp(self.noise(0.08, detail=3, vec=vec), [(0.3, 0.0), (0.7, 0.35)]),
+                                     res["albedo"], (0.5, 0.5, 0.5))
+            hsv = self.node("ShaderNodeHueSaturation")
+            hsv.inputs["Value"].default_value = 1.0
+            self.link(res["albedo"], hsv.inputs["Color"])
+            res["albedo"] = hsv.outputs["Color"]
+        return res
+
     def out(self, color=None, rough=None, metal=None, normal=None, coat=None):
         for key, val in (("Base Color", color), ("Roughness", rough), ("Metallic", metal),
                          ("Normal", normal), ("Coat Weight", coat)):
@@ -134,9 +165,15 @@ def _c(x):
 # Sols
 # ---------------------------------------------------------------------------
 
-def asphalt(rng, tone: float, lane: bool = True, wet: float = 0.0, tint=(1.0, 1.0, 1.04)):
-    """Enrobé : granulats, taches, fissures, rapiéçages, traces de pneus, humidité."""
+def asphalt(rng, tone: float, lane: bool = True, wet: float = 0.0, tint=(1.0, 1.0, 1.04), tex: dict | None = None):
+    """Enrobé : granulats, taches, fissures, rapiéçages, traces de pneus, humidité.
+
+    Avec `tex` (texture photo), la base vient de la photo et les détails procéduraux
+    (traces, fissures, flaques) sont ajoutés par-dessus.
+    """
     g = G("asphalt")
+    if tex:
+        return _asphalt_textured(g, rng, tex, lane, wet, tint)
     base = tone * np.array(tint)
     grain = g.noise(180, detail=2, rough=0.8)
     aggr = g.voronoi(90, "F1")[1]  # couleur aléatoire par gravillon
@@ -170,8 +207,46 @@ def asphalt(rng, tone: float, lane: bool = True, wet: float = 0.0, tint=(1.0, 1.
     return g.out(col, rough, 0.0, g.bump(height, 0.35, 0.01))
 
 
-def pavers(rng, color, size=None, kind=None):
+def _asphalt_textured(g, rng, tex, lane, wet, tint):
+    t = g.pbr(tex)
+    col = t["albedo"]
+    if tuple(tint) != (1.0, 1.0, 1.04):  # piste cyclable colorée : teinte multipliée
+        mul = g.node("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
+        mul.inputs[0].default_value = 1.0
+        g.link(col, mul.inputs[6])
+        mul.inputs[7].default_value = (*_c(np.array(tint) / max(tint)), 1.0)
+        col = mul.outputs[2]
+    rough = g.node("ShaderNodeRGBToBW")
+    g.link(t.get("roughness", col), rough.inputs[0])
+    rough = rough.outputs[0]
+    if lane:
+        y = g.math("ABSOLUTE", g.axis("Y"))
+        d = g.math("DIVIDE", g.math("SUBTRACT", y, float(rng.uniform(0.8, 1.0))), 0.35)
+        band = g.math("MULTIPLY", g.math("EXPONENT", g.math("MULTIPLY", g.math("MULTIPLY", d, d), -1.0)),
+                      float(rng.uniform(0.2, 0.5)))
+        col = g.mix(band, col, (0.03, 0.03, 0.03))
+    if wet > 0:
+        puddle = g.math("GREATER_THAN", g.noise(0.35, detail=3), 1 - wet * 0.5)
+        col = g.mix(g.math("MULTIPLY", puddle, 0.5), col, (0.02, 0.02, 0.02))
+        rough = g.math("SUBTRACT", rough, g.math("MULTIPLY", puddle, 0.75), clamp=True)
+    return g.out(col, rough, 0.0, t.get("normal"))
+
+
+def _textured_simple(name, tex):
+    g = G(name)
+    t = g.pbr(tex)
+    rough = None
+    if "roughness" in t:
+        bw = g.node("ShaderNodeRGBToBW")
+        g.link(t["roughness"], bw.inputs[0])
+        rough = bw.outputs[0]
+    return g.out(t["albedo"], rough if rough is not None else 0.85, 0.0, t.get("normal"))
+
+
+def pavers(rng, color, size=None, kind=None, tex: dict | None = None):
     """Trottoir : pavés, dalles ou béton coulé avec joints."""
+    if tex:
+        return _textured_simple("pavers_tex", tex)
     g = G("pavers")
     kind = kind or rng.choice(["tiles", "bricks", "concrete"], p=[0.45, 0.3, 0.25])
     base = np.array(color)
@@ -200,7 +275,9 @@ def pavers(rng, color, size=None, kind=None):
     return g.out(col, g.mixf(g.noise(3), 0.7, 0.92), 0.0, g.bump(h, 0.4, 0.01))
 
 
-def grass(rng):
+def grass(rng, tex: dict | None = None):
+    if tex:
+        return _textured_simple("grass_tex", tex)
     g = G("grass")
     hue = rng.uniform(-0.03, 0.03)
     dark, light = _c((0.04 + hue, 0.09, 0.025)), _c((0.12 + hue, 0.2, 0.05))
@@ -213,7 +290,9 @@ def grass(rng):
     return g.out(col, 0.95, 0.0, g.bump(g.math("ADD", fine, clumps), 0.8, 0.03))
 
 
-def concrete(rng, color):
+def concrete(rng, color, tex: dict | None = None):
+    if tex:
+        return _textured_simple("concrete_tex", tex)
     g = G("concrete")
     base = np.array(color)
     col = g.ramp(g.noise(25, detail=6), [(0.3, _c(base * 0.8)), (0.7, _c(base * 1.1))])
@@ -234,8 +313,10 @@ def worn_paint(rng, color=(0.85, 0.85, 0.82)):
 # Bâtiments, végétation
 # ---------------------------------------------------------------------------
 
-def facade(rng, wall, glass_tint):
-    """Façade : grille de fenêtres vitrées (réfléchissantes) dans un mur sali, encadrements."""
+def facade(rng, wall, glass_tint, tex: dict | None = None):
+    """Façade : grille de fenêtres vitrées (réfléchissantes) dans un mur sali, encadrements.
+
+    Avec `tex`, le mur utilise une texture photo (enduit, briques...)."""
     g = G("facade")
     sep = g.node("ShaderNodeSeparateXYZ")
     g.link(g.obj, sep.inputs[0])
@@ -254,7 +335,10 @@ def facade(rng, wall, glass_tint):
     g.link(v, br.inputs["Vector"])
     is_wall = br.outputs["Factor"]
     base = np.array(wall)
-    wall_col = g.ramp(g.noise(8, detail=5, vec=v), [(0.3, _c(base * 0.85)), (0.7, _c(base * 1.08))])
+    if tex:
+        wall_col = g.pbr(tex, vec=v)["albedo"]
+    else:
+        wall_col = g.ramp(g.noise(8, detail=5, vec=v), [(0.3, _c(base * 0.85)), (0.7, _c(base * 1.08))])
     # Coulures et salissures verticales
     streak_v = g.scaled(3.0, 0.15, 1.0, vec=v)
     wall_col = g.mix(g.ramp(g.noise(4, detail=3, vec=streak_v), [(0.55, 0.0), (0.8, 0.45)]), wall_col, _c(base * 0.55))

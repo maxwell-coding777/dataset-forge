@@ -75,6 +75,10 @@ def export_dataset(cfg: ForgeConfig, preview: bool = True) -> Path:
         f"path: {out.resolve()}\ntrain: images/train\nval: images/val\nnames:\n{names}\n", encoding="utf-8")
 
     write_report(report.build(engine.dedup), out)
+    used = {a for r in report.records for a in r["params"].get("assets", [])}
+    if used and cfg.assets_dir:
+        from .assets.catalog import Catalog, write_attribution
+        write_attribution(Catalog(cfg.assets_dir), used, out)
     return out
 
 

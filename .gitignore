@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
+
+# Assets téléchargés (volumineux, licences tierces) : seul le catalogue est versionné
+assets/models/
+assets/hdri/*
+!assets/hdri/.gitkeep
+assets/textures/
+assets/thumbs/
+assets/review.png

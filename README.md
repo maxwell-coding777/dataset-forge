@@ -73,21 +73,31 @@ Durée : ~5 s par image en 320×240 sur CPU (16 échantillons + débruitage).
 
 ### Réalisme : vrais assets
 
-Le moteur prend automatiquement les vrais assets s'ils sont présents, sinon il utilise les modèles procéduraux :
-
-```
-assets/
-├── 3d/person/*.glb     # modèles 3D (.glb, .gltf, .blend), normalisés automatiquement
-├── 3d/bicycle/*.glb    #   (posés au sol, orientés, mis à l'échelle réelle)
-├── 3d/car/*.glb
-└── hdri/*.hdr          # environnements HDRI (éclairage + reflets)
-```
+Le moteur sert de **base** : le réalisme vient d'assets qui existent déjà, comme des modèles de véhicules réels, des textures photoscannées et des HDRI. Le procédural sert de repli et de complément.
 
 ```bash
-uv run python -m dataset_forge.fetch --hdri 20      # HDRI CC0 depuis Poly Haven
+uv sync --extra 3d --extra assets
+uv run dataset-forge-assets fetch -c configs/assets.yaml     # télécharge depuis toutes les sources
+uv run dataset-forge-assets validate                          # contrôle qualité + vignettes
+uv run dataset-forge-assets review                            # planche assets/review.png
+uv run dataset-forge-assets list                              # état du catalogue
 ```
 
-Sources libres conseillées : Poly Haven (HDRI, textures, modèles CC0), Sketchfab (filtrer CC0/CC-BY), Quaternius, Kenney, ainsi que MakeHuman/MPFB pour générer des humains variés.
+| Source | Contenu | Licence |
+|---|---|---|
+| `url` | n'importe quel fichier (GitHub raw, archive .zip) | déclarée dans la config |
+| `polyhaven` | HDRI, textures PBR photoscannées, modèles | CC0 |
+| `ambientcg` | plus de 2 000 matériaux PBR | CC0 |
+| `objaverse` | ~800k modèles 3D issus de Sketchfab, triés par catégories LVIS (car, bicycle, person...) | CC-BY / CC0 par objet |
+| `sketchfab` | modèles téléchargeables (token `SKETCHFAB_API_TOKEN`) | par modèle |
+
+- **Catalogue** (`assets/catalog.json`) : origine, auteur et licence de chaque asset. Seules les licences permissives passent la validation.
+- **Validation** : import, nombre de triangles, proportions plausibles pour la classe (écarte les jouets, maquettes et mauvaises catégories), détection des matériaux de carrosserie, vignette de revue. Les glTF compressés Draco sont décompressés automatiquement.
+- **Rendu** : modèles réels mis à l'échelle réelle, carrosseries **recolorées** pour multiplier la diversité, textures photo plaquées à leur taille physique (avec usure procédurale par-dessus), HDRI à exposition normalisée.
+- **Licences** : chaque image liste ses assets dans `manifest.jsonl`, et `ATTRIBUTION.md` est généré avec les crédits CC-BY.
+- **Dosage** dans le preset : `real_asset_ratio`, `texture_probability`, `hdri_probability`.
+
+Il reste possible de déposer des fichiers à la main : `assets/3d/<classe>/*.glb`, `assets/hdri/*.hdr`.
 
 ### Ajouter une classe
 

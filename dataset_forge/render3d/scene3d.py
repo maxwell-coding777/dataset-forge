@@ -32,7 +32,10 @@ class Zone:
 # Ciel et lumière
 # ---------------------------------------------------------------------------
 
-def setup_world(p: dict, rng, hdri_dir: str | None):
+def setup_world(p: dict, rng, hdri_dir: str | None, hdri_assets=None, hdri_probability: float = 0.7):
+    """Ciel : HDRI photographique (catalogue ou dossier) ou ciel physique procédural.
+
+    Renvoie l'id de l'asset HDRI utilisé (ou None)."""
     sc = bpy.context.scene
     w = bpy.data.worlds.new("world")
     sc.world = w
@@ -43,18 +46,24 @@ def setup_world(p: dict, rng, hdri_dir: str | None):
     nt = w.node_tree
     out = nt.nodes["World Output"]
     bg_sky = nt.nodes["Background"]
-    hdris = sorted(Path(hdri_dir).glob("*.hdr")) + sorted(Path(hdri_dir).glob("*.exr")) if hdri_dir and Path(hdri_dir).is_dir() else []
-    if hdris:
+    cands = [(e.id, e.stats.get("mean_luminance"), path) for e, path in (hdri_assets or [])]
+    if hdri_dir and Path(hdri_dir).is_dir():
+        cands += [(None, None, f) for f in sorted(Path(hdri_dir).glob("*.hdr")) + sorted(Path(hdri_dir).glob("*.exr"))
+                  if not any(str(f) == str(c[2]) for c in cands)]
+    if cands and rng.random() < hdri_probability:
+        aid, lum, path = cands[rng.integers(len(cands))]
         env = nt.nodes.new("ShaderNodeTexEnvironment")
-        env.image = bpy.data.images.load(str(hdris[rng.integers(len(hdris))]))
+        env.image = bpy.data.images.load(str(path), check_existing=True)
         mapping = nt.nodes.new("ShaderNodeMapping")
         coord = nt.nodes.new("ShaderNodeTexCoord")
         mapping.inputs["Rotation"].default_value[2] = math.radians(p["sun_azimuth"])
         nt.links.new(coord.outputs["Generated"], mapping.inputs["Vector"])
         nt.links.new(mapping.outputs["Vector"], env.inputs["Vector"])
         nt.links.new(env.outputs["Color"], bg_sky.inputs["Color"])
-        bg_sky.inputs["Strength"].default_value = 1.0
-        return "hdri"
+        # Normalisation d'exposition : chaque HDRI a sa propre luminosité
+        strength = float(np.clip(0.5 / lum, 0.3, 5.0)) if lum else 1.0
+        bg_sky.inputs["Strength"].default_value = strength * float(rng.uniform(0.8, 1.2))
+        return aid
 
     sky = nt.nodes.new("ShaderNodeTexSky")
     for attr, val in (("sky_type", "MULTIPLE_SCATTERING"), ("sun_disc", True),
@@ -79,14 +88,16 @@ def setup_world(p: dict, rng, hdri_dir: str | None):
     nt.links.new(bg_sky.outputs[0], mix.inputs[1])
     nt.links.new(bg_grey.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
-    return "sky"
+    return None
 
 
 # ---------------------------------------------------------------------------
 # Route et décor
 # ---------------------------------------------------------------------------
 
-def build_street(p: dict, rng) -> list[Zone]:
+def build_street(p: dict, rng, tex=None) -> list[Zone]:
+    """`tex(role)` -> (dict de cartes PBR, id) ou None : textures du catalogue par rôle."""
+    tex = tex or (lambda role: None)
     lane_w = float(rng.uniform(2.9, 3.5))
     n_lanes = int(rng.choice([1, 2, 2, 2, 3, 4]))
     bike = p["bike_lane"]
@@ -121,18 +132,19 @@ def build_street(p: dict, rng) -> list[Zone]:
     bike_tint = (np.array((3.2, 1.0, 0.8)) if lane_kind < 0.35 else
                  np.array((0.9, 2.2, 1.0)) if lane_kind < 0.55 else np.array((1.15, 1.15, 1.2)))
     side_col = tuple(rng.uniform(0.35, 0.55) * rng.uniform(0.92, 1.05, 3))
+    road_tex, side_tex, curb_tex, verge_tex = tex("road"), tex("sidewalk"), tex("curb"), tex("verge")
     mats = {
-        "road": mt.asphalt(rng, tone, lane=True, wet=wet),
-        "bike_lane": mt.asphalt(rng, tone, lane=False, wet=wet, tint=tuple(bike_tint)),
-        "curb": mt.concrete(rng, (0.5, 0.5, 0.48)),
-        "sidewalk": mt.pavers(rng, side_col),
-        "verge": mt.grass(rng),
+        "road": mt.asphalt(rng, tone, lane=True, wet=wet, tex=road_tex),
+        "bike_lane": mt.asphalt(rng, tone, lane=False, wet=wet, tint=tuple(bike_tint), tex=road_tex),
+        "curb": mt.concrete(rng, (0.5, 0.5, 0.48), tex=curb_tex),
+        "sidewalk": mt.pavers(rng, side_col, tex=side_tex),
+        "verge": mt.grass(rng, tex=verge_tex),
     }
     for z in zones:
         h = 0.12 if z.name in ("curb", "sidewalk", "verge") else 0.0
         bl.box((ROAD_LENGTH, z.y1 - z.y0, 0.1 + h), (0, (z.y0 + z.y1) / 2, -0.05 + h / 2), mats[z.name], name=z.name)
     # Sol lointain
-    far = mt.grass(rng) if rng.random() < 0.4 else (mt.pavers(rng, side_col, kind="concrete") if rng.random() < 0.5
+    far = mt.grass(rng, tex=verge_tex) if rng.random() < 0.4 else (mt.pavers(rng, side_col, kind="concrete") if rng.random() < 0.5
                                                     else mt.asphalt(rng, tone * 1.2, lane=False))
     bl.plane((600, 600), (0, 0, -0.06), far)
 
@@ -200,7 +212,7 @@ def _tree(rng, x, y, trunk_mat, leaf_mat):
             poly.use_smooth = True
 
 
-def build_props(p: dict, rng, zones: list[Zone]):
+def build_props(p: dict, rng, zones: list[Zone], tex=None):
     """Décor : bâtiments, arbres, poteaux, panneaux (sources de vrais négatifs)."""
     dens = p["props_density"]
     ymin, ymax = zones[0].y0, zones[-1].y1
@@ -222,7 +234,7 @@ def build_props(p: dict, rng, zones: list[Zone]):
                 wall = tuple(float(c) for c in rng.uniform(0.25, 0.75) * np.array(rng.uniform(0.85, 1.05, 3)))
                 win = tuple(float(c) for c in rng.uniform(0.02, 0.08) * np.array(rng.uniform(0.8, 1.3, 3)))
                 yc = edge + side * (setback + depth / 2)
-                bl.box((wdt, depth, h), (x + wdt / 2, yc, h / 2), mt.facade(rng, wall, win))
+                bl.box((wdt, depth, h), (x + wdt / 2, yc, h / 2), mt.facade(rng, wall, win, tex=(tex or (lambda r: None))("wall")))
                 bl.box((wdt + 0.3, depth + 0.3, 0.3), (x + wdt / 2, yc, h + 0.15), stone)  # corniche
                 if rng.random() < 0.5:  # rez-de-chaussée commerçant : grande vitrine
                     bl.box((wdt * 0.9, 0.05, 2.4), (x + wdt / 2, yc - side * (depth / 2 + 0.03), 1.3),

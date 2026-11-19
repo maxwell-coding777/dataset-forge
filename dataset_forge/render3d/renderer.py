@@ -131,9 +131,28 @@ class Renderer3D:
         rng = np.random.default_rng(plan.seed)
         bpy.ops.wm.read_factory_settings(use_empty=True)
         self._setup_render(p)
-        setup_world(p, rng, cfg.render3d.get("hdri_dir"))
-        zones = build_street(p, rng)
-        build_props(p, rng, zones)
+        used: list[str] = []
+        lib = self.assets
+        hdri_assets = [(e, lib.catalog.abspath(e)) for e in lib.hdris()]
+        hid = setup_world(p, rng, cfg.render3d.get("hdri_dir"), hdri_assets,
+                          cfg.render3d.get("hdri_probability", 0.7))
+        if hid:
+            used.append(hid)
+        tex_cache: dict = {}
+
+        def tex(role):
+            """Une texture du catalogue par rôle et par image (cohérence de la rue)."""
+            if role not in tex_cache:
+                cands = lib.textures(role)
+                use = cands and rng.random() < cfg.render3d.get("texture_probability", 0.85)
+                e = cands[rng.integers(len(cands))] if use else None
+                tex_cache[role] = lib.texture_maps(e) if e else None
+                if e:
+                    used.append(e.id)
+            return tex_cache[role]
+
+        zones = build_street(p, rng, tex)
+        build_props(p, rng, zones, tex)
         cam = setup_camera(p, rng, zones, (W, H))
         clear_camera_surroundings(cam)
 
@@ -144,7 +163,12 @@ class Renderer3D:
             pos, zone = self._place(op, cls, cam, zones, placed, rng)
             if pos is None:
                 continue
-            built = self.assets.build(cls, rng) if self.assets.has(cls) else OBJECTS[cls].build(rng, ctx)
+            real = self.assets.has(cls) and (cls not in OBJECTS or rng.random() < cfg.render3d.get("real_asset_ratio", 0.85))
+            if real:
+                built, aid = self.assets.build(cls, rng)
+                used.append(aid)
+            else:
+                built = OBJECTS[cls].build(rng, ctx)
             root = built.root
             root.location = pos
             if zone.direction and cls != "person":
@@ -194,4 +218,5 @@ class Renderer3D:
         img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
         if cfg.color_mode == "grayscale":
             img = img.convert("L")
+        plan.params["assets"] = sorted(set(used))
         return Sample(img, boxes, plan, rendered)

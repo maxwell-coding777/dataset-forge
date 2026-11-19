@@ -70,3 +70,16 @@ def test_3d_smoke(tmp_path: Path):
     assert rep["images"] == 2 and rep["resolution"] == "160x120"
     coco = json.loads((tmp_path / "annotations_train.json").read_text())
     assert all("visibility" in a for a in coco["annotations"])
+
+
+def test_catalog_and_attribution(tmp_path: Path):
+    from dataset_forge.assets.catalog import AssetEntry, Catalog, write_attribution
+    c = Catalog(tmp_path)
+    c.add(AssetEntry("a", "model", "models/car/a.glb", "CC-BY-4.0", "url", cls="car", status="ok", author="X"))
+    c.add(AssetEntry("b", "hdri", "hdri/b.hdr", "CC0-1.0", "url", status="ok", tags=["night"]))
+    c.save()
+    c2 = Catalog(tmp_path)
+    assert [e.id for e in c2.query("model", cls="car")] == ["a"]
+    assert c2.query("hdri", exclude_tags=("night",)) == []
+    write_attribution(c2, {"a", "b"}, tmp_path)
+    assert "CC-BY-4.0" in (tmp_path / "ATTRIBUTION.md").read_text()

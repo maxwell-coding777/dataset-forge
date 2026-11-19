@@ -1,21 +1,26 @@
-"""Chargement de vrais modèles 3D (.glb / .gltf / .blend) depuis assets/3d/<classe>/.
+"""Utilisation des assets du catalogue dans le rendu 3D.
 
-Les modèles sont normalisés automatiquement : posés au sol, centrés, orientés
-(plus grande dimension horizontale sur l'axe X) et mis à l'échelle réelle de la
-classe. Un modèle trouvé pour une classe remplace le modèle procédural.
+- Modèles : import, normalisation (centre, sol, orientation, échelle réelle),
+  recoloration de la carrosserie pour multiplier la diversité.
+- HDRI : éclairage et arrière-plan photographiques.
+- Textures PBR : sols et murs selon leur rôle (road, sidewalk, wall...).
+Le procédural sert de repli quand le catalogue ne couvre pas un besoin.
 """
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
+from ..assets.catalog import AssetEntry, Catalog
+from ..assets.validate import import_model
 from . import bl
-from .objects3d import Built
+from .objects3d import CAR_PAINT, Built
 
-# Dimension de référence (m) : (axe, min, max). axe = "x" longueur, "z" hauteur
+# Dimension de référence (m) : (axe, min, max) — "x" longueur, "z" hauteur
 REAL_SIZE = {
     "person": ("z", 1.5, 1.95),
     "bicycle": ("x", 1.6, 1.85),
@@ -25,51 +30,100 @@ REAL_SIZE = {
     "truck": ("x", 6.0, 10.0),
     "scooter": ("x", 1.0, 1.2),
 }
-EXTS = (".glb", ".gltf", ".blend")
+EXTS = (".glb", ".gltf", ".blend", ".fbx", ".obj")
 
 
 class AssetLibrary3D:
     def __init__(self, root: str | None, classes: list[str]):
-        self.items: dict[str, list[Path]] = {}
-        base = Path(root) / "3d" if root else None
-        if base and base.is_dir():
+        self.catalog = Catalog(root) if root and Path(root).is_dir() else None
+        self.models: dict[str, list[AssetEntry]] = {}
+        if self.catalog:
             for c in classes:
-                files = sorted(f for f in (base / c).glob("*") if f.suffix.lower() in EXTS)
-                if files:
-                    self.items[c] = files
+                found = self.catalog.query("model", cls=c)
+                # Fichiers déposés à la main dans assets/3d/<classe>/ (sans passer par le catalogue)
+                manual = Path(root) / "3d" / c
+                if manual.is_dir():
+                    for f in sorted(manual.glob("*")):
+                        if f.suffix.lower() in EXTS:
+                            found.append(AssetEntry(f"local_{f.stem}", "model", str(f.relative_to(root)),
+                                                    "local", "local", cls=c, status="ok"))
+                if found:
+                    self.models[c] = found
 
     def has(self, cls: str) -> bool:
-        return cls in self.items
+        return bool(self.models.get(cls))
 
-    def build(self, cls: str, rng) -> Built:
-        path = self.items[cls][rng.integers(len(self.items[cls]))]
-        before = set(bpy.data.objects)
-        if path.suffix.lower() == ".blend":
-            with bpy.data.libraries.load(str(path)) as (src, dst):
-                dst.objects = src.objects
-            for o in dst.objects:
-                if o is not None:
-                    bpy.context.scene.collection.objects.link(o)
-        else:
-            bpy.ops.import_scene.gltf(filepath=str(path))
-        new = [o for o in bpy.data.objects if o not in before]
+    # ------------------------------------------------------------------
+    def build(self, cls: str, rng) -> tuple[Built, str]:
+        e = self.models[cls][rng.integers(len(self.models[cls]))]
+        objs = import_model(self.catalog.abspath(e))
         root = bl.empty(cls)
-        for o in new:
+        for o in objs:
             if o.parent is None:
                 o.parent = root
         bpy.context.view_layer.update()
-        meshes = [o for o in new if o.type == "MESH"]
-        pts = np.array([tuple(o.matrix_world @ v.co) for o in meshes for v in o.data.vertices])
-        lo, hi = pts.min(0), pts.max(0)
-        ext = hi - lo
-        if ext[1] > ext[0]:  # orienter la longueur selon X
-            root.rotation_euler[2] = np.pi / 2
-            ext[0], ext[1] = ext[1], ext[0]
-        axis, a, b = REAL_SIZE.get(cls, ("z", 1.0, 1.0))
-        cur = ext[0] if axis == "x" else ext[2]
-        k = float(rng.uniform(a, b)) / max(cur, 1e-6)
-        root.scale = (k, k, k)
-        center = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]))
+        st = e.stats
+        if "lo" in st:
+            lo, hi, rot90 = Vector(st["lo"]), Vector(st["hi"]), st.get("rot90", False)
+        else:  # asset local non validé : on mesure maintenant
+            from ..assets.validate import mesh_stats
+            ms = mesh_stats(objs)
+            lo, hi = Vector(ms["lo"]), Vector(ms["hi"])
+            rot90 = (hi - lo).y > (hi - lo).x
+        c = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
         for o in root.children:
-            o.location -= center
-        return Built(root)
+            o.matrix_world = Matrix.Translation(-c) @ o.matrix_world
+        ext = hi - lo
+        length, height = max(ext.x, ext.y), ext.z
+        axis, a, b = REAL_SIZE.get(cls, ("z", 1.0, 1.0))
+        k = float(rng.uniform(a, b)) / max(length if axis == "x" else height, 1e-6)
+        # Racine intermédiaire : orientation + échelle, puis la racine "classe" reçoit position/lacet
+        inner = bl.empty(f"{cls}_norm")
+        for o in list(root.children):
+            o.parent = inner
+            o.matrix_parent_inverse = Matrix.Identity(4)
+        inner.parent = root
+        inner.scale = (k, k, k)
+        inner.rotation_euler[2] = (math.pi / 2 if rot90 else 0.0) + (math.pi if rng.random() < 0.5 else 0.0)
+        self._recolor(objs, st.get("paint_materials", []), cls, rng)
+        return Built(root), e.id
+
+    @staticmethod
+    def _recolor(objs, names: list[str], cls: str, rng):
+        """Change la couleur de carrosserie (copie du matériau, l'original reste intact)."""
+        if cls != "car" or not names or rng.random() < 0.15:
+            return
+        col = bl.pick(rng, CAR_PAINT)
+        col = tuple(float(np.clip(x * rng.uniform(0.92, 1.08), 0, 1)) for x in col)
+        done = {}
+        for o in objs:
+            for s in getattr(o, "material_slots", []):
+                m = s.material
+                if m is None or m.name not in names:
+                    continue
+                if m.name not in done:
+                    nm = m.copy()
+                    b = next((n for n in nm.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                    if b is not None and not b.inputs["Base Color"].is_linked:
+                        b.inputs["Base Color"].default_value = (*col, 1.0)
+                    done[m.name] = nm
+                s.material = done[m.name]
+
+    # ------------------------------------------------------------------
+    def hdris(self, include_night: bool = False) -> list[AssetEntry]:
+        if not self.catalog:
+            return []
+        return self.catalog.query("hdri", exclude_tags=() if include_night else ("night", "indoor"))
+
+    def textures(self, role: str) -> list[AssetEntry]:
+        return self.catalog.query("texture", role=role) if self.catalog else []
+
+    def texture_maps(self, e: AssetEntry) -> dict:
+        d = self.catalog.abspath(e)
+        maps = {}
+        for key in ("albedo", "normal", "roughness"):
+            f = next(iter(sorted(d.glob(f"{key}.*"))), None)
+            if f is not None:
+                maps[key] = str(f)
+        maps["size_m"] = float(e.stats.get("size_m", 2.0))
+        return maps

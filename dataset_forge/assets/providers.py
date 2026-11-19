@@ -1,0 +1,297 @@
+"""Fournisseurs d'assets : récupèrent des fichiers et les enregistrent dans le catalogue.
+
+| fournisseur | contenu | licence | accès |
+|---|---|---|---|
+| url        | tout fichier (GitHub raw, site perso, archive .zip) | déclarée dans la config | libre |
+| polyhaven  | HDRI, textures PBR photoscannées, modèles | CC0 | API publique |
+| ambientcg  | textures PBR (2000+) | CC0 | API publique |
+| objaverse  | ~800k modèles 3D (Sketchfab), catégories LVIS | par objet (CC-BY, CC0...) | paquet `objaverse` |
+| sketchfab  | modèles téléchargeables | par modèle | token API (SKETCHFAB_API_TOKEN) |
+
+Chaque fournisseur ne fait que télécharger et cataloguer (statut "pending") :
+la validation (`dataset-forge-assets validate`) décide ensuite ce qui est utilisable.
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import shutil
+import urllib.parse
+import urllib.request
+import zipfile
+from pathlib import Path
+
+from .catalog import PERMISSIVE, AssetEntry, Catalog
+
+UA = {"User-Agent": "dataset-forge/0.4 (+https://github.com/maxwell-coding777/dataset-forge)"}
+MODEL_EXTS = (".glb", ".gltf", ".blend", ".fbx", ".obj")
+
+
+def http_get(url: str, headers: dict | None = None, timeout: int = 120) -> bytes:
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def http_json(url: str, headers: dict | None = None):
+    return json.loads(http_get(url, headers))
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")[:60]
+
+
+def _save(dest: Path, data: bytes) -> Path:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return dest
+
+
+def _extract_model(data: bytes, dest_dir: Path) -> Path | None:
+    """Décompresse une archive et renvoie le fichier modèle principal."""
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        z.extractall(dest_dir)
+    cands = [p for p in dest_dir.rglob("*") if p.suffix.lower() in MODEL_EXTS]
+    order = {e: i for i, e in enumerate(MODEL_EXTS)}
+    return sorted(cands, key=lambda p: (order[p.suffix.lower()], len(str(p))))[0] if cands else None
+
+
+# ---------------------------------------------------------------------------
+# URL directe (GitHub raw, etc.)
+# ---------------------------------------------------------------------------
+
+def fetch_url(cat: Catalog, src: dict, log=print):
+    kind = src["kind"]
+    aid = src.get("id") or slug(Path(urllib.parse.urlparse(src["url"]).path).stem)
+    if cat.has(aid):
+        log(f"  = {aid} (déjà présent)")
+        return
+    data = http_get(src["url"])
+    name = Path(urllib.parse.urlparse(src["url"]).path).name
+    if kind == "model":
+        base = Path("models") / src["class"] / aid
+        if name.lower().endswith(".zip"):
+            f = _extract_model(data, cat.root / base)
+            if f is None:
+                log(f"  ! {aid} : aucun modèle dans l'archive")
+                return
+            path = f.relative_to(cat.root)
+        else:
+            path = base / name
+            _save(cat.root / path, data)
+    elif kind == "hdri":
+        path = Path("hdri") / f"{aid}{Path(name).suffix}"
+        _save(cat.root / path, data)
+    elif kind == "texture":
+        path = Path("textures") / src["role"] / aid
+        if name.lower().endswith(".zip"):
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                z.extractall(cat.root / path)
+        else:
+            _save(cat.root / path / f"albedo{Path(name).suffix}", data)
+    else:
+        raise ValueError(f"kind inconnu : {kind}")
+    cat.add(AssetEntry(id=aid, kind=kind, path=str(path), license=src.get("license", "unknown"), source="url",
+                       cls=src.get("class"), role=src.get("role"), author=src.get("author", ""),
+                       url=src.get("page", src["url"]), tags=src.get("tags", []),
+                       stats={k: src[k] for k in ("size_m", "real_size") if k in src}))
+    log(f"  + {aid} ({kind}, {src.get('license', '?')})")
+
+
+# ---------------------------------------------------------------------------
+# Poly Haven (CC0)
+# ---------------------------------------------------------------------------
+
+PH_API = "https://api.polyhaven.com"
+
+
+def fetch_polyhaven(cat: Catalog, src: dict, log=print):
+    kind, res = src["kind"], src.get("resolution", "1k")
+    if kind == "hdri":
+        assets = {}
+        for c in src.get("categories", ["urban"]):
+            assets.update(http_json(f"{PH_API}/assets?t=hdris&c={c}"))
+        ids = sorted(assets, key=lambda k: -assets[k].get("download_count", 0))
+        ids = [i for i in ids if not any(t in assets[i].get("categories", []) for t in src.get("exclude", ["night"]))]
+        for aid in ids[: src.get("count", 20)]:
+            eid = f"ph_{aid}"
+            if cat.has(eid):
+                continue
+            f = http_json(f"{PH_API}/files/{aid}")["hdri"][res]["hdr"]
+            path = Path("hdri") / f"{eid}_{res}.hdr"
+            _save(cat.root / path, http_get(f["url"]))
+            cat.add(AssetEntry(eid, "hdri", str(path), "CC0-1.0", "polyhaven", author=", ".join(assets[aid].get("authors", {})),
+                               url=f"https://polyhaven.com/a/{aid}", tags=assets[aid].get("categories", [])))
+            log(f"  + {eid}")
+    elif kind == "texture":
+        for role, queries in src["roles"].items():
+            found = {}
+            for q in queries:
+                found.update(http_json(f"{PH_API}/assets?t=textures&c={q}"))
+            ids = sorted(found, key=lambda k: -found[k].get("download_count", 0))[: src.get("per_role", 4)]
+            for aid in ids:
+                eid = f"ph_{aid}"
+                if cat.has(eid):
+                    continue
+                files = http_json(f"{PH_API}/files/{aid}")
+                info = http_json(f"{PH_API}/info/{aid}")
+                d = Path("textures") / role / eid
+                for key, out in (("Diffuse", "albedo"), ("nor_gl", "normal"), ("Rough", "roughness")):
+                    if key in files and res in files[key]:
+                        u = files[key][res].get("jpg", files[key][res].get("png"))["url"]
+                        _save(cat.root / d / f"{out}{Path(u).suffix}", http_get(u))
+                size_m = (info.get("dimensions", [2000, 2000])[0] or 2000) / 1000.0  # mm -> m
+                cat.add(AssetEntry(eid, "texture", str(d), "CC0-1.0", "polyhaven", role=role,
+                                   author=", ".join(info.get("authors", {})), url=f"https://polyhaven.com/a/{aid}",
+                                   tags=found[aid].get("categories", []), stats={"size_m": size_m}))
+                log(f"  + {eid} ({role})")
+    elif kind == "model":
+        for cls, queries in src["classes"].items():
+            found = {}
+            for q in queries:
+                found.update(http_json(f"{PH_API}/assets?t=models&c={q}"))
+            for aid in sorted(found)[: src.get("per_class", 10)]:
+                eid = f"ph_{aid}"
+                if cat.has(eid):
+                    continue
+                g = http_json(f"{PH_API}/files/{aid}")["gltf"][res]["gltf"]
+                d = cat.root / "models" / cls / eid
+                _save(d / Path(g["url"]).name, http_get(g["url"]))
+                for rel, inc in g.get("include", {}).items():  # textures et .bin référencés
+                    _save(d / rel, http_get(inc["url"]))
+                cat.add(AssetEntry(eid, "model", str((d / Path(g["url"]).name).relative_to(cat.root)), "CC0-1.0",
+                                   "polyhaven", cls=cls, url=f"https://polyhaven.com/a/{aid}"))
+                log(f"  + {eid} ({cls})")
+
+
+# ---------------------------------------------------------------------------
+# ambientCG (CC0)
+# ---------------------------------------------------------------------------
+
+def fetch_ambientcg(cat: Catalog, src: dict, log=print):
+    res = src.get("resolution", "1K-JPG")
+    for role, queries in src["roles"].items():
+        n = 0
+        for q in queries:
+            url = ("https://ambientcg.com/api/v2/full_json?type=Material&include=downloadData,dimensionsData"
+                   f"&sort=Popular&limit={src.get('per_role', 4) * 2}&q={urllib.parse.quote(q)}")
+            for a in http_json(url).get("foundAssets", []):
+                if n >= src.get("per_role", 4):
+                    break
+                eid = f"acg_{a['assetId']}"
+                if cat.has(eid):
+                    n += 1
+                    continue
+                dls = a["downloadFolders"]["default"]["downloadFiletypeCategories"]["zip"]["downloads"]
+                dl = next((d for d in dls if d["attribute"] == res), None)
+                if dl is None:
+                    continue
+                d = cat.root / "textures" / role / eid
+                with zipfile.ZipFile(io.BytesIO(http_get(dl["downloadLink"]))) as z:
+                    z.extractall(d)
+                # Normalisation des noms : *_Color -> albedo, *_NormalGL -> normal, *_Roughness -> roughness
+                for f in list(d.iterdir()):
+                    for pat, out in (("_Color", "albedo"), ("_NormalGL", "normal"), ("_Roughness", "roughness")):
+                        if pat in f.name:
+                            f.rename(d / f"{out}{f.suffix}")
+                size_m = float(a.get("dimensionX") or 200) / 100.0 if a.get("dimensionX") else 2.0
+                cat.add(AssetEntry(eid, "texture", str(d.relative_to(cat.root)), "CC0-1.0", "ambientcg", role=role,
+                                   url=f"https://ambientcg.com/view?id={a['assetId']}", tags=a.get("tags", []),
+                                   stats={"size_m": size_m}))
+                log(f"  + {eid} ({role})")
+                n += 1
+
+
+# ---------------------------------------------------------------------------
+# Objaverse (Sketchfab, catégories LVIS)
+# ---------------------------------------------------------------------------
+
+OBJAVERSE_LICENSES = {"by": "CC-BY-4.0", "by-sa": "CC-BY-SA-4.0", "cc0": "CC0-1.0"}
+
+
+def fetch_objaverse(cat: Catalog, src: dict, log=print):
+    try:
+        import objaverse  # uv sync --extra assets
+    except ImportError as e:
+        raise RuntimeError("Installer le paquet objaverse : uv sync --extra assets") from e
+    lvis = objaverse.load_lvis_annotations()
+    for cls, cats in src["classes"].items():
+        uids = [u for c in cats for u in lvis.get(c, [])]
+        missing = [c for c in cats if c not in lvis]
+        if missing:
+            log(f"  ! catégories LVIS inconnues : {missing}")
+        ann = objaverse.load_annotations(uids)
+        ok = []
+        for u in uids:
+            a = ann.get(u, {})
+            lic = OBJAVERSE_LICENSES.get(a.get("license", ""))
+            if lic and lic in src.get("licenses", PERMISSIVE) and not cat.has(f"ov_{u}"):
+                # Les modèles "aimés" et vus sont en moyenne de meilleure qualité
+                ok.append((a.get("likeCount", 0) + a.get("viewCount", 0) / 100, u, a, lic))
+        ok.sort(reverse=True)
+        sel = ok[: src.get("per_class", 20)]
+        paths = objaverse.load_objects([u for _, u, _, _ in sel], download_processes=src.get("processes", 4))
+        for _, u, a, lic in sel:
+            if u not in paths:
+                continue
+            d = cat.root / "models" / cls / f"ov_{u}"
+            d.mkdir(parents=True, exist_ok=True)
+            dst = d / "model.glb"
+            shutil.copy(paths[u], dst)
+            cat.add(AssetEntry(f"ov_{u}", "model", str(dst.relative_to(cat.root)), lic, "objaverse", cls=cls,
+                               author=a.get("user", {}).get("displayName", ""), url=a.get("viewerUrl", ""),
+                               tags=[t.get("name", "") for t in a.get("tags", [])][:10]))
+            log(f"  + ov_{u} ({cls}, {lic}) {a.get('name', '')}")
+
+
+# ---------------------------------------------------------------------------
+# Sketchfab (API officielle, token requis)
+# ---------------------------------------------------------------------------
+
+SKETCHFAB_LICENSES = {"cc0": "CC0-1.0", "by": "CC-BY-4.0", "by-sa": "CC-BY-SA-4.0"}
+
+
+def fetch_sketchfab(cat: Catalog, src: dict, log=print):
+    token = os.environ.get(src.get("token_env", "SKETCHFAB_API_TOKEN"))
+    if not token:
+        raise RuntimeError("Définir SKETCHFAB_API_TOKEN (https://sketchfab.com/settings/password)")
+    auth = {"Authorization": f"Token {token}"}
+    for cls, query in src["classes"].items():
+        n = 0
+        for lic_slug in src.get("licenses", ["cc0", "by"]):
+            url = ("https://api.sketchfab.com/v3/search?type=models&downloadable=true&archives_flavours=false"
+                   f"&sort_by=-likeCount&license={lic_slug}&q={urllib.parse.quote(query)}"
+                   f"&max_face_count={src.get('max_faces', 300000)}")
+            for m in http_json(url, auth).get("results", []):
+                if n >= src.get("per_class", 10):
+                    break
+                eid = f"sf_{m['uid']}"
+                if cat.has(eid):
+                    continue
+                dl = http_json(f"https://api.sketchfab.com/v3/models/{m['uid']}/download", auth)
+                link = (dl.get("glb") or dl.get("gltf") or {}).get("url")
+                if not link:
+                    continue
+                d = cat.root / "models" / cls / eid
+                data = http_get(link)
+                if dl.get("glb"):
+                    f = _save(d / "model.glb", data)
+                else:
+                    f = _extract_model(data, d)
+                cat.add(AssetEntry(eid, "model", str(f.relative_to(cat.root)), SKETCHFAB_LICENSES[lic_slug], "sketchfab",
+                                   cls=cls, author=m.get("user", {}).get("displayName", ""), url=m.get("viewerUrl", ""),
+                                   tags=[t["name"] for t in m.get("tags", [])][:10]))
+                log(f"  + {eid} ({cls}) {m.get('name', '')}")
+                n += 1
+
+
+PROVIDERS = {
+    "url": fetch_url,
+    "polyhaven": fetch_polyhaven,
+    "ambientcg": fetch_ambientcg,
+    "objaverse": fetch_objaverse,
+    "sketchfab": fetch_sketchfab,
+}
