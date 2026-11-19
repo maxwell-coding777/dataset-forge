@@ -336,8 +336,10 @@ class AssetLibrary3D:
         top = a[a[:, 2] >= 0.82 * zmax]
         xt = top[:, 0] - mid
         wf, wr = width(top[xt > 0]), width(top[xt < 0])
-        override = getattr(self_entry, "stats", {}).get("front") if (self_entry := (ctx or {}).get("_entry")) else None
-        front = int(override) if override in (1, -1) else (1 if wf >= wr else -1)
+        entry = (ctx or {}).get("_entry")
+        front = 1 if wf >= wr else -1
+        if entry is not None and entry.stats.get("front_flip"):  # correction manuelle après revue visuelle
+            front = -front
         if front < 0:  # guidon vers -X : on retourne le vélo (rotation de 180° autour de l'origine)
             inner.rotation_euler[2] += math.pi
             bpy.context.view_layer.update()
@@ -352,6 +354,7 @@ class AssetLibrary3D:
         bar = Vector((xb - 0.04, 0.0, zb - 0.02))
         bb = Vector((xs + 0.1 * L, 0.0, 0.17 * L))
         meta = {"saddle": saddle, "bar": bar, "bb": bb, "crank": 0.1 * L, "phase": float(rng.uniform(0, 2 * math.pi))}
+        root["saddle"], root["bar"] = list(saddle), list(bar)  # propriétés : contrôle visuel (banc d'essai)
         rider_fn = (ctx or {}).get("rider_fn")
         # Un vélo réel ne reçoit qu'un vrai scan : le cycliste procédural ne s'adapte bien qu'au vélo procédural
         # (dont il connaît la géométrie exacte). Sans scan valide : None -> le moteur bascule sur un vélo procédural.
