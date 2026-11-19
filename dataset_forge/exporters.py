@@ -75,6 +75,10 @@ def export_dataset(cfg: ForgeConfig, preview: bool = True) -> Path:
         f"path: {out.resolve()}\ntrain: images/train\nval: images/val\nnames:\n{names}\n", encoding="utf-8")
 
     write_report(report.build(engine.dedup), out)
+    # Données brutes du rapport : permettent de refaire le rapport après fusion de lots (dataset-forge-parallel)
+    with open(out / "records.jsonl", "w", encoding="utf-8") as f:
+        for r in report.records:
+            f.write(json.dumps(r, default=float) + "\n")
     used = {a for r in report.records for a in r["params"].get("assets", [])}
     if used and cfg.assets_dir:
         from .assets.catalog import Catalog, write_attribution

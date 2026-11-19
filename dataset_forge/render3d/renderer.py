@@ -62,16 +62,52 @@ class Renderer3D:
         sc = bpy.context.scene
         r = self.cfg.render3d
         sc.render.engine = "CYCLES"
-        sc.cycles.device = "CPU"
+        sc.cycles.device = self._gpu_device(r.get("device", "cpu"))
         sc.cycles.samples = int(r.get("samples", 16))
         sc.cycles.use_adaptive_sampling = True
         sc.cycles.use_denoising = bool(r.get("denoise", True))
         sc.cycles.max_bounces = int(r.get("max_bounces", 4))
+        if r.get("threads"):  # rendu parallèle : chaque processus prend sa part des cœurs
+            sc.render.threads_mode, sc.render.threads = "FIXED", int(r["threads"])
         sc.render.resolution_percentage = 100
         sc.render.image_settings.file_format = "PNG"
         sc.render.image_settings.color_mode = "RGB"
         sc.view_settings.view_transform = "AgX"
         sc.view_settings.exposure = float(p.get("exposure_ev", 0.0))
+
+    _gpu_backend: str | None = None
+    _gpu_checked = False
+
+    def _gpu_device(self, want: str) -> str:
+        """`render3d.device` : cpu | gpu | auto. Premier backend disponible : OptiX, CUDA, HIP, Metal, oneAPI.
+
+        Les préférences sont réinitialisées avec la scène : le backend trouvé est réappliqué à chaque image.
+        """
+        want = str(want).lower()
+        if want == "cpu":
+            return "CPU"
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        backends = [Renderer3D._gpu_backend] if Renderer3D._gpu_checked else ["OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"]
+        for b in backends:
+            if b is None:
+                break
+            try:
+                prefs.compute_device_type = b
+                prefs.get_devices()
+            except (TypeError, ValueError, RuntimeError):
+                continue
+            devs = [d for d in prefs.devices if d.type == b]
+            if devs:
+                for d in prefs.devices:
+                    d.use = d.type == b
+                if not Renderer3D._gpu_checked:
+                    print(f"  rendu GPU : {b} ({', '.join(d.name for d in devs)})")
+                Renderer3D._gpu_backend, Renderer3D._gpu_checked = b, True
+                return "GPU"
+        if not Renderer3D._gpu_checked and want == "gpu":
+            print("  ! render3d.device = gpu, mais aucun GPU compatible : rendu CPU")
+        Renderer3D._gpu_backend, Renderer3D._gpu_checked = None, True
+        return "CPU"
 
     def _place(self, op: ObjectPlan, cls: str, cam, zones, placed, rng, zone_w: dict | None = None,
                distractor: bool = False):

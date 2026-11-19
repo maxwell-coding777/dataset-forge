@@ -15,11 +15,15 @@ dependencies = [
 3d = ["bpy>=5.0", "DracoPy>=1.4"]  # DracoPy : décompression des glTF Draco (absente de bpy)
 # Fournisseurs d'assets supplémentaires (Objaverse). Installer avec : uv sync --extra assets
 assets = ["objaverse>=0.1.7"]
+# Augmentation pendant l'entraînement, calée sur le capteur (dataset_forge.augment). uv sync --extra train
+train = ["albumentations>=2.0"]
 
 [project.scripts]
 dataset-forge = "dataset_forge.cli:main"
 dataset-forge-assets = "dataset_forge.assets.cli:main"
 dataset-forge-sensor = "dataset_forge.sensor_stats:main"
+dataset-forge-parallel = "dataset_forge.parallel:main"
+dataset-forge-augment = "dataset_forge.augment:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]

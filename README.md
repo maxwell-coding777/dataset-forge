@@ -84,6 +84,50 @@ uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/image
 | Contexte **non annoté** | piétons (dont certains traversent la piste), voitures en fond, **trottinettes** avec conducteur (négatif difficile) | `scene3d_options.distractors` |
 | Détails | marquages vélo, débris et feuilles au sol, haies, barrières, mobilier urbain réel | — |
 
+## Produire à grande échelle et entraîner
+
+### Rendu parallèle par lots (`dataset-forge-parallel`)
+
+```bash
+uv run dataset-forge-parallel -c configs/bike3d.yaml -n 10000 -j 4 -o output/bike_qqvga
+```
+
+Le dataset est découpé en lots de 250 images (`--shard-size`). Chaque lot est un dataset complet et reproductible, avec sa propre graine, son plan stratifié et ses quotas. Les lots sont rendus en parallèle, `-j` à la fois, et chaque processus reçoit sa part des cœurs (`render3d.threads`). La fusion renumérote les images, regroupe YOLO, COCO, le manifeste et les crédits, puis refait le rapport qualité et la mesure de redondance **sur l'ensemble**, y compris entre lots.
+
+**Reprise** : relancer la même commande. Les lots terminés sont gardés, un lot interrompu est refait. `--merge-only` fusionne sans rendre.
+
+### Rendu GPU
+
+`render3d.device: auto` (preset `bike3d`) utilise le premier backend disponible parmi OptiX, CUDA, HIP, Metal et oneAPI, sinon le CPU. Valeurs possibles : `cpu`, `gpu`, `auto`.
+
+### Augmentation d'entraînement calée sur le capteur (`dataset-forge-augment`)
+
+Le rendu fixe une dégradation par image. L'augmentation en ajoute à chaque époque, sans re-rendre. Les amplitudes sont une fraction (`--strength`, 0,5 par défaut) des plages de `camera:` : flou, bougé, bruit, gamma, contraste, vignettage, distorsion, JPEG. S'y ajoutent un miroir horizontal (vélos de profil dans les deux sens) et un léger recadrage. Les boîtes YOLO suivent les transformations géométriques. Une boîte réduite sous `min_box_area` n'est plus comptée, et le niveau de gris est conservé.
+
+```bash
+uv sync --extra train
+uv run dataset-forge-augment -c configs/bike3d.yaml --data output/bike_qqvga --preview aug.png        # planche
+uv run dataset-forge-augment -c configs/bike3d.yaml --data output/bike_qqvga --copies 2 -o output/bike_aug
+```
+
+Pour l'utiliser en ligne, dans sa propre boucle d'entraînement :
+
+```python
+from dataset_forge.augment import sensor_augmentations
+aug = sensor_augmentations("configs/bike3d.yaml")
+out = aug(image=img, bboxes=yolo_boxes, class_labels=labels)
+```
+
+### Inspirations
+
+Ces outils reprennent des idées éprouvées par d'autres projets :
+
+- **Kubric** : rendu distribué en lots reproductibles.
+- **BlenderProc** : choix du périphérique de rendu.
+- **Albumentations** : augmentation qui conserve les boîtes.
+
+La calibration sur le vrai capteur (`dataset-forge-sensor`) reste l'étape à ne pas sauter.
+
 ## Conçu pour l'entraînement ML
 
 Le dataset est **planifié avant d'être rendu**, et chaque paramètre suit une distribution déclarée dans `configs/default.yaml`.

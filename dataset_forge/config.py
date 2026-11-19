@@ -72,7 +72,7 @@ class ForgeConfig:
     scene3d_options: dict = field(default_factory=lambda: {"rider_probability": 0.6})
     class_zones: dict = field(default_factory=dict)  # ex. {bicycle: {bike_lane: 0.8, road: 0.2}}
     render3d: dict = field(default_factory=lambda: {
-        "samples": 16, "denoise": True, "max_bounces": 4, "max_distance": 70,
+        "samples": 16, "denoise": True, "max_bounces": 4, "max_distance": 70, "device": "cpu",
         "min_visibility": 0.15, "min_box_px": 4, "min_object_px": 12, "hdri_dir": None,
         "hdri_probability": 0.7, "texture_probability": 0.85, "real_asset_ratio": 0.85,
     })

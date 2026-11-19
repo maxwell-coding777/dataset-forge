@@ -42,6 +42,7 @@ scene3d_options:
   rider_probability: 0.6    # vélos avec cycliste (le cycliste est annoté "person")
 
 render3d:
+  device: auto              # cpu | gpu | auto (OptiX, CUDA, HIP, Metal si disponible, sinon CPU)
   samples: 16               # échantillons Cycles (débruitage activé)
   denoise: true
   max_distance: 70          # m : au-delà, les objets sont trop petits pour être utiles

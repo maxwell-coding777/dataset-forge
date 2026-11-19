@@ -77,6 +77,7 @@ scene3d_options:
       aim: bike_lane
 
 render3d:
+  device: auto              # cpu | gpu | auto (OptiX, CUDA, HIP, Metal si disponible, sinon CPU)
   samples: 16
   denoise: true
   max_distance: 40
