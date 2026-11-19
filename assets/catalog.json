@@ -13187,6 +13187,1362 @@
     }
   },
   {
+    "id": "sf_21ac9b58538743da9f16edf01a83e664",
+    "kind": "model",
+    "path": "models/moped/sf_21ac9b58538743da9f16edf01a83e664/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/none-21ac9b58538743da9f16edf01a83e664",
+    "tags": [
+      "pink",
+      "vespa",
+      "recap360",
+      "3dscan",
+      "noai"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de scan, scène, sans texture, ou trop proche d'un vélo",
+    "stats": {
+      "name": "Pink Vespa",
+      "faces_src": 122497,
+      "tris": 122497,
+      "dims_raw": [
+        2.7717,
+        1.9887,
+        1.5835
+      ],
+      "rot90": true,
+      "lo": [
+        -7.053249506950379,
+        -25.76135434150696,
+        8.144290924072266
+      ],
+      "hi": [
+        -5.064528343677521,
+        -22.98961249351503,
+        9.72775152683258
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_2205f4e69bc64df3aab03c71ab9d7492",
+    "kind": "model",
+    "path": "models/moped/sf_2205f4e69bc64df3aab03c71ab9d7492/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "minghauLoh",
+    "url": "https://sketchfab.com/3d-models/none-2205f4e69bc64df3aab03c71ab9d7492",
+    "tags": [
+      "bike",
+      "motor",
+      "yamaha",
+      "camp",
+      "scooter",
+      "vino",
+      "yuru"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Vino",
+      "faces_src": 95599,
+      "tris": 95598,
+      "dims_raw": [
+        1.5286,
+        0.5734,
+        1.0347
+      ],
+      "rot90": true,
+      "lo": [
+        -0.28809723258018494,
+        -0.7317571043968201,
+        -1.091844825744629
+      ],
+      "hi": [
+        0.2852902114391327,
+        0.7968870496749878,
+        -0.057137906700372505
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_32f1cf6a13a64742883282e90ef68c8a",
+    "kind": "model",
+    "path": "models/moped/sf_32f1cf6a13a64742883282e90ef68c8a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/none-32f1cf6a13a64742883282e90ef68c8a",
+    "tags": [
+      "orange",
+      "motorbike",
+      "vespa",
+      "scooter",
+      "3dscan",
+      "noai"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Orange Vespa",
+      "faces_src": 100920,
+      "tris": 100920,
+      "dims_raw": [
+        6.6745,
+        4.45,
+        4.6533
+      ],
+      "rot90": false,
+      "lo": [
+        -5.290177524089813,
+        -33.679136486053466,
+        -11.626171360015869
+      ],
+      "hi": [
+        1.384333597421646,
+        -29.229177236557007,
+        -6.97283411026001
+      ],
+      "paint_materials": [
+        "material_2"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_47b4b9f3e258483fb5f31be035f5b8af",
+    "kind": "model",
+    "path": "models/moped/sf_47b4b9f3e258483fb5f31be035f5b8af/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "Andrew Vladimirov",
+    "url": "https://sketchfab.com/3d-models/none-47b4b9f3e258483fb5f31be035f5b8af",
+    "tags": [
+      "lamp",
+      "guitar",
+      "rust",
+      "rusty",
+      "bag",
+      "antique",
+      "rustic",
+      "vespa",
+      "old",
+      "workbench"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de scan, scène, sans texture, ou trop proche d'un vélo",
+    "stats": {
+      "name": "DAE 5 Finished props - Rustborn",
+      "faces_src": 5059,
+      "tris": 5057,
+      "dims_raw": [
+        2.7715,
+        2.2578,
+        1.5538
+      ],
+      "rot90": false,
+      "lo": [
+        -1.4779722690582275,
+        -0.5859647989273071,
+        9.197028694174492e-09
+      ],
+      "hi": [
+        1.2935376316308975,
+        1.6718577146530151,
+        1.5538426786661148
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_5431bb42de5743088c849ba080e7ac33",
+    "kind": "model",
+    "path": "models/moped/sf_5431bb42de5743088c849ba080e7ac33/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "fox_amelie",
+    "url": "https://sketchfab.com/3d-models/none-5431bb42de5743088c849ba080e7ac33",
+    "tags": [
+      "vespa",
+      "scooter"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "vespa_HP",
+      "faces_src": 130887,
+      "tris": 130844,
+      "dims_raw": [
+        14.8488,
+        4.6485,
+        8.7048
+      ],
+      "rot90": false,
+      "lo": [
+        -7.713068008422852,
+        -2.2466540336608887,
+        0.07444514364004134
+      ],
+      "hi": [
+        7.135727577209479,
+        2.401807136535646,
+        8.77920093536377
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_7ca014ea716c4439bbc504ecdcd33629",
+    "kind": "model",
+    "path": "models/moped/sf_7ca014ea716c4439bbc504ecdcd33629/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "Alex_Z",
+    "url": "https://sketchfab.com/3d-models/none-7ca014ea716c4439bbc504ecdcd33629",
+    "tags": [
+      "bike",
+      "retro",
+      "3dcoat",
+      "oldschool",
+      "vespa",
+      "scooter"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Vespa 150 highpoly",
+      "faces_src": 250534,
+      "tris": 250514,
+      "dims_raw": [
+        8.865,
+        3.8114,
+        5.1561
+      ],
+      "rot90": true,
+      "lo": [
+        5.094038009643555,
+        -4.514005398750305,
+        -3.0786030292510986
+      ],
+      "hi": [
+        8.905433650016782,
+        4.351003522872925,
+        2.0774685049057
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_91b031e0cc1b438b8c94bcb6e87aa381",
+    "kind": "model",
+    "path": "models/moped/sf_91b031e0cc1b438b8c94bcb6e87aa381/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "@sanyabeast",
+    "url": "https://sketchfab.com/3d-models/none-91b031e0cc1b438b8c94bcb6e87aa381",
+    "tags": [
+      "bike",
+      "motorbike",
+      "motorcycle",
+      "vespa",
+      "scooter",
+      "vespa-motorcycle",
+      "vehicle"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "🗿 [Archive] SM Vintage Scooter 01 A",
+      "faces_src": 115763,
+      "tris": 115763,
+      "dims_raw": [
+        669.1593,
+        246.9263,
+        417.9501
+      ],
+      "rot90": true,
+      "lo": [
+        -122.3750337600708,
+        -346.7088966369629,
+        18.35516357421875
+      ],
+      "hi": [
+        124.55130100250246,
+        322.4504417419434,
+        436.3052581787109
+      ],
+      "paint_materials": [
+        "BODY_MAIN",
+        "BODY_SEC"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_bb7549d851784b238b917ade58dad1c5",
+    "kind": "model",
+    "path": "models/moped/sf_bb7549d851784b238b917ade58dad1c5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "Fredrik Johansen",
+    "url": "https://sketchfab.com/3d-models/none-bb7549d851784b238b917ade58dad1c5",
+    "tags": [
+      "bike",
+      "motor",
+      "motorbike",
+      "motorcycle",
+      "vespa",
+      "bravo",
+      "piaggio",
+      "moped",
+      "veichle",
+      "substancepainter"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de scan, scène, sans texture, ou trop proche d'un vélo",
+    "stats": {
+      "name": "Moped - Vespa Piaggio Bravo",
+      "faces_src": 143767,
+      "tris": 143446,
+      "dims_raw": [
+        1746.0041,
+        780.7271,
+        1219.4002
+      ],
+      "rot90": true,
+      "lo": [
+        -378.9019448852539,
+        -1002.2303466796875,
+        -402.0359313964844
+      ],
+      "hi": [
+        401.82516632080075,
+        743.7737835693359,
+        817.3642578125
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_bf3699774a564ecb9671146281859b41",
+    "kind": "model",
+    "path": "models/moped/sf_bf3699774a564ecb9671146281859b41/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "Stéphane Agullo",
+    "url": "https://sketchfab.com/3d-models/none-bf3699774a564ecb9671146281859b41",
+    "tags": [
+      "motor",
+      "motorbike",
+      "motorcycle",
+      "vespa",
+      "scooter",
+      "3dsmax"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "VESPA",
+      "faces_src": 342100,
+      "tris": 342100,
+      "dims_raw": [
+        161.1423,
+        55.5215,
+        101.6835
+      ],
+      "rot90": true,
+      "lo": [
+        -30.47638602256775,
+        -109.88732147216797,
+        4.807764732837677
+      ],
+      "hi": [
+        25.045097732543947,
+        51.254965209961036,
+        106.49129219055176
+      ],
+      "paint_materials": [
+        "material"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_c2f8e53e5ce54c2786e7b95e4ee93f58",
+    "kind": "model",
+    "path": "models/moped/sf_c2f8e53e5ce54c2786e7b95e4ee93f58/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "AXL Visual & Design",
+    "url": "https://sketchfab.com/3d-models/none-c2f8e53e5ce54c2786e7b95e4ee93f58",
+    "tags": [
+      "3dscanning",
+      "vespa",
+      "scooter",
+      "piaggio",
+      "125cc",
+      "vespa-motorcycle",
+      "photoscan",
+      "photogrammetry",
+      "3d",
+      "3dscan"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Scooter Piaggio Vespa 125 lx",
+      "faces_src": 99986,
+      "tris": 99986,
+      "dims_raw": [
+        16.7762,
+        5.1086,
+        11.7282
+      ],
+      "rot90": false,
+      "lo": [
+        -8.844677095413209,
+        -4.224335563182831,
+        0.8363053798675537
+      ],
+      "hi": [
+        7.931521728038785,
+        0.8842678368091395,
+        12.564523696899414
+      ],
+      "paint_materials": [
+        "Vespa_125_Metal_mat_Mod_le_12_u0_v0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_d2841db11a87440b990a595c3a3f46d1",
+    "kind": "model",
+    "path": "models/moped/sf_d2841db11a87440b990a595c3a3f46d1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "annaandrei",
+    "url": "https://sketchfab.com/3d-models/none-d2841db11a87440b990a595c3a3f46d1",
+    "tags": [
+      "bike",
+      "retro",
+      "transport",
+      "motorbike",
+      "motorcycle",
+      "italian",
+      "vespa",
+      "vehicle",
+      "scooters"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Retro Vespa Scooter",
+      "faces_src": 125832,
+      "tris": 125832,
+      "dims_raw": [
+        1.8726,
+        0.7969,
+        1.2581
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3981348592042923,
+        -0.8845170724391938,
+        0.04340685680508613
+      ],
+      "hi": [
+        0.39878217160701696,
+        0.9880735731124876,
+        1.3014799356460571
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_d8d0022e70d048b4a87f7248655f73bf",
+    "kind": "model",
+    "path": "models/moped/sf_d8d0022e70d048b4a87f7248655f73bf/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/none-d8d0022e70d048b4a87f7248655f73bf",
+    "tags": [
+      "vespa",
+      "scooter",
+      "polycam",
+      "noai"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Vespa px125",
+      "faces_src": 29152,
+      "tris": 29152,
+      "dims_raw": [
+        1.6082,
+        0.4994,
+        1.0699
+      ],
+      "rot90": true,
+      "lo": [
+        -0.18230576038360596,
+        -0.7146747356653214,
+        -0.744284345805645
+      ],
+      "hi": [
+        0.3170970690250397,
+        0.8935297492146492,
+        0.3256092700362206
+      ],
+      "paint_materials": [
+        "textured_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_eada9dfb586b4f638282935c0eacc963",
+    "kind": "model",
+    "path": "models/moped/sf_eada9dfb586b4f638282935c0eacc963/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "graphix",
+    "url": "https://sketchfab.com/3d-models/none-eada9dfb586b4f638282935c0eacc963",
+    "tags": [
+      "b3d",
+      "vespa",
+      "blender",
+      "blender3d"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Vespa SS180 v091",
+      "faces_src": 19269,
+      "tris": 38392,
+      "dims_raw": [
+        9.0688,
+        2.858,
+        5.3563
+      ],
+      "rot90": true,
+      "lo": [
+        -1.429008605480194,
+        -4.576960563659668,
+        -2.6071730160713193
+      ],
+      "hi": [
+        1.4290086054802031,
+        4.491810321807861,
+        2.7491211295127873
+      ],
+      "paint_materials": [
+        "BMD_PBRMetallic"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_f1c7cacdbc954b48a4062a4734617afb",
+    "kind": "model",
+    "path": "models/moped/sf_f1c7cacdbc954b48a4062a4734617afb/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "mohamed ouartassi",
+    "url": "https://sketchfab.com/3d-models/none-f1c7cacdbc954b48a4062a4734617afb",
+    "tags": [
+      "motorbike",
+      "motorcycle",
+      "vespa",
+      "noai",
+      "createdwithai"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Moto Vespa",
+      "faces_src": 102228,
+      "tris": 102188,
+      "dims_raw": [
+        1.7239,
+        0.6797,
+        0.9851
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3650364701449871,
+        -0.6233289241790771,
+        0.005604371428489685
+      ],
+      "hi": [
+        0.3146589539945128,
+        1.1005360275506975,
+        0.9906818181276321
+      ],
+      "paint_materials": [
+        "material_1"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_fbff6299bcbc4406b1f24a0e6215824a",
+    "kind": "model",
+    "path": "models/moped/sf_fbff6299bcbc4406b1f24a0e6215824a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "moped",
+    "role": null,
+    "author": "JackofSpades261",
+    "url": "https://sketchfab.com/3d-models/none-fbff6299bcbc4406b1f24a0e6215824a",
+    "tags": [
+      "rifle",
+      "bazooka",
+      "vespa",
+      "scooter",
+      "recoilless"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de scan, scène, sans texture, ou trop proche d'un vélo",
+    "stats": {
+      "name": "Vespa 150 TAP",
+      "faces_src": 33053,
+      "tris": 33053,
+      "dims_raw": [
+        2.0771,
+        0.9123,
+        1.2302
+      ],
+      "rot90": true,
+      "lo": [
+        -0.45463688984513284,
+        -1.3343826097249984,
+        0.012153752148151398
+      ],
+      "hi": [
+        0.457689493894577,
+        0.7426759600639343,
+        1.242398977279663
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_07e54b5b736e4597bbf2c9c6821ab3a0",
+    "kind": "model",
+    "path": "models/motorcycle/sf_07e54b5b736e4597bbf2c9c6821ab3a0/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Scandy",
+    "url": "https://sketchfab.com/3d-models/none-07e54b5b736e4597bbf2c9c6821ab3a0",
+    "tags": [
+      "3d-scan",
+      "motorcycle",
+      "high-resolution",
+      "scandy"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de scan, scène, sans texture, ou trop proche d'un vélo",
+    "stats": {
+      "name": "1972 Honda CB350",
+      "faces_src": 310419,
+      "tris": 310419,
+      "dims_raw": [
+        1.8699,
+        0.525,
+        0.9884
+      ],
+      "rot90": false,
+      "lo": [
+        0.47139312520623206,
+        1.0773163866996764,
+        1.0991898602247239
+      ],
+      "hi": [
+        2.3412490761280065,
+        1.6023314124345782,
+        2.08754607796669
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "sf_158b48d550144451a59731720f63650a",
+    "kind": "model",
+    "path": "models/motorcycle/sf_158b48d550144451a59731720f63650a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Amvall",
+    "url": "https://sketchfab.com/3d-models/none-158b48d550144451a59731720f63650a",
+    "tags": [
+      "bike",
+      "motorbike",
+      "sportsbike",
+      "vehicle",
+      "electric",
+      "highpoly"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "SPY-HYPERSPORT",
+      "faces_src": 260168,
+      "tris": 260156,
+      "dims_raw": [
+        2.1202,
+        0.4341,
+        1.0714
+      ],
+      "rot90": true,
+      "lo": [
+        -0.1458879590779543,
+        -1.047361939549446,
+        0.01814849866554141
+      ],
+      "hi": [
+        0.288185722976923,
+        1.072861671447754,
+        1.089524560570717
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_3c7d81ac6db84c9b906e5286997a4fc3",
+    "kind": "model",
+    "path": "models/motorcycle/sf_3c7d81ac6db84c9b906e5286997a4fc3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "OldBarnacle3485",
+    "url": "https://sketchfab.com/3d-models/none-3c7d81ac6db84c9b906e5286997a4fc3",
+    "tags": [
+      "and",
+      "switch",
+      "moto",
+      "evo",
+      "simulator",
+      "racing",
+      "car",
+      "street",
+      "nsp"
+    ],
+    "status": "rejected",
+    "reason": "longueur/hauteur = 4.26 hors (1.2, 2.8)",
+    "stats": {
+      "name": "Street Racing Simulator EVO Car and Moto  NSP",
+      "faces_src": 36812,
+      "tris": 36812,
+      "dims_raw": [
+        4.4977,
+        1.9702,
+        1.055
+      ],
+      "rot90": true,
+      "lo": [
+        -0.9851019978523254,
+        -2.2031238079071045,
+        0.04982202127575874
+      ],
+      "hi": [
+        0.9850749373435974,
+        2.2945356369018555,
+        1.104844093322754
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_48919202c90e4a4096714eaadf6769a3",
+    "kind": "model",
+    "path": "models/motorcycle/sf_48919202c90e4a4096714eaadf6769a3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Yakpower",
+    "url": "https://sketchfab.com/3d-models/none-48919202c90e4a4096714eaadf6769a3",
+    "tags": [
+      "cars",
+      "motorbike",
+      "motorcycle",
+      "automotive",
+      "free3dmodel",
+      "freecad",
+      "texturebaking",
+      "blender",
+      "blender3d",
+      "model"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Yamaha 500 custom motorbike",
+      "faces_src": 43046,
+      "tris": 42674,
+      "dims_raw": [
+        1.9599,
+        0.5599,
+        1.0217
+      ],
+      "rot90": false,
+      "lo": [
+        -0.9783220291137695,
+        -0.2812213599681854,
+        0.0038905616383999586
+      ],
+      "hi": [
+        0.9815306067466736,
+        0.2787194746732706,
+        1.0256080627441406
+      ],
+      "paint_materials": [
+        "mat_light502_001"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_4aabf2a85abd43f98fc4e5f2a5ae62f1",
+    "kind": "model",
+    "path": "models/motorcycle/sf_4aabf2a85abd43f98fc4e5f2a5ae62f1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Caitlin Pillay",
+    "url": "https://sketchfab.com/3d-models/none-4aabf2a85abd43f98fc4e5f2a5ae62f1",
+    "tags": [
+      "bike",
+      "food",
+      "style",
+      "prop",
+      "transport",
+      "urban",
+      "motorbike",
+      "motorcycle",
+      "logistics",
+      "retail"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Checkers Sixty60 Bike",
+      "faces_src": 205838,
+      "tris": 205834,
+      "dims_raw": [
+        3.9281,
+        1.5948,
+        2.5382
+      ],
+      "rot90": false,
+      "lo": [
+        -1.7851345539093018,
+        -0.7973782312870026,
+        -1.249867558479309
+      ],
+      "hi": [
+        2.1430073070526126,
+        0.7973788976669312,
+        1.288331788778306
+      ],
+      "paint_materials": [
+        "Seat"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_526fe8d1aa944b32bc50a33499ddf0af",
+    "kind": "model",
+    "path": "models/motorcycle/sf_526fe8d1aa944b32bc50a33499ddf0af/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "alban",
+    "url": "https://sketchfab.com/3d-models/none-526fe8d1aa944b32bc50a33499ddf0af",
+    "tags": [
+      "moto",
+      "3dscan",
+      "noai"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de scan, scène, sans texture, ou trop proche d'un vélo",
+    "stats": {
+      "name": "Motorbike",
+      "faces_src": 154506,
+      "tris": 154506,
+      "dims_raw": [
+        4.6715,
+        2.2267,
+        1.6686
+      ],
+      "rot90": false,
+      "lo": [
+        -2.0276570820808413,
+        -0.4944526970386505,
+        0.0876489931717515
+      ],
+      "hi": [
+        2.643822783231735,
+        1.7322138494253159,
+        1.7562121701240538
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_5f7e82c0cced45088bccf7954329e21b",
+    "kind": "model",
+    "path": "models/motorcycle/sf_5f7e82c0cced45088bccf7954329e21b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "3DHA",
+    "url": "https://sketchfab.com/3d-models/none-5f7e82c0cced45088bccf7954329e21b",
+    "tags": [
+      "bike",
+      "vroom",
+      "motorcycle",
+      "fast",
+      "ktm",
+      "vr",
+      "best",
+      "bikes",
+      "motorcycles",
+      "supersport"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Naked street fighter motorcycle (Rr 1260)",
+      "faces_src": 76736,
+      "tris": 76736,
+      "dims_raw": [
+        1.0452,
+        0.3133,
+        0.4634
+      ],
+      "rot90": true,
+      "lo": [
+        -0.29905336901545526,
+        -0.6896840929985046,
+        -0.3061418831348419
+      ],
+      "hi": [
+        0.014286153684396698,
+        0.3555513620376587,
+        0.1572109820693732
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_6c576c901a094b0d83e490a10c7b8021",
+    "kind": "model",
+    "path": "models/motorcycle/sf_6c576c901a094b0d83e490a10c7b8021/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Tony Cheuk",
+    "url": "https://sketchfab.com/3d-models/none-6c576c901a094b0d83e490a10c7b8021",
+    "tags": [
+      "bike",
+      "motorcycle",
+      "motorcycles",
+      "vehicle",
+      "model",
+      "free",
+      "street"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Mid-poly street motorcycle",
+      "faces_src": 15120,
+      "tris": 15120,
+      "dims_raw": [
+        1.7097,
+        0.7684,
+        1.0447
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3862600028514862,
+        -0.8387497067451477,
+        0.045620739459991455
+      ],
+      "hi": [
+        0.38217851519584656,
+        0.8709312677383423,
+        1.0902836322784424
+      ],
+      "paint_materials": [
+        "motorcycle_paint"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_74bfb05bb8fe45c6ad4289f6963b406a",
+    "kind": "model",
+    "path": "models/motorcycle/sf_74bfb05bb8fe45c6ad4289f6963b406a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "pratyushr",
+    "url": "https://sketchfab.com/3d-models/none-74bfb05bb8fe45c6ad4289f6963b406a",
+    "tags": [
+      "bike",
+      "rebel",
+      "motorcycle",
+      "honda",
+      "modelling-3d",
+      "scan",
+      "gaussiansplatting"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de scan, scène, sans texture, ou trop proche d'un vélo",
+    "stats": {
+      "name": "Rebel_scan_textured_mesh_medpoly_obj",
+      "faces_src": 149976,
+      "tris": 149976,
+      "dims_raw": [
+        3.0418,
+        1.1726,
+        1.6139
+      ],
+      "rot90": false,
+      "lo": [
+        -1.5670239329338074,
+        -0.595179072022438,
+        -0.4352228671312332
+      ],
+      "hi": [
+        1.4747859656810762,
+        0.5774152368307135,
+        1.1786459326744083
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_89a79e0a3c334b23830561961f9644c8",
+    "kind": "model",
+    "path": "models/motorcycle/sf_89a79e0a3c334b23830561961f9644c8/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Comrade1280",
+    "url": "https://sketchfab.com/3d-models/none-89a79e0a3c334b23830561961f9644c8",
+    "tags": [
+      "bike",
+      "motorcycle",
+      "honda"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Honda NR750 1994",
+      "faces_src": 52282,
+      "tris": 52280,
+      "dims_raw": [
+        2.0089,
+        0.8315,
+        1.0761
+      ],
+      "rot90": true,
+      "lo": [
+        -0.37010881379246713,
+        -1.0462597334384918,
+        0.01809861361980438
+      ],
+      "hi": [
+        0.46134138107299805,
+        0.9626175165176392,
+        1.0941574573516846
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_8d26a800d1d849b89b15388246f83540",
+    "kind": "model",
+    "path": "models/motorcycle/sf_8d26a800d1d849b89b15388246f83540/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "everhard",
+    "url": "https://sketchfab.com/3d-models/none-8d26a800d1d849b89b15388246f83540",
+    "tags": [
+      "bike",
+      "bob",
+      "motorbike",
+      "moto",
+      "motorcycle",
+      "harley",
+      "davidson",
+      "harley-davidson",
+      "2017",
+      "motorbike-motorcycle"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "2017 Harley-Davidson FXDB - Dyna Street Bob",
+      "faces_src": 289316,
+      "tris": 288164,
+      "dims_raw": [
+        2.4551,
+        0.776,
+        1.4151
+      ],
+      "rot90": true,
+      "lo": [
+        -0.38783390909433363,
+        -1.2756991922855376,
+        -0.23452013731002808
+      ],
+      "hi": [
+        0.38815967351198266,
+        1.1793601512908936,
+        1.1805496990680697
+      ],
+      "paint_materials": [
+        "black1__env_7_spec"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_923c2932481141c8a1966d427a5d3b30",
+    "kind": "model",
+    "path": "models/motorcycle/sf_923c2932481141c8a1966d427a5d3b30/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Yakpower",
+    "url": "https://sketchfab.com/3d-models/none-923c2932481141c8a1966d427a5d3b30",
+    "tags": [
+      "bike",
+      "motorbike",
+      "motorcycle",
+      "automotive",
+      "free3dmodel",
+      "freemodel",
+      "classicbike"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "moto guzzi v-twin",
+      "faces_src": 52854,
+      "tris": 52782,
+      "dims_raw": [
+        2.0616,
+        0.7024,
+        1.0193
+      ],
+      "rot90": false,
+      "lo": [
+        -1.024889588356018,
+        -0.3570482298731804,
+        -0.009612081944942475
+      ],
+      "hi": [
+        1.0367544889450073,
+        0.34535591349005723,
+        1.009702205657959
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_d21e795bb2df4d3ea47c26ac5d006f15",
+    "kind": "model",
+    "path": "models/motorcycle/sf_d21e795bb2df4d3ea47c26ac5d006f15/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "alexdelker",
+    "url": "https://sketchfab.com/3d-models/none-d21e795bb2df4d3ea47c26ac5d006f15",
+    "tags": [
+      "motorbike",
+      "motorcycle",
+      "honda",
+      "detroit",
+      "repsol",
+      "sitescape",
+      "sitescapeai",
+      "1scanaday",
+      "hondarepsol"
+    ],
+    "status": "rejected",
+    "reason": "0 triangles",
+    "stats": {
+      "name": "304: Honda Repsol",
+      "faces_src": 0
+    }
+  },
+  {
+    "id": "sf_e7f2b4f4c0cb4778bc4895c98c3caa14",
+    "kind": "model",
+    "path": "models/motorcycle/sf_e7f2b4f4c0cb4778bc4895c98c3caa14/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "Ron.Harvie",
+    "url": "https://sketchfab.com/3d-models/none-e7f2b4f4c0cb4778bc4895c98c3caa14",
+    "tags": [
+      "yamaha",
+      "motorcycle",
+      "bobber",
+      "950",
+      "realityscan",
+      "vstar",
+      "ronharvie"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.51 hors (1.8, 8.0)",
+    "stats": {
+      "name": "SideHustle - Feb 27 2024",
+      "faces_src": 230364,
+      "tris": 230364,
+      "dims_raw": [
+        2.3753,
+        1.5704,
+        1.1391
+      ],
+      "rot90": true,
+      "lo": [
+        -0.7908056122064591,
+        -1.1770951861143113,
+        0.06507741272449494
+      ],
+      "hi": [
+        0.7795496678352353,
+        1.1981609100103376,
+        1.2041704791784285
+      ],
+      "paint_materials": [
+        "tex_u1_v1"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_ff6ec2de89124b0783163ea1a5c63855",
+    "kind": "model",
+    "path": "models/motorcycle/sf_ff6ec2de89124b0783163ea1a5c63855/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "motorcycle",
+    "role": null,
+    "author": "AirSickLowLander",
+    "url": "https://sketchfab.com/3d-models/none-ff6ec2de89124b0783163ea1a5c63855",
+    "tags": [
+      "motorcycle",
+      "honda",
+      "cbr",
+      "photoscan",
+      "photogrammetry",
+      "kiriengine"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Honda CBR 600RR",
+      "faces_src": 199446,
+      "tris": 199446,
+      "dims_raw": [
+        1.4916,
+        0.5399,
+        0.8575
+      ],
+      "rot90": false,
+      "lo": [
+        -0.7334891730546951,
+        -0.22756179958581924,
+        -0.3992454433441162
+      ],
+      "hi": [
+        0.758150550723076,
+        0.31231869876384843,
+        0.4582706281542778
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
     "id": "ov_0579ddf52790473f99bbbcc4dd6b1a31",
     "kind": "model",
     "path": "models/person/ov_0579ddf52790473f99bbbcc4dd6b1a31/model.glb",
