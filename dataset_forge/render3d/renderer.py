@@ -118,7 +118,7 @@ class Renderer3D:
             pos = Vector((g.x, y, z.z))
             # Le mobilier n'occupe que trottoirs et accotements : inutile de l'éviter sur la chaussée
             on_side = z.name in ("sidewalk", "verge", "curb")
-            px, frac, inside = self._apparent_size(cls, pos, cam)
+            px, frac, inside, area = self._apparent_size(cls, pos, cam)
             if band and not inside:
                 continue  # taille contrainte : l'objet doit tenir dans le cadre (troncature < 10 %)
             if distractor and (pos - cam.matrix_world.translation).length < self.cfg.render3d.get("distractor_min_distance", 3.0):
@@ -126,6 +126,8 @@ class Renderer3D:
             if not distractor and px < self.cfg.render3d.get("min_object_px", 0):
                 continue  # trop loin : illisible à cette résolution, et non annotable sans faux négatif
             if band and not band[0] <= frac <= band[1]:
+                continue
+            if not self._view_ok(cls, pos, cam, area):
                 continue
             if all((pos - q).length > foot + f for q, f, *prop in placed if on_side or not prop):
                 return pos, z
@@ -136,8 +138,10 @@ class Renderer3D:
                 z = cands[rng.integers(len(cands))]
                 margin = min(foot * 0.5, (z.y1 - z.y0) / 2)
                 pos = Vector((float(c0.x + rng.uniform(-25, 25)), float(rng.uniform(z.y0 + margin, z.y1 - margin)), z.z))
-                px, frac, inside = self._apparent_size(cls, pos, cam)
+                px, frac, inside, area = self._apparent_size(cls, pos, cam)
                 if not inside or px < self.cfg.render3d.get("min_object_px", 0) or not size_rng[0] <= frac <= size_rng[1]:
+                    continue
+                if not self._view_ok(cls, pos, cam, area):
                     continue
                 on_side = z.name in ("sidewalk", "verge", "curb")
                 if all((pos - q).length > foot + f for q, f, *prop in placed if on_side or not prop):
@@ -156,11 +160,28 @@ class Renderer3D:
         pts = [pos, pos + Vector((0, 0, h)), pos + Vector((length / 2, 0, h / 2)), pos - Vector((length / 2, 0, h / 2))]
         uv = [world_to_camera_view(sc, cam, q) for q in pts]
         if any(c.z <= 0 for c in uv):
-            return 0.0, 0.0, False
+            return 0.0, 0.0, False, 0.0
         dx, dy = max(c.x for c in uv) - min(c.x for c in uv), max(c.y for c in uv) - min(c.y for c in uv)
         m = 0.1 * max(dx, dy)
         inside = all(-m <= c.x <= 1 + m and -m <= c.y <= 1 + m for c in uv)
-        return max(dx * W, dy * H), max(dx, dy), inside
+        return max(dx * W, dy * H), max(dx, dy), inside, dx * dy
+
+    def _view_ok(self, cls: str, pos, cam, area: float) -> bool:
+        """Contraintes de prise de vue au placement : vu de côté (objet orienté selon l'axe X de la voie)
+        et surface estimée de la boîte (proportion de l'aire de l'image)."""
+        r3 = self.cfg.render3d
+        if area < r3.get("min_box_area", {}).get(cls, 0.0):
+            return False
+        side_max = r3.get("view_angle", {}).get(cls)
+        # Marge : le lacet réel varie de quelques degrés autour de l'axe de la voie
+        return side_max is None or self._side_deviation(0.0, pos, cam) <= 0.8 * side_max
+
+    @staticmethod
+    def _side_deviation(heading: float, pos, cam) -> float:
+        """Écart (degrés) à une vue de profil parfaite : 0 = ligne de visée perpendiculaire à l'axe de l'objet."""
+        ray = pos - cam.matrix_world.translation
+        a = math.atan2(ray.y, ray.x) - heading
+        return abs(90.0 - math.degrees(math.acos(min(1.0, abs(math.cos(a))))))
 
     @staticmethod
     def _animate(root, speed: float, shutter: float) -> int:
@@ -179,7 +200,12 @@ class Renderer3D:
         root.location = pos
         return 1
 
-    def _annotate(self, parts: list, cam, depsgraph, W: int, H: int):
+    def _annotate(self, parts: list, cam, depsgraph, W: int, H: int, root=None):
+        """Boîte, visibilité, troncature ; avec `root` (vélo) : visibilité de chaque roue en plus.
+
+        Roues = tiers avant et arrière du vélo, sous 75 % de sa hauteur (repère local de `root`,
+        vélo orienté selon X). Un point hors cadre compte comme non visible.
+        """
         sc = bpy.context.scene
         names = {o.name for o in parts}
         pts = []
@@ -195,12 +221,24 @@ class Renderer3D:
         sel = pts if len(pts) <= 600 else [pts[i] for i in rng.choice(len(pts), 600, replace=False)]
         origin = cam.matrix_world.translation
         xs, ys, inframe, visible = [], [], 0, 0
+        wheel = None
+        if root is not None:
+            inv = root.matrix_world.inverted()
+            loc_pts = [inv @ q for q in sel]
+            lx = [q.x for q in loc_pts]
+            lo_x, hi_x, top = min(lx), max(lx), max(q.z for q in loc_pts)
+            span = hi_x - lo_x
+            wheel = [0 if q.z > 0.75 * top else (1 if q.x < lo_x + 0.35 * span else (2 if q.x > hi_x - 0.35 * span else 0))
+                     for q in loc_pts]
+            wtot, wvis = [0, 0, 0], [0, 0, 0]
+            for wi in wheel:
+                wtot[wi] += 1
         for p in pts:
             c = world_to_camera_view(sc, cam, p)
             if c.z > 0:
                 xs.append(c.x * W)
                 ys.append((1 - c.y) * H)
-        for p in sel:
+        for i, p in enumerate(sel):
             c = world_to_camera_view(sc, cam, p)
             if c.z <= 0 or not (0 <= c.x <= 1 and 0 <= c.y <= 1):
                 continue
@@ -209,6 +247,8 @@ class Renderer3D:
             hit, loc, _, _, obj, _ = sc.ray_cast(depsgraph, origin, d.normalized(), distance=d.length + 0.05)
             if not hit or obj.name in names or (loc - origin).length >= d.length - 0.03:
                 visible += 1
+                if wheel is not None:
+                    wvis[wheel[i]] += 1
         if not xs or inframe == 0:
             return None
         if self._distortion > 0:  # même distorsion que l'image (effects.distort_image)
@@ -217,7 +257,8 @@ class Renderer3D:
         y0, y1 = max(0.0, min(ys)), min(float(H), max(ys))
         if x1 - x0 < 1 or y1 - y0 < 1:
             return None
-        return (x0, y0, x1, y1), visible / inframe, 1 - inframe / len(sel)
+        wheels = min(wvis[1] / max(wtot[1], 1), wvis[2] / max(wtot[2], 1)) if wheel is not None else None
+        return (x0, y0, x1, y1), visible / inframe, 1 - inframe / len(sel), wheels
 
     # ------------------------------------------------------------------
     def render(self, plan: ImagePlan) -> Sample:
@@ -355,15 +396,21 @@ class Renderer3D:
         min_vis, min_px = cfg.render3d.get("min_visibility", 0.15), cfg.render3d.get("min_box_px", 4)
         drop = cfg.render3d.get("drop_ignored", True)
         for cls, parts, op, oroot in labeled:
-            ann = self._annotate(parts, cam, depsgraph, W, H)
+            side_max = cfg.render3d.get("view_angle", {}).get(cls)
+            ann = self._annotate(parts, cam, depsgraph, W, H, root=oroot if side_max is not None else None)
             if ann is None:
                 continue
-            (x0, y0, x1, y1), vis, trunc = ann
+            (x0, y0, x1, y1), vis, trunc, wheels = ann
             bw, bh = x1 - x0, y1 - y0
             frac = max(bw / W, bh / H)  # proportion de l'image (taille comptée)
             size_rng = cfg.render3d.get("object_size", {}).get(cls)
             ok = (vis >= min_vis and bw >= min_px and bh >= min_px
-                  and (not size_rng or size_rng[0] <= frac <= size_rng[1] * 1.05))
+                  and (not size_rng or size_rng[0] <= frac <= size_rng[1] * 1.05)
+                  and bw * bh / (W * H) >= cfg.render3d.get("min_box_area", {}).get(cls, 0.0))
+            if ok and side_max is not None:  # vu de côté, les deux roues visibles
+                heading = oroot.rotation_euler[2]
+                ok = (self._side_deviation(heading, oroot.location, cam) <= side_max
+                      and wheels >= cfg.render3d.get("min_wheel_visibility", 0.5))
             bx = BBox(cfg.classes.index(cls), int(round(x0)), int(round(y0)), max(1, int(round(bw))),
                       max(1, int(round(bh))), visibility=round(vis, 3), truncation=round(trunc, 3), ignore=not ok)
             ignored += not ok

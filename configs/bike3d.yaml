@@ -20,7 +20,7 @@ val_split: 0.2
 
 classes: [bicycle]
 class_weights: null
-position_grid: [3, 2]       # équilibrage gauche / centre / droite × haut / bas de l'image
+position_grid: [2, 2]       # équilibrage gauche / droite × haut / bas de l'image (la vue de profil resserre le champ)
 # Tranches de taille (proportion de l'image = max(largeur boîte / W, hauteur boîte / H)) :
 # les vélos sont répartis à parts égales entre ces tranches, dans les bornes de object_size.
 size_bins: [0.2, 0.3, 0.4, 0.5, 0.6]
@@ -64,14 +64,14 @@ scene3d_options:
   camera_setups:
     high:                   # plongée au-dessus de la piste (mât, façade)
       height: [2.2, 4.0]    # m
-      pitch: [35, 65]       # degrés sous l'horizon
-      yaw: [10, 90]         # angle avec l'axe de la piste
+      pitch: [30, 50]       # degrés sous l'horizon : au-delà, le vélo est vu de dessus
+      yaw: [70, 90]         # angle avec l'axe de la piste : en travers, vélos vus de côté
       focal: [16, 26]       # mm équivalent 24x36 : grand angle
       aim: bike_lane
     low:                    # caméra basse, presque horizontale (borne, poteau)
       height: [0.7, 1.8]
       pitch: [8, 28]
-      yaw: [45, 90]
+      yaw: [70, 90]
       focal: [16, 26]
       aim: bike_lane
 
@@ -82,8 +82,14 @@ render3d:
   min_visibility: 0.25      # vélo masqué à plus de 75 % (cycliste compris) : "ignore"
   min_box_px: 8
   min_object_px: 12
-  object_size:              # proportion de l'image finale : min, max
-    bicycle: [0.2, 0.6]     # en dessous : vélo non compté (pas placé, ou "ignore" s'il est tronqué)
+  object_size:              # proportion de l'image finale = max(largeur / W, hauteur / H) : min, max
+    bicycle: [0.2, 0.6]
+  min_box_area:             # surface minimale de la boîte, en proportion de l'aire de l'image
+    bicycle: 0.04           # 4 % = ~770 px² en QQVGA (ex. 35 x 22) : en dessous, illisible
+  view_angle:               # vu de côté : écart max (degrés) entre la visée et la perpendiculaire au vélo
+    bicycle: 25
+  min_wheel_visibility: 0.5 # chaque roue visible à 50 % au moins (occlusion, bord d'image)
+  # Tout vélo hors de ces critères est retiré de l'image (jamais de vélo visible non annoté)
   supersample: 3
   hdri_dir: assets/hdri
   hdri_probability: 0.7

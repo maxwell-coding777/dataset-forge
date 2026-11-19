@@ -73,8 +73,10 @@ uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/image
 | Une seule classe, la boîte couvre **le vélo seul** | le cycliste n'est pas annoté, il masque une partie du vélo | `classes: [bicycle]` |
 | **Toujours un cycliste** sur le vélo | vélos procéduraux et vrais modèles : selle et guidon repérés dans le maillage | `rider_probability: 1.0` |
 | Taille **min / max** des vélos | proportion de l'image = max(largeur / W, hauteur / H) ; le placement vise une tranche de taille (quotas), puis l'objet est vérifié après rendu | `render3d.object_size.bicycle: [0.2, 0.6]`, `size_bins` |
-| Jamais de vélo visible non annoté | un vélo hors bornes, trop masqué ou trop tronqué est **retiré de l'image** (pas seulement marqué `ignore`) | `render3d.drop_ignored` |
-| Points de vue du capteur | plongée au-dessus de la piste (2,2-4 m, 35-65°) ou caméra basse (0,7-1,8 m, 8-28°), visée sur la piste | `scene3d.camera_setup`, `scene3d_options.camera_setups` |
+| Surface minimale (reconnaissable en QQVGA) | aire de la boîte ≥ 4 % de l'image (~770 px², ex. 35 × 22) | `render3d.min_box_area.bicycle: 0.04` |
+| **Vu de côté**, les deux roues visibles | angle entre la visée et la perpendiculaire au vélo ≤ 25° ; chaque roue (tiers avant / arrière) visible à 50 % au moins | `render3d.view_angle`, `min_wheel_visibility` |
+| Jamais de vélo visible non annoté | un vélo hors critères (taille, surface, angle, roues, occlusion) est **retiré de l'image** (pas seulement marqué `ignore`) | `render3d.drop_ignored` |
+| Points de vue du capteur | plongée au-dessus de la piste (2,2-4 m, 30-50°) ou caméra basse (0,7-1,8 m, 8-28°), en travers de la piste (70-90°) | `scene3d.camera_setup`, `scene3d_options.camera_setups` |
 | Ville ou parc | rue avec piste cyclable, ou allée de parc (sol de feuilles mortes, sous-bois) | `scene3d.environment` |
 | Objectif grand angle | distorsion en barillet, appliquée à l'image **et aux boîtes** | `camera.distortion` |
 | Scènes vivantes | 1 à 3 vélos, qui se croisent sur les pistes à double sens ; flou de mouvement | `objects_per_image`, `two_way_probability`, `shutter_ms` |
