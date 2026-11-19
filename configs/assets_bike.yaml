@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# Assets supplémentaires pour le preset vélo (configs/bike3d.yaml) :
+# plus de vrais vélos, plus de textures photo (dont allées et sols de parc).
+#   uv run dataset-forge-assets fetch -c configs/assets_bike.yaml
+#   uv run dataset-forge-assets validate && uv run dataset-forge-assets review
+# Les sources de configs/assets.yaml restent valables : ce fichier les complète.
+# ---------------------------------------------------------------------------
+root: assets
+
+sources:
+  # --- Vrais vélos : Sketchfab -------------------------------------------------
+  - provider: sketchfab
+    kind: model
+    per_class: 45
+    licenses: [cc0, by]
+    max_faces: 400000
+    max_pages: 3
+    max_mb: 80
+    delay: 3
+    classes:
+      bicycle:
+        categories: [cars-vehicles, sports-fitness]
+        queries: ["city bike", "dutch bike", "urban bicycle", "commuter bike", "electric bike", "e-bike",
+                  "folding bike", "cargo bike", "road bike", "gravel bike", "touring bicycle", "fixie",
+                  "single speed bike", "hybrid bike", "mountain bike", "vintage bicycle", "kids bicycle",
+                  "bike share", "velib", "bicycle photogrammetry", "bicycle scan", "bicycle realistic"]
+    filters:
+      bicycle:
+        require_any: [bicycle, bike, velo, vélo, fiets, cycle]
+        # pas de cycliste intégré au modèle : le moteur en ajoute un
+        exclude: [toy, lego, cartoon, low poly, lowpoly, voxel, stylized, miniature, keychain, printable,
+                  collection, pack, scene, parking, rack, motorcycle, motorbike, scooter, moped, exercise,
+                  stationary, tricycle, unicycle, broken, wreck, helmet, wheels, gym, traffic, sign, penny,
+                  gears, cassette, chain, frame only, download, dirt, mx, atv, bus, rider, cyclist, riding,
+                  man on, woman on, girl on, boy on, person, character, people, game ready, anime]
+        prefer: [realistic, photogrammetry, scan, city, dutch, commuter, urban, e-bike, electric, cargo]
+
+  # --- Vrais vélos : Objaverse (catégorie LVIS « bicycle ») ------------------
+  - provider: objaverse
+    kind: model
+    per_class: 120
+    licenses: [CC0-1.0, CC-BY-4.0]
+    classes:
+      bicycle: ["bicycle"]
+    filters:
+      bicycle:
+        exclude: [toy, lego, cartoon, chibi, anime, low poly, lowpoly, voxel, minecraft, roblox, stylized,
+                  miniature, keychain, printable, 3d print, diorama, crashed, wreck, destroyed, rider, cyclist,
+                  person, character, motorcycle, tricycle]
+        prefer: [realistic, road bike, city bike, bicycle, scan, photogrammetry]
+
+  # --- Textures photo : plus de variété, et sols de parc ----------------------
+  - provider: polyhaven
+    kind: texture
+    resolution: 1k
+    per_role: 12
+    roles:
+      road: [asphalt, road]
+      sidewalk: [cobblestone]
+      path: [gravel]               # allées de parc
+      ground: [terrain]            # sols de parc : terre, feuilles, herbe rase
+      wall: [brick, plaster-concrete]
+
+  - provider: ambientcg
+    kind: texture
+    resolution: 1K-JPG
+    per_role: 14
+    exclude: [Snow, Ice, Moss, Sand, Lava]
+    roles:
+      road: [Asphalt, Road]
+      sidewalk: [PavingStones, Tiles concrete]
+      path: [Gravel]
+      ground: [Leaves, Ground]
+      wall: [Bricks, Facade, Plaster]

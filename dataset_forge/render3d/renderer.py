@@ -33,6 +33,53 @@ DEFAULT_ZONES = {
 }
 
 
+# Météo : modifie la lumière, le sol, le ciel (tags des HDRI) et le capteur de façon cohérente.
+# Chaque entrée : plages tirées par image ; `gain` = gain capteur (plus de bruit quand il fait sombre).
+WEATHER = {
+    "clear":    {"overcast": (0.0, 0.25), "hdri_tags": ("clear", "partly cloudy", "pure skies", "midday")},
+    "overcast": {"overcast": (0.65, 0.95), "hdri_tags": ("overcast", "low contrast"), "hdri_probability": 0.4,
+                 "wet": (0.0, 0.3), "gain": 1.2},
+    "rain":     {"overcast": (0.85, 1.0), "hdri_tags": ("overcast",), "hdri_probability": 0.2, "wet": (0.6, 1.0),
+                 "rain": (0.3, 1.0), "fog_visibility": (80.0, 200.0), "exposure_ev": (-0.9, -0.2), "gain": 1.6},
+    "fog":      {"overcast": (0.6, 0.95), "hdri_tags": ("overcast", "low contrast"), "hdri_probability": 0.2,
+                 "wet": (0.0, 0.4), "fog_visibility": (10.0, 45.0), "gain": 1.3},
+    "dusk":     {"sun_elevation": (1.0, 8.0), "overcast": (0.0, 0.5), "hdri_tags": ("sunrise-sunset", "sunrise", "sunset"),
+                 "exposure_ev": (-1.4, -0.4), "gain": 2.2, "ae_scale": 0.75},
+}
+
+
+def apply_weather(plan: ImagePlan, overrides: dict | None = None) -> dict:
+    """Applique `scene3d.weather` au plan (paramètres de scène et du capteur), valeurs tracées dans le manifeste.
+
+    Renvoie l'entrée météo utilisée (vide si pas de météo déclarée)."""
+    p, cam = plan.params, plan.camera
+    name = p.get("weather")
+    spec = {**WEATHER.get(name, {}), **((overrides or {}).get(name, {}))} if name else {}
+    if not spec:
+        return {}
+    r = np.random.default_rng(plan.seed + 3)
+
+    def draw(key):
+        lo, hi = spec[key]
+        return float(r.uniform(lo, hi))
+
+    for key in ("overcast", "sun_elevation", "exposure_ev", "wet"):
+        if key in spec:
+            p[key] = draw(key)
+    for key in ("rain", "fog_visibility"):
+        if key in spec:
+            cam[key] = draw(key)
+    if "fog_visibility" in spec:
+        cam["fog_level"] = float(r.uniform(0.55, 0.8))
+    g = float(spec.get("gain", 1.0))
+    for key in ("noise", "read_noise", "row_noise"):
+        if key in cam:
+            cam[key] = float(cam[key]) * g
+    if "ae_scale" in spec and "ae_target" in cam:
+        cam["ae_target"] = float(cam["ae_target"]) * spec["ae_scale"]
+    return spec
+
+
 # Vitesse des objets pendant la pose : (probabilité d'être en mouvement, vitesse min, max en m/s)
 DEFAULT_SPEEDS = {"person": (0.7, 0.8, 2.0), "bicycle": (0.75, 2.5, 7.0), "car": (0.6, 2.0, 14.0),
                   "scooter": (0.85, 2.0, 6.0)}
@@ -74,6 +121,24 @@ class Renderer3D:
         sc.render.image_settings.color_mode = "RGB"
         sc.view_settings.view_transform = "AgX"
         sc.view_settings.exposure = float(p.get("exposure_ev", 0.0))
+
+    @staticmethod
+    def _depth_grid(cam, gw: int = 48, gh: int = 36) -> np.ndarray:
+        """Profondeur grossière (m) par lancer de rayons depuis la caméra : inf = ciel. Sert au brouillard."""
+        sc = bpy.context.scene
+        dg = bpy.context.evaluated_depsgraph_get()
+        tr, br, bl_, tl = (cam.matrix_world @ v for v in cam.data.view_frame(scene=sc))
+        o = cam.matrix_world.translation
+        d = np.full((gh, gw), np.inf, np.float32)
+        for j in range(gh):
+            v = (j + 0.5) / gh
+            left, right = tl.lerp(bl_, v), tr.lerp(br, v)
+            for i in range(gw):
+                ray = (left.lerp(right, (i + 0.5) / gw) - o).normalized()
+                hit, loc, *_ = sc.ray_cast(dg, o, ray, distance=1e4)
+                if hit:
+                    d[j, i] = (loc - o).length
+        return d
 
     _gpu_backend: str | None = None
     _gpu_checked = False
@@ -183,6 +248,27 @@ class Renderer3D:
                 if all((pos - q).length > foot + f for q, f, *prop in placed if on_side or not prop):
                     return pos, z
         return None, None
+
+    def _follow(self, cls: str, last, cam, placed, rng):
+        """Position derrière ou devant l'objet précédent, sur la même voie et dans le même sens (groupe)."""
+        _, p0, zone, yaw = last
+        size_rng = self.cfg.render3d.get("object_size", {}).get(cls)
+        foot = OBJECTS[cls].footprint if cls in OBJECTS else 1.0
+        d = Vector((math.cos(yaw), math.sin(yaw), 0.0))
+        for _ in range(12):
+            gap = float(rng.uniform(2.2, 4.5)) * (1 if rng.random() < 0.5 else -1)
+            lateral = float(rng.uniform(-0.35, 0.35))  # côte à côte possible sur une piste large
+            pos = p0 + d * gap + Vector((-d.y, d.x, 0.0)) * lateral
+            if not zone.y0 + 0.3 <= pos.y <= zone.y1 - 0.3:
+                continue
+            px, frac, inside, area = self._apparent_size(cls, pos, cam)
+            if size_rng and (not inside or not size_rng[0] <= frac <= size_rng[1]):
+                continue
+            if px < self.cfg.render3d.get("min_object_px", 0) or not self._view_ok(cls, pos, cam, area):
+                continue
+            if all((pos - q).length > foot + f for q, f, *prop in placed if not prop):
+                return pos, zone, yaw
+        return None, None, None
 
     def _size_driven_camera(self, plan: ImagePlan, p: dict):
         """Distance caméra -> voie déduite de la taille visée du premier objet (vue de profil).
@@ -340,9 +426,13 @@ class Renderer3D:
         self._setup_render(p)
         used: list[str] = []
         lib = self.assets
-        hdri_assets = [(e, lib.catalog.abspath(e)) for e in lib.hdris()]
-        hid = setup_world(p, rng, cfg.render3d.get("hdri_dir"), hdri_assets,
-                          cfg.render3d.get("hdri_probability", 0.7))
+        wx = apply_weather(plan, cfg.scene3d_options.get("weather_effects"))
+        hdris = lib.hdris()
+        if wx.get("hdri_tags") is not None:  # ciel cohérent avec la météo (tags Poly Haven)
+            hdris = [e for e in hdris if any(t in e.tags for t in wx["hdri_tags"])]
+        hdri_assets = [(e, lib.catalog.abspath(e)) for e in hdris]
+        hid = setup_world(p, rng, None if wx.get("hdri_tags") is not None else cfg.render3d.get("hdri_dir"),
+                          hdri_assets, wx.get("hdri_probability", cfg.render3d.get("hdri_probability", 0.7)))
         if hid:
             used.append(hid)
         tex_cache: dict = {}
@@ -395,7 +485,7 @@ class Renderer3D:
         two_way = float(opts.get("two_way_probability", 0.0))  # pistes à double sens : vélos qui se croisent
         moving_ref = [0]
 
-        def spawn(cls, pos, zone):
+        def spawn(cls, pos, zone, yaw=None):
             """Construit, oriente et anime un objet ; renvoie (racine, parties des sous-objets annotés)."""
             real = self.assets.has(cls) and (cls not in OBJECTS or rng.random() < cfg.render3d.get("real_asset_ratio", 0.85))
             if real:
@@ -406,7 +496,9 @@ class Renderer3D:
             root = built.root
             root.location = pos
             jitter = 3.0 if cfg.render3d.get("view_angle", {}).get(cls) is not None else 6.0  # vue de profil : écart réduit
-            if zone.direction and cls != "person":
+            if yaw is not None:  # imposé (cyclistes en groupe : même sens que le précédent)
+                yaw = yaw + math.radians(rng.normal(0, jitter))
+            elif zone.direction and cls != "person":
                 d = zone.direction * (-1 if rng.random() < two_way and zone.name == "bike_lane" else 1)
                 yaw = (0.0 if d > 0 else math.pi) + math.radians(rng.normal(0, jitter))
             elif cls != "person" and zone.name in ("bike_lane", "road"):  # voie sans sens : suit l'axe
@@ -422,12 +514,19 @@ class Renderer3D:
             placed.append((pos, OBJECTS[cls].footprint if cls in OBJECTS else 1.0))
             return built
 
+        group_p = float(opts.get("group_probability", 0.0))
+        last = None  # (classe, position, zone, cap) du dernier objet annoté : cyclistes en file
         for op in plan.objects:
             cls = cfg.classes[op.class_id]
-            pos, zone = self._place(op, cls, cam, zones, placed, rng)
+            pos = zone = yaw0 = None
+            if last and last[0] == cls and rng.random() < group_p:
+                pos, zone, yaw0 = self._follow(cls, last, cam, placed, rng)
+            if pos is None:
+                pos, zone = self._place(op, cls, cam, zones, placed, rng)
             if pos is None:
                 continue
-            built = spawn(cls, pos, zone)
+            built = spawn(cls, pos, zone, yaw0)
+            last = (cls, pos, zone, built.root.rotation_euler[2])
             root = built.root
             extra_parts = set()
             for ecls, eroot in built.extra:
@@ -507,7 +606,8 @@ class Renderer3D:
             Path(keep).mkdir(parents=True, exist_ok=True)
             Image.open(out).save(Path(keep) / out.name)
         arr = np.asarray(Image.open(out).convert("RGB"), dtype=np.float32) / 255.0
-        arr = apply_camera(arr, plan.camera, rng, mono=cfg.color_mode == "grayscale", size=(W, H))
+        depth = self._depth_grid(cam) if plan.camera.get("fog_visibility", 0) > 0 else None
+        arr = apply_camera(arr, plan.camera, rng, mono=cfg.color_mode == "grayscale", size=(W, H), depth=depth)
         img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
         if cfg.color_mode == "grayscale":
             img = img.convert("L")

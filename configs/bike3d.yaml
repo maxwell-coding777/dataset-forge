@@ -32,6 +32,8 @@ class_zones:
 scene3d:
   objects_per_image: {type: int_uniform, low: 1, high: 3}   # vélos annotés (ils peuvent se croiser)
   environment:   {type: categorical, values: {urban: 0.55, park: 0.45}}  # rue avec piste, ou allée de parc
+  # Météo : lumière, ciel (tags HDRI), sol mouillé, pluie, brouillard, gain capteur (voir WEATHER, renderer.py)
+  weather:       {type: categorical, values: {clear: 0.35, overcast: 0.25, rain: 0.15, fog: 0.1, dusk: 0.15}}
   # Deux points de vue, comme le jeu de calibration (plages par mode dans scene3d_options.camera_setups) :
   camera_setup:  {type: categorical, values: {high: 0.5, low: 0.5}}
   camera_height_u: {type: uniform, low: 0.0, high: 1.0}  # position dans la plage du mode (stratifiée)
@@ -50,7 +52,8 @@ scene3d:
 scene3d_options:
   rider_probability: 1.0    # toujours un cycliste sur le vélo (et un conducteur sur les trottinettes)
   size_driven_camera: true  # distance caméra -> piste déduite de la taille visée du vélo (quotas de taille)
-  two_way_probability: 0.35 # vélo à contresens sur la piste : deux vélos qui se croisent
+  two_way_probability: 0.35
+  group_probability: 0.35   # cyclistes en file ou côte à côte (même voie, même sens) # vélo à contresens sur la piste : deux vélos qui se croisent
   # Contexte NON annoté : rend les scènes réalistes et apprend au modèle ce qui n'est pas un vélo.
   # count : [min, max] par image ; zones : où ils apparaissent (poids relatifs)
   distractors:

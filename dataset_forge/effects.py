@@ -3,6 +3,7 @@
 Chaque effet reçoit une valeur explicite issue du plan (`camera:` dans la config),
 ce qui rend chaque image traçable dans manifest.jsonl. Ordre physique :
 
+0. atmosphère   brouillard / voile selon la profondeur, traînées de pluie
 1. optique      distorsion en barillet, vignettage (lens shading), flou optique, bougé caméra
                 -> appliqués à la résolution de rendu (suréchantillonnée)
 2. pixels       intégration sur la surface du pixel : réduction par moyenne
@@ -119,6 +120,35 @@ def downsample(a: np.ndarray, size: tuple[int, int]) -> np.ndarray:
 # 1. Optique (à la résolution de rendu ; `scale` = facteur de suréchantillonnage)
 # ---------------------------------------------------------------------------
 
+def apply_atmosphere(a: np.ndarray, cam: dict, rng: np.random.Generator, depth: np.ndarray | None = None,
+                     scale: float = 1.0) -> np.ndarray:
+    """Météo, avant l'objectif : brouillard / voile selon la profondeur, traînées de pluie.
+
+    `depth` : carte de profondeur grossière (m, inf = ciel), suréchantillonnée ici à la taille de l'image.
+    `fog_visibility` (m) : distance où il ne reste que 37 % du contraste (1 - e^-1 de voile).
+    `rain` (0-1) : densité des traînées de pluie (gouttes éclairées, filées par la pose).
+    """
+    vis = float(cam.get("fog_visibility", 0.0))
+    if vis > 0 and depth is not None:
+        h, w = a.shape[:2]
+        d = np.asarray(Image.fromarray(np.nan_to_num(depth, posinf=1e4).astype(np.float32), "F")
+                       .resize((w, h), Image.BILINEAR))
+        f = (1 - np.exp(-d / vis))[..., None]
+        col = float(cam.get("fog_level", 0.7))
+        a = a * (1 - f) + col * f
+    rain = float(cam.get("rain", 0.0))
+    if rain > 0:
+        h, w = a.shape[:2]
+        streaks = np.zeros((h, w), np.float32)
+        n = int(rain * w * h / (40 * scale * scale))
+        ys, xs = rng.integers(0, h, n), rng.integers(0, w, n)
+        streaks[ys, xs] = rng.uniform(0.15, 0.45, n).astype(np.float32)
+        ang = 90 + float(rng.normal(0, 8))  # chute presque verticale, un peu de vent
+        streaks = _line_blur(streaks[..., None], float(rng.uniform(6, 14)) * scale, ang)[..., 0] * 6
+        a = np.clip(a + streaks[..., None] * float(cam.get("rain_brightness", 0.5)), 0, 1)
+    return a
+
+
 def apply_optics(a: np.ndarray, cam: dict, rng: np.random.Generator, scale: float = 1.0) -> np.ndarray:
     """Les tailles (flou, bougé) sont exprimées en pixels de l'image FINALE."""
     a = distort_image(a, float(cam.get("distortion", 0.0)))  # objectif grand angle
@@ -206,9 +236,10 @@ def apply_sensor(a: np.ndarray, cam: dict, rng: np.random.Generator, mono: bool 
 
 
 def apply_camera(a: np.ndarray, cam: dict, rng: np.random.Generator, mono: bool = False,
-                 size: tuple[int, int] | None = None) -> np.ndarray:
+                 size: tuple[int, int] | None = None, depth: np.ndarray | None = None) -> np.ndarray:
     """Chaîne complète. `a` peut être suréchantillonnée : `size` = résolution finale (w, h)."""
     scale = 1.0 if size is None else a.shape[1] / size[0]
+    a = apply_atmosphere(a, cam, rng, depth, scale)
     a = apply_optics(a, cam, rng, scale)
     if size is not None:
         a = downsample(a, size)

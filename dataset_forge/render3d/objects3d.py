@@ -149,49 +149,107 @@ def build_person(rng, ctx=None, joints=None, parent=None) -> Built:
 # Vélo (+ cycliste optionnel)
 # ---------------------------------------------------------------------------
 
+# Types de vélos : géométrie (en unités de k), pneus, guidon, accessoires probables, posture du cycliste
+BIKE_TYPES = {
+    #           poids  roue   pneu   tube haut     guidon (dx, dz)  penché (min, max)  accessoires
+    "city":    (0.35, 0.34, 0.024, "step",       (-0.10, 0.18), (0.05, 0.25), {"basket": 0.4, "rack": 0.6, "fenders": 0.8, "chainguard": 0.7}),
+    "commuter": (0.25, 0.35, 0.020, "straight",  (-0.04, 0.10), (0.2, 0.4), {"rack": 0.4, "fenders": 0.5}),
+    "road":    (0.15, 0.35, 0.013, "straight",   (0.02, 0.02), (0.5, 0.8), {}),
+    "mtb":     (0.15, 0.34, 0.032, "sloped",     (-0.02, 0.08), (0.3, 0.55), {}),
+    "cargo":   (0.05, 0.30, 0.024, "straight",   (-0.04, 0.14), (0.1, 0.3), {"box": 1.0, "fenders": 0.7}),
+}
+
+
 @register_object("bicycle", footprint=1.0)
 def build_bicycle(rng, ctx=None) -> Built:
     root = bl.empty("bicycle", (0, 0, 0))
+    names = list(BIKE_TYPES)
+    w = np.array([BIKE_TYPES[n][0] for n in names])
+    kind = names[rng.choice(len(names), p=w / w.sum())]
+    _, wheel, tyre, tube, (bdx, bdz), lean_rng, acc = BIKE_TYPES[kind]
     k = float(rng.uniform(0.92, 1.08))
-    r = 0.34 * k
+    r = wheel * k
     frame = bl.principled("frame", _vary(bl.pick(rng, BIKE_FRAME), rng), rough=0.3, metal=0.4, coat=0.5)
     rubber = bl.principled("tyre", (0.02, 0.02, 0.02), rough=0.8)
     steel = bl.principled("steel", (0.6, 0.6, 0.62), rough=0.25, metal=1.0)
     black = bl.principled("saddle", (0.03, 0.03, 0.03), rough=0.5)
 
-    rear, front = Vector((-0.52 * k, 0, r)), Vector((0.52 * k, 0, r))
+    wb = 0.52 * k * (1.45 if kind == "cargo" else 1.0)  # demi-empattement
+    rear, front = Vector((-0.52 * k, 0, r)), Vector((-0.52 * k + 2 * wb, 0, r))
     bb = Vector((-0.05 * k, 0, 0.3 * k))
     seat_top = Vector((-0.2 * k, 0, 0.84 * k))
     head_top, head_bot = Vector((0.38 * k, 0, 0.92 * k)), Vector((0.42 * k, 0, 0.74 * k))
+    if kind == "cargo":
+        head_top, head_bot = head_top + Vector((2 * wb - 1.04 * k, 0, 0)), head_bot + Vector((2 * wb - 1.04 * k, 0, 0))
     for c in (rear, front):
-        bl.torus(r, 0.022, c, (np.pi / 2, 0, 0), rubber, root)
+        bl.torus(r, tyre, c, (np.pi / 2, 0, 0), rubber, root)
         bl.torus(r * 0.93, 0.008, c, (np.pi / 2, 0, 0), steel, root)  # jante
         bl.cylinder(0.03, 0.06, c, (np.pi / 2, 0, 0), steel, root)
-        for a in np.linspace(0, np.pi, 6, endpoint=False):  # rayons
+        for a in np.linspace(0, np.pi, 6 if kind != "road" else 8, endpoint=False):  # rayons
             d = Vector((np.cos(a), 0, np.sin(a))) * r * 0.92
             bl.tube(c - d, c + d, 0.003, steel, root, verts=4)
-    rt = 0.018
-    for a, b in ((bb, seat_top), (seat_top, head_top), (bb, head_bot), (bb, rear),
-                 (seat_top, rear), (head_bot, front), (head_top, head_bot)):
+    rt = 0.018 if kind != "mtb" else 0.025
+    if tube == "step":  # cadre ouvert (vélo de ville) : tube bas incurvé, pas de tube horizontal
+        low = Vector((0.1 * k, 0, 0.45 * k))
+        tubes = ((bb, seat_top), (bb, low), (low, head_bot), (bb, rear), (seat_top, rear), (head_bot, front),
+                 (head_top, head_bot))
+    elif tube == "sloped":  # VTT : tube supérieur plongeant
+        mid = seat_top + Vector((0.02, 0, -0.06 * k))
+        tubes = ((bb, seat_top), (mid, head_top), (bb, head_bot), (bb, rear), (seat_top, rear),
+                 (head_bot, front), (head_top, head_bot))
+    else:
+        tubes = ((bb, seat_top), (seat_top, head_top), (bb, head_bot), (bb, rear), (seat_top, rear),
+                 (head_bot, front), (head_top, head_bot))
+    for a, b in tubes:
         bl.tube(a, b, rt, frame, root)
-    saddle = seat_top + Vector((-0.02, 0, 0.08 * k))
+    saddle = seat_top + Vector((-0.02, 0, (0.08 if kind != "road" else 0.12) * k))
     bl.tube(seat_top, saddle, 0.013, steel, root)
-    bl.box((0.25, 0.12, 0.05), saddle + Vector((0, 0, 0.02)), black, root, bevel=0.02)
-    bar = head_top + Vector((-0.04, 0, 0.1 * k))
+    bl.box((0.25, 0.12 if kind != "city" else 0.17, 0.05), saddle + Vector((0, 0, 0.02)), black, root, bevel=0.02)
+    bar = head_top + Vector((bdx, 0, bdz * k))
     bl.tube(head_top, bar, 0.014, steel, root)
-    bl.tube(bar + Vector((0, -0.24, 0)), bar + Vector((0, 0.24, 0)), 0.012, black, root)
+    if kind == "road":  # cintre : crochets vers le bas
+        for sy in (-0.2, 0.2):
+            bl.tube(bar + Vector((0, sy, 0)), bar + Vector((0.08, sy, -0.12)), 0.012, black, root)
+        bl.tube(bar + Vector((0, -0.2, 0)), bar + Vector((0, 0.2, 0)), 0.012, black, root)
+    else:
+        half = 0.24 if kind != "mtb" else 0.34
+        bl.tube(bar + Vector((-0.03 if kind == "city" else 0, -half, 0)), bar + Vector((0.02, 0, 0)), 0.012, black, root)
+        bl.tube(bar + Vector((-0.03 if kind == "city" else 0, half, 0)), bar + Vector((0.02, 0, 0)), 0.012, black, root)
+    # Accessoires : changent fortement la silhouette en basse résolution
+    if rng.random() < acc.get("fenders", 0.0):
+        for c in (rear, front):
+            for a0 in np.linspace(0.15, 0.85, 4):
+                p0 = c + Vector((np.cos(np.pi * a0), 0, np.sin(np.pi * a0))) * (r + 0.04)
+                p1 = c + Vector((np.cos(np.pi * (a0 + 0.175)), 0, np.sin(np.pi * (a0 + 0.175)))) * (r + 0.04)
+                bl.tube(p0, p1, 0.02, frame if rng.random() < 0.5 else black, root, verts=6)
+    if rng.random() < acc.get("rack", 0.0):
+        top = rear + Vector((0.05, 0, r + 0.06))
+        bl.box((0.4, 0.14, 0.02), top, steel, root)
+        bl.tube(top + Vector((-0.15, 0, 0)), rear, 0.008, steel, root)
+        if rng.random() < 0.4:  # sacoche
+            bl.box((0.32, 0.12, 0.26), top + Vector((0, 0.13, -0.14)), mt.fabric(rng, _vary(bl.pick(rng, CLOTH_TOP), rng)),
+                   root, bevel=0.03)
+    if rng.random() < acc.get("basket", 0.0):
+        bl.box((0.32, 0.3, 0.22), bar + Vector((0.18, 0, -0.12)), mt.fabric(rng, (0.25, 0.2, 0.12)), root, bevel=0.02)
+    if rng.random() < acc.get("chainguard", 0.0):
+        bl.box((0.42, 0.02, 0.1), (bb + rear) / 2 + Vector((0, 0.09, 0.02)), frame, root, bevel=0.02)
+    if acc.get("box"):  # vélo cargo : caisse devant
+        bl.box((0.7 * k, 0.55, 0.42), Vector((0.42 * k + 0.35 * k, 0, r + 0.3)), mt.fabric(rng, (0.3, 0.22, 0.14)),
+               root, bevel=0.03)
     phase = float(rng.uniform(0, 2 * np.pi))
     crank = 0.17 * k
     for ph, sy in ((phase, 0.12), (phase + np.pi, -0.12)):  # manivelles
         bl.tube(bb, bb + Vector((np.cos(ph) * crank, sy, np.sin(ph) * crank)), 0.01, steel, root)
+    ctx = {**(ctx or {}), "lean": lean_rng}
 
     built = Built(root)
     if rng.random() < (ctx or {}).get("rider_probability", 0.6):
-        built.extra.append(("person", mount_rider(rng, root, saddle, bar, bb, crank, phase)))
+        built.extra.append(("person", mount_rider(rng, root, saddle, bar, bb, crank, phase, ctx["lean"])))
     return built
 
 
-def mount_rider(rng, root, saddle: Vector, bar: Vector, bb: Vector, crank: float, phase: float | None = None):
+def mount_rider(rng, root, saddle: Vector, bar: Vector, bb: Vector, crank: float, phase: float | None = None,
+                lean_range=(0.15, 0.45)):
     """Cycliste assis sur un vélo orienté vers +X (repère local de `root`) ; renvoie la racine du cycliste.
 
     Sert pour le vélo procédural et pour les vrais modèles (selle et guidon repérés dans le maillage).
@@ -199,7 +257,7 @@ def mount_rider(rng, root, saddle: Vector, bar: Vector, bb: Vector, crank: float
     phase = float(rng.uniform(0, 2 * np.pi)) if phase is None else phase
     pedals = {s: bb + Vector((np.cos(ph) * crank, 0.12 if s == "l" else -0.12, np.sin(ph) * crank))
               for s, ph in (("l", phase), ("r", phase + np.pi))}
-    lean = float(rng.uniform(0.15, 0.45))
+    lean = float(rng.uniform(*lean_range))
 
     def joints(H):
         hip = saddle + Vector((0, 0, 0.1))
@@ -217,7 +275,14 @@ def mount_rider(rng, root, saddle: Vector, bar: Vector, bb: Vector, crank: float
             j[f"elbow_{s}"] = tuple((shs + hand) / 2 + Vector((0, 0.03 * sg, -0.06)))
         return j
 
-    return build_person(rng, joints=joints, parent=root).root
+    rider = build_person(rng, joints=joints, parent=root).root
+    if rng.random() < 0.4:  # casque
+        hd = max((o for o in bl.meshes_under(rider)), key=lambda o: o.matrix_world.translation.z, default=None)
+        if hd is not None:
+            c = hd.matrix_world.translation
+            bl.sphere(0.135, c + Vector((0, 0, 0.04)), bl.principled("helmet", _vary(bl.pick(rng, BIKE_FRAME), rng), 0.3),
+                      rider, scale=(1.15, 0.9, 0.75))
+    return rider
 
 
 # ---------------------------------------------------------------------------

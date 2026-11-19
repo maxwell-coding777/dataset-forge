@@ -114,9 +114,17 @@ def build_park(p: dict, rng, tex=None) -> list[Zone]:
             edge = b if side > 0 else a
     zones.sort(key=lambda z: z.y0)
     leafy = float(rng.uniform(0.0, 1.0))  # automne : feuilles partout ; été : herbe
-    ground = mt.leaf_litter(rng, density=leafy) if rng.random() < 0.65 else mt.grass(rng, tex=tex("verge"))
-    if rng.random() < 0.5:
-        path = mt.asphalt(rng, float(rng.uniform(0.08, 0.16)), lane=False, tex=tex("road"))
+    ground_tex = tex("ground")  # photo de sol (feuilles, terre, herbe rase) si le catalogue en a
+    if ground_tex and rng.random() < 0.6:
+        ground = mt._textured_simple("ground_tex", ground_tex)
+    else:
+        ground = mt.leaf_litter(rng, density=leafy) if rng.random() < 0.65 else mt.grass(rng, tex=tex("verge"))
+    path_tex = tex("path")
+    if path_tex and rng.random() < 0.4:  # allée en gravier / stabilisé, photo
+        path = mt._textured_simple("path_tex", path_tex)
+    elif rng.random() < 0.5:
+        path = mt.asphalt(rng, float(rng.uniform(0.08, 0.16)), lane=False, wet=float(p.get("wet", 0.0)),
+                          tex=tex("road"))
     else:  # allée en terre battue / gravillons, souvent couverte de feuilles
         path = mt.leaf_litter(rng, density=float(rng.uniform(0.5, 1.0)),
                               base=tuple(rng.uniform(0.18, 0.3) * np.array((1.0, 0.95, 0.85))))
@@ -164,7 +172,7 @@ def build_street(p: dict, rng, tex=None) -> list[Zone]:
         z.z = 0.12 if z.name in ("curb", "sidewalk", "verge") else 0.0
 
     tone = float(rng.uniform(0.07, 0.15))
-    wet = float(max(0.0, p["overcast"] - 0.5) * 2 * rng.uniform(0, 1))  # flaques par temps couvert
+    wet = float(p["wet"]) if "wet" in p else float(max(0.0, p["overcast"] - 0.5) * 2 * rng.uniform(0, 1))  # flaques
     lane_kind = rng.random()
     bike_tint = (np.array((3.2, 1.0, 0.8)) if lane_kind < 0.35 else
                  np.array((0.9, 2.2, 1.0)) if lane_kind < 0.55 else np.array((1.15, 1.15, 1.2)))
@@ -175,7 +183,9 @@ def build_street(p: dict, rng, tex=None) -> list[Zone]:
         "bike_lane": mt.asphalt(rng, tone, lane=False, wet=wet, tint=tuple(bike_tint), tex=road_tex),
         "curb": mt.concrete(rng, (0.5, 0.5, 0.48), tex=curb_tex),
         "sidewalk": mt.pavers(rng, side_col, tex=side_tex),
-        "verge": mt.grass(rng, tex=verge_tex),
+        # accotement : herbe, ou parfois sol de feuilles / terre (photo) en ville aussi
+        "verge": (mt._textured_simple("ground_tex", tex("ground")) if tex("ground") and rng.random() < 0.3
+                  else mt.grass(rng, tex=verge_tex)),
     }
     for z in zones:
         h = z.z
