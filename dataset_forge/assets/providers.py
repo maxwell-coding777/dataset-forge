@@ -182,6 +182,8 @@ def fetch_ambientcg(cat: Catalog, src: dict, log=print):
                 if n >= src.get("per_role", 4):
                     break
                 eid = f"acg_{a['assetId']}"
+                if any(x.lower() in a["assetId"].lower() for x in src.get("exclude", [])):
+                    continue
                 if cat.has(eid):
                     n += 1
                     continue
@@ -212,6 +214,17 @@ def fetch_ambientcg(cat: Catalog, src: dict, log=print):
 OBJAVERSE_LICENSES = {"by": "CC-BY-4.0", "by-sa": "CC-BY-SA-4.0", "cc0": "CC0-1.0"}
 
 
+def text_filter(name: str, tags: list[str], rules: dict) -> tuple[bool, float]:
+    """Filtre par mots-clés sur le nom et les tags : (accepté, bonus de pertinence)."""
+    text = " ".join([name, *tags]).lower()
+    if any(w in text for w in rules.get("exclude", [])):
+        return False, 0.0
+    req = rules.get("require_any", [])
+    if req and not any(w in text for w in req):
+        return False, 0.0
+    return True, float(sum(w in text for w in rules.get("prefer", [])))
+
+
 def fetch_objaverse(cat: Catalog, src: dict, log=print):
     try:
         import objaverse  # uv sync --extra assets
@@ -225,12 +238,16 @@ def fetch_objaverse(cat: Catalog, src: dict, log=print):
             log(f"  ! catégories LVIS inconnues : {missing}")
         ann = objaverse.load_annotations(uids)
         ok = []
+        rules = src.get("filters", {}).get(cls, {})
         for u in uids:
             a = ann.get(u, {})
             lic = OBJAVERSE_LICENSES.get(a.get("license", ""))
-            if lic and lic in src.get("licenses", PERMISSIVE) and not cat.has(f"ov_{u}"):
-                # Les modèles "aimés" et vus sont en moyenne de meilleure qualité
-                ok.append((a.get("likeCount", 0) + a.get("viewCount", 0) / 100, u, a, lic))
+            if not lic or lic not in src.get("licenses", PERMISSIVE) or cat.has(f"ov_{u}"):
+                continue
+            keep, bonus = text_filter(a.get("name", ""), [t.get("name", "") for t in a.get("tags", [])], rules)
+            if keep:
+                # Pertinence (mots recherchés) d'abord, puis popularité (en moyenne meilleure qualité)
+                ok.append((bonus * 1000 + a.get("likeCount", 0) + a.get("viewCount", 0) / 100, u, a, lic))
         ok.sort(reverse=True)
         sel = ok[: src.get("per_class", 20)]
         paths = objaverse.load_objects([u for _, u, _, _ in sel], download_processes=src.get("processes", 4))

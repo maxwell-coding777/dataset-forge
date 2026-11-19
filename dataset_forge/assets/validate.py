@@ -28,6 +28,7 @@ RATIOS = {
 }
 PAINT_HINTS = ("paint", "body", "carpaint", "car_paint", "exterior", "chassis", "shell", "metal_body", "coque")
 MAX_TRIS, MIN_TRIS = 1_500_000, 150
+REQUIRE_TEXTURE = {"person"}  # une personne sans texture = mannequin blanc : irréaliste
 
 
 def import_model(path: Path):
@@ -56,10 +57,63 @@ def import_model(path: Path):
     else:
         raise ValueError(f"Format non géré : {ext}")
     new = [o for o in bpy.data.objects if o not in before]
-    # On retire caméras et lumières embarquées dans le fichier
+    # On retire caméras et lumières embarquées dans le fichier, puis socles et décors
     for o in [o for o in new if o.type in ("CAMERA", "LIGHT")]:
         bpy.data.objects.remove(o, do_unlink=True)
+    new = [o for o in bpy.data.objects if o not in before]
+    strip_backdrops(new)
     return [o for o in bpy.data.objects if o not in before]
+
+
+def _bbox(o):
+    from mathutils import Vector
+    pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    lo = np.array([min(p[i] for p in pts) for i in range(3)])
+    hi = np.array([max(p[i] for p in pts) for i in range(3)])
+    return lo, hi
+
+
+def strip_backdrops(objs) -> list[str]:
+    """Supprime socles, sols de présentation et décors englobants (studio, dôme, palmiers...).
+
+    - décor englobant : un maillage bien plus grand que tout le reste
+    - socle / sol : un maillage plat, tout en bas, au moins aussi large que l'objet
+    """
+    import bpy
+    bpy.context.view_layer.update()
+    meshes = [o for o in objs if o.type == "MESH"]
+    if len(meshes) < 2:
+        return []
+    boxes = {o.name: _bbox(o) for o in meshes}
+    sizes = {n: float(np.max(hi - lo)) for n, (lo, hi) in boxes.items()}
+    removed = []
+    med = float(np.median(list(sizes.values())))
+    for o in meshes:
+        lo, hi = boxes[o.name]
+        others = [boxes[n] for n in boxes if n != o.name and n not in removed]
+        if not others:
+            break
+        olo = np.min([b[0] for b in others], axis=0)
+        ohi = np.max([b[1] for b in others], axis=0)
+        oext = ohi - olo
+        ext = hi - lo
+        enclosing = np.all(ext > 2.5 * oext) or sizes[o.name] > 12 * med and np.all(ext[:2] > 1.8 * oext[:2])
+        flat_base = (ext[2] < 0.06 * max(ext[0], ext[1]) and hi[2] <= olo[2] + 0.08 * oext[2]
+                     and ext[0] >= 0.9 * oext[0] and ext[1] >= 0.9 * oext[1])
+        if enclosing or flat_base:
+            removed.append(o.name)
+    for n in removed:
+        bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
+    return removed
+
+
+def is_textured(objs) -> bool:
+    for o in objs:
+        for s in getattr(o, "material_slots", []):
+            m = s.material
+            if m and m.node_tree and any(n.type == "TEX_IMAGE" and n.image for n in m.node_tree.nodes):
+                return True
+    return False
 
 
 def mesh_stats(objs) -> dict:
@@ -140,11 +194,12 @@ def render_thumbnail(objs, out: Path, ext):
     sky = w.node_tree.nodes.new("ShaderNodeTexSky")
     w.node_tree.links.new(sky.outputs[0], w.node_tree.nodes["Background"].inputs[0])
     w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.25
-    bpy.ops.mesh.primitive_plane_add(size=200)
+    size = max(ext)
+    bpy.ops.mesh.primitive_plane_add(size=size * 60)  # sol proportionné : certains modèles sont en cm
     cam = bpy.data.objects.new("thumb_cam", bpy.data.cameras.new("thumb_cam"))
     sc.collection.objects.link(cam)
     sc.camera = cam
-    size = max(ext)
+    cam.data.clip_start, cam.data.clip_end = size * 0.01, size * 100
     target = Vector((0, 0, ext[2] * 0.4))
     cam.location = target + Vector((1.6, -1.6, 1.3)) * size * 1.1
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
@@ -176,6 +231,8 @@ def validate_all(cat: Catalog, thumbs: bool = True, revalidate: bool = False, lo
     for e in list(cat.entries.values()):
         if e.status != "pending" and not revalidate:
             continue
+        if e.reason.startswith("manuel"):
+            continue  # rejet décidé à la revue visuelle
         p = cat.abspath(e)
         if e.license not in PERMISSIVE:
             e.status, e.reason = "rejected", f"licence non permissive ou inconnue : {e.license}"
@@ -208,8 +265,12 @@ def validate_all(cat: Catalog, thumbs: bool = True, revalidate: bool = False, lo
                 rot90 = ext[1] > ext[0]
                 dims = [max(ext[0], ext[1]), min(ext[0], ext[1]), ext[2]]
                 bad = check_proportions(e.cls, dims) if e.cls else ""
+                textured = is_textured(objs)
+                if not bad and e.cls in REQUIRE_TEXTURE and not textured:
+                    bad = "sans texture (mannequin, ébauche)"
                 e.stats.update({"tris": st["tris"], "dims_raw": [round(x, 4) for x in dims], "rot90": rot90,
-                                "lo": st["lo"], "hi": st["hi"], "paint_materials": paint_materials(objs)})
+                                "lo": st["lo"], "hi": st["hi"], "paint_materials": paint_materials(objs),
+                                "textured": textured})
                 e.status, e.reason = ("rejected", bad) if bad else ("ok", "")
                 if thumbs:
                     normalize_root(objs, st["lo"], st["hi"], rot90)

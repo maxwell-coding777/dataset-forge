@@ -74,6 +74,7 @@ sources:
     kind: texture
     resolution: 1K-JPG
     per_role: 6
+    exclude: [Snow, Ice, Moss]   # matériaux hors sujet pour une rue ordinaire
     roles:
       road: [Asphalt, Road]
       sidewalk: [PavingStones, Tiles concrete]
@@ -90,7 +91,24 @@ sources:
     classes:
       car: ["car_(automobile)", "cab_(taxi)", "minivan", "jeep", "police_cruiser", "pickup_truck"]
       bicycle: ["bicycle"]
-      person: ["person", "mannequin"]
+      person: ["person"]
+    # Les catégories LVIS sont bruitées (personnages de jeux, jouets...) : filtrage par nom et tags
+    filters:
+      _common: &common [toy, lego, cartoon, chibi, anime, low poly, lowpoly, voxel, minecraft, roblox, stylized,
+                        sculpt, game ready character, fortnite, marvel, horror, zombie, monster, robot, alien,
+                        miniature, keychain, printable, 3d print, diorama, crashed, wreck, destroyed]
+      car:
+        exclude: *common
+        prefer: [realistic, photogrammetry, scan, sedan, hatchback, suv, van, taxi, police]
+      bicycle:
+        exclude: *common
+        prefer: [realistic, road bike, city bike, bicycle]
+      person:
+        exclude: [toy, lego, cartoon, chibi, anime, voxel, minecraft, roblox, stylized, marvel, horror, zombie,
+                  monster, robot, alien, scp, baby, kewpie, doll, skeleton, armor, soldier, warrior, knight,
+                  fantasy, superhero, ultron, creature, mannequin head, bust, statue, figurine, nude]
+        require_any: [scan, photogrammetry, realistic, man, woman, people, person, human, pedestrian, casual, walking, standing]
+        prefer: [scan, photogrammetry, realistic, casual, walking, pedestrian, people]
 
   # --- Sketchfab (token API requis : SKETCHFAB_API_TOKEN) --------------------
   - provider: sketchfab

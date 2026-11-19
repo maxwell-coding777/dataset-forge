@@ -71,6 +71,15 @@ def cmd_review(args):
     print(f"Planche : {out}")
 
 
+def cmd_reject(args):
+    cat = Catalog(args.root)
+    for i in args.ids:
+        if i in cat.entries:
+            cat.entries[i].status, cat.entries[i].reason = "rejected", f"manuel : {args.reason}"
+            print(f"  ✗ {i}")
+    cat.save()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="dataset-forge-assets")
     p.add_argument("--root", default="assets", help="Dossier des assets (catalog.json)")
@@ -85,6 +94,10 @@ def main(argv=None):
     v.set_defaults(func=cmd_validate)
     sub.add_parser("list").set_defaults(func=cmd_list)
     sub.add_parser("review").set_defaults(func=cmd_review)
+    r = sub.add_parser("reject", help="Écarter des assets après revue visuelle")
+    r.add_argument("ids", nargs="+")
+    r.add_argument("--reason", default="revue visuelle")
+    r.set_defaults(func=cmd_reject)
     args = p.parse_args(argv)
     if args.cmd == "fetch" and args.root == "assets":
         args.root = None

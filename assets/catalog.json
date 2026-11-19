@@ -1,5 +1,85 @@
 [
   {
+    "id": "ph_autumn_field_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_autumn_field_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Jarod Guest, Sergej Majboroda",
+    "url": "https://polyhaven.com/a/autumn_field_puresky",
+    "tags": [
+      "outdoor",
+      "natural light",
+      "nature",
+      "skies",
+      "high contrast",
+      "clear",
+      "morning-afternoon",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2555
+    }
+  },
+  {
+    "id": "ph_autumn_park",
+    "kind": "hdri",
+    "path": "hdri/ph_autumn_park_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/autumn_park",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "morning-afternoon",
+      "clear",
+      "high contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.268
+    }
+  },
+  {
+    "id": "ph_belfast_sunset_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_belfast_sunset_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal, Dimitrios Savva, Jarod Guest",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "tags": [
+      "natural light",
+      "outdoor",
+      "nature",
+      "low contrast",
+      "partly cloudy",
+      "sunrise-sunset",
+      "skies",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.9199
+    }
+  },
+  {
     "id": "ph_blouberg_sunrise_2",
     "kind": "hdri",
     "path": "hdri/ph_blouberg_sunrise_2.hdr",
@@ -18,6 +98,424 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.5232
+    }
+  },
+  {
+    "id": "ph_buikslotermeerplein",
+    "kind": "hdri",
+    "path": "hdri/ph_buikslotermeerplein_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/buikslotermeerplein",
+    "tags": [
+      "outdoor",
+      "urban",
+      "partly cloudy",
+      "natural light",
+      "low contrast",
+      "morning-afternoon"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.7
+    }
+  },
+  {
+    "id": "ph_canary_wharf",
+    "kind": "hdri",
+    "path": "hdri/ph_canary_wharf_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/canary_wharf",
+    "tags": [
+      "outdoor",
+      "urban",
+      "morning-afternoon",
+      "partly cloudy",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.8828
+    }
+  },
+  {
+    "id": "ph_citrus_orchard_road_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_citrus_orchard_road_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Dimitrios Savva, Jarod Guest",
+    "url": "https://polyhaven.com/a/citrus_orchard_road_puresky",
+    "tags": [
+      "outdoor",
+      "natural light",
+      "nature",
+      "partly cloudy",
+      "sunrise-sunset",
+      "skies",
+      "low contrast",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.8368
+    }
+  },
+  {
+    "id": "ph_golden_gate_hills",
+    "kind": "hdri",
+    "path": "hdri/ph_golden_gate_hills_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Dimitrios Savva, Jarod Guest",
+    "url": "https://polyhaven.com/a/golden_gate_hills",
+    "tags": [
+      "outdoor",
+      "natural light",
+      "nature",
+      "skies",
+      "partly cloudy",
+      "high contrast",
+      "midday",
+      "morning-afternoon"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3262
+    }
+  },
+  {
+    "id": "ph_industrial_sunset_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_industrial_sunset_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Jarod Guest, Sergej Majboroda",
+    "url": "https://polyhaven.com/a/industrial_sunset_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "low contrast",
+      "natural light",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6448
+    }
+  },
+  {
+    "id": "ph_je_gray_02",
+    "kind": "hdri",
+    "path": "hdri/ph_je_gray_02_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/je_gray_02",
+    "tags": [
+      "outdoor",
+      "nature",
+      "morning-afternoon",
+      "natural light",
+      "high contrast"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.0624
+    }
+  },
+  {
+    "id": "ph_je_gray_park",
+    "kind": "hdri",
+    "path": "hdri/ph_je_gray_park_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/je_gray_park",
+    "tags": [
+      "outdoor",
+      "nature",
+      "morning-afternoon",
+      "partly cloudy",
+      "natural light",
+      "high contrast",
+      "skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.1094
+    }
+  },
+  {
+    "id": "ph_kiara_1_dawn",
+    "kind": "hdri",
+    "path": "hdri/ph_kiara_1_dawn_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/kiara_1_dawn",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "medium contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.6946
+    }
+  },
+  {
+    "id": "ph_kloofendal_48d_partly_cloudy_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal, Jarod Guest",
+    "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "midday",
+      "partly cloudy",
+      "high contrast",
+      "natural light",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3428
+    }
+  },
+  {
+    "id": "ph_kloppenheim_06",
+    "kind": "hdri",
+    "path": "hdri/ph_kloppenheim_06_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/kloppenheim_06",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "low contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.473
+    }
+  },
+  {
+    "id": "ph_kloppenheim_06_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_kloppenheim_06_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal, Jarod Guest",
+    "url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "low contrast",
+      "natural light",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5864
+    }
+  },
+  {
+    "id": "ph_lilienstein",
+    "kind": "hdri",
+    "path": "hdri/ph_lilienstein_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/lilienstein",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "partly cloudy",
+      "medium contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2604
+    }
+  },
+  {
+    "id": "ph_limpopo_golf_course",
+    "kind": "hdri",
+    "path": "hdri/ph_limpopo_golf_course_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Dimitrios Savva, Jarod Guest",
+    "url": "https://polyhaven.com/a/limpopo_golf_course",
+    "tags": [
+      "natural light",
+      "outdoor",
+      "nature",
+      "partly cloudy",
+      "high contrast",
+      "morning-afternoon",
+      "skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.4377
+    }
+  },
+  {
+    "id": "ph_meadow_2",
+    "kind": "hdri",
+    "path": "hdri/ph_meadow_2_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/meadow_2",
+    "tags": [
+      "outdoor",
+      "natural light",
+      "nature",
+      "partly cloudy",
+      "clear",
+      "high contrast",
+      "morning-afternoon"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.1946
+    }
+  },
+  {
+    "id": "ph_noon_grass",
+    "kind": "hdri",
+    "path": "hdri/ph_noon_grass_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/noon_grass",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "midday",
+      "clear",
+      "high contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 11.8004
+    }
+  },
+  {
+    "id": "ph_overcast_soil_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_overcast_soil_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Jarod Guest, Sergej Majboroda",
+    "url": "https://polyhaven.com/a/overcast_soil_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "natural light",
+      "nature",
+      "low contrast",
+      "overcast",
+      "morning-afternoon",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.9851
     }
   },
   {
@@ -61,6 +559,58 @@
     }
   },
   {
+    "id": "ph_rooitou_park",
+    "kind": "hdri",
+    "path": "hdri/ph_rooitou_park_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal",
+    "url": "https://polyhaven.com/a/rooitou_park",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "sunrise-sunset",
+      "clear",
+      "high contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.9412
+    }
+  },
+  {
+    "id": "ph_rural_asphalt_road",
+    "kind": "hdri",
+    "path": "hdri/ph_rural_asphalt_road_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Alexander Scholten",
+    "url": "https://polyhaven.com/a/rural_asphalt_road",
+    "tags": [
+      "outdoor",
+      "natural light",
+      "nature",
+      "skies",
+      "partly cloudy",
+      "high contrast",
+      "midday"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2444
+    }
+  },
+  {
     "id": "ph_san_giuseppe_bridge",
     "kind": "hdri",
     "path": "hdri/ph_san_giuseppe_bridge.hdr",
@@ -78,6 +628,59 @@
     "stats": {
       "width": 2048,
       "mean_luminance": 0.4232
+    }
+  },
+  {
+    "id": "ph_scythian_tombs_2",
+    "kind": "hdri",
+    "path": "hdri/ph_scythian_tombs_2_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/scythian_tombs_2",
+    "tags": [
+      "natural light",
+      "outdoor",
+      "nature",
+      "partly cloudy",
+      "sunrise-sunset",
+      "medium contrast",
+      "skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.5909
+    }
+  },
+  {
+    "id": "ph_spiaggia_di_mondello",
+    "kind": "hdri",
+    "path": "hdri/ph_spiaggia_di_mondello_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Andreas Mischok",
+    "url": "https://polyhaven.com/a/spiaggia_di_mondello",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "morning-afternoon",
+      "clear",
+      "high contrast",
+      "natural light",
+      "collection: smugglers_cove"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3824
     }
   },
   {
@@ -102,6 +705,110 @@
     }
   },
   {
+    "id": "ph_sunflowers",
+    "kind": "hdri",
+    "path": "hdri/ph_sunflowers_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/sunflowers",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "midday",
+      "partly cloudy",
+      "high contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2729
+    }
+  },
+  {
+    "id": "ph_sunflowers_puresky",
+    "kind": "hdri",
+    "path": "hdri/ph_sunflowers_puresky_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Jarod Guest, Sergej Majboroda",
+    "url": "https://polyhaven.com/a/sunflowers_puresky",
+    "tags": [
+      "outdoor",
+      "skies",
+      "nature",
+      "midday",
+      "partly cloudy",
+      "high contrast",
+      "natural light",
+      "pure skies"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.3131
+    }
+  },
+  {
+    "id": "ph_symmetrical_garden_02",
+    "kind": "hdri",
+    "path": "hdri/ph_symmetrical_garden_02_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Dimitrios Savva, Jarod Guest",
+    "url": "https://polyhaven.com/a/symmetrical_garden_02",
+    "tags": [
+      "natural light",
+      "nature",
+      "outdoor",
+      "high contrast",
+      "partly cloudy",
+      "midday"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2679
+    }
+  },
+  {
+    "id": "ph_the_sky_is_on_fire",
+    "kind": "hdri",
+    "path": "hdri/ph_the_sky_is_on_fire_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Greg Zaal, Rico Cilliers",
+    "url": "https://polyhaven.com/a/the_sky_is_on_fire",
+    "tags": [
+      "outdoor",
+      "skies",
+      "urban",
+      "sunrise-sunset",
+      "partly cloudy",
+      "medium contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.4473
+    }
+  },
+  {
     "id": "ph_venice_sunset",
     "kind": "hdri",
     "path": "hdri/ph_venice_sunset.hdr",
@@ -120,6 +827,523 @@
     "stats": {
       "width": 1024,
       "mean_luminance": 0.4171
+    }
+  },
+  {
+    "id": "ph_wide_street_01",
+    "kind": "hdri",
+    "path": "hdri/ph_wide_street_01_1k.hdr",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": null,
+    "author": "Sergej Majboroda",
+    "url": "https://polyhaven.com/a/wide_street_01",
+    "tags": [
+      "outdoor",
+      "urban",
+      "midday",
+      "clear",
+      "high contrast",
+      "natural light"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "width": 1024,
+      "mean_luminance": 0.2376
+    }
+  },
+  {
+    "id": "ov_08d23d386ea54399bf56e5f01a392674",
+    "kind": "model",
+    "path": "models/bicycle/ov_08d23d386ea54399bf56e5f01a392674/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Piotr \"Pjot\" Dyderski",
+    "url": "https://sketchfab.com/3d-models/08d23d386ea54399bf56e5f01a392674",
+    "tags": [],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 4970,
+      "dims_raw": [
+        8.2795,
+        2.1211,
+        4.2508
+      ],
+      "rot90": true,
+      "lo": [
+        -1.0605369806289673,
+        -4.185821533203125,
+        0.056448642164468765
+      ],
+      "hi": [
+        1.0605369806289673,
+        4.093672275543213,
+        4.307216739654539
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_17ab00cb733443a2b552a2b620a68087",
+    "kind": "model",
+    "path": "models/bicycle/ov_17ab00cb733443a2b552a2b620a68087/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Tidominer",
+    "url": "https://sketchfab.com/3d-models/17ab00cb733443a2b552a2b620a68087",
+    "tags": [
+      "bike",
+      "bicycle",
+      "motorcycle",
+      "old",
+      "old-bike",
+      "low-poly",
+      "blender",
+      "vehicle",
+      "blender3d",
+      "old-bicycle"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 55279,
+      "dims_raw": [
+        15.6566,
+        3.3452,
+        8.5168
+      ],
+      "rot90": false,
+      "lo": [
+        -7.219897270202637,
+        -1.6726198196411133,
+        -3.557976312637329
+      ],
+      "hi": [
+        8.436659812927246,
+        1.6726207733154297,
+        4.9587752676010135
+      ],
+      "paint_materials": [
+        "Bicycle-Body"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_28653c6cc47940a8aca65745a700eda3",
+    "kind": "model",
+    "path": "models/bicycle/ov_28653c6cc47940a8aca65745a700eda3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "mochamadyuda",
+    "url": "https://sketchfab.com/3d-models/28653c6cc47940a8aca65745a700eda3",
+    "tags": [
+      "bike",
+      "substance-painter-2",
+      "old-bike",
+      "ontel",
+      "blender"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.00 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 35020,
+      "dims_raw": [
+        6.1902,
+        6.1713,
+        5.9657
+      ],
+      "rot90": false,
+      "lo": [
+        -1.5601218938827515,
+        -4.721372604370117,
+        -1.92466402053833
+      ],
+      "hi": [
+        4.630101680755615,
+        1.4499459385872,
+        4.04098653793335
+      ],
+      "paint_materials": [
+        "gear"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_43860f8a9f174cb9b9cc15a3f6786fbf",
+    "kind": "model",
+    "path": "models/bicycle/ov_43860f8a9f174cb9b9cc15a3f6786fbf/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "jamielynne69",
+    "url": "https://sketchfab.com/3d-models/43860f8a9f174cb9b9cc15a3f6786fbf",
+    "tags": [
+      "green",
+      "bicycle",
+      "self-propelled",
+      "healthy"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 80917,
+      "dims_raw": [
+        16.3277,
+        4.2975,
+        10.0605
+      ],
+      "rot90": false,
+      "lo": [
+        -8.130140271186828,
+        -7.505129854679108,
+        -2.333118438720703
+      ],
+      "hi": [
+        8.19755085468292,
+        -3.207622492313386,
+        7.727400615215301
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_5ebd3720da554fa2a60e0fa280c5ae7a",
+    "kind": "model",
+    "path": "models/bicycle/ov_5ebd3720da554fa2a60e0fa280c5ae7a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Javier Martín Hidalgo",
+    "url": "https://sketchfab.com/3d-models/5ebd3720da554fa2a60e0fa280c5ae7a",
+    "tags": [
+      "bicycle",
+      "vehicles",
+      "dirt",
+      "substanceblender",
+      "substancepainter",
+      "3d"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 204272,
+      "dims_raw": [
+        1.9601,
+        0.401,
+        1.151
+      ],
+      "rot90": true,
+      "lo": [
+        -0.20423519663512707,
+        -0.9827910366654397,
+        -0.5762641179561615
+      ],
+      "hi": [
+        0.19674122236669084,
+        0.9772742390632629,
+        0.5747681260108948
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_62bf8ec7430c45a98ed355b80345f607",
+    "kind": "model",
+    "path": "models/bicycle/ov_62bf8ec7430c45a98ed355b80345f607/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Adipriatna",
+    "url": "https://sketchfab.com/3d-models/62bf8ec7430c45a98ed355b80345f607",
+    "tags": [
+      "bike",
+      "old",
+      "blender-blender3d-beginner",
+      "blender"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 766598,
+      "dims_raw": [
+        1.1634,
+        0.3639,
+        0.6886
+      ],
+      "rot90": false,
+      "lo": [
+        -1.3542239665985107,
+        3.0188574838638305,
+        -0.19777643278241158
+      ],
+      "hi": [
+        -0.19083674252033234,
+        3.382766008377075,
+        0.4908178071677684
+      ],
+      "paint_materials": [
+        "chromme_warna_silver.001"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_692d4d1536f647acb6c7f652a99ecca7",
+    "kind": "model",
+    "path": "models/bicycle/ov_692d4d1536f647acb6c7f652a99ecca7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "kreems",
+    "url": "https://sketchfab.com/3d-models/692d4d1536f647acb6c7f652a99ecca7",
+    "tags": [
+      "bike",
+      "xyz",
+      "kreems",
+      "homework-6"
+    ],
+    "status": "rejected",
+    "reason": "manuel : revue visuelle (humanoïde blanc / vélo basculé)",
+    "stats": {
+      "tris": 29364,
+      "dims_raw": [
+        346.1042,
+        112.8544,
+        215.5889
+      ],
+      "rot90": false,
+      "lo": [
+        -161.42971649169922,
+        -56.27077102661133,
+        4.594764709472656
+      ],
+      "hi": [
+        184.674479675293,
+        56.583641052246094,
+        220.1836993408203
+      ],
+      "paint_materials": [
+        "Material"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_76e5c63c28ee46f8a08650d9540d1609",
+    "kind": "model",
+    "path": "models/bicycle/ov_76e5c63c28ee46f8a08650d9540d1609/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Gravity Sketch",
+    "url": "https://sketchfab.com/3d-models/76e5c63c28ee46f8a08650d9540d1609",
+    "tags": [
+      "bike",
+      "bicycle",
+      "steampunk",
+      "gravity",
+      "sketch",
+      "motorcycle",
+      "gravitysketch",
+      "gravitypunk"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 2.10 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 80135,
+      "dims_raw": [
+        5.4078,
+        2.5733,
+        3.9291
+      ],
+      "rot90": false,
+      "lo": [
+        -1.4320701360702515,
+        -1.3128598928451538,
+        -1.3383491039276123
+      ],
+      "hi": [
+        3.9757256507873535,
+        1.260452523231501,
+        2.590761909484863
+      ],
+      "paint_materials": [
+        "BaseMaterial5"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_99d6dce2e49e4ba185ac108ab044524d",
+    "kind": "model",
+    "path": "models/bicycle/ov_99d6dce2e49e4ba185ac108ab044524d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "oksana_grym",
+    "url": "https://sketchfab.com/3d-models/99d6dce2e49e4ba185ac108ab044524d",
+    "tags": [
+      "bike",
+      "machine",
+      "technics",
+      "junior",
+      "marmoset",
+      "marmosettoolbag",
+      "juniorartist",
+      "substancepainter",
+      "maya",
+      "beginner"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 91509,
+      "dims_raw": [
+        18.0303,
+        5.4103,
+        11.904
+      ],
+      "rot90": true,
+      "lo": [
+        -2.617249011993408,
+        -8.876287260055541,
+        -5.933796279430389
+      ],
+      "hi": [
+        2.7930307388305664,
+        9.153969764709473,
+        5.97022844076156
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_a869c645c3504e93a8b949f647e29970",
+    "kind": "model",
+    "path": "models/bicycle/ov_a869c645c3504e93a8b949f647e29970/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "DJackson362",
+    "url": "https://sketchfab.com/3d-models/a869c645c3504e93a8b949f647e29970",
+    "tags": [
+      "bike",
+      "huffy"
+    ],
+    "status": "rejected",
+    "reason": "1567368 triangles",
+    "stats": {}
+  },
+  {
+    "id": "ov_d9c4d3b44b2e4e4aa24e360c9830c0a1",
+    "kind": "model",
+    "path": "models/bicycle/ov_d9c4d3b44b2e4e4aa24e360c9830c0a1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "annzep",
+    "url": "https://sketchfab.com/3d-models/d9c4d3b44b2e4e4aa24e360c9830c0a1",
+    "tags": [
+      "bicycle",
+      "vintage",
+      "retro",
+      "flowers",
+      "xyz-school",
+      "xyzhomework"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.04 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 564228,
+      "dims_raw": [
+        78.3675,
+        75.447,
+        31.6937
+      ],
+      "rot90": false,
+      "lo": [
+        -40.5452766418457,
+        -49.14035907745361,
+        -14.643418312072754
+      ],
+      "hi": [
+        37.822200775146484,
+        26.306597175598142,
+        17.050305538177486
+      ],
+      "paint_materials": [
+        "lambert7"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_fe10f12853044affbdc9e835eabc2c81",
+    "kind": "model",
+    "path": "models/bicycle/ov_fe10f12853044affbdc9e835eabc2c81/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Erdem Dağdelen",
+    "url": "https://sketchfab.com/3d-models/fe10f12853044affbdc9e835eabc2c81",
+    "tags": [
+      "bike",
+      "wheel",
+      "bicycle",
+      "vehicles",
+      "red",
+      "assets",
+      "bmx",
+      "sports",
+      "chrome",
+      "stunt"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.93 hors (2.2, 12.0)",
+    "stats": {
+      "tris": 32422,
+      "dims_raw": [
+        440.0002,
+        227.5118,
+        287.286
+      ],
+      "rot90": false,
+      "lo": [
+        -217.042236328125,
+        -112.35193141937256,
+        -136.97300720214844
+      ],
+      "hi": [
+        222.9580078125,
+        115.15985107421875,
+        150.31298828125
+      ],
+      "paint_materials": [],
+      "textured": true
     }
   },
   {
@@ -155,7 +1379,8 @@
       ],
       "paint_materials": [
         "Body_Color"
-      ]
+      ],
+      "textured": false
     }
   },
   {
@@ -192,7 +1417,2741 @@
       "paint_materials": [
         "Paint 1 Carmine",
         "Paint 2 Carmine"
-      ]
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_1cd8895e61bd40409e70330e9807cd12",
+    "kind": "model",
+    "path": "models/car/ov_1cd8895e61bd40409e70330e9807cd12/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Renafox",
+    "url": "https://sketchfab.com/3d-models/1cd8895e61bd40409e70330e9807cd12",
+    "tags": [
+      "raw",
+      "truck",
+      "abandoned",
+      "vintage",
+      "rusty",
+      "beater",
+      "junk",
+      "rural",
+      "farm",
+      "1960s"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 588884,
+      "dims_raw": [
+        41.1997,
+        20.0876,
+        13.9464
+      ],
+      "rot90": false,
+      "lo": [
+        -30.577526302337645,
+        12.935924839973449,
+        -6.286909992694855
+      ],
+      "hi": [
+        10.622163591384886,
+        33.02354482650756,
+        7.6594492006301875
+      ],
+      "paint_materials": [
+        "pickup2"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_3af71e6dcc464d06ab264ab4085fee21",
+    "kind": "model",
+    "path": "models/car/ov_3af71e6dcc464d06ab264ab4085fee21/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Mateusz Woliński",
+    "url": "https://sketchfab.com/3d-models/3af71e6dcc464d06ab264ab4085fee21",
+    "tags": [
+      "police",
+      "armored",
+      "japan",
+      "cyberpunk",
+      "fbx",
+      "jdm",
+      "ghostintheshell",
+      "substancepainter",
+      "asset",
+      "blender"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 88952,
+      "dims_raw": [
+        419.3297,
+        201.5615,
+        112.5961
+      ],
+      "rot90": false,
+      "lo": [
+        -211.68856811523438,
+        -100.60185596466064,
+        0.12501264810562135
+      ],
+      "hi": [
+        207.64111328125,
+        100.95966590881348,
+        112.72107696533203
+      ],
+      "paint_materials": [
+        "rear_light"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_43819752da2e4346a8696f4e8802a1f7",
+    "kind": "model",
+    "path": "models/car/ov_43819752da2e4346a8696f4e8802a1f7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Léonard_Doye Alias Leoskateman",
+    "url": "https://sketchfab.com/3d-models/43819752da2e4346a8696f4e8802a1f7",
+    "tags": [
+      "french",
+      "element",
+      "chase",
+      "new",
+      "cyberpunk",
+      "hoover",
+      "york",
+      "alien",
+      "movie",
+      "bruce"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 3055,
+      "dims_raw": [
+        9.7824,
+        4.4678,
+        3.697
+      ],
+      "rot90": true,
+      "lo": [
+        -2.2465314865112305,
+        -4.854030609130859,
+        -1.5406961131095886
+      ],
+      "hi": [
+        2.221272287368773,
+        4.928326606750488,
+        2.1563222408294678
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_5cd3ea8eb94c4f5597cc086b2df40e58",
+    "kind": "model",
+    "path": "models/car/ov_5cd3ea8eb94c4f5597cc086b2df40e58/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Peter_D",
+    "url": "https://sketchfab.com/3d-models/5cd3ea8eb94c4f5597cc086b2df40e58",
+    "tags": [
+      "offroad",
+      "hummer",
+      "h2",
+      "gmc",
+      "hummerh2",
+      "offroad-vehicle"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 66885,
+      "dims_raw": [
+        5.1375,
+        2.4521,
+        2.3515
+      ],
+      "rot90": true,
+      "lo": [
+        -1.230457067489624,
+        -2.5969666051864624,
+        0.023310535848140718
+      ],
+      "hi": [
+        1.2216235399246216,
+        2.54051357269287,
+        2.374788417816159
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_679354c151984747bb74310ec5af8995",
+    "kind": "model",
+    "path": "models/car/ov_679354c151984747bb74310ec5af8995/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "ROH3D",
+    "url": "https://sketchfab.com/3d-models/679354c151984747bb74310ec5af8995",
+    "tags": [
+      "wheel",
+      "modern",
+      "power",
+      "transportation",
+      "drive",
+      "chevrolet",
+      "vintage",
+      "transport",
+      "pickup",
+      "chevy"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 16527,
+      "dims_raw": [
+        476.6402,
+        201.5557,
+        173.4898
+      ],
+      "rot90": true,
+      "lo": [
+        -143.64999389648438,
+        -220.85715019226075,
+        3.480698039531707
+      ],
+      "hi": [
+        57.90570068359375,
+        255.7830392456054,
+        176.97052001953125
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_795fa0620bc44db8afcb06720a4dadd7",
+    "kind": "model",
+    "path": "models/car/ov_795fa0620bc44db8afcb06720a4dadd7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Mateusz Woliński",
+    "url": "https://sketchfab.com/3d-models/795fa0620bc44db8afcb06720a4dadd7",
+    "tags": [
+      "blend",
+      "police",
+      "cruiser",
+      "interceptor",
+      "la",
+      "california",
+      "ca",
+      "losangeles",
+      "lapd",
+      "lawenforcement"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 241982,
+      "dims_raw": [
+        6.4527,
+        2.2652,
+        1.8574
+      ],
+      "rot90": true,
+      "lo": [
+        -1.5678223252296448,
+        -3.2387843132019043,
+        0.0468379832431674
+      ],
+      "hi": [
+        0.6973984628915787,
+        3.213871953487397,
+        1.9042586088180542
+      ],
+      "paint_materials": [
+        "grill_light_cover"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_9166b13b6ae341f4bfc093edb71d74f4",
+    "kind": "model",
+    "path": "models/car/ov_9166b13b6ae341f4bfc093edb71d74f4/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Mateusz Woliński",
+    "url": "https://sketchfab.com/3d-models/9166b13b6ae341f4bfc093edb71d74f4",
+    "tags": [
+      "police",
+      "cruiser",
+      "interceptor",
+      "department",
+      "america",
+      "policia",
+      "duty",
+      "patrol",
+      "polis",
+      "crownvic"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 256500,
+      "dims_raw": [
+        6.4218,
+        2.2568,
+        1.8977
+      ],
+      "rot90": true,
+      "lo": [
+        -1.5629987567663193,
+        -3.234231114387512,
+        0.0526829301379621
+      ],
+      "hi": [
+        0.6938162371516228,
+        3.187607526779175,
+        1.950400471687317
+      ],
+      "paint_materials": [
+        "glass"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_9e8f92a215784f3d8aaaaeab1bef54c4",
+    "kind": "model",
+    "path": "models/car/ov_9e8f92a215784f3d8aaaaeab1bef54c4/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Daniel Zhabotinsky",
+    "url": "https://sketchfab.com/3d-models/9e8f92a215784f3d8aaaaeab1bef54c4",
+    "tags": [
+      "automobile",
+      "sedan",
+      "transport",
+      "automotive",
+      "checker",
+      "newyork",
+      "taxi",
+      "regular",
+      "low-poly-model",
+      "low-poly"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 18876,
+      "dims_raw": [
+        208.0612,
+        79.2866,
+        68.6037
+      ],
+      "rot90": false,
+      "lo": [
+        -102.34793090820312,
+        -39.642215728759766,
+        -70.07430286407471
+      ],
+      "hi": [
+        105.7132797241211,
+        39.64442443847656,
+        -1.470556616783142
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_9eff77e9c5974c0d91418339eedccccd",
+    "kind": "model",
+    "path": "models/car/ov_9eff77e9c5974c0d91418339eedccccd/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Daniel Zhabotinsky",
+    "url": "https://sketchfab.com/3d-models/9eff77e9c5974c0d91418339eedccccd",
+    "tags": [
+      "police",
+      "vehicles",
+      "ford",
+      "sedan",
+      "fox",
+      "automotive",
+      "lincoln",
+      "ltd",
+      "cop",
+      "mercury"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 11176,
+      "dims_raw": [
+        197.4682,
+        68.5045,
+        56.7291
+      ],
+      "rot90": false,
+      "lo": [
+        -99.62968444824219,
+        -24.288370809555055,
+        1.6840835559368132
+      ],
+      "hi": [
+        97.83853149414062,
+        44.2161219215393,
+        58.41315305709838
+      ],
+      "paint_materials": [
+        "interior__0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_a5d4f141ecec45b3a7e4f3a632e9cdc4",
+    "kind": "model",
+    "path": "models/car/ov_a5d4f141ecec45b3a7e4f3a632e9cdc4/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Subin",
+    "url": "https://sketchfab.com/3d-models/a5d4f141ecec45b3a7e4f3a632e9cdc4",
+    "tags": [
+      "minivan",
+      "hotwheels",
+      "cyberpunk",
+      "conceptcar",
+      "racingcar",
+      "racing",
+      "car"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 532063,
+      "dims_raw": [
+        322.5663,
+        168.8121,
+        189.3267
+      ],
+      "rot90": true,
+      "lo": [
+        -84.41274543762206,
+        -124.08440399169922,
+        -60.88207462310791
+      ],
+      "hi": [
+        84.39936813354493,
+        198.4818878173828,
+        128.44462936401368
+      ],
+      "paint_materials": [
+        "Interior"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_d44ffc8c4e254e2bb87041c2540f8dc3",
+    "kind": "model",
+    "path": "models/car/ov_d44ffc8c4e254e2bb87041c2540f8dc3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "shaderbytes",
+    "url": "https://sketchfab.com/3d-models/d44ffc8c4e254e2bb87041c2540f8dc3",
+    "tags": [
+      "3dcoat",
+      "unity",
+      "blender"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.21 hors (1.6, 3.6)",
+    "stats": {
+      "tris": 115892,
+      "dims_raw": [
+        4.1962,
+        3.4741,
+        3.2699
+      ],
+      "rot90": true,
+      "lo": [
+        -2.726569480895996,
+        -1.4293969869613647,
+        -0.818272402882576
+      ],
+      "hi": [
+        0.7475456070899965,
+        2.766830146312715,
+        2.4516211771965026
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_f412bdec4b494692b9d5d9c03f4178ad",
+    "kind": "model",
+    "path": "models/car/ov_f412bdec4b494692b9d5d9c03f4178ad/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "car",
+    "role": null,
+    "author": "Subin",
+    "url": "https://sketchfab.com/3d-models/f412bdec4b494692b9d5d9c03f4178ad",
+    "tags": [
+      "fiat",
+      "hotwheels",
+      "offroad",
+      "racecar",
+      "blender-3d",
+      "pbr-texturing",
+      "fiat-500",
+      "blender",
+      "pbr",
+      "car"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "tris": 424884,
+      "dims_raw": [
+        1083.8199,
+        591.4462,
+        537.6719
+      ],
+      "rot90": true,
+      "lo": [
+        -295.72308349609375,
+        -480.23291015625,
+        -232.38983154296875
+      ],
+      "hi": [
+        295.72308349609375,
+        603.586971435547,
+        305.28207000732425
+      ],
+      "paint_materials": [
+        "Carbon"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_0579ddf52790473f99bbbcc4dd6b1a31",
+    "kind": "model",
+    "path": "models/person/ov_0579ddf52790473f99bbbcc4dd6b1a31/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "Varano",
+    "url": "https://sketchfab.com/3d-models/0579ddf52790473f99bbbcc4dd6b1a31",
+    "tags": [
+      "man",
+      "human"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage cartoon",
+    "stats": {
+      "tris": 32286,
+      "dims_raw": [
+        1.0729,
+        0.4798,
+        2.5214
+      ],
+      "rot90": false,
+      "lo": [
+        -0.5364126405119896,
+        -0.7858517816662789,
+        -1.8380907773971558
+      ],
+      "hi": [
+        0.5365327048301697,
+        -0.30609176799654947,
+        0.6832934257388116
+      ],
+      "paint_materials": []
+    }
+  },
+  {
+    "id": "ov_117b47eb89f2490e82826d200755d64f",
+    "kind": "model",
+    "path": "models/person/ov_117b47eb89f2490e82826d200755d64f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "amcgovern1",
+    "url": "https://sketchfab.com/3d-models/117b47eb89f2490e82826d200755d64f",
+    "tags": [],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.22 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 432994,
+      "dims_raw": [
+        4.116,
+        3.1717,
+        5.0027
+      ],
+      "rot90": false,
+      "lo": [
+        -2.052643986940384,
+        -1.603036834001541,
+        -3.5464472258090973
+      ],
+      "hi": [
+        2.063395560979844,
+        1.568685460686684,
+        1.4562970924377445
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_198b8f2f1f584b249fdbbe0d7d8b59b7",
+    "kind": "model",
+    "path": "models/person/ov_198b8f2f1f584b249fdbbe0d7d8b59b7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "chgomez71",
+    "url": "https://sketchfab.com/3d-models/198b8f2f1f584b249fdbbe0d7d8b59b7",
+    "tags": [
+      "skanect-pro",
+      "3dscan"
+    ],
+    "status": "rejected",
+    "reason": "sans texture (mannequin, ébauche)",
+    "stats": {
+      "tris": 227456,
+      "dims_raw": [
+        0.4197,
+        0.3348,
+        0.767
+      ],
+      "rot90": true,
+      "lo": [
+        -0.1610756731033325,
+        -0.051009733229875565,
+        -0.13455656260252
+      ],
+      "hi": [
+        0.17370398238301277,
+        0.36871824264526365,
+        0.632422512769699
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_21863a3b3a4243278108dfb325a26b83",
+    "kind": "model",
+    "path": "models/person/ov_21863a3b3a4243278108dfb325a26b83/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "CMFDesign",
+    "url": "https://sketchfab.com/3d-models/21863a3b3a4243278108dfb325a26b83",
+    "tags": [
+      "film",
+      "artwork",
+      "figure",
+      "animated",
+      "b98"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.36 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 15425,
+      "dims_raw": [
+        47.0,
+        19.4352,
+        64.1113
+      ],
+      "rot90": false,
+      "lo": [
+        -30.0,
+        -42.15167007446289,
+        -23.01845932006836
+      ],
+      "hi": [
+        17.0,
+        -22.71642303466797,
+        41.092803955078125
+      ],
+      "paint_materials": [
+        "color_16089887"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_21d0acd2bd6f4401ba65a0677f857d91",
+    "kind": "model",
+    "path": "models/person/ov_21d0acd2bd6f4401ba65a0677f857d91/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "GabrielPittol",
+    "url": "https://sketchfab.com/3d-models/21d0acd2bd6f4401ba65a0677f857d91",
+    "tags": [],
+    "status": "rejected",
+    "reason": "sans texture (mannequin, ébauche)",
+    "stats": {
+      "tris": 322536,
+      "dims_raw": [
+        69.1661,
+        20.2978,
+        132.9828
+      ],
+      "rot90": false,
+      "lo": [
+        115.43658203125,
+        -13.12641875743866,
+        6.516870503425598
+      ],
+      "hi": [
+        184.60269165039062,
+        7.171336460113527,
+        139.4996701812744
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_31f4e52cbe294d7abb70893b48042f3b",
+    "kind": "model",
+    "path": "models/person/ov_31f4e52cbe294d7abb70893b48042f3b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "iRuis910",
+    "url": "https://sketchfab.com/3d-models/31f4e52cbe294d7abb70893b48042f3b",
+    "tags": [
+      "power",
+      "cpu",
+      "mask",
+      "intel",
+      "robot"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.18 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 16062,
+      "dims_raw": [
+        0.5904,
+        0.3874,
+        0.6962
+      ],
+      "rot90": true,
+      "lo": [
+        -0.19364038795232774,
+        -0.28347136214375496,
+        -0.29441022872924805
+      ],
+      "hi": [
+        0.19373845703899847,
+        0.3069100312888622,
+        0.4017659223079681
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_354b6549e6f74c18bf8665f4990faf8e",
+    "kind": "model",
+    "path": "models/person/ov_354b6549e6f74c18bf8665f4990faf8e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "kinonato",
+    "url": "https://sketchfab.com/3d-models/354b6549e6f74c18bf8665f4990faf8e",
+    "tags": [
+      "stargate",
+      "grey",
+      "asgard",
+      "gray",
+      "thor",
+      "odin",
+      "grays",
+      "greys"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (personnage fictif)",
+    "stats": {
+      "tris": 24064,
+      "dims_raw": [
+        0.6519,
+        0.5846,
+        1.4186
+      ],
+      "rot90": true,
+      "lo": [
+        -0.3051332315802574,
+        -0.3754502639174461,
+        -0.0005913148412946612
+      ],
+      "hi": [
+        0.2794205069541932,
+        0.27641750544309623,
+        1.4179786384105681
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_44a97581578244e6b476d5030ca08ce7",
+    "kind": "model",
+    "path": "models/person/ov_44a97581578244e6b476d5030ca08ce7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "Mohammed.Adnan",
+    "url": "https://sketchfab.com/3d-models/44a97581578244e6b476d5030ca08ce7",
+    "tags": [
+      "aliens",
+      "alien",
+      "alien-creature",
+      "alien-character"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.14 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 32390,
+      "dims_raw": [
+        147.423,
+        24.5768,
+        167.9646
+      ],
+      "rot90": false,
+      "lo": [
+        -73.87781711578369,
+        -13.99334297657013,
+        0.6625040501356125
+      ],
+      "hi": [
+        73.54522190093994,
+        10.583437237739545,
+        168.627055892944
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_48d5fee6105a4f82aa3e30f1148da32f",
+    "kind": "model",
+    "path": "models/person/ov_48d5fee6105a4f82aa3e30f1148da32f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "mortaleiros",
+    "url": "https://sketchfab.com/3d-models/48d5fee6105a4f82aa3e30f1148da32f",
+    "tags": [
+      "fitness-strong-strongman",
+      "cartoon",
+      "man"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (personnage fictif)",
+    "stats": {
+      "tris": 91486,
+      "dims_raw": [
+        26.6174,
+        20.0662,
+        69.6688
+      ],
+      "rot90": false,
+      "lo": [
+        -15.25156735420227,
+        -8.86463864326477,
+        2.2975711941719057
+      ],
+      "hi": [
+        11.365874862670898,
+        11.201511826515198,
+        71.96637512207032
+      ],
+      "paint_materials": [
+        "Upper_Teethmat"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_4d049c09a02e4a578c82f47466a9ab9c",
+    "kind": "model",
+    "path": "models/person/ov_4d049c09a02e4a578c82f47466a9ab9c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "EWTube0",
+    "url": "https://sketchfab.com/3d-models/4d049c09a02e4a578c82f47466a9ab9c",
+    "tags": [
+      "baby",
+      "ice",
+      "rod",
+      "team",
+      "scream",
+      "game",
+      "3d",
+      "model",
+      "horror",
+      "keplerians"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.17 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 2648,
+      "dims_raw": [
+        46.426,
+        16.7118,
+        54.3867
+      ],
+      "rot90": false,
+      "lo": [
+        -23.09669687271118,
+        -12.033752698898315,
+        0.07124634832143784
+      ],
+      "hi": [
+        23.329270401000976,
+        4.678020944595359,
+        54.45792770385742
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_4f56bd97eaa7421a80e12d35ef78d22b",
+    "kind": "model",
+    "path": "models/person/ov_4f56bd97eaa7421a80e12d35ef78d22b/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "CowboyTruman",
+    "url": "https://sketchfab.com/3d-models/4f56bd97eaa7421a80e12d35ef78d22b",
+    "tags": [
+      "tall",
+      "white",
+      "lanky",
+      "buildable"
+    ],
+    "status": "rejected",
+    "reason": "manuel : revue visuelle (humanoïde blanc / vélo basculé)",
+    "stats": {
+      "tris": 1048576,
+      "dims_raw": [
+        3.5848,
+        1.4283,
+        13.8227
+      ],
+      "rot90": false,
+      "lo": [
+        -1.7931505233049392,
+        -0.6734129554033279,
+        0.5801003456115723
+      ],
+      "hi": [
+        1.7916409969329834,
+        0.7549144527316092,
+        14.402837190628052
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_51bb588d4cc546168478231e25729200",
+    "kind": "model",
+    "path": "models/person/ov_51bb588d4cc546168478231e25729200/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "SaintOfTheDragons",
+    "url": "https://sketchfab.com/3d-models/51bb588d4cc546168478231e25729200",
+    "tags": [
+      "face",
+      "wip",
+      "head",
+      "character",
+      "human"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.34 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 2683,
+      "dims_raw": [
+        4.7849,
+        3.2026,
+        6.4187
+      ],
+      "rot90": true,
+      "lo": [
+        -1.631908627152443,
+        -0.2527070641517639,
+        -3.0604910850524902
+      ],
+      "hi": [
+        1.5706486421823502,
+        4.532159018516541,
+        3.358255630731583
+      ],
+      "paint_materials": [
+        "Material.001"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_5cbb9821c81e4625b5f9dfd5171d3f1e",
+    "kind": "model",
+    "path": "models/person/ov_5cbb9821c81e4625b5f9dfd5171d3f1e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "hxc34",
+    "url": "https://sketchfab.com/3d-models/5cbb9821c81e4625b5f9dfd5171d3f1e",
+    "tags": [
+      "mesh",
+      "manga",
+      "base-mesh",
+      "free-3d",
+      "basemesh-female",
+      "free"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.23 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 34620,
+      "dims_raw": [
+        10.1073,
+        8.5324,
+        12.4491
+      ],
+      "rot90": true,
+      "lo": [
+        -4.2651096630096434,
+        -4.476824402809143,
+        59.8221549987793
+      ],
+      "hi": [
+        4.267240855693817,
+        5.630514690876008,
+        72.27129077911377
+      ],
+      "paint_materials": [
+        "material_0"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_721c9f0afa084b0d9a505ae4500a7f06",
+    "kind": "model",
+    "path": "models/person/ov_721c9f0afa084b0d9a505ae4500a7f06/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "gebeleysys",
+    "url": "https://sketchfab.com/3d-models/721c9f0afa084b0d9a505ae4500a7f06",
+    "tags": [],
+    "status": "rejected",
+    "reason": "sans texture (mannequin, ébauche)",
+    "stats": {
+      "tris": 33840,
+      "dims_raw": [
+        0.5418,
+        0.2555,
+        0.8743
+      ],
+      "rot90": false,
+      "lo": [
+        -0.27023035049438476,
+        -0.1363799124956131,
+        0.005745186200365424
+      ],
+      "hi": [
+        0.27159204006195087,
+        0.11912409961223602,
+        0.8800132977962495
+      ],
+      "paint_materials": [
+        "Skin"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_7293ebcbe1264f78806c695fe29a8b83",
+    "kind": "model",
+    "path": "models/person/ov_7293ebcbe1264f78806c695fe29a8b83/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "Paulo Henrique",
+    "url": "https://sketchfab.com/3d-models/7293ebcbe1264f78806c695fe29a8b83",
+    "tags": [
+      "farmer",
+      "maya-2016",
+      "lowpoly",
+      "man"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.54 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 14210,
+      "dims_raw": [
+        3.6399,
+        0.9392,
+        5.6115
+      ],
+      "rot90": false,
+      "lo": [
+        -1.8260452580451965,
+        -0.49687141567468646,
+        -4.358277320861816
+      ],
+      "hi": [
+        1.8138565886020661,
+        0.44234558939933777,
+        1.2531968379020695
+      ],
+      "paint_materials": [
+        "lambert1"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_739b014bdccd4993b94037057c96089d",
+    "kind": "model",
+    "path": "models/person/ov_739b014bdccd4993b94037057c96089d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "AVZ",
+    "url": "https://sketchfab.com/3d-models/739b014bdccd4993b94037057c96089d",
+    "tags": [
+      "detroitbecomehuman"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 0.51 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 1156,
+      "dims_raw": [
+        0.0326,
+        0.0214,
+        0.0167
+      ],
+      "rot90": false,
+      "lo": [
+        0.07848264276981354,
+        -0.33706358075141907,
+        -0.16606482863426208
+      ],
+      "hi": [
+        0.11103843152523041,
+        -0.31570231914520264,
+        -0.14933250844478607
+      ],
+      "paint_materials": [
+        "Material_50"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_a3aaade040604897984219c197fdc1b1",
+    "kind": "model",
+    "path": "models/person/ov_a3aaade040604897984219c197fdc1b1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "Mixamo animations",
+    "url": "https://sketchfab.com/3d-models/a3aaade040604897984219c197fdc1b1",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (personnage fictif)",
+    "stats": {
+      "tris": 8778,
+      "dims_raw": [
+        1.3885,
+        0.9488,
+        2.5571
+      ],
+      "rot90": false,
+      "lo": [
+        -0.9084135293960571,
+        -0.577975332736969,
+        -0.0025014030840247864
+      ],
+      "hi": [
+        0.48013436794281006,
+        0.37083882093429565,
+        2.5546353197097784
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_a77dd867e8d54eeb9785128d741ea167",
+    "kind": "model",
+    "path": "models/person/ov_a77dd867e8d54eeb9785128d741ea167/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "talatmahmud",
+    "url": "https://sketchfab.com/3d-models/a77dd867e8d54eeb9785128d741ea167",
+    "tags": [
+      "cute",
+      "baby",
+      "kids-model",
+      "asian-kids",
+      "6-month-old-kids"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 0.37 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 2288,
+      "dims_raw": [
+        0.1626,
+        0.0705,
+        0.0607
+      ],
+      "rot90": false,
+      "lo": [
+        -0.08131648145616055,
+        -0.12442731216549874,
+        0.7616356015205383
+      ],
+      "hi": [
+        0.08131558448076248,
+        -0.05388403683900833,
+        0.8223071098327637
+      ],
+      "paint_materials": [
+        "wire_227153153"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_d4026f4bbc384c5f9307d9b066a21d93",
+    "kind": "model",
+    "path": "models/person/ov_d4026f4bbc384c5f9307d9b066a21d93/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "Sheryl Long",
+    "url": "https://sketchfab.com/3d-models/d4026f4bbc384c5f9307d9b066a21d93",
+    "tags": [
+      "charactermodel",
+      "rigged-character",
+      "rigged-and-animation",
+      "character",
+      "animation",
+      "rigged",
+      "person"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.24 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 14118,
+      "dims_raw": [
+        5.7913,
+        1.5948,
+        7.1582
+      ],
+      "rot90": false,
+      "lo": [
+        -2.985182808637619,
+        -1.0203350132703781,
+        0.008939389809966088
+      ],
+      "hi": [
+        2.806159819364548,
+        0.5744551914930346,
+        7.167164330482483
+      ],
+      "paint_materials": [
+        "lambert1"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_d85a11cab9ad4ac5bdc2aad2014e45b7",
+    "kind": "model",
+    "path": "models/person/ov_d85a11cab9ad4ac5bdc2aad2014e45b7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "lukeryan",
+    "url": "https://sketchfab.com/3d-models/d85a11cab9ad4ac5bdc2aad2014e45b7",
+    "tags": [],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.13 hors (1.6, 8.0)",
+    "stats": {
+      "tris": 12288,
+      "dims_raw": [
+        128.694,
+        33.6975,
+        145.3214
+      ],
+      "rot90": false,
+      "lo": [
+        -136.14187072753907,
+        321.10609375,
+        -74.0021407699585
+      ],
+      "hi": [
+        -7.447843933105469,
+        354.80362960815427,
+        71.31927490234375
+      ],
+      "paint_materials": [
+        "Color_B05"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_e68232e257834881991dd8bae5bd3747",
+    "kind": "model",
+    "path": "models/person/ov_e68232e257834881991dd8bae5bd3747/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "bronywilson",
+    "url": "https://sketchfab.com/3d-models/e68232e257834881991dd8bae5bd3747",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (personnage fictif)",
+    "stats": {
+      "tris": 1440,
+      "dims_raw": [
+        1.2464,
+        0.3834,
+        2.0168
+      ],
+      "rot90": true,
+      "lo": [
+        -0.052000001072883606,
+        -0.6231829530000687,
+        -0.003400027749594301
+      ],
+      "hi": [
+        0.3314000070095062,
+        0.6231831914186462,
+        2.0134321761131284
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "ov_f1155a4e9a1c431aa5264f7450dd2286",
+    "kind": "model",
+    "path": "models/person/ov_f1155a4e9a1c431aa5264f7450dd2286/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "Gelado1",
+    "url": "https://sketchfab.com/3d-models/f1155a4e9a1c431aa5264f7450dd2286",
+    "tags": [
+      "base",
+      "personaje",
+      "gilding"
+    ],
+    "status": "rejected",
+    "reason": "sans texture (mannequin, ébauche)",
+    "stats": {
+      "tris": 31730,
+      "dims_raw": [
+        0.9371,
+        0.7822,
+        3.3806
+      ],
+      "rot90": false,
+      "lo": [
+        -0.32825614035129547,
+        -0.5322276985645295,
+        0.0
+      ],
+      "hi": [
+        0.6088514801859857,
+        0.24999026492238047,
+        3.3806205797195434
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "ov_f339a62af93d406caa64aad1c7851838",
+    "kind": "model",
+    "path": "models/person/ov_f339a62af93d406caa64aad1c7851838/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "objaverse",
+    "cls": "person",
+    "role": null,
+    "author": "ShaxerTakkuY",
+    "url": "https://sketchfab.com/3d-models/f339a62af93d406caa64aad1c7851838",
+    "tags": [
+      "sci",
+      "walking",
+      "ufo",
+      "aliens",
+      "alien",
+      "illuminati",
+      "entity",
+      "science-fiction",
+      "creaturedesign",
+      "alien-aliensculpt"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (personnage fictif)",
+    "stats": {
+      "tris": 52302,
+      "dims_raw": [
+        0.5764,
+        0.4789,
+        1.4168
+      ],
+      "rot90": true,
+      "lo": [
+        -0.19069091975688934,
+        -0.413578010648489,
+        0.0
+      ],
+      "hi": [
+        0.28825395002961157,
+        0.1628152656555178,
+        1.416781901717186
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "acg_Concrete034",
+    "kind": "texture",
+    "path": "textures/curb/acg_Concrete034",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "curb",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete034",
+    "tags": [
+      "34",
+      "concrete",
+      "grey",
+      "light",
+      "plaster",
+      "smooth"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.1
+    }
+  },
+  {
+    "id": "acg_Concrete042A",
+    "kind": "texture",
+    "path": "textures/curb/acg_Concrete042A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "curb",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete042A",
+    "tags": [
+      "42",
+      "concrete",
+      "smooth"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete046",
+    "kind": "texture",
+    "path": "textures/curb/acg_Concrete046",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "curb",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete046",
+    "tags": [
+      "46",
+      "concrete",
+      "gray",
+      "grey",
+      "plain",
+      "smooth",
+      "wall",
+      "white"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.4
+    }
+  },
+  {
+    "id": "acg_Concrete047A",
+    "kind": "texture",
+    "path": "textures/curb/acg_Concrete047A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "curb",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete047A",
+    "tags": [
+      "047",
+      "47",
+      "beige",
+      "clean",
+      "concrete",
+      "construction",
+      "durable",
+      "floor",
+      "grey",
+      "industrial",
+      "layered",
+      "minimalist",
+      "modern",
+      "neutral",
+      "outdoor",
+      "pavement",
+      "rough",
+      "solid",
+      "stone",
+      "urban"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete048",
+    "kind": "texture",
+    "path": "textures/curb/acg_Concrete048",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "curb",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete048",
+    "tags": [
+      "048",
+      "48",
+      "beige",
+      "clean",
+      "concrete",
+      "floor",
+      "grey",
+      "hard",
+      "indoor",
+      "industrial",
+      "layered",
+      "minimalist",
+      "modern",
+      "outdoor",
+      "smooth",
+      "stone",
+      "subtle",
+      "uniform",
+      "urban"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_concrete_floor_02",
+    "kind": "texture",
+    "path": "textures/curb/ph_concrete_floor_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "curb",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/concrete_floor_02",
+    "tags": [
+      "concrete",
+      "plaster-concrete",
+      "dirty",
+      "man made",
+      "outdoor",
+      "indoor",
+      "wall",
+      "floor"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_concrete_floor_worn_001",
+    "kind": "texture",
+    "path": "textures/curb/ph_concrete_floor_worn_001",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "curb",
+    "author": "Dimitrios Savva, Rico Cilliers",
+    "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+    "tags": [
+      "floor",
+      "man made",
+      "indoor",
+      "dirty",
+      "concrete",
+      "plaster-concrete"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 3.0
+    }
+  },
+  {
+    "id": "ph_concrete_layers_02",
+    "kind": "texture",
+    "path": "textures/curb/ph_concrete_layers_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "curb",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/concrete_layers_02",
+    "tags": [
+      "man made",
+      "concrete",
+      "plaster-concrete"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_concrete_wall_003",
+    "kind": "texture",
+    "path": "textures/curb/ph_concrete_wall_003",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "curb",
+    "author": "Dimitrios Savva, Rico Cilliers",
+    "url": "https://polyhaven.com/a/concrete_wall_003",
+    "tags": [
+      "man made",
+      "wall",
+      "concrete",
+      "plaster",
+      "outdoor",
+      "dirty",
+      "plaster-concrete"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 3.0
+    }
+  },
+  {
+    "id": "ph_gravel_embedded_concrete",
+    "kind": "texture",
+    "path": "textures/curb/ph_gravel_embedded_concrete",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "curb",
+    "author": "Charlotte Baglioni",
+    "url": "https://polyhaven.com/a/gravel_embedded_concrete",
+    "tags": [
+      "outdoor",
+      "man made",
+      "plaster-concrete",
+      "concrete",
+      "floor"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Asphalt031",
+    "kind": "texture",
+    "path": "textures/road/acg_Asphalt031",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Asphalt031",
+    "tags": [
+      "31",
+      "asphalt",
+      "floor",
+      "grey",
+      "light",
+      "stone",
+      "street"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Asphalt033",
+    "kind": "texture",
+    "path": "textures/road/acg_Asphalt033",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Asphalt033",
+    "tags": [
+      "033",
+      "33",
+      "asphalt",
+      "asphalt033",
+      "charcoal",
+      "dark",
+      "granular",
+      "gray",
+      "industrial",
+      "matte",
+      "pavement",
+      "road",
+      "rough",
+      "urban"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.5
+    }
+  },
+  {
+    "id": "acg_Concrete049",
+    "kind": "texture",
+    "path": "textures/road/acg_Concrete049",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete049",
+    "tags": [
+      "049",
+      "49",
+      "asphalt",
+      "concrete",
+      "concrete049",
+      "pebbles",
+      "stones"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.1
+    }
+  },
+  {
+    "id": "acg_Road007",
+    "kind": "texture",
+    "path": "textures/road/acg_Road007",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road007",
+    "tags": [
+      "007",
+      "7",
+      "asphalt",
+      "center",
+      "dark",
+      "dashed",
+      "gray",
+      "lane",
+      "line",
+      "markings",
+      "modern",
+      "outdoor",
+      "patches",
+      "pavement",
+      "road",
+      "road007",
+      "smooth",
+      "street",
+      "striped",
+      "two",
+      "urban"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 7.5
+    }
+  },
+  {
+    "id": "acg_Road008A",
+    "kind": "texture",
+    "path": "textures/road/acg_Road008A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road008A",
+    "tags": [
+      "008",
+      "8",
+      "asphalt",
+      "gray",
+      "layered",
+      "modern",
+      "old",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "smooth",
+      "street",
+      "striped",
+      "urban",
+      "worn",
+      "yellow"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Road012A",
+    "kind": "texture",
+    "path": "textures/road/acg_Road012A",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "road",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Road012A",
+    "tags": [
+      "012",
+      "12",
+      "asphalt",
+      "dark",
+      "durable",
+      "gray",
+      "industrial",
+      "modern",
+      "old",
+      "outdoor",
+      "pavement",
+      "road",
+      "rough",
+      "street",
+      "urban",
+      "worn"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_aerial_asphalt_01",
+    "kind": "texture",
+    "path": "textures/road/ph_aerial_asphalt_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/aerial_asphalt_01",
+    "tags": [
+      "asphalt",
+      "outdoor",
+      "floor",
+      "road",
+      "man made",
+      "aerial"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 30.0
+    }
+  },
+  {
+    "id": "ph_asphalt_01",
+    "kind": "texture",
+    "path": "textures/road/ph_asphalt_01",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Dario Barresi, Charlotte Baglioni",
+    "url": "https://polyhaven.com/a/asphalt_01",
+    "tags": [
+      "asphalt",
+      "floor",
+      "outdoor",
+      "road"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0799994468688965
+    }
+  },
+  {
+    "id": "ph_asphalt_06",
+    "kind": "texture",
+    "path": "textures/road/ph_asphalt_06",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Jan Martens",
+    "url": "https://polyhaven.com/a/asphalt_06",
+    "tags": [
+      "asphalt",
+      "outdoor",
+      "floor",
+      "road"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 3.0
+    }
+  },
+  {
+    "id": "ph_asphalt_pit_lane",
+    "kind": "texture",
+    "path": "textures/road/ph_asphalt_pit_lane",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Dimitrios Savva",
+    "url": "https://polyhaven.com/a/asphalt_pit_lane",
+    "tags": [
+      "floor",
+      "asphalt",
+      "road"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_asphalt_track",
+    "kind": "texture",
+    "path": "textures/road/ph_asphalt_track",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "road",
+    "author": "Dimitrios Savva",
+    "url": "https://polyhaven.com/a/asphalt_track",
+    "tags": [
+      "asphalt"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete007",
+    "kind": "texture",
+    "path": "textures/sidewalk/acg_Concrete007",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete007",
+    "tags": [
+      "7",
+      "concrete",
+      "flat",
+      "pattern",
+      "smooth",
+      "tiles"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete008",
+    "kind": "texture",
+    "path": "textures/sidewalk/acg_Concrete008",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete008",
+    "tags": [
+      "8",
+      "concrete",
+      "flat",
+      "pattern",
+      "smooth",
+      "tiles"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete010",
+    "kind": "texture",
+    "path": "textures/sidewalk/acg_Concrete010",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete010",
+    "tags": [
+      "10",
+      "concrete",
+      "flat",
+      "pattern",
+      "smooth",
+      "tiles"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete011",
+    "kind": "texture",
+    "path": "textures/sidewalk/acg_Concrete011",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete011",
+    "tags": [
+      "11",
+      "concrete",
+      "flat",
+      "pattern",
+      "smooth",
+      "tiles"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete031",
+    "kind": "texture",
+    "path": "textures/sidewalk/acg_Concrete031",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete031",
+    "tags": [
+      "31",
+      "bunker",
+      "concrete",
+      "gray",
+      "green",
+      "tiles"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete033",
+    "kind": "texture",
+    "path": "textures/sidewalk/acg_Concrete033",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete033",
+    "tags": [
+      "33",
+      "bunker",
+      "concrete",
+      "dark",
+      "gray",
+      "green",
+      "mold",
+      "tiles"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_cobblestone_color",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_cobblestone_color",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/cobblestone_color",
+    "tags": [
+      "floor",
+      "man made",
+      "outdoor",
+      "dirty",
+      "cobblestone"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.4000000953674316
+    }
+  },
+  {
+    "id": "ph_cobblestone_floor_04",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_cobblestone_floor_04",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/cobblestone_floor_04",
+    "tags": [
+      "floor",
+      "outdoor",
+      "dirty",
+      "man made",
+      "cobblestone"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.5
+    }
+  },
+  {
+    "id": "ph_cobblestone_floor_08",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_cobblestone_floor_08",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/cobblestone_floor_08",
+    "tags": [
+      "road",
+      "floor",
+      "man made",
+      "dirty",
+      "cobblestone"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_floor_pattern_02",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_floor_pattern_02",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/floor_pattern_02",
+    "tags": [
+      "floor",
+      "road",
+      "outdoor",
+      "man made",
+      "cobblestone"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.2000000476837158
+    }
+  },
+  {
+    "id": "ph_grassy_cobblestone",
+    "kind": "texture",
+    "path": "textures/sidewalk/ph_grassy_cobblestone",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "sidewalk",
+    "author": "Dario Barresi, Charlotte Baglioni",
+    "url": "https://polyhaven.com/a/grassy_cobblestone",
+    "tags": [
+      "natural",
+      "sand",
+      "outdoor",
+      "floor",
+      "cobblestone"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Grass001",
+    "kind": "texture",
+    "path": "textures/verge/acg_Grass001",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "verge",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Grass001",
+    "tags": [
+      "001",
+      "1",
+      "cover",
+      "dark",
+      "dense",
+      "fresh",
+      "garden",
+      "grass",
+      "grass001",
+      "green",
+      "ground",
+      "lawn",
+      "natural",
+      "park",
+      "short",
+      "soft"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.4
+    }
+  },
+  {
+    "id": "acg_Grass004",
+    "kind": "texture",
+    "path": "textures/verge/acg_Grass004",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "verge",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Grass004",
+    "tags": [
+      "004",
+      "4",
+      "dense",
+      "garden",
+      "grass",
+      "grass004",
+      "green",
+      "ground",
+      "lawn",
+      "lush",
+      "natural",
+      "park",
+      "short",
+      "soft",
+      "suburban"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.4
+    }
+  },
+  {
+    "id": "acg_Grass005",
+    "kind": "texture",
+    "path": "textures/verge/acg_Grass005",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "verge",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Grass005",
+    "tags": [
+      "5",
+      "clean",
+      "grass",
+      "green",
+      "lawn",
+      "short"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Grass008",
+    "kind": "texture",
+    "path": "textures/verge/acg_Grass008",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "verge",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Grass008",
+    "tags": [
+      "8",
+      "grass",
+      "lawn"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Ground037",
+    "kind": "texture",
+    "path": "textures/verge/acg_Ground037",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "verge",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Ground037",
+    "tags": [
+      "037",
+      "37",
+      "damp",
+      "earth",
+      "forest",
+      "grass",
+      "green",
+      "ground",
+      "moss",
+      "natural",
+      "overgrown",
+      "rough",
+      "woodland"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.1
+    }
+  },
+  {
+    "id": "acg_Snow015",
+    "kind": "texture",
+    "path": "textures/verge/acg_Snow015",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "verge",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Snow015",
+    "tags": [
+      "015",
+      "15",
+      "brown",
+      "cold",
+      "dirty",
+      "frozen",
+      "grass",
+      "green",
+      "ground",
+      "icy",
+      "melting",
+      "natural",
+      "outdoor",
+      "rough",
+      "snow",
+      "wet",
+      "white",
+      "winter"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Concrete036",
+    "kind": "texture",
+    "path": "textures/wall/acg_Concrete036",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Concrete036",
+    "tags": [
+      "36",
+      "concrete",
+      "dark",
+      "grey",
+      "old",
+      "plaster",
+      "smooth"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_PaintedPlaster017",
+    "kind": "texture",
+    "path": "textures/wall/acg_PaintedPlaster017",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=PaintedPlaster017",
+    "tags": [
+      "17",
+      "paint",
+      "painted",
+      "plaster",
+      "white"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Plaster001",
+    "kind": "texture",
+    "path": "textures/wall/acg_Plaster001",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Plaster001",
+    "tags": [
+      "001",
+      "1",
+      "clean",
+      "matte",
+      "modern",
+      "outdoor",
+      "plaster",
+      "rough",
+      "solid",
+      "stucco",
+      "surface",
+      "wall",
+      "white"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Plaster002",
+    "kind": "texture",
+    "path": "textures/wall/acg_Plaster002",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Plaster002",
+    "tags": [
+      "2",
+      "clean",
+      "plaster",
+      "rough",
+      "wall",
+      "white"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "acg_Plaster007",
+    "kind": "texture",
+    "path": "textures/wall/acg_Plaster007",
+    "license": "CC0-1.0",
+    "source": "ambientcg",
+    "cls": null,
+    "role": "wall",
+    "author": "",
+    "url": "https://ambientcg.com/view?id=Plaster007",
+    "tags": [
+      "7",
+      "broken",
+      "old",
+      "paint",
+      "plaster",
+      "wall",
+      "white"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_beige_wall_001",
+    "kind": "texture",
+    "path": "textures/wall/ph_beige_wall_001",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Dimitrios Savva, Rico Cilliers",
+    "url": "https://polyhaven.com/a/beige_wall_001",
+    "tags": [
+      "man made",
+      "wall",
+      "plaster",
+      "outdoor",
+      "indoor",
+      "plaster-concrete"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 3.0
+    }
+  },
+  {
+    "id": "ph_cracked_concrete_wall",
+    "kind": "texture",
+    "path": "textures/wall/ph_cracked_concrete_wall",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Dimitrios Savva, Rico Cilliers",
+    "url": "https://polyhaven.com/a/cracked_concrete_wall",
+    "tags": [
+      "outdoor",
+      "man made",
+      "wall",
+      "dirty",
+      "brick",
+      "plaster-concrete",
+      "plaster"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.0
+    }
+  },
+  {
+    "id": "ph_medieval_blocks_03",
+    "kind": "texture",
+    "path": "textures/wall/ph_medieval_blocks_03",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/medieval_blocks_03",
+    "tags": [
+      "wall",
+      "brick",
+      "man made",
+      "outdoor",
+      "indoor",
+      "clean"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 2.0
+    }
+  },
+  {
+    "id": "ph_red_brick",
+    "kind": "texture",
+    "path": "textures/wall/ph_red_brick",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/red_brick",
+    "tags": [
+      "wall",
+      "brick",
+      "man made"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.399999976158142
+    }
+  },
+  {
+    "id": "ph_red_brick_03",
+    "kind": "texture",
+    "path": "textures/wall/ph_red_brick_03",
+    "license": "CC0-1.0",
+    "source": "polyhaven",
+    "cls": null,
+    "role": "wall",
+    "author": "Rob Tuytel",
+    "url": "https://polyhaven.com/a/red_brick_03",
+    "tags": [
+      "outdoor",
+      "wall",
+      "clean",
+      "man made",
+      "brick"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "size_m": 1.0
     }
   }
 ]
