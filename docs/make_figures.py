@@ -48,7 +48,7 @@ def boxes(out: Path, rec):
     return [tuple(float(x) for x in ln.split()) for ln in f.read_text().splitlines() if ln.strip()]
 
 
-def preview(out: Path, recs, n=8, cols=4):
+def preview(out: Path, recs, n=8, cols=4, name="preview3d.png"):
     recs = sorted(recs, key=lambda r: -len(boxes(out, r)))[:n]
     tiles = []
     for r in recs:
@@ -64,7 +64,7 @@ def preview(out: Path, recs, n=8, cols=4):
     sheet = Image.new("RGB", (cols * tw + (cols - 1) * 6, ((len(tiles) + cols - 1) // cols) * (th + 6) - 6), (255, 255, 255))
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % cols) * (tw + 6), (i // cols) * (th + 6)))
-    sheet.save(DOCS / "preview3d.png", optimize=True)
+    sheet.save(DOCS / name, optimize=True)
 
 
 def degradation(out: Path, recs, mono: bool):
@@ -104,8 +104,13 @@ def degradation(out: Path, recs, mono: bool):
 
 
 if __name__ == "__main__":
+    # make_figures.py <dataset> [nom]  ->  nom absent : preview3d.png + degradation.png ; sinon preview_<nom>.png
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "output/figures")
     recs = load(out)
     mono = Image.open(out / recs[0]["file"]).mode == "L"
-    preview(out, recs)
-    print("docs/preview3d.png ;", "docs/degradation.png <-", degradation(out, recs, mono))
+    if len(sys.argv) > 2:
+        preview(out, recs, name=f"preview_{sys.argv[2]}.png")
+        print(f"docs/preview_{sys.argv[2]}.png")
+    else:
+        preview(out, recs)
+        print("docs/preview3d.png ;", "docs/degradation.png <-", degradation(out, recs, mono))

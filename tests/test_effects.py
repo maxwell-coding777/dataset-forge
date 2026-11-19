@@ -35,3 +35,15 @@ def test_neutral_camera_is_identity():
     a = _scene(120, 160)
     out = apply_camera(a, {}, np.random.default_rng(0))
     assert np.allclose(out, a, atol=1e-6)
+
+
+def test_distortion_moves_boxes_like_pixels():
+    """La distorsion des points (boîtes) doit suivre exactement celle de l'image."""
+    from dataset_forge.effects import distort_image, distort_points
+    w, h, k = 160, 120, 0.35
+    for x, y in [(20, 15), (140, 100), (10, 60), (80, 60)]:
+        a = np.zeros((h, w, 3), np.float32)
+        a[y, x] = 1
+        yy, xx = np.unravel_index(distort_image(a, k)[..., 0].argmax(), (h, w))
+        px, py = distort_points(np.array([x + 0.5]), np.array([y + 0.5]), (w, h), k)
+        assert abs(px[0] - 0.5 - xx) <= 1 and abs(py[0] - 0.5 - yy) <= 1

@@ -8,7 +8,7 @@ Deux moteurs de rendu partagent la même planification ML :
 
 | Moteur | Usage | Rendu |
 |---|---|---|
-| `3d` | cas réels : piétons, vélos, voitures en vue 3/4 haute | Blender Cycles (CPU ou GPU) |
+| `3d` | cas réels : piétons, vélos, voitures ; preset vélo dédié | Blender Cycles (CPU ou GPU) |
 | `2d` | tests rapides, formes simples | procédural 2D |
 
 ![Aperçu 3D : images finales QQVGA niveaux de gris, agrandies x3](docs/preview3d.png)
@@ -55,6 +55,31 @@ L'outil mesure sur les deux jeux le vignettage, le niveau de noir, la médiane, 
 - **`render3d.min_box_px`** (8 px) : un objet devenu trop petit à cause d'une occlusion ou d'une troncature reste dans l'image, mais il est marqué `ignore` dans COCO et retiré du YOLO.
 
 Le seuil est en pixels, car la reconnaissance dépend du nombre de pixels de l'objet. En QVGA, des objets deux fois plus loin restent donc admis.
+
+## Preset vélo : `configs/bike3d.yaml`
+
+Dataset de **détection de vélos sur pistes cyclables**, en ville ou en parc, calé sur le jeu de calibration du capteur cible (QQVGA, niveaux de gris, grand angle).
+
+![Aperçu du preset vélo](docs/preview_bike.png)
+
+```bash
+uv run dataset-forge -c configs/bike3d.yaml                          # 24 images d'aperçu
+uv run dataset-forge -c configs/bike3d.yaml -n 10000 -o output/bike_qqvga
+uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/images
+```
+
+| Règle | Mise en œuvre | Paramètre |
+|---|---|---|
+| Une seule classe, la boîte couvre **le vélo seul** | le cycliste n'est pas annoté, il masque une partie du vélo | `classes: [bicycle]` |
+| **Toujours un cycliste** sur le vélo | vélos procéduraux et vrais modèles : selle et guidon repérés dans le maillage | `rider_probability: 1.0` |
+| Taille **min / max** des vélos | proportion de l'image = max(largeur / W, hauteur / H) ; le placement vise une tranche de taille (quotas), puis l'objet est vérifié après rendu | `render3d.object_size.bicycle: [0.2, 0.6]`, `size_bins` |
+| Jamais de vélo visible non annoté | un vélo hors bornes, trop masqué ou trop tronqué est **retiré de l'image** (pas seulement marqué `ignore`) | `render3d.drop_ignored` |
+| Points de vue du capteur | plongée au-dessus de la piste (2,2-4 m, 35-65°) ou caméra basse (0,7-1,8 m, 8-28°), visée sur la piste | `scene3d.camera_setup`, `scene3d_options.camera_setups` |
+| Ville ou parc | rue avec piste cyclable, ou allée de parc (sol de feuilles mortes, sous-bois) | `scene3d.environment` |
+| Objectif grand angle | distorsion en barillet, appliquée à l'image **et aux boîtes** | `camera.distortion` |
+| Scènes vivantes | 1 à 3 vélos, qui se croisent sur les pistes à double sens ; flou de mouvement | `objects_per_image`, `two_way_probability`, `shutter_ms` |
+| Contexte **non annoté** | piétons (dont certains traversent la piste), voitures en fond, **trottinettes** avec conducteur (négatif difficile) | `scene3d_options.distractors` |
+| Détails | marquages vélo, débris et feuilles au sol, haies, barrières, mobilier urbain réel | — |
 
 ## Conçu pour l'entraînement ML
 

@@ -121,6 +121,8 @@ class Renderer3D:
             px, frac, inside = self._apparent_size(cls, pos, cam)
             if band and not inside:
                 continue  # taille contrainte : l'objet doit tenir dans le cadre (troncature < 10 %)
+            if distractor and (pos - cam.matrix_world.translation).length < self.cfg.render3d.get("distractor_min_distance", 3.0):
+                continue  # un distracteur collé à l'objectif masquerait toute l'image
             if not distractor and px < self.cfg.render3d.get("min_object_px", 0):
                 continue  # trop loin : illisible à cette résolution, et non annotable sans faux négatif
             if band and not band[0] <= frac <= band[1]:
