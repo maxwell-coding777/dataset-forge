@@ -115,7 +115,7 @@ def build_park(p: dict, rng, tex=None) -> list[Zone]:
     zones.sort(key=lambda z: z.y0)
     leafy = float(rng.uniform(0.0, 1.0))  # automne : feuilles partout ; été : herbe
     ground_tex = tex("ground")  # photo de sol (feuilles, terre, herbe rase) si le catalogue en a
-    if ground_tex and rng.random() < 0.6:
+    if ground_tex and rng.random() < 0.85:  # photo de sol : bien plus crédible que le procédural
         ground = mt._textured_simple("ground_tex", ground_tex)
     else:
         ground = mt.leaf_litter(rng, density=leafy) if rng.random() < 0.65 else mt.grass(rng, tex=tex("verge"))
@@ -303,6 +303,9 @@ def _tree(rng, x, y, trunk_mat, leaf_mat):
             poly.use_smooth = True
 
 
+BUILDINGS: list = []  # façades de la dernière scène : (x0, x1, y de la façade, côté, hauteur)
+
+
 # Mobilier urbain le long des trottoirs : poids relatifs, et ligne d'implantation
 # ("curb" : bord de chaussée, "back" : côté bâtiments)
 PROP_SLOTS = {
@@ -329,6 +332,7 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
     [(position, rayon)] pour que les objets annotés évitent le mobilier.
     """
     footprints: list = []
+    BUILDINGS.clear()
     dens = p["props_density"]
     ymin, ymax = zones[0].y0, zones[-1].y1
     trunk = mt.bark(rng)
@@ -362,6 +366,7 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
                 win = tuple(float(c) for c in rng.uniform(0.02, 0.08) * np.array(rng.uniform(0.8, 1.3, 3)))
                 yc = edge + side * (setback + depth / 2)
                 bl.box((wdt, depth, h), (x + wdt / 2, yc, h / 2), mt.facade(rng, wall, win, tex=(tex or (lambda r: None))("wall")))
+                BUILDINGS.append((x, x + wdt, yc - side * depth / 2, side, h))  # habillage des façades (dressing.py)
                 bl.box((wdt + 0.3, depth + 0.3, 0.3), (x + wdt / 2, yc, h + 0.15), stone)  # corniche
                 if rng.random() < 0.5:  # rez-de-chaussée commerçant : grande vitrine
                     bl.box((wdt * 0.9, 0.05, 2.4), (x + wdt / 2, yc - side * (depth / 2 + 0.03), 1.3),
@@ -534,7 +539,8 @@ def pixel_to_ground(cam, u: float, v: float) -> Vector | None:
     return origin + direction * t
 
 
-def clear_camera_surroundings(cam, radius: float = 6.0, keep=("road", "bike_lane", "curb", "sidewalk", "verge", "plane")):
+def clear_camera_surroundings(cam, radius: float = 6.0, keep=("road", "bike_lane", "curb", "sidewalk", "verge", "plane",
+                                                              "grass_emitter")):
     """Supprime le décor qui contient la caméra ou la touche presque (caméra dans un bâtiment, arbre collé à l'objectif)."""
     c = cam.matrix_world.translation
     bpy.context.view_layer.update()

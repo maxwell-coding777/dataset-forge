@@ -482,6 +482,11 @@ class Renderer3D:
         resolve_camera_setup(p, cfg.scene3d_options.get("camera_setups"))
         self._size_driven_camera(plan, p)
         cam = setup_camera(p, rng, zones, (W, H))
+        dress_opts = cfg.scene3d_options.get("dressing")
+        if dress_opts:  # habillage (herbe, buissons, façades, détails), dans la zone vue seulement
+            from . import scene3d as _s3
+            from .dressing import dress
+            p["dressing"] = dress(p, rng, zones, cam, list(_s3.BUILDINGS), dress_opts)
         clear_camera_surroundings(cam)
         # Suréchantillonnage : l'optique est simulée à haute résolution, puis l'image est
         # intégrée sur les pixels du capteur (effects.downsample) ; les boîtes restent en pixels cibles.

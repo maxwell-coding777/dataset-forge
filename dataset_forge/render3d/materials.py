@@ -300,9 +300,19 @@ def leaf_litter(rng, density: float = 0.5, base=None):
     base = np.array(base if base is not None else (0.05, 0.045, 0.035)) * rng.uniform(0.7, 1.3)
     leaf_a = _c(np.array((0.55, 0.45, 0.3)) * rng.uniform(0.8, 1.15))
     leaf_b = _c(np.array((0.35, 0.25, 0.14)) * rng.uniform(0.8, 1.15))
-    big = g.voronoi(float(rng.uniform(9, 16)), "F1")[0]      # feuilles (5-10 cm)
-    small = g.voronoi(float(rng.uniform(22, 35)), "F1")[0]   # débris
-    t = 0.12 + 0.3 * float(density)
+    # Coordonnées déformées par un bruit : feuilles de formes irrégulières, pas des disques réguliers
+    warp = g.node("ShaderNodeVectorMath", operation="ADD")
+    g.link(g.obj, warp.inputs[0])
+    nz = g.node("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = float(rng.uniform(8, 14))
+    g.link(g.obj, nz.inputs["Vector"])
+    sc = g.node("ShaderNodeVectorMath", operation="SCALE")
+    g.link(nz.outputs["Color"], sc.inputs[0])
+    sc.inputs["Scale"].default_value = 0.04
+    g.link(sc.outputs[0], warp.inputs[1])
+    big = g.voronoi(float(rng.uniform(18, 30)), "F1", vec=warp.outputs[0])[0]     # feuilles (3-6 cm)
+    small = g.voronoi(float(rng.uniform(45, 70)), "F1", vec=warp.outputs[0])[0]   # débris
+    t = 0.08 + 0.22 * float(density)
     leaves = g.ramp(g.math("MINIMUM", big, g.math("ADD", small, 0.12)), [(t, 1.0), (t + 0.05, 0.0)])
     patches = g.ramp(g.noise(float(rng.uniform(0.15, 0.4)), detail=3), [(0.35, 0.15), (0.65, 1.0)])
     cover = g.math("MULTIPLY", leaves, patches)

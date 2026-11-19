@@ -15494,8 +15494,8 @@
       "female",
       "peason"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : personnage stylisé (grosse tête)",
     "stats": {
       "name": "Free 018 Kana Talk",
       "faces_src": 19422,
@@ -16663,8 +16663,8 @@
       "person",
       "japanese"
     ],
-    "status": "ok",
-    "reason": "",
+    "status": "rejected",
+    "reason": "manuel : personnage stylisé (grosse tête)",
     "stats": {
       "name": "Free 018 Kana Music",
       "faces_src": 19422,

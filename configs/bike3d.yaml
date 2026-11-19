@@ -53,7 +53,15 @@ scene3d_options:
   rider_probability: 1.0    # toujours un cycliste sur le vélo (et un conducteur sur les trottinettes)
   size_driven_camera: true  # distance caméra -> piste déduite de la taille visée du vélo (quotas de taille)
   two_way_probability: 0.35
-  group_probability: 0.35   # cyclistes en file ou côte à côte (même voie, même sens) # vélo à contresens sur la piste : deux vélos qui se croisent
+  group_probability: 0.35
+  dressing:                 # habillage de l'arrière-plan, dans la zone vue (render3d/dressing.py)
+    grass: true             # brins d'herbe en relief sur les accotements et sols de parc
+    grass_density: 400      # brins / m²
+    grass_max_strands: 160000  # plafond par image (temps de rendu)
+    edge_weeds: true        # herbes folles le long des bordures et au pied des façades
+    bushes: true            # massifs irréguliers (bords de trottoir, pied de façade, lisière de parc)
+    facades: true           # encadrements, portes, balcons, auvents, gouttières, climatiseurs
+    street_details: true    # regards, bacs, bornes, déchets (jamais de vélo garé : faux négatif)   # cyclistes en file ou côte à côte (même voie, même sens) # vélo à contresens sur la piste : deux vélos qui se croisent
   # Contexte NON annoté : rend les scènes réalistes et apprend au modèle ce qui n'est pas un vélo.
   # count : [min, max] par image ; zones : où ils apparaissent (poids relatifs)
   distractors:
