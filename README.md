@@ -11,9 +11,9 @@ Deux moteurs de rendu partagent la même planification ML :
 | `3d` | cas réels : piétons, vélos, voitures ; preset vélo dédié | Blender Cycles (CPU ou GPU) |
 | `2d` | tests rapides, formes simples | procédural 2D |
 
-![Aperçu 3D : images finales QQVGA niveaux de gris, agrandies x3](docs/preview3d.png)
+![Aperçu : images finales QQVGA niveaux de gris, agrandies x3](docs/preview_bike.png)
 
-*Images finales du preset `street3d` (160×120, niveaux de gris), agrandies ×3 sans lissage pour montrer les vrais pixels.*
+*Images finales du preset vélo `bike3d` (160×120, niveaux de gris), agrandies ×3 sans lissage pour montrer les vrais pixels.*
 
 ## Dégradation capteur (QQVGA / QVGA)
 
@@ -60,7 +60,6 @@ Le seuil est en pixels, car la reconnaissance dépend du nombre de pixels de l'o
 
 Dataset de **détection de vélos sur pistes cyclables**, en ville ou en parc, calé sur le jeu de calibration du capteur cible (QQVGA, niveaux de gris, grand angle).
 
-![Aperçu du preset vélo](docs/preview_bike.png)
 
 ```bash
 uv run dataset-forge -c configs/bike3d.yaml                          # 24 images d'aperçu
@@ -87,6 +86,15 @@ uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/image
 | Vélos variés | ~70 vrais modèles (ville, hollandais, électrique, pliant, cargo, route, VTT, vintage) + vélos procéduraux de 5 types (ville à cadre ouvert, commuter, route, VTT, cargo) avec garde-boue, porte-bagages, sacoche, panier ; cyclistes plus ou moins penchés, casques, sacs à dos | `real_asset_ratio`, `configs/assets_bike.yaml` |
 | Cyclistes en groupe | en file ou côte à côte, même voie et même sens | `group_probability` |
 | Sols photographiques | textures d'allées (gravier) et de sols de parc (feuilles, terre), en plus des routes, trottoirs et façades | rôles `path`, `ground` |
+| **Cyclistes réalistes** | vrais scans de personnes riggés (squelettes Renderpeople ou Mixamo) posés sur le vélo par cinématique inverse : bassin sur la selle, pieds sur les pédales, mains au guidon, buste penché selon le vélo. Une pose est rejetée si un pied ou une main reste à plus de 6 cm de sa cible. Sinon, cycliste procédural | `render3d.real_rider_ratio` |
+
+**Météo** : une image finale par météo (clear, overcast, rain, fog, dusk).
+
+![Météo](docs/weather.png)
+
+**Cyclistes** : gros plans dans le rendu avant dégradation. Vrais scans posés par IK, ou cyclistes procéduraux, sur des vélos réels ou procéduraux.
+
+![Cyclistes](docs/riders.png)
 
 ## Produire à grande échelle et entraîner
 
@@ -113,6 +121,10 @@ uv sync --extra train
 uv run dataset-forge-augment -c configs/bike3d.yaml --data output/bike_qqvga --preview aug.png        # planche
 uv run dataset-forge-augment -c configs/bike3d.yaml --data output/bike_qqvga --copies 2 -o output/bike_aug
 ```
+
+![Augmentation](docs/augment.png)
+
+*Colonne 1 : image rendue. Colonnes suivantes : tirages augmentés, avec les boîtes recalculées.*
 
 Pour l'utiliser en ligne, dans sa propre boucle d'entraînement :
 
@@ -191,6 +203,10 @@ uv run dataset-forge -c configs/street3d.yaml         # 24 images : QQVGA, nivea
 uv run dataset-forge -c configs/street3d.yaml -n 5000 -o output/street_qqvga
 uv run dataset-forge -c configs/street3d.yaml -n 5000 -r QVGA -m rgb -o output/street_qvga_rgb
 ```
+
+![Aperçu du preset rue](docs/preview3d.png)
+
+*Preset rue `street3d` (piétons, vélos, voitures), pour comparaison.*
 
 - **Scène de rue procédurale** : chaussée de 1 à 4 voies, pistes cyclables (rouges, vertes ou en enrobé), trottoirs, bordures, marquages, passages piétons, bâtiments. **Mobilier urbain** réel ou procédural (arbres, lampadaires, panneaux, bancs, poubelles, bornes, armoires électriques...), placé au bord de la chaussée ou côté bâtiments. Le décor sert de vrais négatifs, et les objets annotés l'évitent.
 - **Caméra** : hauteur, plongée, angle avec la route (3/4), focale et roulis, chacun suivant une distribution déclarée.

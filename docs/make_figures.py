@@ -103,6 +103,59 @@ def degradation(out: Path, recs, mono: bool):
     return r["file"]
 
 
+def weather_gallery(out: Path, recs, name="weather.png"):
+    """Une image finale par météo (scene3d.weather), agrandie x3, titrée."""
+    order = ["clear", "overcast", "rain", "fog", "dusk"]
+    picks = []
+    for w in order:
+        cands = [r for r in recs if r["params"].get("weather") == w and boxes(out, r)]
+        if cands:
+            picks.append((w, max(cands, key=lambda r: len(boxes(out, r)))))
+    if not picks:
+        return
+    tiles = []
+    for w, r in picks:
+        im = Image.open(out / r["file"]).convert("RGB")
+        im = im.resize((im.width * ZOOM, im.height * ZOOM), Image.NEAREST)
+        t = Image.new("RGB", (im.width, im.height + 22), (255, 255, 255))
+        t.paste(im, (0, 22))
+        ImageDraw.Draw(t).text((4, 3), w, fill=(30, 30, 30), font=_font())
+        tiles.append(t)
+    tw, th = tiles[0].size
+    sheet = Image.new("RGB", (len(tiles) * (tw + 6) - 6, th), (255, 255, 255))
+    for i, t in enumerate(tiles):
+        sheet.paste(t, (i * (tw + 6), 0))
+    sheet.save(DOCS / name, optimize=True)
+
+
+def rider_closeups(out: Path, recs, name="riders.png", n=8):
+    """Gros plans des cyclistes dans le rendu propre (avant dégradation), autour des boîtes."""
+    clean = out / "clean"
+    crops = []
+    for r in recs:
+        f = clean / Path(r["file"]).name
+        if not f.exists():
+            continue
+        hi = Image.open(f).convert("RGB")
+        fw, fh = Image.open(out / r["file"]).size
+        sx, sy = hi.width / fw, hi.height / fh
+        for _, cx, cy, bw, bh in boxes(out, r):
+            x0, x1 = (cx - bw / 2) * fw * sx, (cx + bw / 2) * fw * sx
+            y1 = (cy + bh / 2) * fh * sy
+            side = max(x1 - x0, 1) * 1.15
+            box = (int(cx * fw * sx - side / 2), int(y1 - side * 1.05), int(cx * fw * sx + side / 2), int(y1 + side * 0.08))
+            if box[0] < 0 or box[1] < 0 or box[2] > hi.width or box[3] > hi.height:
+                continue
+            crops.append((bw * bh, hi.crop(box).resize((240, 240), Image.LANCZOS)))
+    crops = [c for _, c in sorted(crops, key=lambda t: -t[0])[:n]]
+    if not crops:
+        return
+    sheet = Image.new("RGB", (len(crops) * 246 - 6, 240), (255, 255, 255))
+    for i, c in enumerate(crops):
+        sheet.paste(c, (i * 246, 0))
+    sheet.save(DOCS / name, optimize=True)
+
+
 if __name__ == "__main__":
     # make_figures.py <dataset> [nom]  ->  nom absent : preview3d.png + degradation.png ; sinon preview_<nom>.png
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "output/figures")
@@ -110,7 +163,11 @@ if __name__ == "__main__":
     mono = Image.open(out / recs[0]["file"]).mode == "L"
     if len(sys.argv) > 2:
         preview(out, recs, name=f"preview_{sys.argv[2]}.png")
-        print(f"docs/preview_{sys.argv[2]}.png")
+        weather_gallery(out, recs)
+        rider_closeups(out, recs)
+        if (out / "clean").is_dir():
+            print("docs/degradation.png <-", degradation(out, recs, mono))
+        print(f"docs/preview_{sys.argv[2]}.png, docs/weather.png, docs/riders.png")
     else:
         preview(out, recs)
         print("docs/preview3d.png ;", "docs/degradation.png <-", degradation(out, recs, mono))
