@@ -71,7 +71,9 @@ def degradation(out: Path, recs, mono: bool):
     clean = out / "clean"
     cands = [r for r in recs if (clean / Path(r["file"]).name).exists()]
     # Image la plus parlante : flou de mouvement et beaucoup d'objets
-    r = max(cands, key=lambda r: (r["params"].get("moving_objects", 0) > 0, len(boxes(out, r))))
+    # Image la plus parlante : temps clair ou couvert (lisible), flou de mouvement, plusieurs objets
+    r = max(cands, key=lambda r: (r["params"].get("weather", "clear") in ("clear", "overcast"),
+                                  r["params"].get("moving_objects", 0) > 0, len(boxes(out, r))))
     final = Image.open(out / r["file"]).convert("RGB")
     W, H = final.size
     hi = np.asarray(Image.open(clean / Path(r["file"]).name).convert("RGB"), dtype=np.float32) / 255.0
@@ -164,7 +166,6 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:
         preview(out, recs, name=f"preview_{sys.argv[2]}.png")
         weather_gallery(out, recs)
-        rider_closeups(out, recs)
         if (out / "clean").is_dir():
             print("docs/degradation.png <-", degradation(out, recs, mono))
         print(f"docs/preview_{sys.argv[2]}.png, docs/weather.png, docs/riders.png")

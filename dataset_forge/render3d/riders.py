@@ -74,6 +74,9 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
         arm.animation_data_clear()
     for pb in arm.pose.bones:
         pb.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    zs = [(o.matrix_world @ Vector(c)).z for o in objs if o.type == "MESH" for c in o.bound_box]
+    rest_h = (max(zs) - min(zs)) if zs else 0.0  # taille debout (T-pose) dans les unités du scan
     top = [o for o in objs if o.parent is None]
     holder = bl.empty("rider_scan")
     for o in top:
@@ -149,7 +152,19 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
         _POLES[key] = poles
     bpy.context.view_layer.update()
     _fit(arm, rig, holder)
-    return holder, empties, _miss(arm, rig, ["shin", "forearm"])
+    miss = _miss(arm, rig, ["shin", "forearm"])
+    # Contrôles de vraisemblance : taille debout, genoux au-dessus des chevilles et devant les hanches
+    height = rest_h * holder.matrix_world.to_scale().x
+    if not 1.45 <= height <= 2.0:
+        miss = max(miss, 1.0)
+    ev = arm.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    hips_x = ((ev.matrix_world @ ev.pose.bones[rig["thigh_l"]].head).x + (ev.matrix_world @ ev.pose.bones[rig["thigh_r"]].head).x) / 2
+    for s in ("l", "r"):
+        knee = ev.matrix_world @ ev.pose.bones[rig[f"shin_{s}"]].head
+        ankle = ev.matrix_world @ ev.pose.bones[rig[f"shin_{s}"]].tail
+        if knee.z < ankle.z + 0.12 or knee.x < hips_x - 0.05:
+            miss = max(miss, 1.0)
+    return holder, empties, miss
 
 
 def _miss(arm, rig, kinds) -> float:
