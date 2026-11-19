@@ -19,6 +19,7 @@ assets = ["objaverse>=0.1.7"]
 [project.scripts]
 dataset-forge = "dataset_forge.cli:main"
 dataset-forge-assets = "dataset_forge.assets.cli:main"
+dataset-forge-sensor = "dataset_forge.sensor_stats:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]

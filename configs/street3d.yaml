@@ -4,8 +4,8 @@
 # Installation : uv sync --extra 3d
 # ---------------------------------------------------------------------------
 engine: 3d
-resolution: QVGA            # QQVGA (160x120) ou QVGA (320x240)
-color_mode: rgb             # rgb ou grayscale
+resolution: QQVGA           # QQVGA (160x120) ou QVGA (320x240) : résolution du capteur cible
+color_mode: grayscale       # rgb ou grayscale (capteur N&B : bruit simulé sur un seul canal)
 num_images: 24
 seed: 7
 output_dir: output/street3d
@@ -14,7 +14,7 @@ val_split: 0.2
 classes: [person, bicycle, car]
 class_weights: null         # null = équilibré
 position_grid: [3, 3]       # équilibrage des positions (et donc des distances) dans l'image
-size_bins: [0.02, 0.05, 0.1, 0.2, 0.5, 1.0]   # tranches de taille mesurées (rapport)
+size_bins: [0.1, 0.15, 0.25, 0.4, 0.7, 1.0]   # tranches de taille mesurées (rapport), relatives à la hauteur
 assets_dir: assets          # catalogue d'assets réels (dataset-forge-assets) ; ou assets/3d/<classe>/*.glb
 
 # Où chaque classe peut apparaître (poids relatifs par zone de la rue)
@@ -36,6 +36,7 @@ scene3d:
   exposure_ev:   {type: uniform, low: -0.8, high: 0.6}
   bike_lane:     {type: bernoulli, p: 0.85}
   props_density: {type: uniform, low: 0.3, high: 1.0}
+  shutter_ms:    {type: loguniform, low: 4, high: 40}     # temps de pose : flou des objets en mouvement
 
 scene3d_options:
   rider_probability: 0.6    # vélos avec cycliste (le cycliste est annoté "person")
@@ -45,24 +46,43 @@ render3d:
   denoise: true
   max_distance: 70          # m : au-delà, les objets sont trop petits pour être utiles
   min_visibility: 0.15      # en dessous : objet marqué "ignore" (COCO), absent du YOLO
-  min_box_px: 4
+  min_object_px: 12         # taille apparente minimale d'un objet annoté (px) : plus loin, il n'est pas placé
+  min_box_px: 8             # après occlusion / troncature : en dessous, boîte "ignore" (COCO) et absente du YOLO
   hdri_dir: assets/hdri     # HDRI déposés à la main (en plus de ceux du catalogue)
   hdri_probability: 0.7     # part des images éclairées par un HDRI réel (sinon ciel physique)
   texture_probability: 0.85 # part des surfaces texturées par une photo du catalogue (sinon procédural)
   real_asset_ratio: 0.85    # part des objets issus de vrais modèles 3D quand le catalogue en a
+  supersample: 3            # rendu à 3x la résolution cible, puis intégration sur les pixels du capteur
   real_prop_ratio: 0.8      # part du mobilier urbain issu de vrais modèles (cls "prop") quand le catalogue en a
 
-# Effets capteur appliqués après le rendu (bruit, compression...)
+# ---------------------------------------------------------------------------
+# Dégradation capteur (effects.py), calée sur la caméra cible : petite caméra
+# N&B basse résolution. Vérifier avec :
+#   uv run dataset-forge-sensor --ref <images du capteur> --gen output/street3d/images
+# Les tailles (flou, bougé) sont en pixels de l'image finale.
+# ---------------------------------------------------------------------------
 camera:
-  exposure:      {type: constant, value: 1.0}
-  contrast:      {type: uniform, low: 0.9, high: 1.1}
-  white_balance: {type: uniform, low: 0.95, high: 1.05}
-  vignette:      {type: uniform, low: 0.0, high: 0.3}
-  blur_sigma:    {type: uniform, low: 0.0, high: 0.6}
-  motion_blur:   {type: bernoulli, p: 0.05}
-  noise:         {type: loguniform, low: 0.003, high: 0.03}
-  jpeg_quality:  {type: int_uniform, low: 50, high: 95}
-  shadow:        {type: constant, value: false}
+  # 1. Optique (à la résolution suréchantillonnée)
+  vignette:       {type: uniform, low: 0.35, high: 0.7}    # coins à 30-65 % du centre (lens shading)
+  vignette_power: {type: uniform, low: 1.6, high: 2.6}     # profil radial
+  blur_sigma:     {type: uniform, low: 0.4, high: 1.2}     # optique molle / mise au point approximative
+  motion_px:      {type: uniform, low: -4.0, high: 4.0}    # bougé caméra ; < 1 px = aucun (~40 % des images)
+  motion_blur:    {type: constant, value: false}           # ancien format, remplacé par motion_px
+  # 3. Capteur
+  exposure:       {type: constant, value: 1.0}
+  ae_target:      {type: uniform, low: 0.30, high: 0.55}   # auto-exposition pondérée au centre
+  white_balance:  {type: constant, value: 1.0}
+  noise:          {type: loguniform, low: 0.004, high: 0.02}  # bruit photonique
+  read_noise:     {type: loguniform, low: 0.002, high: 0.008}
+  row_noise:      {type: loguniform, low: 0.0005, high: 0.004}  # lignes horizontales (CMOS bas coût)
+  # 4. ISP
+  gamma:          {type: uniform, low: 1.0, high: 1.6}     # > 1 : ombres écrasées
+  contrast:       {type: uniform, low: 1.1, high: 1.5}
+  black_level:    {type: uniform, low: 0.05, high: 0.13}   # noir relevé (piédestal)
+  sharpen:        {type: uniform, low: 0.3, high: 1.0}     # renforcement de netteté : halos autour des contours
+  sharpen_radius: {type: uniform, low: 0.8, high: 1.4}
+  jpeg_quality:   {type: int_uniform, low: 60, high: 95}
+  shadow:         {type: constant, value: false}
 
 dedup:
   enabled: true

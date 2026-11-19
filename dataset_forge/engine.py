@@ -88,7 +88,7 @@ class Renderer:
             rendered.append(op)
 
         arr = np.asarray(canvas.convert("RGB"), dtype=np.float32) / 255.0
-        arr = apply_camera(arr, plan.camera, rng)
+        arr = apply_camera(arr, plan.camera, rng, mono=cfg.color_mode == "grayscale")
         img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
         if cfg.color_mode == "grayscale":
             img = img.convert("L")  # luminance ITU-R 601, 1 canal

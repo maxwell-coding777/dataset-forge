@@ -33,6 +33,15 @@ DEFAULT_ZONES = {
 }
 
 
+# Vitesse des objets pendant la pose : (probabilité d'être en mouvement, vitesse min, max en m/s)
+DEFAULT_SPEEDS = {"person": (0.7, 0.8, 2.0), "bicycle": (0.75, 2.5, 7.0), "car": (0.6, 2.0, 14.0)}
+
+
+# Dimensions typiques (hauteur, longueur en m) pour estimer la taille apparente avant de placer un objet
+APPROX_DIMS = {"person": (1.72, 0.5), "bicycle": (1.05, 1.75), "car": (1.5, 4.4), "motorcycle": (1.2, 2.1),
+               "bus": (3.2, 12.0), "truck": (3.0, 8.0), "scooter": (1.1, 1.1)}
+
+
 class Renderer3D:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -86,9 +95,40 @@ class Renderer3D:
             pos = Vector((g.x, y, 0.12 if z.name in ("sidewalk", "verge", "curb") else 0.0))
             # Le mobilier n'occupe que trottoirs et accotements : inutile de l'éviter sur la chaussée
             on_side = z.name in ("sidewalk", "verge", "curb")
+            if self._apparent_px(cls, pos, cam) < self.cfg.render3d.get("min_object_px", 0):
+                continue  # trop loin : illisible à cette résolution, et non annotable sans faux négatif
             if all((pos - q).length > foot + f for q, f, *prop in placed if on_side or not prop):
                 return pos, z
         return None, None
+
+    def _apparent_px(self, cls: str, pos, cam) -> float:
+        """Taille apparente estimée (px, plus grande dimension de la boîte) d'un objet posé en `pos`."""
+        h, length = APPROX_DIMS.get(cls, (1.5, 1.5))
+        W, H = self.cfg.size
+        sc = bpy.context.scene
+        pts = [pos, pos + Vector((0, 0, h)), pos + Vector((length / 2, 0, h / 2)), pos - Vector((length / 2, 0, h / 2))]
+        uv = [world_to_camera_view(sc, cam, q) for q in pts]
+        if any(c.z <= 0 for c in uv):
+            return 0.0
+        xs, ys = [c.x * W for c in uv], [c.y * H for c in uv]
+        return max(max(xs) - min(xs), max(ys) - min(ys))
+
+    @staticmethod
+    def _animate(root, speed: float, shutter: float) -> int:
+        """Déplacement pendant la pose (flou de mouvement Cycles) : images clés 0 et 2, pose = image 1 ± 0,5."""
+        if speed <= 0:
+            return 0
+        yaw = root.rotation_euler[2]
+        d = Vector((math.cos(yaw), math.sin(yaw), 0.0)) * speed * shutter
+        pos = root.location.copy()
+        prefs = bpy.context.preferences.edit
+        old, prefs.keyframe_new_interpolation_type = prefs.keyframe_new_interpolation_type, "LINEAR"
+        for frame, q in ((0, pos - d), (2, pos + d)):
+            root.location = q
+            root.keyframe_insert("location", frame=frame)
+        prefs.keyframe_new_interpolation_type = old
+        root.location = pos
+        return 1
 
     def _annotate(self, parts: list, cam, depsgraph, W: int, H: int):
         sc = bpy.context.scene
@@ -175,6 +215,13 @@ class Renderer3D:
         footprints = build_props(p, rng, zones, tex, real_prop)
         cam = setup_camera(p, rng, zones, (W, H))
         clear_camera_surroundings(cam)
+        # Suréchantillonnage : l'optique est simulée à haute résolution, puis l'image est
+        # intégrée sur les pixels du capteur (effects.downsample) ; les boîtes restent en pixels cibles.
+        ss = max(1, int(cfg.render3d.get("supersample", 1)))
+        bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = W * ss, H * ss
+        shutter = float(p.get("shutter_ms", 0.0)) / 1000.0
+        speeds = cfg.scene3d_options.get("object_speed", DEFAULT_SPEEDS)
+        moving = 0
 
         # labeled : (classe, racine, parties, ObjectPlan) ; placed : emprises au sol, mobilier compris
         placed, labeled = [(q, r, "prop") for q, r in footprints], []
@@ -198,6 +245,9 @@ class Renderer3D:
             else:
                 yaw = float(rng.uniform(0, 2 * math.pi))
             root.rotation_euler[2] += yaw
+            spd = speeds.get(cls)
+            if shutter > 0 and spd and rng.random() < spd[0]:
+                moving += self._animate(root, float(rng.uniform(spd[1], spd[2])), shutter)
             placed.append((pos, OBJECTS[cls].footprint if cls in OBJECTS else 1.0))
             extra_parts = set()
             for ecls, eroot in built.extra:
@@ -208,6 +258,11 @@ class Renderer3D:
             parts = [o for o in bl.meshes_under(root) if o.name not in extra_parts]
             labeled.append((cls, parts, op))
 
+        sc = bpy.context.scene
+        sc.render.use_motion_blur = moving > 0
+        sc.render.motion_blur_shutter = 1.0  # trajectoires clés à t ∓ pose : 1 image = temps de pose
+        sc.frame_set(1)  # annotations à mi-pose
+        p["moving_objects"] = moving
         bpy.context.view_layer.update()
         depsgraph = bpy.context.evaluated_depsgraph_get()
         boxes, rendered, ignored = [], [], 0
@@ -234,8 +289,12 @@ class Renderer3D:
         out = self.tmp / f"{plan.index:06d}.png"
         bpy.context.scene.render.filepath = str(out)
         bpy.ops.render.render(write_still=True)
+        keep = cfg.render3d.get("keep_clean_dir")  # rendu avant dégradation (figures, débogage)
+        if keep:
+            Path(keep).mkdir(parents=True, exist_ok=True)
+            Image.open(out).save(Path(keep) / out.name)
         arr = np.asarray(Image.open(out).convert("RGB"), dtype=np.float32) / 255.0
-        arr = apply_camera(arr, plan.camera, rng)
+        arr = apply_camera(arr, plan.camera, rng, mono=cfg.color_mode == "grayscale", size=(W, H))
         img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
         if cfg.color_mode == "grayscale":
             img = img.convert("L")

@@ -1,6 +1,8 @@
 # dataset-forge
 
-Brique réutilisable pour générer des datasets d'images **réalistes en basse résolution** (QQVGA 160×120, QVGA 320×240), **optimisés pour l'entraînement** de réseaux convolutionnels de **détection d'objets**.
+Brique réutilisable pour générer des datasets d'images **réalistes en basse résolution** (QQVGA 160×120, QVGA 320×240), **optimisés pour l'entraînement** de réseaux convolutionnels de **détection d'objets** qui tourneront sur une **petite caméra bas coût**.
+
+Le point dur n'est pas de faire une belle image : c'est de reproduire **ce que voit le capteur cible**. Ce capteur a une optique molle, un fort vignettage, du flou de mouvement, du bruit, et un traitement interne (ISP) qui écrase les ombres et brûle les hautes lumières. Un modèle entraîné sur des rendus propres s'effondre sur ces images. La dégradation est donc simulée étape par étape, dans l'ordre physique, puis **mesurée** et comparée aux images du vrai capteur.
 
 Deux moteurs de rendu partagent la même planification ML :
 
@@ -9,7 +11,50 @@ Deux moteurs de rendu partagent la même planification ML :
 | `3d` | cas réels : piétons, vélos, voitures en vue 3/4 haute | Blender Cycles (CPU ou GPU) |
 | `2d` | tests rapides, formes simples | procédural 2D |
 
-![Aperçu 3D](docs/preview3d.png)
+![Aperçu 3D : images finales QQVGA niveaux de gris, agrandies x3](docs/preview3d.png)
+
+*Images finales du preset `street3d` (160×120, niveaux de gris), agrandies ×3 sans lissage pour montrer les vrais pixels.*
+
+## Dégradation capteur (QQVGA / QVGA)
+
+![Étapes de la dégradation](docs/degradation.png)
+
+La scène est rendue à une résolution **suréchantillonnée** (`render3d.supersample`, ×3 par défaut). L'optique est appliquée à cette résolution. L'image est ensuite **intégrée sur les pixels du capteur** (moyenne par blocs), au lieu d'être rendue directement en 160×120, ce qui donnerait une image trop propre et trop nette. Puis viennent le capteur et l'ISP, à la résolution finale.
+
+| Étape | Effet | Paramètre (`camera:`) |
+|---|---|---|
+| Optique | vignettage (*lens shading*) : coins à 30-65 % du centre | `vignette`, `vignette_power` |
+| | flou optique, mise au point approximative | `blur_sigma` (px de l'image finale) |
+| | bougé de la caméra | `motion_px`, `motion_angle` |
+| Scène | **flou de mouvement des objets** : temps de pose × vitesse par classe, calculé par Cycles | `scene3d.shutter_ms`, `scene3d_options.object_speed` |
+| Pixels | intégration sur la surface du pixel (réduction par moyenne) | `render3d.supersample` |
+| Capteur | auto-exposition pondérée au centre | `ae_target` |
+| | conversion monochrome **avant** le bruit (capteur N&B) | `color_mode: grayscale` |
+| | bruit photonique (∝ √signal), bruit de lecture, bruit de lignes (CMOS) | `noise`, `read_noise`, `row_noise` |
+| | saturation : hautes lumières brûlées | — |
+| ISP | courbe de tons : ombres écrasées, contraste | `gamma`, `contrast` |
+| | noir relevé (piédestal) | `black_level` |
+| | renforcement de netteté, avec halos autour des contours | `sharpen`, `sharpen_radius` |
+| | compression | `jpeg_quality` |
+
+Chaque valeur est tirée par image selon la distribution déclarée dans la config, puis enregistrée dans `manifest.jsonl`. On peut ainsi analyser les erreurs du modèle selon le flou, le bruit ou le vignettage.
+
+### Calibrer sur le capteur cible
+
+```bash
+uv run dataset-forge-sensor --ref chemin/images_capteur --gen output/street3d/images
+```
+
+L'outil mesure sur les deux jeux le vignettage, le niveau de noir, la médiane, les blancs et la part brûlée, le contraste, la netteté, le bruit et les halos. Pour chaque mesure, il indique si la valeur du capteur tombe dans l'intervalle [p10, p90] du dataset. Le but n'est pas de copier une image, mais que les distributions du dataset **encadrent** le capteur. On élargit ou on décale les plages de `camera:` jusqu'à ce que toutes les mesures soient couvertes.
+
+### Taille minimale des objets annotés
+
+À 160×120, un piéton de 6 px de haut est illisible. L'annoter en ferait du bruit, et le laisser dans l'image sans l'annoter apprendrait au modèle qu'un piéton est du fond (YOLO n'a pas de notion d'« ignore »). Donc :
+
+- **`render3d.min_object_px`** (12 px par défaut) : avant de placer un objet, sa taille apparente est projetée depuis la caméra (hauteur et longueur typiques de la classe). Un objet qui serait plus petit **n'est pas placé**.
+- **`render3d.min_box_px`** (8 px) : un objet devenu trop petit à cause d'une occlusion ou d'une troncature reste dans l'image, mais il est marqué `ignore` dans COCO et retiré du YOLO.
+
+Le seuil est en pixels, car la reconnaissance dépend du nombre de pixels de l'objet. En QVGA, des objets deux fois plus loin restent donc admis.
 
 ## Conçu pour l'entraînement ML
 
@@ -26,7 +71,7 @@ Le dataset est **planifié avant d'être rendu**, et chaque paramètre suit une 
 | Vérification | `report.md` / `report.json` donnent les histogrammes, les scores d'équilibre (1.0 = parfait) et la redondance |
 | Reproductibilité | Une même graine produit le même dataset, au bit près |
 
-Autres fonctionnalités : résolutions QQVGA (160×120) et QVGA (320×240), images **couleur ou niveaux de gris** (`color_mode`), effets caméra réalistes, export **YOLO + COCO**, `data.yaml` prêt pour Ultralytics.
+Autres fonctionnalités : résolutions QQVGA (160×120) et QVGA (320×240), images **couleur ou niveaux de gris** (`color_mode`), dégradation capteur calibrable, export **YOLO + COCO**, `data.yaml` prêt pour Ultralytics.
 
 ## Installation (uv)
 
@@ -58,18 +103,19 @@ output/
 
 ```bash
 uv sync --extra 3d                                    # installe Blender (bpy)
-uv run dataset-forge -c configs/street3d.yaml         # 24 images d'aperçu
-uv run dataset-forge -c configs/street3d.yaml -n 5000 -m grayscale -r QQVGA -o output/street_gray
+uv run dataset-forge -c configs/street3d.yaml         # 24 images : QQVGA, niveaux de gris, capteur cible
+uv run dataset-forge -c configs/street3d.yaml -n 5000 -o output/street_qqvga
+uv run dataset-forge -c configs/street3d.yaml -n 5000 -r QVGA -m rgb -o output/street_qvga_rgb
 ```
 
-- **Scène de rue procédurale** : chaussée de 1 à 4 voies, pistes cyclables (rouges, vertes ou en enrobé), trottoirs, bordures, marquages, passages piétons, bâtiments, arbres, poteaux et panneaux. Le décor sert de vrais négatifs.
+- **Scène de rue procédurale** : chaussée de 1 à 4 voies, pistes cyclables (rouges, vertes ou en enrobé), trottoirs, bordures, marquages, passages piétons, bâtiments. **Mobilier urbain** réel ou procédural (arbres, lampadaires, panneaux, bancs, poubelles, bornes, armoires électriques...), placé au bord de la chaussée ou côté bâtiments. Le décor sert de vrais négatifs, et les objets annotés l'évitent.
 - **Caméra** : hauteur, plongée, angle avec la route (3/4), focale et roulis, chacun suivant une distribution déclarée.
 - **Lumière** : ciel physique (hauteur et direction du soleil, temps couvert) ou **HDRI** réels.
 - **Objets** : voitures (berline, citadine, SUV, utilitaire), vélos avec ou sans cycliste, piétons (marche ou à l'arrêt), placés dans les zones plausibles (`class_zones`).
-- **Annotations exactes** : boîtes 2D par projection 3D, **visibilité** (occlusion calculée par lancer de rayons) et **troncature**. Un objet trop masqué ou trop petit est marqué `ignore` dans COCO et retiré du YOLO, pour ne pas apprendre de faux négatifs.
+- **Annotations exactes** : boîtes 2D par projection 3D, **visibilité** (occlusion calculée par lancer de rayons) et **troncature**. Aucun objet n'est placé sous la taille minimale (`min_object_px`). Un objet trop masqué ou tronqué est marqué `ignore` dans COCO et retiré du YOLO.
 - **Équilibre** : quotas classe × position dans l'image. En plongée, la position fixe la distance, donc équilibrer les positions équilibre aussi les tailles.
 
-Durée : ~5 s par image en 320×240 sur CPU (16 échantillons + débruitage).
+Durée : ~10 à 15 s par image sur CPU (rendu 480×360 suréchantillonné pour une image QQVGA, 16 échantillons + débruitage, vrais assets).
 
 ### Réalisme : vrais assets
 
@@ -95,7 +141,7 @@ uv run dataset-forge-assets list                              # état du catalog
 - **Validation** : import, nombre de triangles, proportions plausibles pour la classe (écarte les jouets, maquettes et mauvaises catégories), détection des matériaux de carrosserie, vignette de revue. Les glTF compressés Draco sont décompressés automatiquement.
 - **Rendu** : modèles réels mis à l'échelle réelle, carrosseries **recolorées** pour multiplier la diversité, textures photo plaquées à leur taille physique (avec usure procédurale par-dessus), HDRI à exposition normalisée.
 - **Licences** : chaque image liste ses assets dans `manifest.jsonl`, et `ATTRIBUTION.md` est généré avec les crédits CC-BY.
-- **Dosage** dans le preset : `real_asset_ratio`, `texture_probability`, `hdri_probability`.
+- **Dosage** dans le preset : `real_asset_ratio`, `real_prop_ratio`, `texture_probability`, `hdri_probability`.
 
 Il reste possible de déposer des fichiers à la main : `assets/3d/<classe>/*.glb`, `assets/hdri/*.hdr`.
 
