@@ -18,6 +18,7 @@ import numpy as np
 from mathutils import Vector
 
 from . import bl
+from . import materials as mt
 
 
 @dataclass
@@ -71,9 +72,9 @@ def _vary(c, rng, k=0.08):
 
 def _person_mats(rng):
     return {
-        "skin": bl.principled("skin", _vary(bl.pick(rng, SKIN), rng), rough=0.6),
-        "top": bl.principled("top", _vary(bl.pick(rng, CLOTH_TOP), rng), rough=0.85),
-        "bottom": bl.principled("bottom", _vary(bl.pick(rng, CLOTH_BOTTOM), rng), rough=0.85),
+        "skin": mt.skin(rng, _vary(bl.pick(rng, SKIN), rng)),
+        "top": mt.fabric(rng, _vary(bl.pick(rng, CLOTH_TOP), rng)),
+        "bottom": mt.fabric(rng, _vary(bl.pick(rng, CLOTH_BOTTOM), rng)),
         "hair": bl.principled("hair", bl.pick(rng, HAIR), rough=0.7),
         "shoe": bl.principled("shoe", (0.03, 0.03, 0.03) if rng.random() < 0.6 else (0.85, 0.85, 0.85), rough=0.5),
     }
@@ -101,6 +102,15 @@ def _body(root, j: dict, H: float, mats: dict, rng):
     bl.sphere(hr, head, mats["skin"], root, scale=(1.0, 0.85, 1.1))
     if rng.random() < 0.85:  # cheveux / casquette
         bl.sphere(hr * 1.05, head + Vector((-0.01, 0, hr * 0.25)), mats["hair"], root, scale=(1.0, 0.9, 0.8))
+    back = neck + (pelvis - neck) * 0.35
+    fwd = (Vector(j["shoulder_l"]) - Vector(j["shoulder_r"])).cross(Vector((0, 0, 1))).normalized()
+    if rng.random() < 0.35:  # sac à dos
+        bag = mt.fabric(rng, _vary(bl.pick(rng, CLOTH_TOP), rng))
+        o = bl.box((0.14 * H / 1.75, 0.3 * H / 1.75, 0.4 * H / 1.75), back - fwd * 0.14 * H / 1.75, bag, root, bevel=0.04)
+        o.rotation_euler[2] = float(np.arctan2(fwd.y, fwd.x))
+    elif rng.random() < 0.25:  # sac à main / sac de courses
+        side = Vector(j["hand_r"])
+        bl.box((0.25, 0.08, 0.3), side + Vector((0, 0, -0.15)), mats["bottom"], root, bevel=0.02)
 
 
 def _walk_joints(H, phase, stride):
@@ -223,9 +233,9 @@ def build_car(rng, ctx=None) -> Built:
     kind = bl.pick(rng, {"sedan": 3, "hatch": 3, "suv": 2.5, "van": 1})
     (l0, l1), (w0, w1), (h0, h1), cab, off = CAR_TYPES[kind]
     L, W, H = rng.uniform(l0, l1), rng.uniform(w0, w1), rng.uniform(h0, h1)
-    paint = bl.principled("paint", _vary(bl.pick(rng, CAR_PAINT), rng, 0.05), rough=0.25,
-                          metal=float(rng.uniform(0.2, 0.9)), coat=1.0)
-    glass = bl.principled("glass", (0.03, 0.04, 0.05), rough=0.05, metal=0.3)
+    paint_col = _vary(bl.pick(rng, CAR_PAINT), rng, 0.05)
+    paint = mt.car_paint(rng, paint_col)
+    glass = bl.principled("glass", (0.008, 0.01, 0.012), rough=0.03, metal=0.0)
     rubber = bl.principled("tyre", (0.02, 0.02, 0.02), rough=0.85)
     rim = bl.principled("rim", (0.5, 0.5, 0.52), rough=0.3, metal=1.0)
     plastic = bl.principled("trim", (0.03, 0.03, 0.03), rough=0.6)
@@ -234,7 +244,12 @@ def build_car(rng, ctx=None) -> Built:
 
     clear, wr = 0.16, 0.32
     body_h = (0.55 if kind != "van" else 0.5) * H
-    bl.box((L, W, body_h), (0, 0, clear + body_h / 2), paint, root, bevel=0.12)
+    body = bl.box((L, W, body_h), (0, 0, clear + body_h / 2), paint, root, bevel=0.14)
+    # Capot et coffre plongeants : on abaisse les arêtes supérieures avant/arrière
+    for v in body.data.vertices:
+        if v.co.z > 0 and abs(v.co.x) > L * 0.3:
+            v.co.z -= body_h * 0.18 * (abs(v.co.x) - L * 0.3) / (L * 0.2)
+    body.modifiers.new("subd", "SUBSURF").levels = 1
     cab_h = H - clear - body_h
     cl = L * cab
     c = bl.box((cl, W * 0.86, cab_h), (L * off, 0, clear + body_h + cab_h / 2 - 0.02), glass, root, bevel=0.1)
@@ -244,6 +259,12 @@ def build_car(rng, ctx=None) -> Built:
             v.co.x *= 0.78 if kind != "van" else 0.92
             v.co.y *= 0.92
     roof = bl.box((cl * 0.74, W * 0.8, 0.05), (L * off, 0, H - 0.02), paint, root, bevel=0.02)
+    plate = bl.principled("plate", (0.85, 0.85, 0.8) if rng.random() < 0.7 else (0.85, 0.7, 0.05), rough=0.4)
+    for sx in (-1, 1):
+        bl.box((0.02, 0.5, 0.11), (sx * (L / 2 + 0.03), 0, clear + 0.22), plate, root)  # plaques
+    bl.box((0.03, W * 0.45, 0.14), (L / 2 + 0.01, 0, clear + body_h * 0.55), plastic, root)  # calandre
+    bl.box((L * 0.7, 0.02, 0.12), (0, W / 2 + 0.005, clear + 0.08), plastic, root)  # bas de caisse
+    bl.box((L * 0.7, 0.02, 0.12), (0, -W / 2 - 0.005, clear + 0.08), plastic, root)
     if kind == "van":
         roof.scale = (1.2, 1.0, 1.0)
     for sx in (-1, 1):

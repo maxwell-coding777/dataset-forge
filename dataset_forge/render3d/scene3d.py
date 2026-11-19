@@ -15,6 +15,7 @@ import numpy as np
 from mathutils import Euler, Vector
 
 from . import bl
+from . import materials as mt
 
 ROAD_LENGTH = 220.0
 
@@ -114,25 +115,29 @@ def build_street(p: dict, rng) -> list[Zone]:
             edge = b if side > 0 else a
     zones.sort(key=lambda z: z.y0)
 
-    asphalt_tone = float(rng.uniform(0.06, 0.14))
+    tone = float(rng.uniform(0.07, 0.15))
+    wet = float(max(0.0, p["overcast"] - 0.5) * 2 * rng.uniform(0, 1))  # flaques par temps couvert
+    lane_kind = rng.random()
+    bike_tint = (np.array((3.2, 1.0, 0.8)) if lane_kind < 0.35 else
+                 np.array((0.9, 2.2, 1.0)) if lane_kind < 0.55 else np.array((1.15, 1.15, 1.2)))
+    side_col = tuple(rng.uniform(0.35, 0.55) * rng.uniform(0.92, 1.05, 3))
     mats = {
-        "road": bl.textured("asphalt", (asphalt_tone,) * 3, (asphalt_tone * 1.8,) * 3, scale=60, rough=0.9, bump=0.2),
-        "bike_lane": bl.textured("bike", *(((0.35, 0.08, 0.06), (0.45, 0.12, 0.08)) if rng.random() < 0.35
-                                           else (((0.09, 0.22, 0.10), (0.12, 0.30, 0.13)) if rng.random() < 0.3
-                                                 else ((asphalt_tone * 1.2,) * 3, (asphalt_tone * 2,) * 3))),
-                                 scale=50, rough=0.85),
-        "curb": bl.textured("curb", (0.45, 0.45, 0.43), (0.6, 0.6, 0.58), scale=20),
-        "sidewalk": bl.textured("sidewalk", (0.38, 0.37, 0.35), (0.55, 0.54, 0.5), scale=25, bump=0.4),
-        "verge": bl.textured("grass", (0.08, 0.18, 0.04), (0.18, 0.3, 0.08), scale=40, rough=0.95, bump=0.6),
+        "road": mt.asphalt(rng, tone, lane=True, wet=wet),
+        "bike_lane": mt.asphalt(rng, tone, lane=False, wet=wet, tint=tuple(bike_tint)),
+        "curb": mt.concrete(rng, (0.5, 0.5, 0.48)),
+        "sidewalk": mt.pavers(rng, side_col),
+        "verge": mt.grass(rng),
     }
     for z in zones:
         h = 0.12 if z.name in ("curb", "sidewalk", "verge") else 0.0
         bl.box((ROAD_LENGTH, z.y1 - z.y0, 0.1 + h), (0, (z.y0 + z.y1) / 2, -0.05 + h / 2), mats[z.name], name=z.name)
     # Sol lointain
-    bl.plane((600, 600), (0, 0, -0.06), bl.textured("ground", (0.12, 0.14, 0.08), (0.25, 0.24, 0.18), scale=8))
+    far = mt.grass(rng) if rng.random() < 0.4 else (mt.pavers(rng, side_col, kind="concrete") if rng.random() < 0.5
+                                                    else mt.asphalt(rng, tone * 1.2, lane=False))
+    bl.plane((600, 600), (0, 0, -0.06), far)
 
     # Marquages
-    white = bl.principled("paint_white", (0.85, 0.85, 0.82), rough=0.6)
+    white = mt.worn_paint(rng)
     dash, gap = float(rng.uniform(2.5, 4)), float(rng.uniform(4, 9))
     road = [z for z in zones if z.name == "road"]
     for z in road[1:]:
@@ -151,16 +156,57 @@ def build_street(p: dict, rng) -> list[Zone]:
         r0, r1 = road[0].y0, road[-1].y1
         for yy in np.arange(r0 + 0.3, r1, 1.0):
             bl.box((3.0, 0.5, 0.01), (x0, yy + 0.25, 0.006), white)
+    build_road_details(rng, zones, tone)
     return zones
+
+
+def build_road_details(rng, zones, tone):
+    """Plaques d'égout, avaloirs, rapiéçages, taches : la chaussée n'est jamais uniforme."""
+    road = [z for z in zones if z.name == "road"]
+    if not road:
+        return
+    iron = mt.concrete(rng, (0.12, 0.11, 0.1))
+    patch = mt.asphalt(rng, tone * float(rng.uniform(0.6, 1.4)), lane=False)
+    for _ in range(int(rng.integers(2, 7))):  # plaques d'égout
+        z = road[rng.integers(len(road))]
+        bl.cylinder(0.32, 0.01, (float(rng.uniform(-60, 60)), (z.y0 + z.y1) / 2 + float(rng.uniform(-0.6, 0.6)), 0.004),
+                    mat=iron, verts=20)
+    for side in (road[0].y0, road[-1].y1):  # avaloirs le long de la bordure
+        for x in np.arange(-70, 70, float(rng.uniform(15, 30))):
+            bl.box((0.8, 0.35, 0.01), (float(x), side + (0.25 if side < 0 else -0.25), 0.004), iron)
+    for _ in range(int(rng.integers(1, 6))):  # rapiéçages
+        z = road[rng.integers(len(road))]
+        bl.box((float(rng.uniform(1.5, 8)), float(rng.uniform(0.8, z.y1 - z.y0)), 0.008),
+               (float(rng.uniform(-50, 50)), float(rng.uniform(z.y0, z.y1)), 0.003), patch)
+
+
+def _tree(rng, x, y, trunk_mat, leaf_mat):
+    ht = float(rng.uniform(3.5, 8))
+    bl.cylinder(float(rng.uniform(0.1, 0.2)), ht * 0.55, (x, y, ht * 0.275), mat=trunk_mat)
+    crown = float(rng.uniform(1.3, 2.8))
+    for _ in range(int(rng.integers(3, 6))):  # houppier en grappes irrégulières
+        off = Vector(rng.normal(0, crown * 0.35, 3))
+        r = crown * float(rng.uniform(0.55, 0.85))
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=r,
+                                              location=(x + off.x, y + off.y, ht * 0.55 + crown * 0.5 + off.z * 0.6))
+        o = bpy.context.active_object
+        o.name = "tree"
+        tex = bpy.data.textures.new("crown", "CLOUDS")
+        tex.noise_scale = float(rng.uniform(0.5, 0.9))
+        d = o.modifiers.new("disp", "DISPLACE")
+        d.texture, d.strength = tex, r * 0.35
+        o.data.materials.append(leaf_mat)
+        for poly in o.data.polygons:
+            poly.use_smooth = True
 
 
 def build_props(p: dict, rng, zones: list[Zone]):
     """Décor : bâtiments, arbres, poteaux, panneaux (sources de vrais négatifs)."""
     dens = p["props_density"]
     ymin, ymax = zones[0].y0, zones[-1].y1
-    trunk = bl.principled("bark", (0.12, 0.08, 0.05), rough=0.9)
-    leaves = [bl.textured(f"leaves{i}", (0.03, 0.09 + 0.04 * i, 0.02), (0.1, 0.22 + 0.04 * i, 0.05),
-                          scale=12, rough=0.8, bump=1.0) for i in range(3)]
+    trunk = mt.bark(rng)
+    leaves = [mt.foliage(rng) for _ in range(3)]
+    stone = mt.concrete(rng, (0.45, 0.44, 0.42))
     metal = bl.principled("pole", (0.25, 0.26, 0.27), rough=0.4, metal=0.8)
     sign_mats = [bl.principled(f"sign{i}", c, rough=0.4) for i, c in
                  enumerate([(0.05, 0.15, 0.5), (0.6, 0.03, 0.03), (0.8, 0.8, 0.8), (0.8, 0.6, 0.0)])]
@@ -170,13 +216,17 @@ def build_props(p: dict, rng, zones: list[Zone]):
         x = -ROAD_LENGTH / 2
         while x < ROAD_LENGTH / 2:
             wdt = float(rng.uniform(8, 25))
-            if rng.random() < 0.55 + 0.35 * dens:
+            if rng.random() < 0.7 + 0.3 * dens:
                 depth, h = float(rng.uniform(8, 15)), float(rng.uniform(4, 22))
-                setback = float(rng.uniform(0.5, 10))
-                wall = tuple(float(c) for c in rng.uniform(0.25, 0.75) * np.array(rng.uniform(0.8, 1.05, 3)))
-                win = tuple(float(c) for c in rng.uniform(0.03, 0.15, 3))
-                bl.box((wdt, depth, h), (x + wdt / 2, edge + side * (setback + depth / 2), h / 2),
-                       bl.facade("facade", wall, win, rng))
+                setback = float(rng.uniform(0.3, 5))
+                wall = tuple(float(c) for c in rng.uniform(0.25, 0.75) * np.array(rng.uniform(0.85, 1.05, 3)))
+                win = tuple(float(c) for c in rng.uniform(0.02, 0.08) * np.array(rng.uniform(0.8, 1.3, 3)))
+                yc = edge + side * (setback + depth / 2)
+                bl.box((wdt, depth, h), (x + wdt / 2, yc, h / 2), mt.facade(rng, wall, win))
+                bl.box((wdt + 0.3, depth + 0.3, 0.3), (x + wdt / 2, yc, h + 0.15), stone)  # corniche
+                if rng.random() < 0.5:  # rez-de-chaussée commerçant : grande vitrine
+                    bl.box((wdt * 0.9, 0.05, 2.4), (x + wdt / 2, yc - side * (depth / 2 + 0.03), 1.3),
+                           bl.principled("shop", tuple(rng.uniform(0.02, 0.08, 3)), rough=0.05, metal=0.6))
             x += wdt + float(rng.uniform(0, 6))
         # Arbres et poteaux le long du trottoir
         sidewalk = [z for z in zones if z.name in ("sidewalk", "verge") and (z.y0 > 0) == (side > 0)]
@@ -187,12 +237,15 @@ def build_props(p: dict, rng, zones: list[Zone]):
         for x in np.arange(-80, 80, float(rng.uniform(7, 16) / max(dens, 0.2))):
             r = rng.random()
             px = float(x + rng.uniform(-2, 2))
-            if r < 0.5:
-                ht = float(rng.uniform(3, 7))
-                bl.cylinder(0.12, ht * 0.5, (px, yy, ht * 0.25), mat=trunk)
-                crown = float(rng.uniform(1.2, 2.6))
-                bl.sphere(crown, (px, yy, ht * 0.5 + crown * 0.6), leaves[rng.integers(3)],
-                          scale=(1, 1, float(rng.uniform(0.8, 1.3))))
+            if r < 0.45:
+                _tree(rng, px, yy, trunk, leaves[rng.integers(3)])
+            elif r < 0.52:  # bancs
+                bl.box((1.8, 0.45, 0.06), (px, yy, 0.55), bl.principled("wood", (0.25, 0.15, 0.08), 0.7))
+                for dx in (-0.75, 0.75):
+                    bl.box((0.06, 0.4, 0.5), (px + dx, yy, 0.3), metal)
+            elif r < 0.58:  # potelets
+                for k in range(int(rng.integers(2, 5))):
+                    bl.cylinder(0.06, 0.9, (px + k * 1.2, yy - side * 0.8, 0.5), mat=metal)
             elif r < 0.75:
                 ht = float(rng.uniform(5, 8))
                 bl.cylinder(0.08, ht, (px, yy, ht / 2), mat=metal)
