@@ -1,0 +1,18 @@
+# Configuration par défaut de dataset-forge
+resolution: QVGA          # QQVGA (160x120) ou QVGA (320x240)
+num_images: 1000
+seed: 42
+output_dir: output
+classes: [circle, rectangle, triangle]
+objects_per_image: [1, 5]
+object_scale: [0.08, 0.35]  # taille des objets, relative à la hauteur de l'image
+assets_dir: assets/objects  # découpes PNG réelles (optionnel) : assets/objects/<classe>/*.png
+val_split: 0.2
+effects:                    # probabilité d'appliquer chaque effet
+  lighting: 0.8
+  shadow: 0.6
+  blur: 0.4
+  motion_blur: 0.15
+  sensor_noise: 0.9
+  vignette: 0.5
+  jpeg: 0.7
