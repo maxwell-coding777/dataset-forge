@@ -81,7 +81,7 @@ uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/image
 | Ville ou parc | rue avec piste cyclable, ou allée de parc (sol de feuilles mortes, sous-bois) | `scene3d.environment` |
 | Objectif grand angle | distorsion en barillet, appliquée à l'image **et aux boîtes** | `camera.distortion` |
 | Scènes vivantes | 1 à 3 vélos, qui se croisent sur les pistes à double sens ; flou de mouvement | `objects_per_image`, `two_way_probability`, `shutter_ms` |
-| Contexte **non annoté** | piétons (dont certains traversent la piste), voitures en fond, **trottinettes** avec conducteur (négatif difficile) | `scene3d_options.distractors` |
+| Contexte **non annoté** | piétons (dont certains traversent la piste), voitures en fond, **trottinettes** avec conducteur, **scooters et motos garés** (vrais modèles : deux roues, mais pas des vélos) | `scene3d_options.distractors`, `configs/assets_negatives.yaml` |
 | Détails | marquages vélo, débris et feuilles au sol, haies, barrières, mobilier urbain réel | — |
 | **Météo** | `clear` (ombres dures), `overcast` (lumière diffuse), `rain` (sol mouillé, flaques, traînées de pluie, voile), `fog` (brouillard selon la profondeur réelle), `dusk` (soleil rasant, scène sombre) ; ciel HDRI choisi par tags, gain capteur plus fort quand il fait sombre | `scene3d.weather`, `scene3d_options.weather_effects` |
 | Vélos variés | ~70 vrais modèles (ville, hollandais, électrique, pliant, cargo, route, VTT, vintage) + vélos procéduraux de 5 types (ville à cadre ouvert, commuter, route, VTT, cargo) avec garde-boue, porte-bagages, sacoche, panier ; cyclistes plus ou moins penchés, casques, sacs à dos | `real_asset_ratio`, `configs/assets_bike.yaml` |
@@ -121,6 +121,14 @@ from dataset_forge.augment import sensor_augmentations
 aug = sensor_augmentations("configs/bike3d.yaml")
 out = aug(image=img, bboxes=yolo_boxes, class_labels=labels)
 ```
+
+### Audit avant l'entraînement (`dataset-forge-audit`)
+
+```bash
+uv run dataset-forge-audit --data output/bike_qqvga -c configs/bike3d.yaml
+```
+
+À grande échelle, on ne regarde pas toutes les images. L'audit signale les images douteuses dans `audit.md` : boîte hors des bornes de taille ou de surface, deux boîtes qui se chevauchent (IoU > 0,5), objet très masqué, image sans contraste, noire ou blanche. Il produit aussi deux planches : `audit_random.png`, un tirage aléatoire pour la revue visuelle, et `audit_flagged.png`, les cas signalés avec leur raison.
 
 ### Inspirations
 

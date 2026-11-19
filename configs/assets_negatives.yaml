@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# Négatifs difficiles pour le preset vélo : deux-roues motorisés (jamais annotés).
+#   uv run dataset-forge-assets fetch -c configs/assets_negatives.yaml
+#   uv run dataset-forge-assets validate
+# Utilisés comme distracteurs (scene3d_options.distractors) : garés le long de la chaussée.
+# ---------------------------------------------------------------------------
+root: assets
+
+sources:
+  - provider: sketchfab
+    kind: model
+    per_class: 15
+    licenses: [cc0, by]
+    max_faces: 400000
+    max_pages: 2
+    max_mb: 80
+    delay: 3
+    classes:
+      moped:
+        categories: [cars-vehicles]
+        queries: ["vespa", "scooter moped", "electric moped", "motor scooter", "delivery scooter"]
+      motorcycle:
+        categories: [cars-vehicles]
+        queries: ["motorcycle realistic", "motorbike", "street bike motorcycle", "honda motorcycle", "yamaha motorcycle"]
+    filters:
+      _common: &neg_common [toy, lego, cartoon, low poly, lowpoly, voxel, stylized, miniature, keychain, printable,
+                            collection, pack, scene, wreck, broken, rider, person, character, helmet, engine only,
+                            wheel, rim, tire, game ready, anime, concept, futuristic, cyberpunk, bicycle, bike rack]
+      moped: {exclude: *neg_common, require_any: [scooter, moped, vespa, lambretta], prefer: [realistic, scan, vespa]}
+      motorcycle: {exclude: *neg_common, require_any: [motorcycle, motorbike, moto], prefer: [realistic, scan, street]}

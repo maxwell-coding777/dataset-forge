@@ -86,7 +86,7 @@ DEFAULT_SPEEDS = {"person": (0.7, 0.8, 2.0), "bicycle": (0.75, 2.5, 7.0), "car":
 
 
 # Dimensions typiques (hauteur, longueur en m) pour estimer la taille apparente avant de placer un objet
-APPROX_DIMS = {"person": (1.72, 0.5), "bicycle": (1.05, 1.75), "car": (1.5, 4.4), "motorcycle": (1.2, 2.1),
+APPROX_DIMS = {"moped": (1.15, 1.75), "person": (1.72, 0.5), "bicycle": (1.05, 1.75), "car": (1.5, 4.4), "motorcycle": (1.2, 2.1),
                "bus": (3.2, 12.0), "truck": (3.0, 8.0), "scooter": (1.1, 1.1)}
 
 
@@ -300,7 +300,12 @@ class Renderer3D:
         dist = length * focal / (36.0 * t) * (1 + 0.6 * k)  # la distorsion grossit le centre de l'image
         height = float(p.get("camera_height", 2.0))
         dist = max(dist, height * 1.08)
-        p["camera_pitch"] = float(min(70.0, math.degrees(math.asin(height / dist))))
+        pitch = math.degrees(math.asin(height / dist))
+        # Plafond : au-delà de la plongée max du mode (+5°), l'objet serait vu de dessus. On garde la plongée
+        # plafonnée (objet plus petit que visé) ; si aucune taille admise n'est atteignable, l'image est retirée.
+        setup = cfg.scene3d_options.get("camera_setups", {}).get(p.get("camera_setup"), {})
+        cap = float(setup["pitch"][1]) + 5.0 if "pitch" in setup else 70.0
+        p["camera_pitch"] = float(min(cap, pitch))
         p["target_size"] = round(t, 3)
 
     def _apparent_size(self, cls: str, pos, cam) -> tuple[float, float]:

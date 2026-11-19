@@ -26,6 +26,7 @@ REAL_SIZE = {
     "bicycle": ("x", 1.6, 1.85),
     "car": ("x", 3.8, 5.0),
     "motorcycle": ("x", 1.9, 2.3),
+    "moped": ("x", 1.6, 1.9),  # scooter / cyclomoteur
     "bus": ("x", 10.0, 13.0),
     "truck": ("x", 6.0, 10.0),
     "scooter": ("x", 1.0, 1.2),

@@ -60,6 +60,9 @@ scene3d_options:
     person:  {count: [0, 3], zones: {sidewalk: 0.55, verge: 0.2, bike_lane: 0.25}}   # sur la piste : il traverse
     car:     {count: [0, 3], zones: {road: 1.0}}                                       # en fond, en ville
     scooter: {count: [0, 1], zones: {bike_lane: 0.7, road: 0.15, sidewalk: 0.15}}     # trottinette : négatif difficile
+    # deux-roues motorisés réels, garés (configs/assets_negatives.yaml) : deux roues, mais pas des vélos
+    moped:      {count: [0, 2], zones: {road: 0.5, sidewalk: 0.5}}
+    motorcycle: {count: [0, 1], zones: {road: 0.7, sidewalk: 0.3}}
   object_speed:             # (probabilité d'être en mouvement, vitesse min, max en m/s)
     bicycle: [0.85, 1.5, 6.0]
     person: [0.7, 0.8, 1.8]
