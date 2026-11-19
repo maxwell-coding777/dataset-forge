@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -274,9 +275,11 @@ SKETCHFAB_LICENSES = {"cc0": "CC0-1.0", "by": "CC-BY-4.0", "by-sa": "CC-BY-SA-4.
 def fetch_sketchfab(cat: Catalog, src: dict, log=print):
     token = next((os.environ[k] for k in (src.get("token_env", "SKETCHFAB_API_TOKEN"), "SKETCHFAB_API_TOKEN",
                                           "SKETCHFAB_TOKEN") if os.environ.get(k)), None)
+    # Sans token local : authentification déléguée au proxy (« network secret » de l'environnement cloud
+    # Claude Code, qui ajoute l'en-tête Authorization vers api.sketchfab.com sans exposer la clé).
+    auth = {"Authorization": f"Token {token}"} if token else {}
     if not token:
-        raise RuntimeError("Définir SKETCHFAB_TOKEN ou SKETCHFAB_API_TOKEN (https://sketchfab.com/settings/password)")
-    auth = {"Authorization": f"Token {token}"}
+        log("  (pas de token local : authentification par le proxy / network secret)")
     for cls, query in src["classes"].items():
         n = 0
         for lic_slug in src.get("licenses", ["cc0", "by"]):
@@ -289,7 +292,13 @@ def fetch_sketchfab(cat: Catalog, src: dict, log=print):
                 eid = f"sf_{m['uid']}"
                 if cat.has(eid):
                     continue
-                dl = http_json(f"https://api.sketchfab.com/v3/models/{m['uid']}/download", auth)
+                try:
+                    dl = http_json(f"https://api.sketchfab.com/v3/models/{m['uid']}/download", auth)
+                except urllib.error.HTTPError as e:
+                    if e.code in (401, 403):
+                        raise RuntimeError("Sketchfab refuse le téléchargement (401/403) : token absent ou invalide. "
+                                           "Définir SKETCHFAB_TOKEN, ou un network secret pour api.sketchfab.com") from e
+                    raise
                 link = (dl.get("glb") or dl.get("gltf") or {}).get("url")
                 if not link:
                     continue
