@@ -54,7 +54,13 @@ class Catalog:
         return True
 
     def has(self, asset_id: str) -> bool:
-        return asset_id in self.entries
+        """Déjà récupéré : rejeté (inutile de le retélécharger) ou fichier présent sur disque.
+
+        Seul catalog.json est versionné : sur un clone neuf, `fetch` retélécharge donc les
+        fichiers manquants, et l'entrée existante (statut, stats de validation) est conservée.
+        """
+        e = self.entries.get(asset_id)
+        return e is not None and (e.status == "rejected" or (self.root / e.path).exists())
 
     def query(self, kind: str, cls: str | None = None, role: str | None = None, status: str = "ok",
               exclude_tags: tuple = ()) -> list[AssetEntry]:

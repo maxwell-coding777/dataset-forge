@@ -41,6 +41,9 @@ class Renderer3D:
                 raise ValueError(f"Classe 3D inconnue : {c}. Classes procédurales : {list(OBJECTS)}, "
                                  f"ou ajoute des modèles dans {cfg.assets_dir}/3d/{c}/")
         self.assets = AssetLibrary3D(cfg.assets_dir, cfg.classes)
+        if self.assets.missing:
+            print(f"  ! {len(self.assets.missing)} modèle(s) catalogué(s) sans fichier local, ignoré(s) : "
+                  "lancer `dataset-forge-assets fetch` pour les récupérer")
         self.tmp = Path(tempfile.mkdtemp(prefix="forge3d_"))
 
     # ------------------------------------------------------------------

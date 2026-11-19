@@ -37,9 +37,10 @@ class AssetLibrary3D:
     def __init__(self, root: str | None, classes: list[str]):
         self.catalog = Catalog(root) if root and Path(root).is_dir() else None
         self.models: dict[str, list[AssetEntry]] = {}
+        self.missing: set[str] = set()
         if self.catalog:
             for c in classes:
-                found = self.catalog.query("model", cls=c)
+                found = self._present(self.catalog.query("model", cls=c))
                 # Fichiers déposés à la main dans assets/3d/<classe>/ (sans passer par le catalogue)
                 manual = Path(root) / "3d" / c
                 if manual.is_dir():
@@ -49,6 +50,16 @@ class AssetLibrary3D:
                                                     "local", "local", cls=c, status="ok"))
                 if found:
                     self.models[c] = found
+
+    def _present(self, entries: list[AssetEntry]) -> list[AssetEntry]:
+        """Écarte les assets catalogués dont le fichier est absent (clone neuf : seul catalog.json est versionné)."""
+        out = []
+        for e in entries:
+            if self.catalog.abspath(e).exists():
+                out.append(e)
+            elif e.id not in self.missing:
+                self.missing.add(e.id)
+        return out
 
     def has(self, cls: str) -> bool:
         return bool(self.models.get(cls))
@@ -113,10 +124,10 @@ class AssetLibrary3D:
     def hdris(self, include_night: bool = False) -> list[AssetEntry]:
         if not self.catalog:
             return []
-        return self.catalog.query("hdri", exclude_tags=() if include_night else ("night", "indoor"))
+        return self._present(self.catalog.query("hdri", exclude_tags=() if include_night else ("night", "indoor")))
 
     def textures(self, role: str) -> list[AssetEntry]:
-        return self.catalog.query("texture", role=role) if self.catalog else []
+        return self._present(self.catalog.query("texture", role=role)) if self.catalog else []
 
     def texture_maps(self, e: AssetEntry) -> dict:
         d = self.catalog.abspath(e)

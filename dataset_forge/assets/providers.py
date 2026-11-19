@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -272,6 +273,44 @@ def fetch_objaverse(cat: Catalog, src: dict, log=print):
 SKETCHFAB_LICENSES = {"cc0": "CC0-1.0", "by": "CC-BY-4.0", "by-sa": "CC-BY-SA-4.0"}
 
 
+def _sketchfab_search(cls_spec, licenses: list[str], max_faces: int, max_pages: int, auth: dict):
+    """Résultats de recherche (dédupliqués) pour une classe : requêtes × licences × pages."""
+    if isinstance(cls_spec, str):
+        cls_spec = {"queries": [cls_spec]}
+    elif isinstance(cls_spec, list):
+        cls_spec = {"queries": cls_spec}
+    cats = cls_spec.get("categories", [])
+    seen: dict[str, tuple[dict, str]] = {}
+    for q in cls_spec.get("queries", []):
+        for lic_slug in licenses:
+            params = {"type": "models", "downloadable": "true", "archives_flavours": "false",
+                      "sort_by": "-likeCount", "license": lic_slug, "q": q, "max_face_count": max_faces,
+                      "count": 24}
+            if cats:
+                params["categories"] = ",".join(cats)
+            url = "https://api.sketchfab.com/v3/search?" + urllib.parse.urlencode(params)
+            for _ in range(max_pages):
+                page = http_json(url, auth)
+                for m in page.get("results", []):
+                    seen.setdefault(m["uid"], (m, lic_slug))
+                url = page.get("next")
+                if not url:
+                    break
+    return list(seen.values())
+
+
+def _sketchfab_download_info(uid: str, auth: dict, log=print, waits=(15, 30, 60, 120, 240)):
+    """Lien de téléchargement ; l'API limite le débit (HTTP 429, sans Retry-After) : attente croissante."""
+    for w in (*waits, None):
+        try:
+            return http_json(f"https://api.sketchfab.com/v3/models/{uid}/download", auth)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or w is None:
+                raise
+            log(f"    (limite de débit Sketchfab : pause {w} s)")
+            time.sleep(w)
+
+
 def fetch_sketchfab(cat: Catalog, src: dict, log=print):
     token = next((os.environ[k] for k in (src.get("token_env", "SKETCHFAB_API_TOKEN"), "SKETCHFAB_API_TOKEN",
                                           "SKETCHFAB_TOKEN") if os.environ.get(k)), None)
@@ -280,39 +319,58 @@ def fetch_sketchfab(cat: Catalog, src: dict, log=print):
     auth = {"Authorization": f"Token {token}"} if token else {}
     if not token:
         log("  (pas de token local : authentification par le proxy / network secret)")
-    for cls, query in src["classes"].items():
+    licenses = src.get("licenses", ["cc0", "by"])
+    max_mb = float(src.get("max_mb", 80))
+    for cls, spec in src["classes"].items():
+        rules = src.get("filters", {}).get(cls, {})
+        ranked = []
+        for m, lic_slug in _sketchfab_search(spec, licenses, src.get("max_faces", 300000),
+                                             src.get("max_pages", 2), auth):
+            if cat.has(f"sf_{m['uid']}"):
+                continue
+            keep, bonus = text_filter(m.get("name", ""), [t["name"] for t in m.get("tags", [])], rules)
+            if keep:
+                # Pertinence (mots recherchés) d'abord, puis popularité
+                ranked.append((bonus * 1000 + m.get("likeCount", 0), m["uid"], m, lic_slug))
+        ranked.sort(key=lambda r: r[0], reverse=True)
+        log(f"  {cls} : {len(ranked)} candidats après filtrage")
         n = 0
-        for lic_slug in src.get("licenses", ["cc0", "by"]):
-            url = ("https://api.sketchfab.com/v3/search?type=models&downloadable=true&archives_flavours=false"
-                   f"&sort_by=-likeCount&license={lic_slug}&q={urllib.parse.quote(query)}"
-                   f"&max_face_count={src.get('max_faces', 300000)}")
-            for m in http_json(url, auth).get("results", []):
-                if n >= src.get("per_class", 10):
-                    break
-                eid = f"sf_{m['uid']}"
-                if cat.has(eid):
-                    continue
-                try:
-                    dl = http_json(f"https://api.sketchfab.com/v3/models/{m['uid']}/download", auth)
-                except urllib.error.HTTPError as e:
-                    if e.code in (401, 403):
-                        raise RuntimeError("Sketchfab refuse le téléchargement (401/403) : token absent ou invalide. "
-                                           "Définir SKETCHFAB_TOKEN, ou un network secret pour api.sketchfab.com") from e
-                    raise
-                link = (dl.get("glb") or dl.get("gltf") or {}).get("url")
-                if not link:
-                    continue
-                d = cat.root / "models" / cls / eid
-                data = http_get(link)
-                if dl.get("glb"):
-                    f = _save(d / "model.glb", data)
-                else:
-                    f = _extract_model(data, d)
-                cat.add(AssetEntry(eid, "model", str(f.relative_to(cat.root)), SKETCHFAB_LICENSES[lic_slug], "sketchfab",
-                                   cls=cls, author=m.get("user", {}).get("displayName", ""), url=m.get("viewerUrl", ""),
-                                   tags=[t["name"] for t in m.get("tags", [])][:10]))
-                log(f"  + {eid} ({cls}) {m.get('name', '')}")
-                n += 1
+        for _, uid, m, lic_slug in ranked:
+            if n >= src.get("per_class", 10):
+                break
+            eid = f"sf_{uid}"
+            time.sleep(float(src.get("delay", 2)))
+            try:
+                dl = _sketchfab_download_info(uid, auth, log)
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403):
+                    raise RuntimeError("Sketchfab refuse le téléchargement (401/403) : token absent ou invalide. "
+                                       "Définir SKETCHFAB_TOKEN, ou un network secret pour api.sketchfab.com") from e
+                log(f"  ! {eid} : HTTP {e.code}")
+                continue
+            fmt = "glb" if dl.get("glb") else "gltf" if dl.get("gltf") else None
+            if not fmt:
+                continue
+            size_mb = (dl[fmt].get("size") or 0) / 1e6
+            if size_mb > max_mb:
+                log(f"  - {eid} ignoré : {size_mb:.0f} Mo > {max_mb:.0f} Mo")
+                continue
+            d = cat.root / "models" / cls / eid
+            try:
+                data = http_get(dl[fmt]["url"], timeout=600)
+                f = _save(d / "model.glb", data) if fmt == "glb" else _extract_model(data, d)
+            except Exception as e:  # un téléchargement raté ne bloque pas les autres
+                log(f"  ! {eid} : {type(e).__name__}: {e}"[:200])
+                shutil.rmtree(d, ignore_errors=True)
+                continue
+            if f is None:
+                continue
+            cat.add(AssetEntry(eid, "model", str(f.relative_to(cat.root)), SKETCHFAB_LICENSES[lic_slug], "sketchfab",
+                               cls=cls, author=m.get("user", {}).get("displayName", ""), url=m.get("viewerUrl", ""),
+                               tags=[t["name"] for t in m.get("tags", [])][:10],
+                               stats={"name": m.get("name", ""), "faces_src": m.get("faceCount")}))
+            log(f"  + {eid} ({cls}, {SKETCHFAB_LICENSES[lic_slug]}) {m.get('name', '')}")
+            n += 1
 
 
 PROVIDERS = {

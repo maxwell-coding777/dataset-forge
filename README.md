@@ -89,9 +89,9 @@ uv run dataset-forge-assets list                              # état du catalog
 | `polyhaven` | HDRI, textures PBR photoscannées, modèles | CC0 |
 | `ambientcg` | plus de 2 000 matériaux PBR | CC0 |
 | `objaverse` | ~800k modèles 3D issus de Sketchfab, triés par catégories LVIS (car, bicycle, person...) | CC-BY / CC0 par objet |
-| `sketchfab` | modèles téléchargeables (token `SKETCHFAB_API_TOKEN`) | par modèle |
+| `sketchfab` | modèles téléchargeables, dont des scans de personnes : plusieurs requêtes par classe, filtres par mots-clés, tri par pertinence (token `SKETCHFAB_API_TOKEN`, ou network secret du proxy) | par modèle |
 
-- **Catalogue** (`assets/catalog.json`) : origine, auteur et licence de chaque asset. Seules les licences permissives passent la validation.
+- **Catalogue** (`assets/catalog.json`) : origine, auteur et licence de chaque asset. Seules les licences permissives passent la validation. Seul le catalogue est versionné : sur un clone neuf, `fetch` retélécharge les fichiers manquants (les assets rejetés ne sont pas retéléchargés), et le rendu ignore un asset dont le fichier est absent.
 - **Validation** : import, nombre de triangles, proportions plausibles pour la classe (écarte les jouets, maquettes et mauvaises catégories), détection des matériaux de carrosserie, vignette de revue. Les glTF compressés Draco sont décompressés automatiquement.
 - **Rendu** : modèles réels mis à l'échelle réelle, carrosseries **recolorées** pour multiplier la diversité, textures photo plaquées à leur taille physique (avec usure procédurale par-dessus), HDRI à exposition normalisée.
 - **Licences** : chaque image liste ses assets dans `manifest.jsonl`, et `ATTRIBUTION.md` est généré avec les crédits CC-BY.

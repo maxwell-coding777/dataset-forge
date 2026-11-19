@@ -1347,6 +1347,704 @@
     }
   },
   {
+    "id": "sf_10bcd0f97d7448bc949673c69fe2f430",
+    "kind": "model",
+    "path": "models/bicycle/sf_10bcd0f97d7448bc949673c69fe2f430/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Zorg_Sinister",
+    "url": "https://sketchfab.com/3d-models/none-10bcd0f97d7448bc949673c69fe2f430",
+    "tags": [
+      "playstation",
+      "psx",
+      "ps1",
+      "video-games",
+      "critical_depth",
+      "gt_interactive"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Critical Depth(1997): The Death Sled",
+      "faces_src": 150
+    }
+  },
+  {
+    "id": "sf_1443433035054564801ca9098c7e6e9f",
+    "kind": "model",
+    "path": "models/bicycle/sf_1443433035054564801ca9098c7e6e9f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Tomaso",
+    "url": "https://sketchfab.com/3d-models/none-1443433035054564801ca9098c7e6e9f",
+    "tags": [
+      "bike",
+      "wheel",
+      "bicycle",
+      "road",
+      "sports",
+      "cycling",
+      "bic",
+      "roadbike",
+      "vehicle",
+      "racing"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "B’Twin Triban 100 Road Bike",
+      "faces_src": 283494,
+      "tris": 277975,
+      "dims_raw": [
+        221.1271,
+        56.2758,
+        132.5184
+      ],
+      "rot90": false,
+      "lo": [
+        -102.06580341339111,
+        -26.466212577819825,
+        -84.39693897247314
+      ],
+      "hi": [
+        119.06130981445312,
+        29.809564332962037,
+        48.12143594741821
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_17219902f20d4536beaf383774aba844",
+    "kind": "model",
+    "path": "models/bicycle/sf_17219902f20d4536beaf383774aba844/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Fortis",
+    "url": "https://sketchfab.com/3d-models/none-17219902f20d4536beaf383774aba844",
+    "tags": [
+      "bicycle",
+      "bmx",
+      "blender-3d",
+      "blender28",
+      "substancepainter"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "BMX",
+      "faces_src": 187604,
+      "tris": 187604,
+      "dims_raw": [
+        1.5464,
+        0.3842,
+        1.0629
+      ],
+      "rot90": true,
+      "lo": [
+        -0.19632474318146703,
+        -0.7789765810966491,
+        -0.5734882354736328
+      ],
+      "hi": [
+        0.18789225623011666,
+        0.7673825496435178,
+        0.48940354585647583
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_1795f6e907634afda88fdaf45f67b279",
+    "kind": "model",
+    "path": "models/bicycle/sf_1795f6e907634afda88fdaf45f67b279/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "VladNeko",
+    "url": "https://sketchfab.com/3d-models/none-1795f6e907634afda88fdaf45f67b279",
+    "tags": [
+      "bicycle",
+      "vehicles",
+      "vintage",
+      "retro",
+      "old",
+      "bhike"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Vintage Bicycle",
+      "faces_src": 49587,
+      "tris": 49483,
+      "dims_raw": [
+        853.667,
+        233.0607,
+        476.4481
+      ],
+      "rot90": false,
+      "lo": [
+        -716.0823364257812,
+        -110.90153339385986,
+        111.57263187408448
+      ],
+      "hi": [
+        137.58470153808594,
+        122.15919494628906,
+        588.0206860351562
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_1967bfe65c164c589351985e7becc8b8",
+    "kind": "model",
+    "path": "models/bicycle/sf_1967bfe65c164c589351985e7becc8b8/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Fairyflosslord7",
+    "url": "https://sketchfab.com/3d-models/none-1967bfe65c164c589351985e7becc8b8",
+    "tags": [
+      "bike",
+      "realistic",
+      "fancy"
+    ],
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "name": "Dutch Bicycle",
+      "faces_src": 56066,
+      "tris": 55778,
+      "dims_raw": [
+        11.252,
+        2.9402,
+        7.7103
+      ],
+      "rot90": false,
+      "lo": [
+        -5.674460411071777,
+        -1.470101237297058,
+        0.21534445881843567
+      ],
+      "hi": [
+        5.577539443969727,
+        1.4701004028320312,
+        7.925668716430664
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "sf_223901fe94de4d55b6324e7d7e273469",
+    "kind": "model",
+    "path": "models/bicycle/sf_223901fe94de4d55b6324e7d7e273469/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Francesco Coldesina",
+    "url": "https://sketchfab.com/3d-models/none-223901fe94de4d55b6324e7d7e273469",
+    "tags": [
+      "bicycle",
+      "cycle"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Racing Bicycle",
+      "faces_src": 189796,
+      "tris": 189777,
+      "dims_raw": [
+        152.3183,
+        42.5391,
+        93.5346
+      ],
+      "rot90": true,
+      "lo": [
+        -21.174074172973633,
+        -72.75932312011719,
+        3.545290470123291
+      ],
+      "hi": [
+        21.36506547927858,
+        79.5589370727539,
+        97.07984161376953
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_43860f8a9f174cb9b9cc15a3f6786fbf",
+    "kind": "model",
+    "path": "models/bicycle/sf_43860f8a9f174cb9b9cc15a3f6786fbf/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "jamielynne69",
+    "url": "https://sketchfab.com/3d-models/none-43860f8a9f174cb9b9cc15a3f6786fbf",
+    "tags": [
+      "green",
+      "bicycle",
+      "self-propelled",
+      "healthy"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "3D road bike",
+      "faces_src": 82853,
+      "tris": 80917,
+      "dims_raw": [
+        16.3277,
+        4.2975,
+        10.0605
+      ],
+      "rot90": false,
+      "lo": [
+        -8.130140271186828,
+        -7.505129854679108,
+        -2.333118438720703
+      ],
+      "hi": [
+        8.19755085468292,
+        -3.207622492313386,
+        7.727400615215301
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_45d143c2c528452fb82a33ad4a7b8b7c",
+    "kind": "model",
+    "path": "models/bicycle/sf_45d143c2c528452fb82a33ad4a7b8b7c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Georgios Trichopoulos",
+    "url": "https://sketchfab.com/3d-models/none-45d143c2c528452fb82a33ad4a7b8b7c",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Bike Gears Cassette",
+      "faces_src": 39500
+    }
+  },
+  {
+    "id": "sf_4cc719f387cb4cb4aea6e12a27e06e2e",
+    "kind": "model",
+    "path": "models/bicycle/sf_4cc719f387cb4cb4aea6e12a27e06e2e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Tatyana Volkova",
+    "url": "https://sketchfab.com/3d-models/none-4cc719f387cb4cb4aea6e12a27e06e2e",
+    "tags": [
+      "bicycle",
+      "vintage",
+      "cruiser",
+      "bicycles"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Yellow bicycle",
+      "faces_src": 16174,
+      "tris": 16166,
+      "dims_raw": [
+        468.4298,
+        158.8101,
+        300.4044
+      ],
+      "rot90": false,
+      "lo": [
+        -391.7896453857422,
+        -60.878303909301756,
+        -477.55523681640625
+      ],
+      "hi": [
+        76.6401139831547,
+        97.93179321289062,
+        -177.1508639526362
+      ],
+      "paint_materials": [
+        "Material.001"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "sf_528a4837c81b4e83a41192d16531fcde",
+    "kind": "model",
+    "path": "models/bicycle/sf_528a4837c81b4e83a41192d16531fcde/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Biomonger",
+    "url": "https://sketchfab.com/3d-models/none-528a4837c81b4e83a41192d16531fcde",
+    "tags": [
+      "bike",
+      "rally",
+      "transport",
+      "road",
+      "hell",
+      "infernal",
+      "spike",
+      "motocycle",
+      "motobike",
+      "vehicle"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Spike bike",
+      "faces_src": 3108
+    }
+  },
+  {
+    "id": "sf_5ebd3720da554fa2a60e0fa280c5ae7a",
+    "kind": "model",
+    "path": "models/bicycle/sf_5ebd3720da554fa2a60e0fa280c5ae7a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Javier Martín Hidalgo",
+    "url": "https://sketchfab.com/3d-models/none-5ebd3720da554fa2a60e0fa280c5ae7a",
+    "tags": [
+      "bicycle",
+      "vehicles",
+      "dirt",
+      "substanceblender",
+      "substancepainter",
+      "3d"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Dirt bicycle 3D Model",
+      "faces_src": 204272,
+      "tris": 204272,
+      "dims_raw": [
+        1.9601,
+        0.401,
+        1.151
+      ],
+      "rot90": true,
+      "lo": [
+        -0.20423519663512707,
+        -0.9827910366654397,
+        -0.5762641179561615
+      ],
+      "hi": [
+        0.19674122236669084,
+        0.9772742390632629,
+        0.5747681260108948
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_7d2bc0668aa2473f8810191745d72aa4",
+    "kind": "model",
+    "path": "models/bicycle/sf_7d2bc0668aa2473f8810191745d72aa4/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "king mods",
+    "url": "https://sketchfab.com/3d-models/none-7d2bc0668aa2473f8810191745d72aa4",
+    "tags": [
+      "bike",
+      "truck",
+      "indian",
+      "road",
+      "bus",
+      "viral",
+      "famous",
+      "hills",
+      "game",
+      "car"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "UTC 1512C Old BS3  BUS 3d model",
+      "faces_src": 288848
+    }
+  },
+  {
+    "id": "sf_83cde414ea4e452a960b5ac025e5c019",
+    "kind": "model",
+    "path": "models/bicycle/sf_83cde414ea4e452a960b5ac025e5c019/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Georgios Trichopoulos",
+    "url": "https://sketchfab.com/3d-models/none-83cde414ea4e452a960b5ac025e5c019",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Bike Chain",
+      "faces_src": 133500
+    }
+  },
+  {
+    "id": "sf_abf8bb4838eb42629fad86e28e44c7c5",
+    "kind": "model",
+    "path": "models/bicycle/sf_abf8bb4838eb42629fad86e28e44c7c5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "AbundantLion8639",
+    "url": "https://sketchfab.com/3d-models/none-abf8bb4838eb42629fad86e28e44c7c5",
+    "tags": [
+      "vs",
+      "legends",
+      "mx",
+      "atv",
+      "download"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Download MX vs ATV Legends Latest Version 2027",
+      "faces_src": 95366
+    }
+  },
+  {
+    "id": "sf_c11f877c565e487b8213b4a49708f727",
+    "kind": "model",
+    "path": "models/bicycle/sf_c11f877c565e487b8213b4a49708f727/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "stealth86",
+    "url": "https://sketchfab.com/3d-models/none-c11f877c565e487b8213b4a49708f727",
+    "tags": [
+      "bike",
+      "wheel",
+      "bicycle",
+      "rim",
+      "red",
+      "bmx",
+      "tyre",
+      "stunt",
+      "game",
+      "cool"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "BMX",
+      "faces_src": 88250,
+      "tris": 88218,
+      "dims_raw": [
+        212.2234,
+        81.4387,
+        130.439
+      ],
+      "rot90": true,
+      "lo": [
+        -40.71937164306641,
+        -107.12150573730469,
+        -74.63965770721435
+      ],
+      "hi": [
+        40.71937164306642,
+        105.10190029144287,
+        55.79938920974732
+      ],
+      "paint_materials": [
+        "black_body",
+        "body_color"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_cc3bcaa67a524c85805e54834e5f5310",
+    "kind": "model",
+    "path": "models/bicycle/sf_cc3bcaa67a524c85805e54834e5f5310/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "IllAardvark2795",
+    "url": "https://sketchfab.com/3d-models/none-cc3bcaa67a524c85805e54834e5f5310",
+    "tags": [
+      "bike",
+      "car"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "DarkMytholoqy:Lucy Free Download [Final]",
+      "faces_src": 30454
+    }
+  },
+  {
+    "id": "sf_dedd3332233b48ab8e4e64749b1092c5",
+    "kind": "model",
+    "path": "models/bicycle/sf_dedd3332233b48ab8e4e64749b1092c5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "DeliciousAir2212",
+    "url": "https://sketchfab.com/3d-models/none-dedd3332233b48ab8e4e64749b1092c5",
+    "tags": [
+      "vs",
+      "legends",
+      "mx",
+      "atv",
+      "download"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Download MX vs ATV Legends For PC",
+      "faces_src": 95366
+    }
+  },
+  {
+    "id": "sf_e18e7064f637465895d5ca99ff9ad7e8",
+    "kind": "model",
+    "path": "models/bicycle/sf_e18e7064f637465895d5ca99ff9ad7e8/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "dat260107",
+    "url": "https://sketchfab.com/3d-models/none-e18e7064f637465895d5ca99ff9ad7e8",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : cadre seul, pas un vélo complet",
+    "stats": {
+      "name": "Road N Touring Bike Project 01",
+      "faces_src": 12800,
+      "tris": 12800,
+      "dims_raw": [
+        5.9369,
+        1.6243,
+        3.8413
+      ],
+      "rot90": false,
+      "lo": [
+        -4.154933452606201,
+        2.270602226257324,
+        -0.8342698812484741
+      ],
+      "hi": [
+        1.7819674015045166,
+        3.894920825958252,
+        3.0070483684539795
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_fb8a56986b024ae9860fc6f2038ba773",
+    "kind": "model",
+    "path": "models/bicycle/sf_fb8a56986b024ae9860fc6f2038ba773/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "StandardMail9106",
+    "url": "https://sketchfab.com/3d-models/none-fb8a56986b024ae9860fc6f2038ba773",
+    "tags": [
+      "quest",
+      "pc",
+      "pen",
+      "for",
+      "the",
+      "gold",
+      "blueys"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Bluey’s Quest For The Gold Pen For PC",
+      "faces_src": 199757
+    }
+  },
+  {
+    "id": "sf_fe10f12853044affbdc9e835eabc2c81",
+    "kind": "model",
+    "path": "models/bicycle/sf_fe10f12853044affbdc9e835eabc2c81/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "bicycle",
+    "role": null,
+    "author": "Erdem Dağdelen",
+    "url": "https://sketchfab.com/3d-models/none-fe10f12853044affbdc9e835eabc2c81",
+    "tags": [
+      "bike",
+      "wheel",
+      "bicycle",
+      "vehicles",
+      "red",
+      "assets",
+      "bmx",
+      "sports",
+      "chrome",
+      "stunt"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.93 hors (2.2, 12.0)",
+    "stats": {
+      "name": "BMX Bike",
+      "faces_src": 32422,
+      "tris": 32422,
+      "dims_raw": [
+        440.0002,
+        227.5118,
+        287.286
+      ],
+      "rot90": false,
+      "lo": [
+        -217.042236328125,
+        -112.35193141937256,
+        -136.97300720214844
+      ],
+      "hi": [
+        222.9580078125,
+        115.15985107421875,
+        150.31298828125
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
     "id": "ferrari_458",
     "kind": "model",
     "path": "models/car/ferrari_458/ferrari.glb",
@@ -1969,6 +2667,827 @@
       ],
       "paint_materials": [
         "Carbon"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_10cb9037136c4d6a996d8a49e668b511",
+    "kind": "model",
+    "path": "models/car/sf_10cb9037136c4d6a996d8a49e668b511/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Spiicy",
+    "url": "https://sketchfab.com/3d-models/none-10cb9037136c4d6a996d8a49e668b511",
+    "tags": [
+      "minivan",
+      "pontiac",
+      "gm",
+      "montana",
+      "v6",
+      "slop",
+      "photoscan",
+      "photogrammetry"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de sol du scan sous la voiture",
+    "stats": {
+      "name": "Photoscanned Pontiac Montana",
+      "faces_src": 71386,
+      "tris": 71386,
+      "dims_raw": [
+        4.9837,
+        2.0108,
+        1.6589
+      ],
+      "rot90": true,
+      "lo": [
+        -0.9283461621403695,
+        -2.555699107646942,
+        -0.0862725955247879
+      ],
+      "hi": [
+        1.0824492138624195,
+        2.4280332744121558,
+        1.5725966030359269
+      ],
+      "paint_materials": [
+        "Material_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_186687773de74beb947b9f5440ff62ff",
+    "kind": "model",
+    "path": "models/car/sf_186687773de74beb947b9f5440ff62ff/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "katherinemunro33",
+    "url": "https://sketchfab.com/3d-models/none-186687773de74beb947b9f5440ff62ff",
+    "tags": [
+      "automobile",
+      "autodesk",
+      "vintage",
+      "antique",
+      "old",
+      "station",
+      "maya",
+      "car",
+      "blue",
+      "war"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Vintage Station Wagon Car",
+      "faces_src": 166210,
+      "tris": 166186,
+      "dims_raw": [
+        23.4445,
+        8.0306,
+        6.5937
+      ],
+      "rot90": true,
+      "lo": [
+        -4.015544848442078,
+        -11.347277641296387,
+        0.09835805729031563
+      ],
+      "hi": [
+        4.015089263916017,
+        12.097214698791504,
+        6.692080538272862
+      ],
+      "paint_materials": [
+        "aiS_BlueBody"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "sf_1d0d9705159543bb9993bb34bc7684b6",
+    "kind": "model",
+    "path": "models/car/sf_1d0d9705159543bb9993bb34bc7684b6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Chep",
+    "url": "https://sketchfab.com/3d-models/none-1d0d9705159543bb9993bb34bc7684b6",
+    "tags": [
+      "minivan",
+      "vehicle"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Second Forms [XYZ]",
+      "faces_src": 57913
+    }
+  },
+  {
+    "id": "sf_248536a5ff7f41ec9a69c2f7db857d02",
+    "kind": "model",
+    "path": "models/car/sf_248536a5ff7f41ec9a69c2f7db857d02/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "maregajavier",
+    "url": "https://sketchfab.com/3d-models/none-248536a5ff7f41ec9a69c2f7db857d02",
+    "tags": [
+      "minivan",
+      "rampage",
+      "car"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Minivan (Rampage: total destruction)",
+      "faces_src": 226
+    }
+  },
+  {
+    "id": "sf_30d796039d944571920650cf4d163d5a",
+    "kind": "model",
+    "path": "models/car/sf_30d796039d944571920650cf4d163d5a/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Pavel Kovalevich",
+    "url": "https://sketchfab.com/3d-models/none-30d796039d944571920650cf4d163d5a",
+    "tags": [
+      "taxi",
+      "vechicle",
+      "nyc",
+      "car"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "NYC Taxi snowy",
+      "faces_src": 8193,
+      "tris": 8193,
+      "dims_raw": [
+        130.8949,
+        55.9443,
+        37.579
+      ],
+      "rot90": false,
+      "lo": [
+        -68.23590087890625,
+        -31.577299118041992,
+        -2.712602174282074
+      ],
+      "hi": [
+        62.659000396728516,
+        24.367008209228516,
+        34.86641864776612
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_44d1e847bba4465dbf0bf5384eaa9ba9",
+    "kind": "model",
+    "path": "models/car/sf_44d1e847bba4465dbf0bf5384eaa9ba9/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "agent",
+    "url": "https://sketchfab.com/3d-models/none-44d1e847bba4465dbf0bf5384eaa9ba9",
+    "tags": [
+      "vehicles",
+      "cars",
+      "van",
+      "delivery",
+      "scans",
+      "photoscan",
+      "photogrammetry",
+      "vehicle",
+      "scan",
+      "car"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "3D Scanned Utilimaster P900 Step Van [Free]",
+      "faces_src": 154180,
+      "tris": 154180,
+      "dims_raw": [
+        7.3105,
+        2.9568,
+        3.1288
+      ],
+      "rot90": true,
+      "lo": [
+        -1.463352753520012,
+        -3.663082321882248,
+        0.009383574426174166
+      ],
+      "hi": [
+        1.493398289084431,
+        3.6473683857917782,
+        3.138219457864761
+      ],
+      "paint_materials": [
+        "agent_utilimaster_scan"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_5abd791855ae4c189b338becbae38219",
+    "kind": "model",
+    "path": "models/car/sf_5abd791855ae4c189b338becbae38219/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "シRuletăシ",
+    "url": "https://sketchfab.com/3d-models/none-5abd791855ae4c189b338becbae38219",
+    "tags": [
+      "bmw",
+      "sedan",
+      "luxury",
+      "german",
+      "germany",
+      "mafia",
+      "germancar",
+      "vehicle",
+      "car",
+      "luxurysedan"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Bmw E38",
+      "faces_src": 209123,
+      "tris": 209123,
+      "dims_raw": [
+        4.6645,
+        1.7889,
+        1.2394
+      ],
+      "rot90": true,
+      "lo": [
+        -0.8944582343101501,
+        -2.3017565667629243,
+        -0.4632974423468113
+      ],
+      "hi": [
+        0.894457995891571,
+        2.362720173597336,
+        0.7760799527168274
+      ],
+      "paint_materials": [
+        "COLIDER__0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_66bd2476a59346f6b367377b7e9eedab",
+    "kind": "model",
+    "path": "models/car/sf_66bd2476a59346f6b367377b7e9eedab/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Q.SARDOR",
+    "url": "https://sketchfab.com/3d-models/none-66bd2476a59346f6b367377b7e9eedab",
+    "tags": [
+      "taxi",
+      "taxicab",
+      "vehiclemodel",
+      "vehicles-cars",
+      "vehicle",
+      "car",
+      "taxicar"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Taxi Cab - Left 4 Dead",
+      "faces_src": 2732,
+      "tris": 2746,
+      "dims_raw": [
+        2.4572,
+        0.9344,
+        0.7463
+      ],
+      "rot90": true,
+      "lo": [
+        -0.47143998742103577,
+        -1.2264231443405151,
+        -0.372096055150032
+      ],
+      "hi": [
+        0.4629470109939575,
+        1.2308206719160064,
+        0.37416502833366394
+      ],
+      "paint_materials": [
+        "mat_2-default-grey.jpg"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_68af8a8f90514ace81b889b6e740b752",
+    "kind": "model",
+    "path": "models/car/sf_68af8a8f90514ace81b889b6e740b752/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Manhattanese",
+    "url": "https://sketchfab.com/3d-models/none-68af8a8f90514ace81b889b6e740b752",
+    "tags": [
+      "to",
+      "wagon",
+      "station",
+      "downloadable",
+      "wagen",
+      "car",
+      "free",
+      "download"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Roblox station wagon",
+      "faces_src": 12643
+    }
+  },
+  {
+    "id": "sf_70f0688e077b4933a740150e9d946642",
+    "kind": "model",
+    "path": "models/car/sf_70f0688e077b4933a740150e9d946642/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "シRuletăシ",
+    "url": "https://sketchfab.com/3d-models/none-70f0688e077b4933a740150e9d946642",
+    "tags": [
+      "sedan",
+      "audi",
+      "german",
+      "a4",
+      "b8",
+      "germancar",
+      "audia4",
+      "vehicle",
+      "car",
+      "germanvehicle"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Audi A4 B8",
+      "faces_src": 258977,
+      "tris": 258977,
+      "dims_raw": [
+        4.3941,
+        1.7196,
+        1.1675
+      ],
+      "rot90": true,
+      "lo": [
+        -0.8568763673305512,
+        -2.2124643325805664,
+        -0.5689231157302856
+      ],
+      "hi": [
+        0.8626949191093445,
+        2.1816027987003332,
+        0.5986237525939941
+      ],
+      "paint_materials": [
+        "chassis.1",
+        "chassis.2",
+        "chassis.3",
+        "chassis.006",
+        "chassis.004",
+        "chassis.005"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_7d6097d6dddc42e2bdfeedda67fecda0",
+    "kind": "model",
+    "path": "models/car/sf_7d6097d6dddc42e2bdfeedda67fecda0/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Coolguywhodosevehicles/andskibidi",
+    "url": "https://sketchfab.com/3d-models/none-7d6097d6dddc42e2bdfeedda67fecda0",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "name": "Station Wagon",
+      "faces_src": 3332,
+      "tris": 3332,
+      "dims_raw": [
+        15.9624,
+        5.808,
+        4.6218
+      ],
+      "rot90": true,
+      "lo": [
+        -15.779154181480408,
+        -47.494150466918946,
+        -0.01859196668490767
+      ],
+      "hi": [
+        -9.971188616752624,
+        -31.53170394897461,
+        4.603197453022005
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_7f2e518643c047cfb3224e8c6d18b6c5",
+    "kind": "model",
+    "path": "models/car/sf_7f2e518643c047cfb3224e8c6d18b6c5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Giz",
+    "url": "https://sketchfab.com/3d-models/none-7f2e518643c047cfb3224e8c6d18b6c5",
+    "tags": [
+      "saturn",
+      "wagon",
+      "photoscanned",
+      "stationwagon",
+      "station-wagon",
+      "photoscan",
+      "photogrammetry",
+      "wagon-car",
+      "sw2"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de sol du scan sous la voiture",
+    "stats": {
+      "name": "2001 Saturn SW2 Photoscan",
+      "faces_src": 274391,
+      "tris": 274391,
+      "dims_raw": [
+        4.5238,
+        2.0608,
+        1.3696
+      ],
+      "rot90": true,
+      "lo": [
+        -1.019773371219635,
+        -2.3410970938205717,
+        -0.35980052158236503
+      ],
+      "hi": [
+        1.041024389863014,
+        2.182662832736969,
+        1.0097880929708478
+      ],
+      "paint_materials": [
+        "Material_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_833978396ea94be1af30c377ec48cfea",
+    "kind": "model",
+    "path": "models/car/sf_833978396ea94be1af30c377ec48cfea/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "fishermans garage",
+    "url": "https://sketchfab.com/3d-models/none-833978396ea94be1af30c377ec48cfea",
+    "tags": [
+      "american",
+      "plymouth",
+      "1970s",
+      "3d-printing",
+      "station-wagon",
+      "volare",
+      "noai",
+      "plymouth-volare"
+    ],
+    "status": "rejected",
+    "reason": "manuel : sans texture (blanc uniforme)",
+    "stats": {
+      "name": "Plymouth Volare Wagon 1978 for 3D-printing",
+      "faces_src": 12588,
+      "tris": 12588,
+      "dims_raw": [
+        5098.5962,
+        1831.1017,
+        1427.4077
+      ],
+      "rot90": true,
+      "lo": [
+        5276.817766113281,
+        5594.8656640625,
+        22.431030254364014
+      ],
+      "hi": [
+        7107.91943359375,
+        10693.4619140625,
+        1449.8387451171875
+      ],
+      "paint_materials": [],
+      "textured": false
+    }
+  },
+  {
+    "id": "sf_8e1ecdb8c34e45389642d0af43f5c67d",
+    "kind": "model",
+    "path": "models/car/sf_8e1ecdb8c34e45389642d0af43f5c67d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "megore",
+    "url": "https://sketchfab.com/3d-models/none-8e1ecdb8c34e45389642d0af43f5c67d",
+    "tags": [
+      "xyz-school"
+    ],
+    "status": "rejected",
+    "reason": "manuel : hors sujet (pièce détachée, jeu, stylisé)",
+    "stats": {
+      "name": "Steampunk Taxi - XYZ Homework",
+      "faces_src": 13852
+    }
+  },
+  {
+    "id": "sf_91d16f9d4a0b48e68db7ae20c4e4421d",
+    "kind": "model",
+    "path": "models/car/sf_91d16f9d4a0b48e68db7ae20c4e4421d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Darkkostas25",
+    "url": "https://sketchfab.com/3d-models/none-91d16f9d4a0b48e68db7ae20c4e4421d",
+    "tags": [
+      "vintage",
+      "retro",
+      "spore",
+      "stationwagon",
+      "darkkostas25",
+      "station-wagon",
+      "car"
+    ],
+    "status": "rejected",
+    "reason": "manuel : véhicule stylisé années 30",
+    "stats": {
+      "name": "Mafioso",
+      "faces_src": 20912,
+      "tris": 20912,
+      "dims_raw": [
+        3.6189,
+        1.3512,
+        0.7776
+      ],
+      "rot90": true,
+      "lo": [
+        -0.6643260100483894,
+        -1.8410001993179321,
+        -0.28102614045143126
+      ],
+      "hi": [
+        0.6868835201859479,
+        1.777900218963623,
+        0.49660003185272217
+      ],
+      "paint_materials": [
+        "material_460"
+      ],
+      "textured": false
+    }
+  },
+  {
+    "id": "sf_96200ce146014b858e2b284c123bbe42",
+    "kind": "model",
+    "path": "models/car/sf_96200ce146014b858e2b284c123bbe42/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Kris",
+    "url": "https://sketchfab.com/3d-models/none-96200ce146014b858e2b284c123bbe42",
+    "tags": [
+      "sedan",
+      "chevrolet",
+      "classic",
+      "caprice",
+      "classic-car",
+      "car",
+      "sedan-car"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Chevrolet Caprice Classic Sedan",
+      "faces_src": 17040,
+      "tris": 17279,
+      "dims_raw": [
+        12.2032,
+        4.1915,
+        3.1033
+      ],
+      "rot90": true,
+      "lo": [
+        -2.0646435260772704,
+        -6.102412223815918,
+        0.003068023594096303
+      ],
+      "hi": [
+        2.126813900470733,
+        6.100773811340332,
+        3.106349468231201
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_9f93f9a9016b4fcb8657d951e4b39c58",
+    "kind": "model",
+    "path": "models/car/sf_9f93f9a9016b4fcb8657d951e4b39c58/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Giz",
+    "url": "https://sketchfab.com/3d-models/none-9f93f9a9016b4fcb8657d951e4b39c58",
+    "tags": [
+      "chevrolet",
+      "photoscanned",
+      "station-wagon",
+      "photoscan",
+      "photogrammetry",
+      "hhr"
+    ],
+    "status": "rejected",
+    "reason": "manuel : dalle de sol du scan sous la voiture",
+    "stats": {
+      "name": "2006 Chevrolet HHR Photoscan",
+      "faces_src": 136028,
+      "tris": 136028,
+      "dims_raw": [
+        4.4967,
+        2.3084,
+        1.6376
+      ],
+      "rot90": true,
+      "lo": [
+        -1.2578577703237535,
+        -2.313385387659073,
+        -0.5965163743495941
+      ],
+      "hi": [
+        1.0505728656053535,
+        2.183303941488266,
+        1.041123722195625
+      ],
+      "paint_materials": [
+        "Material_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_bca38be0e8ce4798931ff75c406a5637",
+    "kind": "model",
+    "path": "models/car/sf_bca38be0e8ce4798931ff75c406a5637/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Recon-3D",
+    "url": "https://sketchfab.com/3d-models/none-bca38be0e8ce4798931ff75c406a5637",
+    "tags": [
+      "lidar",
+      "van",
+      "iphone13promax",
+      "recon-3d"
+    ],
+    "status": "rejected",
+    "reason": "0 triangles",
+    "stats": {
+      "name": "GLS Van",
+      "faces_src": 0
+    }
+  },
+  {
+    "id": "sf_bd250be9928342a9b6f632d80da1fdc3",
+    "kind": "model",
+    "path": "models/car/sf_bd250be9928342a9b6f632d80da1fdc3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Dave Love SketchFab",
+    "url": "https://sketchfab.com/3d-models/none-bd250be9928342a9b6f632d80da1fdc3",
+    "tags": [
+      "vehicles",
+      "staffpick",
+      "cars",
+      "sedan",
+      "sports",
+      "sportcar",
+      "gt",
+      "sportscar",
+      "mazda",
+      "hyundai"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "2009 Dacia Logan",
+      "faces_src": 66141,
+      "tris": 66135,
+      "dims_raw": [
+        18.9611,
+        7.8426,
+        6.3511
+      ],
+      "rot90": true,
+      "lo": [
+        -3.917170422077179,
+        -9.42537392616272,
+        0.11982346072793007
+      ],
+      "hi": [
+        3.925421047210693,
+        9.535729207992551,
+        6.4708844184875485
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_e7588bfef885465b91ce28e4813f17d1",
+    "kind": "model",
+    "path": "models/car/sf_e7588bfef885465b91ce28e4813f17d1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "car",
+    "role": null,
+    "author": "Spiicy",
+    "url": "https://sketchfab.com/3d-models/none-e7588bfef885465b91ce28e4813f17d1",
+    "tags": [
+      "minivan",
+      "caravan",
+      "dodge",
+      "family",
+      "boring",
+      "fwd",
+      "photoscan",
+      "photogrammetry"
+    ],
+    "status": "rejected",
+    "reason": "longueur/largeur = 1.14 hors (1.6, 3.6)",
+    "stats": {
+      "name": "Photoscanned Dodge Grand Caravan",
+      "faces_src": 105692,
+      "tris": 105692,
+      "dims_raw": [
+        5.0464,
+        4.4452,
+        1.7366
+      ],
+      "rot90": true,
+      "lo": [
+        -0.9781892490386963,
+        -2.531442240476608,
+        -0.02996130397543311
+      ],
+      "hi": [
+        3.4670582127571103,
+        2.5149213659763334,
+        1.7066021752357479
+      ],
+      "paint_materials": [
+        "Material_0"
       ],
       "textured": true
     }
@@ -2901,6 +4420,930 @@
         0.28825395002961157,
         0.1628152656555178,
         1.416781901717186
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_0cb49eca498e4ce1b44d271a98d07148",
+    "kind": "model",
+    "path": "models/person/sf_0cb49eca498e4ce1b44d271a98d07148/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "ddd",
+    "url": "https://sketchfab.com/3d-models/none-0cb49eca498e4ce1b44d271a98d07148",
+    "tags": [
+      "people",
+      "asian",
+      "woman",
+      "animated-models",
+      "female",
+      "peason"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Free 018 Kana Talk",
+      "faces_src": 19422,
+      "tris": 19502,
+      "dims_raw": [
+        56.4327,
+        27.1024,
+        156.9857
+      ],
+      "rot90": false,
+      "lo": [
+        -32.17258840560913,
+        -13.38034252166748,
+        0.0
+      ],
+      "hi": [
+        24.26011808395386,
+        13.722079629898072,
+        156.98569984436037
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_143a2b1ea5eb4385ae90a73657aca3bc",
+    "kind": "model",
+    "path": "models/person/sf_143a2b1ea5eb4385ae90a73657aca3bc/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-143a2b1ea5eb4385ae90a73657aca3bc",
+    "tags": [
+      "humanoid",
+      "people",
+      "walking",
+      "photorealistic",
+      "detailed",
+      "casual",
+      "moving",
+      "photoreal",
+      "loop",
+      "renderpeople"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Nathan Animated 003 - Walking 3D Man",
+      "faces_src": 21506,
+      "tris": 21586,
+      "dims_raw": [
+        54.7757,
+        41.3673,
+        183.0086
+      ],
+      "rot90": false,
+      "lo": [
+        -28.636558227539062,
+        -28.412476119995116,
+        -0.18422797501087185
+      ],
+      "hi": [
+        26.139138069152832,
+        12.954842357635501,
+        182.82436042785648
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_2167ea12cc2c4e9495a1a20f1d2edadb",
+    "kind": "model",
+    "path": "models/person/sf_2167ea12cc2c4e9495a1a20f1d2edadb/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "ART & MODELING",
+    "url": "https://sketchfab.com/3d-models/none-2167ea12cc2c4e9495a1a20f1d2edadb",
+    "tags": [],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.17 hors (1.6, 8.0)",
+    "stats": {
+      "name": "Woman Standing V41+ Fence",
+      "faces_src": 150244,
+      "tris": 150244,
+      "dims_raw": [
+        0.8258,
+        0.3724,
+        0.9672
+      ],
+      "rot90": false,
+      "lo": [
+        -1.857429292201996,
+        -0.20527017928659916,
+        0.00958986422047019
+      ],
+      "hi": [
+        -1.0316045981645585,
+        0.1671309810876844,
+        0.9767484378814693
+      ],
+      "paint_materials": [
+        "modddif_material_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_3d6c7bcbd19442f1a787ba4b3d75c2e5",
+    "kind": "model",
+    "path": "models/person/sf_3d6c7bcbd19442f1a787ba4b3d75c2e5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "XRProfXR",
+    "url": "https://sketchfab.com/3d-models/none-3d6c7bcbd19442f1a787ba4b3d75c2e5",
+    "tags": [
+      "pose",
+      "standing",
+      "fashion",
+      "realtime",
+      "vr",
+      "ar",
+      "summer",
+      "dress",
+      "npc",
+      "glasses"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Skylar Breeze, a casual summer character scan",
+      "faces_src": 229198,
+      "tris": 229198,
+      "dims_raw": [
+        0.7493,
+        0.3277,
+        1.881
+      ],
+      "rot90": false,
+      "lo": [
+        -0.36511568158864977,
+        -0.16257819086313247,
+        -0.9494983804225922
+      ],
+      "hi": [
+        0.38415893554687486,
+        0.1650927414745091,
+        0.9314672371745106
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_5649a7ed32a0480d9c9495c1425ae85d",
+    "kind": "model",
+    "path": "models/person/sf_5649a7ed32a0480d9c9495c1425ae85d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "ART & MODELING",
+    "url": "https://sketchfab.com/3d-models/none-5649a7ed32a0480d9c9495c1425ae85d",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : pose ou tenue hors sujet pour un piéton",
+    "stats": {
+      "name": "Woman Standing V40.1",
+      "faces_src": 148742,
+      "tris": 148742,
+      "dims_raw": [
+        0.3086,
+        0.2933,
+        0.9793
+      ],
+      "rot90": true,
+      "lo": [
+        0.42166486501693723,
+        -0.1481138589978218,
+        0.002454731469042599
+      ],
+      "hi": [
+        0.7149457335472108,
+        0.1604697620868683,
+        0.9817131972312927
+      ],
+      "paint_materials": [
+        "modddif_material_1"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_6698bd7508e5455792727db127ae02a3",
+    "kind": "model",
+    "path": "models/person/sf_6698bd7508e5455792727db127ae02a3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "XRProfXR",
+    "url": "https://sketchfab.com/3d-models/none-6698bd7508e5455792727db127ae02a3",
+    "tags": [
+      "modern",
+      "fashion",
+      "shorts",
+      "top",
+      "realtime",
+      "vr",
+      "ar",
+      "npc",
+      "glasses",
+      "realistic"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Lena Cross, a casual contemporary character scan",
+      "faces_src": 264637,
+      "tris": 264637,
+      "dims_raw": [
+        0.4993,
+        0.3748,
+        1.8787
+      ],
+      "rot90": false,
+      "lo": [
+        -0.25029228314757346,
+        -0.1901069501787424,
+        -0.9429676553606987
+      ],
+      "hi": [
+        0.24896146163344376,
+        0.18466948837041833,
+        0.9357305282354355
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_73e467dfc8a04914bb314a9410077858",
+    "kind": "model",
+    "path": "models/person/sf_73e467dfc8a04914bb314a9410077858/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "in3D",
+    "url": "https://sketchfab.com/3d-models/none-73e467dfc8a04914bb314a9410077858",
+    "tags": [
+      "photorealistic",
+      "realistic",
+      "accurate",
+      "in3d",
+      "photogrammetry",
+      "scan",
+      "man",
+      "animated",
+      "human",
+      "rigged"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Human 3D model scanned with iPhone X",
+      "faces_src": 37210,
+      "tris": 37290,
+      "dims_raw": [
+        0.8965,
+        0.6079,
+        2.7274
+      ],
+      "rot90": false,
+      "lo": [
+        -0.39123570546507835,
+        -0.37092185616493223,
+        -0.21350880585610865
+      ],
+      "hi": [
+        0.5053078904747963,
+        0.23696025371551532,
+        2.5138529682159425
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_8c9bfd4fb8a444b3a42a4fc31935a2fb",
+    "kind": "model",
+    "path": "models/person/sf_8c9bfd4fb8a444b3a42a4fc31935a2fb/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-8c9bfd4fb8a444b3a42a4fc31935a2fb",
+    "tags": [
+      "humanoid",
+      "kids",
+      "archviz",
+      "boy",
+      "people",
+      "standing",
+      "mother",
+      "photorealistic",
+      "child",
+      "detailed"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Fabienne & Percy 001 - Mother and Child",
+      "faces_src": 199850,
+      "tris": 199850,
+      "dims_raw": [
+        59.7664,
+        44.0038,
+        169.1371
+      ],
+      "rot90": false,
+      "lo": [
+        -23.44265625,
+        -24.923901376724242,
+        0.21939332656562346
+      ],
+      "hi": [
+        36.323699951171875,
+        19.079866447448723,
+        169.35653511047363
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_9e87ace9913b41009622d6e6b464f505",
+    "kind": "model",
+    "path": "models/person/sf_9e87ace9913b41009622d6e6b464f505/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-9e87ace9913b41009622d6e6b464f505",
+    "tags": [
+      "archviz",
+      "standing",
+      "walking",
+      "photorealistic",
+      "photography",
+      "casual",
+      "polo",
+      "ai",
+      "sneakers",
+      "denim"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Blue Polo Casual Walk",
+      "faces_src": 210738,
+      "tris": 210738,
+      "dims_raw": [
+        0.6365,
+        0.5462,
+        1.8849
+      ],
+      "rot90": true,
+      "lo": [
+        -0.27353168830275537,
+        -0.315841164290905,
+        -0.9467075896263123
+      ],
+      "hi": [
+        0.27269983291625977,
+        0.32063855037093153,
+        0.9381672573089599
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_a46bc9f67aaa415bb4f3241eef900e7f",
+    "kind": "model",
+    "path": "models/person/sf_a46bc9f67aaa415bb4f3241eef900e7f/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-a46bc9f67aaa415bb4f3241eef900e7f",
+    "tags": [
+      "cinema",
+      "office",
+      "humanoid",
+      "archviz",
+      "vray",
+      "people",
+      "photorealistic",
+      "women",
+      "4d",
+      "detailed"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.42 hors (1.6, 8.0)",
+    "stats": {
+      "name": "Eric Rigged 001 - Rigged 3D Business Man",
+      "faces_src": 20542,
+      "tris": 20622,
+      "dims_raw": [
+        129.3129,
+        32.3981,
+        183.9933
+      ],
+      "rot90": false,
+      "lo": [
+        -65.49335945129394,
+        -20.40376549720764,
+        -0.29001317530870435
+      ],
+      "hi": [
+        63.81957267761231,
+        11.994342889785774,
+        183.70325889587403
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_acf520f450d14dd799f98a6fede3edf5",
+    "kind": "model",
+    "path": "models/person/sf_acf520f450d14dd799f98a6fede3edf5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-acf520f450d14dd799f98a6fede3edf5",
+    "tags": [
+      "cinema",
+      "office",
+      "humanoid",
+      "archviz",
+      "people",
+      "photorealistic",
+      "women",
+      "4d",
+      "unreal",
+      "detailed"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.43 hors (1.6, 8.0)",
+    "stats": {
+      "name": "Carla Rigged 001 - Rigged 3D Business Women",
+      "faces_src": 19988,
+      "tris": 20068,
+      "dims_raw": [
+        118.0928,
+        31.8725,
+        168.5529
+      ],
+      "rot90": false,
+      "lo": [
+        -58.84817728042603,
+        -20.663531618118284,
+        0.0017759189289063375
+      ],
+      "hi": [
+        59.24458131790161,
+        11.20893264770509,
+        168.55470016479492
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_c5322a46a62644cebd41527859260b65",
+    "kind": "model",
+    "path": "models/person/sf_c5322a46a62644cebd41527859260b65/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "ddd",
+    "url": "https://sketchfab.com/3d-models/none-c5322a46a62644cebd41527859260b65",
+    "tags": [
+      "music",
+      "people",
+      "asian",
+      "woman",
+      "female",
+      "animated",
+      "person",
+      "japanese"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Free 018 Kana Music",
+      "faces_src": 19422,
+      "tris": 19502,
+      "dims_raw": [
+        53.3343,
+        44.8218,
+        157.2293
+      ],
+      "rot90": false,
+      "lo": [
+        -29.046923151016234,
+        -29.697414693832396,
+        0.0
+      ],
+      "hi": [
+        24.287390117645266,
+        15.124355964660644,
+        157.22925765991212
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_c6306a6ee23b4302b5f32cd7eabeaaf7",
+    "kind": "model",
+    "path": "models/person/sf_c6306a6ee23b4302b5f32cd7eabeaaf7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-c6306a6ee23b4302b5f32cd7eabeaaf7",
+    "tags": [
+      "archviz",
+      "studio",
+      "pose",
+      "standing",
+      "walking",
+      "photorealistic",
+      "photography",
+      "pants",
+      "business",
+      "casual"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Confident Stride",
+      "faces_src": 243365,
+      "tris": 243365,
+      "dims_raw": [
+        0.6753,
+        0.5849,
+        1.8616
+      ],
+      "rot90": false,
+      "lo": [
+        -0.33858328700065615,
+        -0.2872524094581604,
+        -0.941822555065155
+      ],
+      "hi": [
+        0.3366669866442673,
+        0.2976232227683063,
+        0.9197364878654479
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_c659bd0accab47c6bbe390cf822a2b92",
+    "kind": "model",
+    "path": "models/person/sf_c659bd0accab47c6bbe390cf822a2b92/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-c659bd0accab47c6bbe390cf822a2b92",
+    "tags": [
+      "cinema",
+      "office",
+      "humanoid",
+      "archviz",
+      "vray",
+      "people",
+      "photorealistic",
+      "women",
+      "4d",
+      "detailed"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.49 hors (1.6, 8.0)",
+    "stats": {
+      "name": "Claudia Rigged 002 - 3D Rigged Business Women",
+      "faces_src": 21492,
+      "tris": 21572,
+      "dims_raw": [
+        121.0939,
+        30.1126,
+        180.1068
+      ],
+      "rot90": false,
+      "lo": [
+        -60.707976455688474,
+        -20.35620880126953,
+        -0.44730329483747483
+      ],
+      "hi": [
+        60.38594678878785,
+        9.75642674446106,
+        179.6594818878174
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_d0f8ade9a4ab4684a62e70d1969a8912",
+    "kind": "model",
+    "path": "models/person/sf_d0f8ade9a4ab4684a62e70d1969a8912/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "ART & MODELING",
+    "url": "https://sketchfab.com/3d-models/none-d0f8ade9a4ab4684a62e70d1969a8912",
+    "tags": [],
+    "status": "rejected",
+    "reason": "manuel : pose ou tenue hors sujet pour un piéton",
+    "stats": {
+      "name": "Woman Standing V32",
+      "faces_src": 140880,
+      "tris": 140880,
+      "dims_raw": [
+        0.3769,
+        0.2123,
+        0.9742
+      ],
+      "rot90": false,
+      "lo": [
+        -0.1916052544116974,
+        -0.11260241631418466,
+        -0.4897464251518249
+      ],
+      "hi": [
+        0.1853341060876845,
+        0.09964986953884328,
+        0.48443896055221514
+      ],
+      "paint_materials": [
+        "modddif_material_0"
+      ],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_dc448c3be0e74f96a55fb475a13433cf",
+    "kind": "model",
+    "path": "models/person/sf_dc448c3be0e74f96a55fb475a13433cf/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-dc448c3be0e74f96a55fb475a13433cf",
+    "tags": [
+      "humanoid",
+      "archviz",
+      "people",
+      "standing",
+      "visualization",
+      "photorealistic",
+      "detailed",
+      "posed",
+      "realistic",
+      "woman"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Sophia Animated 003 - Animated 3D Woman",
+      "faces_src": 16475,
+      "tris": 16555,
+      "dims_raw": [
+        48.4142,
+        36.4606,
+        165.6737
+      ],
+      "rot90": false,
+      "lo": [
+        -27.461528282165528,
+        -11.563839936256409,
+        -0.52573734998703
+      ],
+      "hi": [
+        20.952718296051028,
+        24.896732549667373,
+        165.14791793823244
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_e211ffd52a96416e89c0cc415a388d61",
+    "kind": "model",
+    "path": "models/person/sf_e211ffd52a96416e89c0cc415a388d61/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-e211ffd52a96416e89c0cc415a388d61",
+    "tags": [
+      "suit",
+      "humanoid",
+      "archviz",
+      "people",
+      "standing",
+      "photorealistic",
+      "detailed",
+      "business",
+      "posed",
+      "high-poly"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Dennis Posed 004 - Male Standing Business Model",
+      "faces_src": 99964,
+      "tris": 99963,
+      "dims_raw": [
+        61.0983,
+        39.9984,
+        185.1588
+      ],
+      "rot90": false,
+      "lo": [
+        -33.3912508392334,
+        -20.699256410598753,
+        0.04023526012897493
+      ],
+      "hi": [
+        27.707068958282477,
+        19.29914214134217,
+        185.19906837463378
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_f4c8419309ec461eb14869896da6617e",
+    "kind": "model",
+    "path": "models/person/sf_f4c8419309ec461eb14869896da6617e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "restore50",
+    "url": "https://sketchfab.com/3d-models/none-f4c8419309ec461eb14869896da6617e",
+    "tags": [
+      "archviz",
+      "shirt",
+      "pose",
+      "standing",
+      "fashion",
+      "walking",
+      "photorealistic",
+      "pants",
+      "casual",
+      "ai"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Midnight in Motion",
+      "faces_src": 224387,
+      "tris": 224387,
+      "dims_raw": [
+        0.5921,
+        0.5837,
+        1.8695
+      ],
+      "rot90": true,
+      "lo": [
+        -0.2910527789592743,
+        -0.2878666627407074,
+        -0.9398887658119202
+      ],
+      "hi": [
+        0.2926633954048157,
+        0.3042491507530218,
+        0.9296555519104004
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_f61c61c98be743c0b37008a44ef113c4",
+    "kind": "model",
+    "path": "models/person/sf_f61c61c98be743c0b37008a44ef113c4/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "1-3D.com",
+    "url": "https://sketchfab.com/3d-models/none-f61c61c98be743c0b37008a44ef113c4",
+    "tags": [
+      "scanning",
+      "people",
+      "posed",
+      "real",
+      "posing",
+      "scan",
+      "man"
+    ],
+    "status": "rejected",
+    "reason": "manuel : doublon de sf_e211ffd52a96416e89c0cc415a388d61",
+    "stats": {
+      "name": "Scanned posing man Dennis",
+      "faces_src": 99964,
+      "tris": 99963,
+      "dims_raw": [
+        0.611,
+        0.4,
+        1.8516
+      ],
+      "rot90": false,
+      "lo": [
+        -0.3339125083386898,
+        -0.20699252665042878,
+        0.0004023525780939964
+      ],
+      "hi": [
+        0.27707067415118225,
+        0.19299138627946383,
+        1.8519905978441238
+      ],
+      "paint_materials": [],
+      "textured": true
+    }
+  },
+  {
+    "id": "sf_f9a8e3b108f04e998815593f78f163b1",
+    "kind": "model",
+    "path": "models/person/sf_f9a8e3b108f04e998815593f78f163b1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "deep3dstudio",
+    "url": "https://sketchfab.com/3d-models/none-f9a8e3b108f04e998815593f78f163b1",
+    "tags": [
+      "body",
+      "archviz",
+      "scanning",
+      "people",
+      "sexy",
+      "walking",
+      "shorts",
+      "african",
+      "photogrametry",
+      "realistic"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "FREE DOWNLOAD Athletic African man walking 223",
+      "faces_src": 99994,
+      "tris": 99994,
+      "dims_raw": [
+        76.3071,
+        51.84,
+        167.2255
+      ],
+      "rot90": true,
+      "lo": [
+        -26.929053382873533,
+        -34.611002922058105,
+        -0.058611873369663954
+      ],
+      "hi": [
+        24.910943479537966,
+        41.696118927001955,
+        167.16686584472657
       ],
       "paint_materials": [],
       "textured": true

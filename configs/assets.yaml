@@ -110,13 +110,54 @@ sources:
         require_any: [scan, photogrammetry, realistic, man, woman, people, person, human, pedestrian, casual, walking, standing]
         prefer: [scan, photogrammetry, realistic, casual, walking, pedestrian, people]
 
-  # --- Sketchfab (token API requis : SKETCHFAB_API_TOKEN) --------------------
+  # --- Sketchfab (token API : SKETCHFAB_API_TOKEN, ou network secret du proxy) --
+  # Plusieurs requêtes par classe, résultats dédupliqués, filtrés par mots-clés
+  # (nom + tags) puis classés : pertinence (`prefer`) d'abord, popularité ensuite.
   - provider: sketchfab
     kind: model
-    per_class: 15
+    per_class: 20
     licenses: [cc0, by]
     max_faces: 300000
+    max_pages: 2                 # 24 résultats par page
+    max_mb: 80
+    delay: 3                     # pause entre téléchargements (limite de débit de l'API)
     classes:
-      car: "car realistic"
-      bicycle: "bicycle"
-      person: "scanned person standing"
+      person:
+        categories: [people]
+        queries: ["scanned person", "3d scan man", "3d scan woman", "photogrammetry person",
+                  "posed people", "walking man", "standing woman", "casual pedestrian"]
+      bicycle:
+        categories: [cars-vehicles, sports-fitness]
+        queries: ["bicycle", "city bike", "road bike", "mountain bike", "dutch bike", "commuter bicycle"]
+      car:
+        categories: [cars-vehicles]
+        queries: ["sedan realistic", "hatchback", "suv realistic", "compact car", "station wagon", "minivan",
+                  "taxi", "delivery van"]
+    filters:
+      person:
+        exclude: [toy, lego, cartoon, chibi, anime, voxel, minecraft, roblox, stylized, marvel, horror, zombie,
+                  monster, robot, alien, baby, doll, skeleton, armor, soldier, warrior, knight, fantasy,
+                  superhero, creature, bust, statue, sculpture, figurine, nude, naked, head, face, portrait,
+                  low poly, lowpoly, sitting, seated, dancing, kneeling, collection, pack, crowd, scene,
+                  museum, ancient, relief, anatomy, base mesh, basemesh, t-pose, tpose, a-pose, clown, avatar,
+                  second life, punching, fighting, boxing, surgical, costume, cosplay]
+        prefer: [scan, scanned, photogrammetry, realistic, posed, walking, standing, casual, business, people]
+      bicycle:
+        require_any: [bicycle, bike, velo, vélo, fiets]
+        exclude: [toy, lego, cartoon, low poly, lowpoly, voxel, stylized, miniature, keychain, printable,
+                  collection, pack, scene, parking, rack, motorcycle, motorbike, scooter, exercise, stationary,
+                  tricycle, unicycle, broken, wreck, helmet, wheels, gym, traffic, sign,
+                  penny, mini bicycle, cargo, gears, cassette, chain, frame only, download, bmx,
+                  dirt, mx, atv, bus]
+        prefer: [realistic, photogrammetry, scan, city, road bike, commuter, bicycle]
+      car:
+        require_any: [car, sedan, hatchback, suv, wagon, van, taxi, minivan, photoscan, scanned, coupe,
+                      audi, bmw, ford, toyota, honda, volkswagen, vw, renault, peugeot, dacia, skoda, chevrolet,
+                      nissan, hyundai, kia, mercedes, volvo, fiat, opel, citroen, mazda, saab, lada]
+        exclude: [toy, lego, cartoon, low poly, lowpoly, voxel, stylized, miniature, keychain, printable,
+                  collection, pack, scene, crashed, wreck, destroyed, rusty, abandoned, race, racing, f1,
+                  formula, rally, drift, concept, futuristic, cyberpunk, military, tank, truck, bus,
+                  interior, engine, wheel, rim, tire, star wars, fifth element, skylines, burnout,
+                  stance, gt3, type r, roblox, steampunk, left 4 dead, rampage, mafioso, 3d-printing,
+                  snowy, homework, game prop]
+        prefer: [realistic, photogrammetry, scan, sedan, hatchback, suv, wagon, van, taxi]

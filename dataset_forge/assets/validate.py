@@ -88,7 +88,13 @@ def strip_backdrops(objs) -> list[str]:
     sizes = {n: float(np.max(hi - lo)) for n, (lo, hi) in boxes.items()}
     removed = []
     med = float(np.median(list(sizes.values())))
+    polys = {o.name: len(o.data.polygons) for o in meshes}
+    total = max(sum(polys.values()), 1)
     for o in meshes:
+        # Le maillage qui porte l'essentiel de la géométrie est l'objet lui-même, pas un décor
+        # (ex. scan de personne accompagné d'une petite icosphère parasite).
+        if polys[o.name] > 0.5 * total:
+            continue
         lo, hi = boxes[o.name]
         others = [boxes[n] for n in boxes if n != o.name and n not in removed]
         if not others:
