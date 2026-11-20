@@ -1713,7 +1713,8 @@
       "paint_materials": [
         "Bike02___Default"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_00f64dabbb6a498395b74675e17ea3a4/model_lod.glb"
     }
   },
   {
@@ -1787,7 +1788,8 @@
         4.307216739654539
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_08d23d386ea54399bf56e5f01a392674/model_lod.glb"
     }
   },
   {
@@ -1859,7 +1861,8 @@
       "paint_materials": [
         "setting"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_0d4592517dd0436a8c9bcddb63099659/model_lod.glb"
     }
   },
   {
@@ -2031,7 +2034,8 @@
         0.606650173664093
       ],
       "paint_materials": [],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_12386167acf940c7ad2b548293f01b0d/model_lod.glb"
     }
   },
   {
@@ -2111,7 +2115,8 @@
         "Paint_Matte_Orange_3",
         "Paint_Matte_Yellow_1"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_16bfab70fa29407db9e65e0a4c251e1a/model_lod.glb"
     }
   },
   {
@@ -2159,7 +2164,8 @@
       "paint_materials": [
         "Bicycle-Body"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_17ab00cb733443a2b552a2b620a68087/model_lod.glb"
     }
   },
   {
@@ -2225,7 +2231,8 @@
         "bicycle_body_main_painted",
         "bicycle_body_main_bright"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_197dd882a69846e0825e80566996cbba/model_lod.glb"
     }
   },
   {
@@ -2423,7 +2430,8 @@
       "paint_materials": [
         "RED_Metal"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_2cbadb89676245de801b4d68de8201ec/model_lod.glb"
     }
   },
   {
@@ -2567,7 +2575,8 @@
       "paint_materials": [
         "Tire1"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_3b706feb53764c1c82271e02c10f25a8/model_lod.glb"
     }
   },
   {
@@ -2607,7 +2616,8 @@
         0.5741516283154489
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_3bde1ab67c6448169b604dedad6828d8/model_lod.glb"
     }
   },
   {
@@ -2760,7 +2770,8 @@
         7.727400615215301
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_43860f8a9f174cb9b9cc15a3f6786fbf/model_lod.glb"
     }
   },
   {
@@ -2860,7 +2871,8 @@
       "paint_materials": [
         "Material"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_46f6b1cd2d7846a7b9a26b6e4f12e38d/model_lod.glb"
     }
   },
   {
@@ -2937,7 +2949,8 @@
       "paint_materials": [
         "Silver"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_48ecdf7441b6496c97a91c1a87c949e7/model_lod.glb"
     }
   },
   {
@@ -3107,7 +3120,8 @@
       "paint_materials": [
         "Mat.99"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_5294696d405a4c49996204267c77e320/model_lod.glb"
     }
   },
   {
@@ -3152,7 +3166,8 @@
       "paint_materials": [
         "Material.003"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_5297f7525763435c8ef2e97fd3a6d30d/model_lod.glb"
     }
   },
   {
@@ -3187,7 +3202,8 @@
         55.63985824584961
       ],
       "paint_materials": [],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_5545e230446944ebb432e73826aea606/model_lod.glb"
     }
   },
   {
@@ -3226,7 +3242,8 @@
       "paint_materials": [
         "Material.001"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_571e6c6de43049b49375584fa18abce3/model_lod.glb"
     }
   },
   {
@@ -3268,7 +3285,8 @@
         0.5747681260108948
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_5ebd3720da554fa2a60e0fa280c5ae7a/model_lod.glb"
     }
   },
   {
@@ -3310,7 +3328,8 @@
       "paint_materials": [
         "chromme_warna_silver.001"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_62bf8ec7430c45a98ed355b80345f607/model_lod.glb"
     }
   },
   {
@@ -3353,7 +3372,8 @@
         10.22910213470459
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_62ee76119f1c4524824edc80e2e5834e/model_lod.glb"
     }
   },
   {
@@ -3599,7 +3619,8 @@
         3.930107593536377
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_6da9fd8b9d224e1c8a346f397396623a/model_lod.glb"
     }
   },
   {
@@ -3634,7 +3655,8 @@
         124.36976402282707
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_6f0e8b216aa24776a8ea7a859afa980c/model_lod.glb"
     }
   },
   {
@@ -3675,7 +3697,8 @@
       "paint_materials": [
         "03___Default"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_6ff55560e82c47b98804d0ca3843f7ba/model_lod.glb"
     }
   },
   {
@@ -3998,7 +4021,8 @@
       "paint_materials": [
         "chain"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_9178b11770dd49fca81fad6da89caf2b/model_lod.glb"
     }
   },
   {
@@ -4186,7 +4210,8 @@
       "paint_materials": [
         "Mat.2"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_97a7243c1f304159802473331ee17071/model_lod.glb"
     }
   },
   {
@@ -4273,7 +4298,8 @@
         5.97022844076156
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_99d6dce2e49e4ba185ac108ab044524d/model_lod.glb"
     }
   },
   {
@@ -4318,7 +4344,8 @@
       "paint_materials": [
         "Chain"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_9d2902a4d3ec4921b3bc9c4eeeb7c13d/model_lod.glb"
     }
   },
   {
@@ -4396,7 +4423,8 @@
       "paint_materials": [
         "01_-_Default"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_a18eacf25ab74cfa9d2097755ae52c4c/model_lod.glb"
     }
   },
   {
@@ -4752,7 +4780,8 @@
       "paint_materials": [
         "body"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_c83ec2fa200d4c54a535f96944512297/model_lod.glb"
     }
   },
   {
@@ -4877,7 +4906,8 @@
         0.370241074860096
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_cbc154c33969481b8c04389b8c396948/model_lod.glb"
     }
   },
   {
@@ -4954,7 +4984,8 @@
       "paint_materials": [
         "allumine"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_d1e0d11357e44e3bbd9eae0ad4fef8cc/model_lod.glb"
     }
   },
   {
@@ -4994,7 +5025,8 @@
       "paint_materials": [
         "Material.002"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_d44124e0b2b9435cada8949d4f445b3a/model_lod.glb"
     }
   },
   {
@@ -5031,7 +5063,8 @@
       "paint_materials": [
         "Material.017"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_d518e2ce054541e6b329dc2343307462/model_lod.glb"
     }
   },
   {
@@ -5312,7 +5345,8 @@
       "paint_materials": [
         "lambert4"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_ed0fb900dc4c4fc0ab42969ffe6b15ff/model_lod.glb"
     }
   },
   {
@@ -5399,7 +5433,8 @@
         2.5413491690158843
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_ee74fcdacb694abfb444cbcc5954526a/model_lod.glb"
     }
   },
   {
@@ -5436,7 +5471,8 @@
       "paint_materials": [
         "standardSurface8"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_f033545bb7d94595ac010d132f8761af/model_lod.glb"
     }
   },
   {
@@ -5473,7 +5509,8 @@
         0.8102120161056519
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/ov_f256203558c24ea09385a861b917c75a/model_lod.glb"
     }
   },
   {
@@ -5515,7 +5552,8 @@
       "paint_materials": [
         "wire_012012012"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_f3a18faf9f264eaf8e69caea6a8d174b/model_lod.glb"
     }
   },
   {
@@ -5556,7 +5594,8 @@
       "paint_materials": [
         "metal"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/ov_f675530c40bd404d8df317c15d0bb55f/model_lod.glb"
     }
   },
   {
@@ -5915,7 +5954,8 @@
         48.12143594741821
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_1443433035054564801ca9098c7e6e9f/model_lod.glb"
     }
   },
   {
@@ -5961,7 +6001,8 @@
         114.87942451477055
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_163434395a0e4ab38c12ae195e978a0d/model_lod.glb"
     }
   },
   {
@@ -6004,7 +6045,8 @@
         0.48940354585647583
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_17219902f20d4536beaf383774aba844/model_lod.glb"
     }
   },
   {
@@ -6094,7 +6136,8 @@
         588.0206860351562
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_1795f6e907634afda88fdaf45f67b279/model_lod.glb"
     }
   },
   {
@@ -6221,7 +6264,8 @@
         "bicycle_body_main_painted",
         "bicycle_body_main_bright"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_197dd882a69846e0825e80566996cbba/model_lod.glb"
     }
   },
   {
@@ -6303,7 +6347,8 @@
         97.07984161376953
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_223901fe94de4d55b6324e7d7e273469/model_lod.glb"
     }
   },
   {
@@ -6619,7 +6664,8 @@
       "paint_materials": [
         "steel_black"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_40f2220f5c574f2d961bc3fbbfb5124a/model_lod.glb"
     }
   },
   {
@@ -6658,7 +6704,8 @@
       "paint_materials": [
         "material"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/sf_427e654688434a66b49b9339cc3334c9/model_lod.glb"
     }
   },
   {
@@ -6700,7 +6747,8 @@
         7.727400615215301
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_43860f8a9f174cb9b9cc15a3f6786fbf/model_lod.glb"
     }
   },
   {
@@ -6762,7 +6810,8 @@
       "paint_materials": [
         "Material.001"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/sf_4cc719f387cb4cb4aea6e12a27e06e2e/model_lod.glb"
     }
   },
   {
@@ -6838,7 +6887,8 @@
       "paint_materials": [
         "Material.003"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_5297f7525763435c8ef2e97fd3a6d30d/model_lod.glb"
     }
   },
   {
@@ -6888,7 +6938,8 @@
       "paint_materials": [
         "Chain"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_571b8d5c48f54831abc61dbb0088cad4/model_lod.glb"
     }
   },
   {
@@ -6935,7 +6986,8 @@
         -0.03875271085649725
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_577376dfd2f142359dbac143a49a2489/model_lod.glb"
     }
   },
   {
@@ -7019,7 +7071,8 @@
         1.5365585088729858
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_5b55b189c3ec4cc3baf427ca937afa84/model_lod.glb"
     }
   },
   {
@@ -7111,7 +7164,8 @@
         0.5747681260108948
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_5ebd3720da554fa2a60e0fa280c5ae7a/model_lod.glb"
     }
   },
   {
@@ -7278,7 +7332,8 @@
       "paint_materials": [
         "black_plastic"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/sf_6b9ae74cda4d4724b35877dc26c9d884/model_lod.glb"
     }
   },
   {
@@ -7654,7 +7709,8 @@
       "paint_materials": [
         "chain"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_9178b11770dd49fca81fad6da89caf2b/model_lod.glb"
     }
   },
   {
@@ -7744,7 +7800,8 @@
         0.48606102809309953
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_973be19e62d94d308b668679d9abacf0/model_lod.glb"
     }
   },
   {
@@ -7877,7 +7934,8 @@
         2.4416667532920835
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_a4b9d9a237e84e25a7a8b8710a28cfb0/model_lod.glb"
     }
   },
   {
@@ -8042,7 +8100,8 @@
         "main"
       ],
       "textured": true,
-      "front_flip": true
+      "front_flip": true,
+      "lod": "models/bicycle/sf_abf96aa58f734875bcacddf9d01d76b1/model_lod.glb"
     }
   },
   {
@@ -8130,7 +8189,8 @@
       "paint_materials": [
         "Material.006"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/sf_b4a9d01678574d3d8a095eb0ff96a809/model_lod.glb"
     }
   },
   {
@@ -8279,7 +8339,8 @@
         "black_body",
         "body_color"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_c11f877c565e487b8213b4a49708f727/model_lod.glb"
     }
   },
   {
@@ -8373,7 +8434,8 @@
       "paint_materials": [
         "tex_u1_v1"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_c700ad71a8eb4b6ead766ab3f7492bd1/model_lod.glb"
     }
   },
   {
@@ -8459,7 +8521,8 @@
       "paint_materials": [
         "seat.skin"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/sf_cb03b0657fbc4693b59194124ba713db/model_lod.glb"
     }
   },
   {
@@ -8505,7 +8568,8 @@
       "paint_materials": [
         "Black_Matt"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_cb74e3c579be44dc9b1872bc3d34a17c/model_lod.glb"
     }
   },
   {
@@ -8615,7 +8679,8 @@
       "paint_materials": [
         "Color_M08"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_d0a9268f7fb24dcd8f77c66f2fee33d9/model_lod.glb"
     }
   },
   {
@@ -8702,7 +8767,8 @@
         89.14204849243164
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_d5c7ab157aa84eb08e2deaee6165e764/model_lod.glb"
     }
   },
   {
@@ -8892,7 +8958,8 @@
       "paint_materials": [
         "Material.001"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/sf_e256f6fea3ea468f9710a97cb2f1f274/model_lod.glb"
     }
   },
   {
@@ -8981,7 +9048,8 @@
       "paint_materials": [
         "08_-_Default"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_e559f6bccecf44a2b73e1da8ffce6b66/model_lod.glb"
     }
   },
   {
@@ -9026,7 +9094,8 @@
         2.5413491690158843
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/bicycle/sf_ee74fcdacb694abfb444cbcc5954526a/model_lod.glb"
     }
   },
   {
@@ -9142,7 +9211,8 @@
       "paint_materials": [
         "Material.001"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/bicycle/sf_fe0a6cc81b5f435397456870696ede8d/model_lod.glb"
     }
   },
   {
@@ -9275,7 +9345,8 @@
       "paint_materials": [
         "Body_Color"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/car/ferrari_458/model_lod.glb"
     }
   },
   {
@@ -9313,7 +9384,8 @@
         "Paint 1 Carmine",
         "Paint 2 Carmine"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/khronos_car_concept/model_lod.glb"
     }
   },
   {
@@ -9357,7 +9429,8 @@
       "paint_materials": [
         "Siege"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_016e93bac3c94a9fa78caf9630553b6b/model_lod.glb"
     }
   },
   {
@@ -9446,7 +9519,8 @@
       "paint_materials": [
         "body2"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_08ccb25dce7d4ec080686557676ca382/model_lod.glb"
     }
   },
   {
@@ -9494,7 +9568,8 @@
       "paint_materials": [
         "pickup2"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_1cd8895e61bd40409e70330e9807cd12/model_lod.glb"
     }
   },
   {
@@ -9537,7 +9612,8 @@
         1.1552793979644775
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_219e25d6174745ae8d9c37f53aafea03/model_lod.glb"
     }
   },
   {
@@ -9633,7 +9709,8 @@
       "paint_materials": [
         "rear_light"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_3af71e6dcc464d06ab264ab4085fee21/model_lod.glb"
     }
   },
   {
@@ -9726,7 +9803,8 @@
       "paint_materials": [
         "glass.001"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_3d85e608d2c847c58577074faa134cbc/model_lod.glb"
     }
   },
   {
@@ -9818,7 +9896,8 @@
         45.76243209838867
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_47ce3eac47524efc85363cca7513751a/model_lod.glb"
     }
   },
   {
@@ -9862,7 +9941,8 @@
       "paint_materials": [
         "material"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_47e5891cf0cb4f22ae2619afcbea30fd/model_lod.glb"
     }
   },
   {
@@ -9906,7 +9986,8 @@
       "paint_materials": [
         "material_0"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_48d65eb7fe5d41b8b5befcf1a41b9cca/model_lod.glb"
     }
   },
   {
@@ -9996,7 +10077,8 @@
       "paint_materials": [
         "Body"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_509f7dbf94514d1f9b91b188e1084436/model_lod.glb"
     }
   },
   {
@@ -10088,7 +10170,8 @@
       "paint_materials": [
         "Body"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_578e2bfb9c8f415d932527a938e2fc64/model_lod.glb"
     }
   },
   {
@@ -10222,7 +10305,8 @@
         183.29537963867188
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_692c68c4f6374a3c8f114c11497fe1c2/model_lod.glb"
     }
   },
   {
@@ -10313,7 +10397,8 @@
       "paint_materials": [
         "material_9"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_6e9adfb45e3248f6ba3a9ad735b2caab/model_lod.glb"
     }
   },
   {
@@ -10355,7 +10440,8 @@
         2.3428893089294434
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_6f2f754c78794734b794237913ba97cc/model_lod.glb"
     }
   },
   {
@@ -10403,7 +10489,8 @@
       "paint_materials": [
         "grill_light_cover"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_795fa0620bc44db8afcb06720a4dadd7/model_lod.glb"
     }
   },
   {
@@ -10447,7 +10534,8 @@
       "paint_materials": [
         "Charcoal"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_81acc3b3e79c44188dca5d781f37df84/model_lod.glb"
     }
   },
   {
@@ -10495,7 +10583,8 @@
       "paint_materials": [
         "glass"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_9166b13b6ae341f4bfc093edb71d74f4/model_lod.glb"
     }
   },
   {
@@ -10541,7 +10630,8 @@
       "paint_materials": [
         "body__spec_2"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_9936a4c775f442549005a6cf83d1de21/model_lod.glb"
     }
   },
   {
@@ -10678,7 +10768,8 @@
         1.1077982187271118
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_9f30d360cee343efb5a441978ddb57bd/model_lod.glb"
     }
   },
   {
@@ -10765,7 +10856,8 @@
       "paint_materials": [
         "Interior"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_a5d4f141ecec45b3a7e4f3a632e9cdc4/model_lod.glb"
     }
   },
   {
@@ -10807,7 +10899,8 @@
         2.3376970291137695
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_a6e99776c35645c5b11e03a753f7c3e7/model_lod.glb"
     }
   },
   {
@@ -10851,7 +10944,8 @@
       "paint_materials": [
         "material_7"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_a860d3dda964454f8fc3c692bfd8cf08/model_lod.glb"
     }
   },
   {
@@ -10895,7 +10989,8 @@
       "paint_materials": [
         "Body"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_ab29b0d3386549ea948568a07fb18d3a/model_lod.glb"
     }
   },
   {
@@ -10939,7 +11034,8 @@
       "paint_materials": [
         "0135_DarkGray_1"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_b3e5e287aab5488aaac32c6e089e5357/model_lod.glb"
     }
   },
   {
@@ -10983,7 +11079,8 @@
       "paint_materials": [
         "material_3"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/car/ov_bb46f193682645f9bc714cafadba5dad/model_lod.glb"
     }
   },
   {
@@ -11024,7 +11121,8 @@
       "paint_materials": [
         "Mat_1"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_bfa3b87b097548fc8ad6dcfae9db4dda/model_lod.glb"
     }
   },
   {
@@ -11113,7 +11211,8 @@
       "paint_materials": [
         "material_16fc012c-58cf-4d45-9dbb-093583763329"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_d1eb3e8ae2a04b0dbcfbf87d0015d974/model_lod.glb"
     }
   },
   {
@@ -11198,7 +11297,8 @@
         314.92764938354486
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_d4c035d5857f4b49baf2ee27f7051a16/model_lod.glb"
     }
   },
   {
@@ -11317,7 +11417,8 @@
       "paint_materials": [
         "material_27"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_fb6d1d75fdda4e52b2bcd5201f945302/model_lod.glb"
     }
   },
   {
@@ -11361,7 +11462,8 @@
       "paint_materials": [
         "material_15"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_fd67f7bfe86f4060a3057d2ebbfe1a48/model_lod.glb"
     }
   },
   {
@@ -11407,7 +11509,8 @@
         1.567240834236145
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/ov_ff2a0433d7544fb6b1e23b719fe72e7f/model_lod.glb"
     }
   },
   {
@@ -11455,7 +11558,8 @@
         0.1466064155101776
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_08f7bba0268640f695384ad1d78533aa/model_lod.glb"
     }
   },
   {
@@ -11553,7 +11657,8 @@
       "paint_materials": [
         "aiS_BlueBody"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/car/sf_186687773de74beb947b9f5440ff62ff/model_lod.glb"
     }
   },
   {
@@ -11603,7 +11708,8 @@
       "paint_materials": [
         "car_jeep_ren"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_192f7e81dce84c6780434f692a0f96c5/model_lod.glb"
     }
   },
   {
@@ -11674,7 +11780,8 @@
       "paint_materials": [
         "lambert8"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_1fb770eeb4304125a8c39333c05d201e/model_lod.glb"
     }
   },
   {
@@ -11738,7 +11845,8 @@
         34.86641864776612
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_30d796039d944571920650cf4d163d5a/model_lod.glb"
     }
   },
   {
@@ -11788,7 +11896,8 @@
       "paint_materials": [
         "agent_utilimaster_scan"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_44d1e847bba4465dbf0bf5384eaa9ba9/model_lod.glb"
     }
   },
   {
@@ -11838,7 +11947,8 @@
       "paint_materials": [
         "COLIDER__0"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_5abd791855ae4c189b338becbae38219/model_lod.glb"
     }
   },
   {
@@ -11880,7 +11990,8 @@
       "paint_materials": [
         "glassSign"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_5fc4effcf14b4ae4b990e04a83abedb5/model_lod.glb"
     }
   },
   {
@@ -11970,7 +12081,8 @@
         1.1768897771835327
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_657b24114a3240b190bc49bceedf5a60/model_lod.glb"
     }
   },
   {
@@ -12067,7 +12179,8 @@
       "paint_materials": [
         "mat_2-default-grey.jpg"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_66bd2476a59346f6b367377b7e9eedab/model_lod.glb"
     }
   },
   {
@@ -12198,7 +12311,8 @@
         "chassis.004",
         "chassis.005"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_70f0688e077b4933a740150e9d946642/model_lod.glb"
     }
   },
   {
@@ -12289,7 +12403,8 @@
         "LP_Paint_Plate.002",
         "body_2"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_7e4171a38afb406681ae5e74db56fa99/model_lod.glb"
     }
   },
   {
@@ -12541,7 +12656,8 @@
         1.866843819618225
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_8e30578aaa3349f58b7e30359afbce56/model_lod.glb"
     }
   },
   {
@@ -12593,7 +12709,8 @@
         "MuscleCarChassis.007",
         "MuscleCarChassis.008"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_8eebf01fb1c14f6d88ddd47fa77f5ccb/model_lod.glb"
     }
   },
   {
@@ -12685,7 +12802,8 @@
         3.106349468231201
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_96200ce146014b858e2b284c123bbe42/model_lod.glb"
     }
   },
   {
@@ -12779,7 +12897,8 @@
       "paint_materials": [
         "BMW_E30_M3_PAINT"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_ac3c7013434e403e8faff87948caf422/model_lod.glb"
     }
   },
   {
@@ -12850,7 +12969,8 @@
         6.4708844184875485
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_bd250be9928342a9b6f632d80da1fdc3/model_lod.glb"
     }
   },
   {
@@ -12900,7 +13020,8 @@
       "paint_materials": [
         ".006"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/car/sf_c14f271c9d414b8e8d25e7cec3bb44f5/model_lod.glb"
     }
   },
   {
@@ -12955,7 +13076,8 @@
         "paint_black",
         "paint_whitee"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_d1b10defaed94a1094419e84ca9b0bf1/model_lod.glb"
     }
   },
   {
@@ -13053,7 +13175,8 @@
       "paint_materials": [
         "CGphong5SG1"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_ed2a0b37a01e4e51ba5b82c35d4a9dae/model_lod.glb"
     }
   },
   {
@@ -13092,7 +13215,8 @@
       "paint_materials": [
         "Bsecolor"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_ee2fd85ef1994c00b6de0e93a019901b/model_lod.glb"
     }
   },
   {
@@ -13134,7 +13258,8 @@
       "paint_materials": [
         "Subarugrb0131Mtl"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/car/sf_f77bb455ad644776ac67dd4cf523c049/model_lod.glb"
     }
   },
   {
@@ -13184,7 +13309,8 @@
       "paint_materials": [
         "jeep__paint"
       ],
-      "textured": false
+      "textured": false,
+      "lod": "models/car/sf_fa70ea228e5749c2b4951a895385b055/model_lod.glb"
     }
   },
   {
@@ -13274,7 +13400,8 @@
         -0.057137906700372505
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_2205f4e69bc64df3aab03c71ab9d7492/model_lod.glb"
     }
   },
   {
@@ -13320,7 +13447,8 @@
       "paint_materials": [
         "material_2"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_32f1cf6a13a64742883282e90ef68c8a/model_lod.glb"
     }
   },
   {
@@ -13408,7 +13536,8 @@
         8.77920093536377
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_5431bb42de5743088c849ba080e7ac33/model_lod.glb"
     }
   },
   {
@@ -13452,7 +13581,8 @@
         2.0774685049057
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_7ca014ea716c4439bbc504ecdcd33629/model_lod.glb"
     }
   },
   {
@@ -13500,7 +13630,8 @@
         "BODY_MAIN",
         "BODY_SEC"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_91b031e0cc1b438b8c94bcb6e87aa381/model_lod.glb"
     }
   },
   {
@@ -13594,7 +13725,8 @@
       "paint_materials": [
         "material"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_bf3699774a564ecb9671146281859b41/model_lod.glb"
     }
   },
   {
@@ -13644,7 +13776,8 @@
       "paint_materials": [
         "Vespa_125_Metal_mat_Mod_le_12_u0_v0"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_c2f8e53e5ce54c2786e7b95e4ee93f58/model_lod.glb"
     }
   },
   {
@@ -13691,7 +13824,8 @@
         1.3014799356460571
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_d2841db11a87440b990a595c3a3f46d1/model_lod.glb"
     }
   },
   {
@@ -13735,7 +13869,8 @@
       "paint_materials": [
         "textured_0"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_d8d0022e70d048b4a87f7248655f73bf/model_lod.glb"
     }
   },
   {
@@ -13779,7 +13914,8 @@
       "paint_materials": [
         "BMD_PBRMetallic"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_eada9dfb586b4f638282935c0eacc963/model_lod.glb"
     }
   },
   {
@@ -13824,7 +13960,8 @@
       "paint_materials": [
         "material_1"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/moped/sf_f1c7cacdbc954b48a4062a4734617afb/model_lod.glb"
     }
   },
   {
@@ -13955,7 +14092,8 @@
         1.089524560570717
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_158b48d550144451a59731720f63650a/model_lod.glb"
     }
   },
   {
@@ -14052,7 +14190,8 @@
       "paint_materials": [
         "mat_light502_001"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_48919202c90e4a4096714eaadf6769a3/model_lod.glb"
     }
   },
   {
@@ -14102,7 +14241,8 @@
       "paint_materials": [
         "Seat"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_4aabf2a85abd43f98fc4e5f2a5ae62f1/model_lod.glb"
     }
   },
   {
@@ -14193,7 +14333,8 @@
         0.1572109820693732
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_5f7e82c0cced45088bccf7954329e21b/model_lod.glb"
     }
   },
   {
@@ -14240,7 +14381,8 @@
       "paint_materials": [
         "motorcycle_paint"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_6c576c901a094b0d83e490a10c7b8021/model_lod.glb"
     }
   },
   {
@@ -14326,7 +14468,8 @@
         1.0941574573516846
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_89a79e0a3c334b23830561961f9644c8/model_lod.glb"
     }
   },
   {
@@ -14376,7 +14519,8 @@
       "paint_materials": [
         "black1__env_7_spec"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_8d26a800d1d849b89b15388246f83540/model_lod.glb"
     }
   },
   {
@@ -14421,7 +14565,8 @@
         1.009702205657959
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_923c2932481141c8a1966d427a5d3b30/model_lod.glb"
     }
   },
   {
@@ -14540,7 +14685,8 @@
         0.4582706281542778
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/motorcycle/sf_ff6ec2de89124b0783163ea1a5c63855/model_lod.glb"
     }
   },
   {
@@ -15565,7 +15711,8 @@
         182.82436042785648
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_143a2b1ea5eb4385ae90a73657aca3bc/model_lod.glb"
     }
   },
   {
@@ -15613,7 +15760,8 @@
         0.9245204770565033
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_1490ccfda3034d618283c05216226822/model_lod.glb"
     }
   },
   {
@@ -15652,7 +15800,8 @@
       "paint_materials": [
         "modddif_material_0"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_2167ea12cc2c4e9495a1a20f1d2edadb/model_lod.glb"
     }
   },
   {
@@ -15700,7 +15849,8 @@
         0.9394234088063238
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_3a32b7f494b948c99cd4aba840023f83/model_lod.glb"
     }
   },
   {
@@ -15748,7 +15898,8 @@
         0.9314672371745106
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_3d6c7bcbd19442f1a787ba4b3d75c2e5/model_lod.glb"
     }
   },
   {
@@ -15835,7 +15986,8 @@
         0.9322876766324042
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_63ba08be14154815a9b0db79c301e2c6/model_lod.glb"
     }
   },
   {
@@ -15883,7 +16035,8 @@
         0.9357305282354355
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_6698bd7508e5455792727db127ae02a3/model_lod.glb"
     }
   },
   {
@@ -15929,7 +16082,8 @@
         35.614039001464846
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_6e1bbd3c7aee4f3a81140801655f278d/model_lod.glb"
     }
   },
   {
@@ -15977,7 +16131,8 @@
         2.5138529682159425
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_73e467dfc8a04914bb314a9410077858/model_lod.glb"
     }
   },
   {
@@ -16021,7 +16176,8 @@
         1.7492446279525757
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_76b94edd6770459b8ae144ba11135775/model_lod.glb"
     }
   },
   {
@@ -16069,7 +16225,8 @@
         0.9164563253521918
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_7a21d9571e714c5fadeb18b7aa11bb70/model_lod.glb"
     }
   },
   {
@@ -16117,7 +16274,8 @@
         0.9343992900848388
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_84e69466beb84260b22a1530f462d851/model_lod.glb"
     }
   },
   {
@@ -16162,7 +16320,8 @@
         173.10591148376466
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_8629bada3a2344d8b03214f7dde44693/model_lod.glb"
     }
   },
   {
@@ -16210,7 +16369,8 @@
         0.9328821563720702
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_89a61745a84e44d4aecda661062d2c93/model_lod.glb"
     }
   },
   {
@@ -16258,7 +16418,8 @@
         169.35653511047363
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_8c9bfd4fb8a444b3a42a4fc31935a2fb/model_lod.glb"
     }
   },
   {
@@ -16306,7 +16467,8 @@
         0.9393967214226722
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_9270163d74134f8fb20ab5e936154921/model_lod.glb"
     }
   },
   {
@@ -16354,7 +16516,8 @@
         0.9400631785392761
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_957b330c167d4dcaa33710f239ff3a27/model_lod.glb"
     }
   },
   {
@@ -16402,7 +16565,8 @@
         0.9303035101294508
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_959be15799394dcd9bb770347f6912a5/model_lod.glb"
     }
   },
   {
@@ -16450,7 +16614,8 @@
         0.9381672573089599
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_9e87ace9913b41009622d6e6b464f505/model_lod.glb"
     }
   },
   {
@@ -16500,7 +16665,8 @@
       "paint_materials": [
         "material_0"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_9fadf250831d40fd88e43824f497eb35/model_lod.glb"
     }
   },
   {
@@ -16548,7 +16714,8 @@
         183.70325889587403
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_a46bc9f67aaa415bb4f3241eef900e7f/model_lod.glb"
     }
   },
   {
@@ -16596,7 +16763,8 @@
         168.55470016479492
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_acf520f450d14dd799f98a6fede3edf5/model_lod.glb"
     }
   },
   {
@@ -16640,7 +16808,8 @@
         2.9458546137809756
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_bfbb95c3cb2b4e89a20d3d201b05045f/model_lod.glb"
     }
   },
   {
@@ -16734,7 +16903,8 @@
         0.9197364878654479
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_c6306a6ee23b4302b5f32cd7eabeaaf7/model_lod.glb"
     }
   },
   {
@@ -16782,7 +16952,8 @@
         179.6594818878174
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_c659bd0accab47c6bbe390cf822a2b92/model_lod.glb"
     }
   },
   {
@@ -16865,7 +17036,8 @@
         1.8370324224233627
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_d9ee4f1001af42c0a071a390ba187287/model_lod.glb"
     }
   },
   {
@@ -16913,7 +17085,8 @@
         165.14791793823244
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_dc448c3be0e74f96a55fb475a13433cf/model_lod.glb"
     }
   },
   {
@@ -16961,7 +17134,8 @@
         185.19906837463378
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_e211ffd52a96416e89c0cc415a388d61/model_lod.glb"
     }
   },
   {
@@ -17009,7 +17183,8 @@
         0.9254004120826717
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_e22dbadc81b34b3eb0900edd88eb6cf3/model_lod.glb"
     }
   },
   {
@@ -17057,7 +17232,8 @@
         173.81714279174804
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_f2c29b6947f34237a0bfdc777120ef28/model_lod.glb"
     }
   },
   {
@@ -17105,7 +17281,8 @@
         0.9317031335830689
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_f315bcbab76a4165bcdb0f7398eb487e/model_lod.glb"
     }
   },
   {
@@ -17153,7 +17330,8 @@
         0.9342464637756347
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_f441195585384403abad37d088d836ea/model_lod.glb"
     }
   },
   {
@@ -17201,7 +17379,8 @@
         0.9296555519104004
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_f4c8419309ec461eb14869896da6617e/model_lod.glb"
     }
   },
   {
@@ -17294,7 +17473,8 @@
         167.16686584472657
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_f9a8e3b108f04e998815593f78f163b1/model_lod.glb"
     }
   },
   {
@@ -17342,7 +17522,8 @@
         0.9180531170964239
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/person/sf_fc25681c505e44e98d82644e60650687/model_lod.glb"
     }
   },
   {
@@ -17380,7 +17561,8 @@
         0.9304733872413635
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/clutter/ph_barrel_03/model_lod.glb"
     }
   },
   {
@@ -17419,7 +17601,8 @@
         0.3324945613741875
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/clutter/ph_cardboard_box_01/model_lod.glb"
     }
   },
   {
@@ -17458,7 +17641,8 @@
         0.8107607147097587
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/barrier/ph_concrete_road_barrier/model_lod.glb"
     }
   },
   {
@@ -17497,7 +17681,8 @@
         1.0930375534296037
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/barrier/ph_concrete_road_barrier_02/model_lod.glb"
     }
   },
   {
@@ -17536,7 +17721,8 @@
         0.7972118854522705
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/hydrant/ph_fire_hydrant/model_lod.glb"
     }
   },
   {
@@ -17575,7 +17761,8 @@
         3.171672387123108
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/tree/ph_island_tree_02/model_lod.glb"
     }
   },
   {
@@ -17634,7 +17821,8 @@
         0.9062314629554749
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/trash_can/ph_metal_trash_can/model_lod.glb"
     }
   },
   {
@@ -17751,7 +17939,8 @@
         0.4234694838523865
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/planter/ph_planter_box_01/model_lod.glb"
     }
   },
   {
@@ -17791,7 +17980,8 @@
         0.45100048184394836
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/planter/ph_planter_box_02/model_lod.glb"
     }
   },
   {
@@ -17831,7 +18021,8 @@
         0.8520071005821228
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/planter/ph_planter_box_03/model_lod.glb"
     }
   },
   {
@@ -17871,7 +18062,8 @@
         1.2741314291954038
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/planter/ph_potted_plant_01/model_lod.glb"
     }
   },
   {
@@ -17911,7 +18103,8 @@
         0.7581278097629548
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/planter/ph_potted_plant_02/model_lod.glb"
     }
   },
   {
@@ -18071,7 +18264,8 @@
         3.847197772264481
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/street_lamp/ph_street_lamp_01/model_lod.glb"
     }
   },
   {
@@ -18148,7 +18342,8 @@
         0.5665332078933716
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/clutter/ph_trashbag/model_lod.glb"
     }
   },
   {
@@ -18187,7 +18382,8 @@
         1.0945910215377808
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/utility_box/ph_utility_box_01/model_lod.glb"
     }
   },
   {
@@ -18226,7 +18422,8 @@
         1.0941219329833984
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/utility_box/ph_utility_box_02/model_lod.glb"
     }
   },
   {
@@ -18316,7 +18513,8 @@
         5.143552272319788
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bench/sf_07fb4d364c0c4555a14c86e915542378/model_lod.glb"
     }
   },
   {
@@ -18364,7 +18562,8 @@
         15.116199769973758
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/sign/sf_0b8e907e8508406e8560a7adf495d1de/model_lod.glb"
     }
   },
   {
@@ -18411,7 +18610,8 @@
         0.9189794433116912
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bike_rack/sf_0cdacc4a001842edb54828d91c93034b/model_lod.glb"
     }
   },
   {
@@ -18504,7 +18704,8 @@
         4508.6982421875
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bollard/sf_1ccd0c761fc744a3a62e168044a9d2eb/model_lod.glb"
     }
   },
   {
@@ -18598,7 +18799,8 @@
         75.99696201324463
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bench/sf_1ddafec2fda5430697aaf403b3deba96/model_lod.glb"
     }
   },
   {
@@ -18691,7 +18893,8 @@
         0.9130574464797974
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bike_rack/sf_2a186a5f81c54663895af9d263b62474/model_lod.glb"
     }
   },
   {
@@ -18739,7 +18942,8 @@
         6.53655481338501
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/sign/sf_3e35c76a6ee24d759e39edc2f90677e1/model_lod.glb"
     }
   },
   {
@@ -18882,7 +19086,8 @@
         0.9190524220466614
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bike_rack/sf_678963e40e134fd59838d268c4485098/model_lod.glb"
     }
   },
   {
@@ -18980,7 +19185,8 @@
       "paint_materials": [
         "concrete-bin_u1_v1"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/trash_can/sf_8166f60247344c47b9354b6b3730e38d/model_lod.glb"
     }
   },
   {
@@ -19028,7 +19234,8 @@
         0.6586471796035767
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bench/sf_84426d6537ac4cdc837d602ccabe7036/model_lod.glb"
     }
   },
   {
@@ -19075,7 +19282,8 @@
         0.9174043536186218
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bike_rack/sf_8c8fd4fa06eb4b1c8db5bd3584892f3c/model_lod.glb"
     }
   },
   {
@@ -19116,7 +19324,8 @@
         0.9980042576789856
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bollard/sf_9b9db79ae21c4e118423efae658e7fb7/model_lod.glb"
     }
   },
   {
@@ -19163,7 +19372,8 @@
         0.9233254194259644
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bike_rack/sf_a37c9af8263c4004bc3d00619a26a52a/model_lod.glb"
     }
   },
   {
@@ -19205,7 +19415,8 @@
         1.208115205168724
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bollard/sf_a9070cd0cb03458f808313c3de401790/model_lod.glb"
     }
   },
   {
@@ -19250,7 +19461,8 @@
         0.8500002026557922
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bollard/sf_aec0c2bf563546518bf60237cc023bbd/model_lod.glb"
     }
   },
   {
@@ -19394,7 +19606,8 @@
         1.2925200462341309
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/trash_can/sf_c1f1e7f92d05444f82301fe23c1ebcb3/model_lod.glb"
     }
   },
   {
@@ -19486,7 +19699,8 @@
         0.7455941411852837
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/trash_can/sf_d1d49be0c5d94b84bc722b525ee6cfce/model_lod.glb"
     }
   },
   {
@@ -19534,7 +19748,8 @@
         0.1651554623246193
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bench/sf_d3abaaefbe434c0f9fe2c67ab3d5b710/model_lod.glb"
     }
   },
   {
@@ -19630,7 +19845,8 @@
         0.3447211980819702
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bench/sf_d9014318124c4013a3bd49cfd69e8b77/model_lod.glb"
     }
   },
   {
@@ -19724,7 +19940,8 @@
         3.211010456085205
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/sign/sf_e8a1cfe8e0254e4e8b9edaf96c23e259/model_lod.glb"
     }
   },
   {
@@ -19772,7 +19989,8 @@
         12.018623008728026
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/bollard/sf_f475b7954bae4acdb00183171744aece/model_lod.glb"
     }
   },
   {
@@ -19820,7 +20038,8 @@
         113.08556365966797
       ],
       "paint_materials": [],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/trash_can/sf_f61aeec14ff441abb0f6add5485a2e90/model_lod.glb"
     }
   },
   {
@@ -19870,7 +20089,8 @@
       "paint_materials": [
         "Color_C20"
       ],
-      "textured": true
+      "textured": true,
+      "lod": "models/prop/trash_can/sf_fd8b772552444e4e8b2afe2254f4ed20/model_lod.glb"
     }
   },
   {
