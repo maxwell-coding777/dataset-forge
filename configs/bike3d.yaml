@@ -114,7 +114,7 @@ render3d:
   max_elevation:            # vu de côté : angle max (degrés) de la visée sous l'horizontale ; au-delà, vélo vu de dessus
     bicycle: 55
   min_wheel_visibility: 0.5 # chaque roue visible à 50 % au moins (occlusion, bord d'image)
-  min_legibility: 0.025     # contraste local médian du vélo dans l'image finale (0-1) ; dessous :
+  min_legibility: 0.04      # contraste local médian du vélo dans l'image finale (0-1) ; dessous :
                             # vélo noyé (contre-jour, nuit...) -> image entière rejetée, nouvelle prise de vue
                             # (filet de sécurité : jamais de boîte retirée sur un vélo visible)
   max_object_motion_px: 1.5 # traînée max d'un vélo annoté (px image finale) : vitesse bornée selon distance et pose
