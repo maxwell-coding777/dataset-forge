@@ -61,7 +61,14 @@ scene3d_options:
     edge_weeds: true        # herbes folles le long des bordures et au pied des façades
     bushes: true            # massifs irréguliers (bords de trottoir, pied de façade, lisière de parc)
     facades: true           # encadrements, portes, balcons, auvents, gouttières, climatiseurs
-    street_details: true    # regards, bacs, bornes, déchets (jamais de vélo garé : faux négatif)   # cyclistes en file ou côte à côte (même voie, même sens) # vélo à contresens sur la piste : deux vélos qui se croisent
+    street_details: true    # regards, bacs, bornes, déchets (jamais de vélo garé : faux négatif)
+  ground:                   # sol (render3d/ground.py) : ce que le test réel / synthétique a montré qui manquait
+    grime: true             # taches à plusieurs échelles, salissure, grain, fissures, humidité, sur TOUS les sols
+    debris: true            # feuilles (5-12 cm) et gravillons (1-4 cm) en 3D, en plaques
+    leaf_density: 220       # feuilles / m² dans les plaques (x saison : plus en parc, en automne)
+    gravel_density: 80
+    canopy_shadows: true    # ombres de feuillage tachetées par temps ensoleillé
+    canopy_probability: 0.5   # cyclistes en file ou côte à côte (même voie, même sens) # vélo à contresens sur la piste : deux vélos qui se croisent
   # Contexte NON annoté : rend les scènes réalistes et apprend au modèle ce qui n'est pas un vélo.
   # count : [min, max] par image ; zones : où ils apparaissent (poids relatifs)
   distractors:

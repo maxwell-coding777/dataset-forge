@@ -540,7 +540,8 @@ def pixel_to_ground(cam, u: float, v: float) -> Vector | None:
 
 
 def clear_camera_surroundings(cam, radius: float = 6.0, keep=("road", "bike_lane", "curb", "sidewalk", "verge", "plane",
-                                                              "grass_emitter")):
+                                                              "grass_emitter", "canopy_shadow", "debris_leaf",
+                                                              "debris_gravel")):
     """Supprime le décor qui contient la caméra ou la touche presque (caméra dans un bâtiment, arbre collé à l'objectif)."""
     c = cam.matrix_world.translation
     bpy.context.view_layer.update()

@@ -487,6 +487,10 @@ class Renderer3D:
             from . import scene3d as _s3
             from .dressing import dress
             p["dressing"] = dress(p, rng, zones, cam, list(_s3.BUILDINGS), dress_opts)
+        ground_opts = cfg.scene3d_options.get("ground")
+        if ground_opts:  # sol : usure, feuilles et gravillons en 3D, ombres de feuillage
+            from .ground import ground_detail
+            p["ground"] = ground_detail(p, rng, zones, cam, ground_opts)
         clear_camera_surroundings(cam)
         # Suréchantillonnage : l'optique est simulée à haute résolution, puis l'image est
         # intégrée sur les pixels du capteur (effects.downsample) ; les boîtes restent en pixels cibles.
