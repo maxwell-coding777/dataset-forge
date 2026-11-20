@@ -100,6 +100,63 @@ def _rotate(arm, name, axis_world: Vector, angle: float):
     bpy.context.view_layer.update()
 
 
+_FINGERS = ("thumb", "index", "middle", "ring", "pinky", "little")
+
+
+def _finger_chains(arm, hand: str) -> dict:
+    """Chaînes de phalanges sous l'os de la main : {doigt: [os de la base vers le bout]}."""
+    out = {}
+    for c in arm.pose.bones[hand].children:
+        f = next((f for f in _FINGERS if f in c.name.lower()), None)
+        if f is None:
+            continue
+        chain, b = [], c
+        while b is not None:
+            chain.append(b.name)
+            kids = [k for k in b.children if f in k.name.lower()]
+            b = kids[0] if kids else None
+        out[f] = chain
+    return out
+
+
+def _grip_hand(arm, rig, s: str, sg: int, fwd_w: Vector, up_w: Vector, side_w: Vector):
+    """Main posée sur la poignée : orientée vers l'avant et le bas, paume vers le bas (axe index -> auriculaire
+    vers l'extérieur), doigts repliés autour du guidon, pouce dessous. Sans phalanges : orientation seule."""
+    hand = rig[f"hand_{s}"]
+    chains = _finger_chains(arm, hand)
+    mid = chains.get("middle") or chains.get("index")
+    _aim(arm, hand, fwd_w - up_w * 0.45, ref=mid[0] if mid else None)
+    # Rotation autour de l'axe de la main : index -> auriculaire = extérieur (+ côté gauche pour la main gauche)
+    a, b = chains.get("index"), chains.get("pinky") or chains.get("little") or chains.get("ring")
+    if a and b:
+        h0 = _bone_world(arm, hand)
+        axis = ((_bone_world(arm, mid[0]) if mid else _bone_world(arm, hand, tail=True)) - h0).normalized()
+        across = _bone_world(arm, b[0]) - _bone_world(arm, a[0])
+        want = side_w * sg
+        ac = (across - axis * across.dot(axis)).normalized()
+        wt = (want - axis * want.dot(axis)).normalized()
+        ang = math.atan2(axis.dot(ac.cross(wt)), ac.dot(wt))
+        _rotate(arm, hand, axis, ang)
+    # Doigts repliés autour du guidon (rotation de chaque phalange vers la paume, c.-à-d. vers le bas)
+    for f, chain in chains.items():
+        if f == "thumb":
+            continue
+        for name in chain[:3]:
+            seg = _bone_world(arm, name, tail=True) - _bone_world(arm, name)
+            if seg.length < 1e-6:
+                continue
+            ax = seg.cross(-up_w)  # axe qui fait tourner la phalange vers le bas
+            if ax.length < 1e-6:
+                continue
+            _rotate(arm, name, ax.normalized(), math.radians(55))
+    if chains.get("thumb"):  # pouce sous le guidon
+        name = chains["thumb"][0]
+        seg = _bone_world(arm, name, tail=True) - _bone_world(arm, name)
+        ax = seg.cross(-up_w)
+        if ax.length > 1e-6:
+            _rotate(arm, name, ax.normalized(), math.radians(35))
+
+
 def _two_bone(arm, upper: str, lower: str, end: str, target: Vector, hint: Vector) -> float:
     """Pose analytique d'un membre à deux segments (articulations = têtes de `upper`, `lower`, `end`) :
     articulation du milieu dans le plan (racine, cible, `hint`), côté `hint`. Renvoie l'écart restant (m)."""
@@ -194,6 +251,7 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
         pedals = {s: w @ (bb + Vector((math.cos(ph) * crank, 0.12 * sg, math.sin(ph) * crank + 0.04)))
                   for s, sg, ph in (("l", 1, phase), ("r", -1, phase + math.pi))}
     grips = {s: w @ (bar + Vector((-0.02, 0.21 * sg, 0.01))) for s, sg in (("l", 1), ("r", -1))}
+    bar_w = {s: g for s, g in grips.items()}  # point de la poignée (le poignet sera juste derrière et au-dessus)
     fwd_w = (w.to_3x3() @ Vector((1, 0, 0))).normalized()
     up_w = (w.to_3x3() @ Vector((0, 0, 1))).normalized()
     side_w = up_w.cross(fwd_w).normalized()  # vers la gauche du cycliste
@@ -221,8 +279,10 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
         _aim(arm, rig[f"foot_{s}"], fwd_w - up_w * 0.2)
     for s, sg in (("l", 1), ("r", -1)):
         elbow_hint = -fwd_w * 0.35 - up_w * 1.0 + side_w * 0.55 * sg
-        miss = max(miss, _two_bone(arm, *_joints(rig, "arm", s), grips[s], elbow_hint))
-        _aim(arm, rig[f"hand_{s}"], fwd_w - up_w * 0.25)
+        # Poignet : en arrière et au-dessus de la poignée -> la paume se pose sur le guidon au lieu de le dépasser
+        wrist = bar_w[s] - fwd_w * 0.06 + up_w * 0.035
+        miss = max(miss, _two_bone(arm, *_joints(rig, "arm", s), wrist, elbow_hint))
+        _grip_hand(arm, rig, s, sg, fwd_w, up_w, side_w)
     # Tête : on compense l'inclinaison du buste (cou 60 %, tête 35 %) pour garder le regard vers l'avant.
     # Rotation relative autour de l'axe des épaules : indépendante de l'orientation propre des os.
     tilt = lean + total
