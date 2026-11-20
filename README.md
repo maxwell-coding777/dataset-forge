@@ -72,13 +72,15 @@ Il donne ensuite :
 
 *Images capteur : en bleu les zones jugées réelles, en rouge celles prises pour du synthétique.*
 
-Sur les 8 images de calibration, le test a guidé le réglage de la chaîne capteur. L'AUC est passée de **0,88 à 0,78** grâce à quatre changements :
-- moins de bruit ;
-- un **débruitage d'ISP** (`camera.denoise`), qui lisse les aplats et garde les contours ;
-- une netteté peu accentuée ;
-- moins de compression.
+Sur les 8 images de calibration, le test a guidé deux séries de corrections.
 
-Les réglages sont faits sur les rendus propres, sans re-rendre. Le reste de l'écart vient surtout du **contenu** : nos scènes ont trop de grandes surfaces planes sans détail. Avec 8 images seulement, c'est une indication. Une vidéo du capteur, dont on extrait des centaines d'images, rendrait la mesure fiable.
+| Étape | AUC |
+|---|---|
+| Départ | 0,88 |
+| Chaîne capteur : moins de bruit, **débruitage d'ISP** (`camera.denoise`), netteté peu accentuée, moins de compression | 0,78 |
+| **Sol réaliste** (`scene3d_options.ground`) : usure sur tous les sols (taches, grain, fissures, humidité), feuilles et gravillons en 3D, ombres de feuillage | 0,74 |
+
+Les réglages de la chaîne capteur sont testés en ré-appliquant la dégradation aux rendus propres, sans re-rendre. Un flou plus faible ou une netteté plus forte **creusent** l'écart, jusqu'à 0,94 : la netteté apparente des images capteur vient de leur contenu (tapis de feuilles très contrasté), pas de l'optique. Avec 8 images prises dans peu de lieux, les écarts de ±0,03 relèvent du bruit de mesure. Une vidéo du capteur, dont on extrait des centaines d'images, rendrait la mesure plus fine.
 
 ### Taille minimale des objets annotés
 
@@ -118,6 +120,7 @@ uv run dataset-forge-sensor --ref <images capteur> --gen output/bike_qqvga/image
 | **Météo** | `clear` (ombres dures), `overcast` (lumière diffuse), `rain` (sol mouillé, flaques, traînées de pluie, voile), `fog` (brouillard selon la profondeur réelle), `dusk` (soleil rasant, scène sombre) ; ciel HDRI choisi par tags, gain capteur plus fort quand il fait sombre | `scene3d.weather`, `scene3d_options.weather_effects` |
 | Vélos variés | ~70 vrais modèles (ville, hollandais, électrique, pliant, cargo, route, VTT, vintage) + vélos procéduraux de 5 types (ville à cadre ouvert, commuter, route, VTT, cargo) avec garde-boue, porte-bagages, sacoche, panier ; cyclistes plus ou moins penchés, casques, sacs à dos | `real_asset_ratio`, `configs/assets_bike.yaml` |
 | Cyclistes en groupe | en file ou côte à côte, même voie et même sens | `group_probability` |
+| **Sol réaliste** | couche d'usure sur tous les sols (taches à trois échelles, grain, fissures, humidité), feuilles et gravillons en 3D en plaques, ombres de feuillage par temps ensoleillé | `scene3d_options.ground` |
 | Sols photographiques | textures d'allées (gravier) et de sols de parc (feuilles, terre), en plus des routes, trottoirs et façades | rôles `path`, `ground` |
 | **Cyclistes réalistes** | vrais scans de personnes riggés (squelettes Renderpeople ou Mixamo) posés sur le vélo par un **calcul analytique** : chaque membre est résolu en deux segments (genou vers l'avant, coude vers le bas et l'arrière), et chaque os est orienté en espace monde vers l'articulation suivante, indépendamment des axes propres au squelette. Bassin sur la selle, pieds sur les pédales, mains au guidon, buste penché selon le vélo, regard vers l'avant. Contrôle qualité : la pose est rejetée si un pied ou une main manque sa cible, si la taille debout sort de 1,45-2,1 m, ou si un genou est mal placé. Dans ce cas, cycliste procédural | `render3d.real_rider_ratio` (0,85) |
 
