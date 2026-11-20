@@ -53,6 +53,22 @@ WEATHER = {
 }
 
 
+def legibility(arr: np.ndarray, pts: np.ndarray, sigma: float = 2.5) -> float:
+    """Contraste local médian aux pixels du vélo : |image - fond local flouté| (intensité 0-1).
+
+    `pts` : points visibles du vélo en pixels de l'image finale. Mesure ce qu'un détecteur voit vraiment :
+    un vélo noyé dans le brouillard, le flou ou un contre-jour donne une valeur proche du bruit.
+    """
+    if len(pts) == 0:
+        return 0.0
+    g = arr.mean(axis=2, keepdims=True) if arr.ndim == 3 else arr[..., None]
+    from ..effects import _gauss
+    d = np.abs(g - _gauss(g, sigma))[..., 0]
+    h, w = d.shape
+    ij = np.unique(np.stack([np.clip(pts[:, 1].astype(int), 0, h - 1), np.clip(pts[:, 0].astype(int), 0, w - 1)], 1), axis=0)
+    return float(np.median(d[ij[:, 0], ij[:, 1]]))
+
+
 def apply_weather(plan: ImagePlan, overrides: dict | None = None) -> dict:
     """Applique `scene3d.weather` au plan (paramètres de scène et du capteur), valeurs tracées dans le manifeste.
 
@@ -97,6 +113,7 @@ APPROX_DIMS = {"moped": (1.15, 1.75), "person": (1.72, 0.5), "bicycle": (1.05, 1
 
 class Renderer3D:
     skip_if_empty = False  # positionné par le moteur : True quand une image sans objet sera de toute façon rejetée
+    reject_illegible = False  # positionné par le moteur : True quand une autre prise de vue reste possible
 
     def __init__(self, cfg):
         self.cfg = cfg
@@ -405,6 +422,7 @@ class Renderer3D:
         sel = pts if len(pts) <= 600 else [pts[i] for i in rng.choice(len(pts), 600, replace=False)]
         origin = cam.matrix_world.translation
         xs, ys, inframe, visible = [], [], 0, 0
+        vx, vy = [], []  # points du vélo vus par la caméra (lisibilité dans l'image finale)
         wheel = None
         if root is not None:
             inv = root.matrix_world.inverted()
@@ -431,17 +449,22 @@ class Renderer3D:
             hit, loc, _, _, obj, _ = sc.ray_cast(depsgraph, origin, d.normalized(), distance=d.length + 0.05)
             if not hit or obj.name in names or (loc - origin).length >= d.length - 0.03:
                 visible += 1
+                vx.append(c.x * W)
+                vy.append((1 - c.y) * H)
                 if wheel is not None:
                     wvis[wheel[i]] += 1
         if not xs or inframe == 0:
             return None
         if self._distortion > 0:  # même distorsion que l'image (effects.distort_image)
             xs, ys = (list(v) for v in distort_points(np.array(xs), np.array(ys), (W, H), self._distortion))
+            if vx:
+                vx, vy = (list(v) for v in distort_points(np.array(vx), np.array(vy), (W, H), self._distortion))
         x0, x1 = max(0.0, min(xs)), min(float(W), max(xs))
         y0, y1 = max(0.0, min(ys)), min(float(H), max(ys))
         if x1 - x0 < 1 or y1 - y0 < 1:
             return None
         wheels = min(wvis[1] / max(wtot[1], 1), wvis[2] / max(wtot[2], 1)) if wheel is not None else None
+        self._last_visible_pts = np.array([vx, vy]).T if vx else np.zeros((0, 2))
         return (x0, y0, x1, y1), visible / inframe, 1 - inframe / len(sel), wheels
 
     # ------------------------------------------------------------------
@@ -620,6 +643,8 @@ class Renderer3D:
         bpy.context.view_layer.update()
         depsgraph = bpy.context.evaluated_depsgraph_get()
         boxes, rendered, ignored = [], [], 0
+        leg_pts = {}  # indice de boîte -> points visibles du vélo (pixels de l'image finale)
+        rendered_of = {}  # indice de boîte -> indice dans `rendered`
         gx, gy = cfg.position_grid
         min_vis, min_px = cfg.render3d.get("min_visibility", 0.15), cfg.render3d.get("min_box_px", 4)
         drop = cfg.render3d.get("drop_ignored", True)
@@ -650,6 +675,8 @@ class Renderer3D:
                 continue
             boxes.append(bx)
             if ok:
+                leg_pts[len(boxes) - 1] = self._last_visible_pts
+                rendered_of[len(boxes) - 1] = len(rendered)
                 cx, cy = (x0 + x1) / 2 / W, (y0 + y1) / 2 / H
                 size = frac
                 sb = int(np.clip(np.searchsorted(cfg.size_bins, size) - 1, 0, len(cfg.size_bins) - 2))
@@ -676,6 +703,22 @@ class Renderer3D:
         arr = np.asarray(Image.open(out).convert("RGB"), dtype=np.float32) / 255.0
         depth = self._depth_grid(cam) if plan.camera.get("fog_visibility", 0) > 0 else None
         arr = apply_camera(arr, plan.camera, rng, mono=cfg.color_mode == "grayscale", size=(W, H), depth=depth)
+        # Lisibilité : contraste du vélo avec son voisinage immédiat, mesuré sur ses propres pixels dans
+        # l'image dégradée. Brouillard, contre-jour, flou de bougé : un vélo annoté mais invisible apprend au
+        # modèle à voir des vélos là où il n'y a rien. Image rejetée (nouvelle prise de vue) sous le seuil.
+        min_leg = cfg.render3d.get("min_legibility")
+        legs = {i: legibility(arr, pts) for i, pts in leg_pts.items()}
+        p["legibility"] = [round(v, 4) for v in legs.values()]
+        bad = [i for i, v in legs.items() if min_leg is not None and v < min_leg]
+        if bad:
+            if self.reject_illegible:
+                p["rejected"] = "illegible"
+                plan.params["assets"] = sorted(set(used))
+                return Sample(None, boxes, plan, rendered)
+            for i in bad:  # dernière prise de vue possible : le vélo illisible n'est pas compté
+                boxes[i].ignore = True
+            drop_r = {rendered_of[i] for i in bad}
+            rendered = [r for j, r in enumerate(rendered) if j not in drop_r]
         img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
         if cfg.color_mode == "grayscale":
             img = img.convert("L")

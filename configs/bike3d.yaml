@@ -130,7 +130,7 @@ camera:
   vignette:       {type: uniform, low: 0.4, high: 0.8}
   vignette_power: {type: uniform, low: 1.6, high: 2.6}
   blur_sigma:     {type: uniform, low: 0.4, high: 1.2}
-  motion_px:      {type: uniform, low: -4.0, high: 4.0}    # bougé caméra ; < 1 px = aucun
+  motion_px:      {type: uniform, low: -2.5, high: 2.5}    # bougé caméra ; < 1 px = aucun (4 px rendait le vélo illisible)
   motion_blur:    {type: constant, value: false}
   exposure:       {type: constant, value: 1.0}
   ae_target:      {type: uniform, low: 0.32, high: 0.68}   # haut de plage : ciel et sols clairs brûlés, comme le capteur

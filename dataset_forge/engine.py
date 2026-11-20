@@ -136,16 +136,18 @@ class DatasetEngine:
                 # Si une image vide sera rejetée, le rendu 3D s'arrête avant Cycles (gain de temps)
                 if hasattr(self.renderer, "skip_if_empty"):
                     self.renderer.skip_if_empty = not allow_empty and e < empty_tries
+                if hasattr(self.renderer, "reject_illegible"):
+                    self.renderer.reject_illegible = e < empty_tries
                 for attempt in range(retries + 1):
                     plan = self.planner.plan(i)
                     if e > 0:
                         self._redraw_camera(plan, e)
                     sample = self.renderer.render(plan)
-                    if sample.image is None:  # abandonnée avant le rendu (vide) : prise de vue suivante
+                    if sample.image is None:  # abandonnée (vide ou vélo illisible) : prise de vue suivante
                         break
                     if self.dedup is None or self.dedup.accept(sample.image) or attempt == retries:
                         break
-                if allow_empty or sample.boxes or e == empty_tries:
+                if sample.image is not None and (allow_empty or sample.boxes or e == empty_tries):
                     break
             # Les quotas ne comptent que les objets réellement rendus
             plan.objects = sample.rendered
