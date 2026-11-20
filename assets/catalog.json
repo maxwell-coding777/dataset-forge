@@ -15623,6 +15623,61 @@
     }
   },
   {
+    "id": "sf_0bbafaaffefe477eae9ec20f67cf4883",
+    "kind": "model",
+    "path": "models/person/sf_0bbafaaffefe477eae9ec20f67cf4883/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "sixonetwo",
+    "url": "https://sketchfab.com/3d-models/none-0bbafaaffefe477eae9ec20f67cf4883",
+    "tags": [
+      "unreal",
+      "rig",
+      "4k",
+      "photoreal",
+      "character",
+      "game",
+      "scan",
+      "person"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Rigged Game Character 1",
+      "faces_src": 68443
+    }
+  },
+  {
+    "id": "sf_0bd169adb13346e08dd1c88ca0e46ed3",
+    "kind": "model",
+    "path": "models/person/sf_0bd169adb13346e08dd1c88ca0e46ed3/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "avatar-create",
+    "url": "https://sketchfab.com/3d-models/none-0bd169adb13346e08dd1c88ca0e46ed3",
+    "tags": [
+      "japan",
+      "people",
+      "character",
+      "3dscan",
+      "man",
+      "human",
+      "male",
+      "rigged",
+      "japanese"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Kuratchi (JAPAN)",
+      "faces_src": 46260
+    }
+  },
+  {
     "id": "sf_0cb49eca498e4ce1b44d271a98d07148",
     "kind": "model",
     "path": "models/person/sf_0cb49eca498e4ce1b44d271a98d07148/model.glb",
@@ -15765,6 +15820,192 @@
     }
   },
   {
+    "id": "sf_14d3dd2000cf46cca34a4f5fc621ce74",
+    "kind": "model",
+    "path": "models/person/sf_14d3dd2000cf46cca34a4f5fc621ce74/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "sthaarpit",
+    "url": "https://sketchfab.com/3d-models/none-14d3dd2000cf46cca34a4f5fc621ce74",
+    "tags": [
+      "suit",
+      "avatar",
+      "agent",
+      "unreal",
+      "rig",
+      "ready",
+      "business",
+      "npc",
+      "t-pose",
+      "realistic"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.04 hors (1.6, 8.0)",
+    "stats": {
+      "name": "Male Character in Suit",
+      "faces_src": 97517,
+      "tris": 97595,
+      "dims_raw": [
+        1.7133,
+        0.2599,
+        1.779
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8566309109330177,
+        -0.1432203881442547,
+        0.016234729439020157
+      ],
+      "hi": [
+        0.8566321209073068,
+        0.11667628549039367,
+        1.7952693343162536
+      ],
+      "paint_materials": [
+        "AvatarEyelashes"
+      ],
+      "textured": true,
+      "lod": "models/person/sf_14d3dd2000cf46cca34a4f5fc621ce74/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_18d569ebe47e48109941a17db5eeec8c",
+    "kind": "model",
+    "path": "models/person/sf_18d569ebe47e48109941a17db5eeec8c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "edu",
+    "url": "https://sketchfab.com/3d-models/none-18d569ebe47e48109941a17db5eeec8c",
+    "tags": [
+      "realistic-gameasset",
+      "gamereadymodel",
+      "rigged-character"
+    ],
+    "status": "rejected",
+    "reason": "manuel : aspect de mannequin uniforme",
+    "stats": {
+      "name": "brown man character",
+      "faces_src": 18066,
+      "tris": 18146,
+      "dims_raw": [
+        2.0951,
+        0.5738,
+        3.0151
+      ],
+      "rot90": false,
+      "lo": [
+        -1.0470614051818847,
+        -0.28518369793891907,
+        0.014180111475288868
+      ],
+      "hi": [
+        1.0480121564865112,
+        0.28858521580696106,
+        3.0292881298065186
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_18d569ebe47e48109941a17db5eeec8c/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_1acdfe07029a4b94a08574e4a46986bf",
+    "kind": "model",
+    "path": "models/person/sf_1acdfe07029a4b94a08574e4a46986bf/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "AnymonUsSub",
+    "url": "https://sketchfab.com/3d-models/none-1acdfe07029a4b94a08574e4a46986bf",
+    "tags": [
+      "casual",
+      "character",
+      "casualcharacters"
+    ],
+    "status": "rejected",
+    "reason": "manuel : pas de squelette exploitable, pose de T-pose",
+    "stats": {
+      "name": "Rigged Character",
+      "faces_src": 15680,
+      "tris": 15760,
+      "dims_raw": [
+        2.0494,
+        0.4644,
+        1.7963
+      ],
+      "rot90": false,
+      "lo": [
+        -1.02522611618042,
+        -0.235124087408185,
+        -0.12813415512442589
+      ],
+      "hi": [
+        1.024198293685913,
+        0.2292390912771225,
+        1.668143247961998
+      ],
+      "paint_materials": [
+        "Scene_-_Root"
+      ],
+      "textured": false,
+      "lod": "models/person/sf_1acdfe07029a4b94a08574e4a46986bf/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_1cce3c0410634a9497fec3afc1fb8eda",
+    "kind": "model",
+    "path": "models/person/sf_1cce3c0410634a9497fec3afc1fb8eda/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "xander.dice",
+    "url": "https://sketchfab.com/3d-models/none-1cce3c0410634a9497fec3afc1fb8eda",
+    "tags": [
+      "rig",
+      "t-pose",
+      "fbx",
+      "realistic",
+      "woman",
+      "realism",
+      "free3dmodel",
+      "tpose",
+      "downloadable",
+      "armature"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.09 hors (1.6, 8.0)",
+    "stats": {
+      "name": "Valery tpose blender rigged woman",
+      "faces_src": 31301,
+      "tris": 31381,
+      "dims_raw": [
+        1.6486,
+        0.4483,
+        1.795
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8239161062240601,
+        -0.205780478566885,
+        0.0002788485236669662
+      ],
+      "hi": [
+        0.8246427080035209,
+        0.2425452949851751,
+        1.7952941358089447
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_1cce3c0410634a9497fec3afc1fb8eda/model_lod.glb"
+    }
+  },
+  {
     "id": "sf_2167ea12cc2c4e9495a1a20f1d2edadb",
     "kind": "model",
     "path": "models/person/sf_2167ea12cc2c4e9495a1a20f1d2edadb/model.glb",
@@ -15802,6 +16043,139 @@
       ],
       "textured": true,
       "lod": "models/person/sf_2167ea12cc2c4e9495a1a20f1d2edadb/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_304bad7d4e9b4addacb68c83e1a322cb",
+    "kind": "model",
+    "path": "models/person/sf_304bad7d4e9b4addacb68c83e1a322cb/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "NABEEL619",
+    "url": "https://sketchfab.com/3d-models/none-304bad7d4e9b4addacb68c83e1a322cb",
+    "tags": [
+      "cute",
+      "3dart",
+      "girls",
+      "new",
+      "arabic",
+      "arabian",
+      "casual",
+      "mans",
+      "createdwithai",
+      "casualclothes"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Casual Man -RIGGED-",
+      "faces_src": 12296,
+      "tris": 12376,
+      "dims_raw": [
+        1.0443,
+        0.3586,
+        1.8207
+      ],
+      "rot90": false,
+      "lo": [
+        -0.5221768581867218,
+        -0.22807468175888063,
+        0.007808104623109102
+      ],
+      "hi": [
+        0.5221702420711517,
+        0.13051511585712433,
+        1.8285057473182678
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_304bad7d4e9b4addacb68c83e1a322cb/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_32ca79bf7c4043dcbc36d28b22436303",
+    "kind": "model",
+    "path": "models/person/sf_32ca79bf7c4043dcbc36d28b22436303/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Loves_Art",
+    "url": "https://sketchfab.com/3d-models/none-32ca79bf7c4043dcbc36d28b22436303",
+    "tags": [
+      "body",
+      "base",
+      "miss",
+      "mesh",
+      "figure",
+      "walking",
+      "original",
+      "type",
+      "galaxy",
+      "woman"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Miss Galaxy",
+      "faces_src": 49788
+    }
+  },
+  {
+    "id": "sf_34929ebd065145209f4ee1f0863aecf6",
+    "kind": "model",
+    "path": "models/person/sf_34929ebd065145209f4ee1f0863aecf6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Shockwave7",
+    "url": "https://sketchfab.com/3d-models/none-34929ebd065145209f4ee1f0863aecf6",
+    "tags": [
+      "fanart",
+      "culture",
+      "fbx",
+      "realistic",
+      "celebrity",
+      "popular",
+      "rapper",
+      "90s",
+      "tupac-shakur",
+      "animatedcharacter"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personne réelle identifiable",
+    "stats": {
+      "name": "2PAC ANIMATED",
+      "faces_src": 37556
+    }
+  },
+  {
+    "id": "sf_3972bc5d690147b98251b4753c85d111",
+    "kind": "model",
+    "path": "models/person/sf_3972bc5d690147b98251b4753c85d111/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Darth Iron",
+    "url": "https://sketchfab.com/3d-models/none-3972bc5d690147b98251b4753c85d111",
+    "tags": [
+      "stark",
+      "tony",
+      "ironman",
+      "obj",
+      "avengers",
+      "fbx",
+      "blender"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Iron-man-with no rig",
+      "faces_src": 11714
     }
   },
   {
@@ -15854,6 +16228,55 @@
     }
   },
   {
+    "id": "sf_3cff4eb8fe204564aea0c1d1ebef92b6",
+    "kind": "model",
+    "path": "models/person/sf_3cff4eb8fe204564aea0c1d1ebef92b6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "PropShop™",
+    "url": "https://sketchfab.com/3d-models/none-3cff4eb8fe204564aea0c1d1ebef92b6",
+    "tags": [
+      "office",
+      "buisness",
+      "worker",
+      "corporate",
+      "reception",
+      "waiter",
+      "coated",
+      "3d",
+      "man",
+      "male"
+    ],
+    "status": "rejected",
+    "reason": "manuel : pas de squelette exploitable, pose de T-pose",
+    "stats": {
+      "name": "Business man",
+      "faces_src": 17308,
+      "tris": 17308,
+      "dims_raw": [
+        1.7972,
+        0.3543,
+        1.86
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8984363153576851,
+        -0.2185514248907566,
+        -0.014178871852345764
+      ],
+      "hi": [
+        0.8987329602241516,
+        0.1357191290706396,
+        1.8457821875810623
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_3cff4eb8fe204564aea0c1d1ebef92b6/model_lod.glb"
+    }
+  },
+  {
     "id": "sf_3d6c7bcbd19442f1a787ba4b3d75c2e5",
     "kind": "model",
     "path": "models/person/sf_3d6c7bcbd19442f1a787ba4b3d75c2e5/model.glb",
@@ -15903,6 +16326,60 @@
     }
   },
   {
+    "id": "sf_3ec2690424cf4528b72da6b58c70b4da",
+    "kind": "model",
+    "path": "models/person/sf_3ec2690424cf4528b72da6b58c70b4da/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Konstantin Martens",
+    "url": "https://sketchfab.com/3d-models/none-3ec2690424cf4528b72da6b58c70b4da",
+    "tags": [
+      "people",
+      "3dscanning",
+      "woman",
+      "3dscan",
+      "female",
+      "animated"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Female Head 3D Scan - Animation Test",
+      "faces_src": 27298
+    }
+  },
+  {
+    "id": "sf_497c7cd463ee412ea8b64e1f0dda9f7d",
+    "kind": "model",
+    "path": "models/person/sf_497c7cd463ee412ea8b64e1f0dda9f7d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Ok Nerd",
+    "url": "https://sketchfab.com/3d-models/none-497c7cd463ee412ea8b64e1f0dda9f7d",
+    "tags": [
+      "custom",
+      "people",
+      "bone",
+      "girls",
+      "woman",
+      "beutifull",
+      "sudden",
+      "woman3d",
+      "character",
+      "girl"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Sudden Attack 2 - Female",
+      "faces_src": 16030
+    }
+  },
+  {
     "id": "sf_5649a7ed32a0480d9c9495c1425ae85d",
     "kind": "model",
     "path": "models/person/sf_5649a7ed32a0480d9c9495c1425ae85d/model.glb",
@@ -15939,6 +16416,48 @@
         "modddif_material_1"
       ],
       "textured": true
+    }
+  },
+  {
+    "id": "sf_626fa2746c4a40b1b3c48f8e7fc511b5",
+    "kind": "model",
+    "path": "models/person/sf_626fa2746c4a40b1b3c48f8e7fc511b5/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "edu",
+    "url": "https://sketchfab.com/3d-models/none-626fa2746c4a40b1b3c48f8e7fc511b5",
+    "tags": [
+      "realistic-gameasset",
+      "gamereadymodel",
+      "rigged-character"
+    ],
+    "status": "rejected",
+    "reason": "manuel : cycliste : pose refusée par le contrôle qualité",
+    "stats": {
+      "name": "male clothed in work suit",
+      "faces_src": 36976,
+      "tris": 37056,
+      "dims_raw": [
+        1.8589,
+        0.3874,
+        1.7685
+      ],
+      "rot90": false,
+      "lo": [
+        -0.929625928401947,
+        -0.19954411685466766,
+        -0.003501101839356124
+      ],
+      "hi": [
+        0.9293066263198853,
+        0.1878981618583203,
+        1.7649877279996873
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_626fa2746c4a40b1b3c48f8e7fc511b5/model_lod.glb"
     }
   },
   {
@@ -16037,6 +16556,85 @@
       "paint_materials": [],
       "textured": true,
       "lod": "models/person/sf_6698bd7508e5455792727db127ae02a3/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_675b5bb60cfe47248cb986b13187bcb7",
+    "kind": "model",
+    "path": "models/person/sf_675b5bb60cfe47248cb986b13187bcb7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Midé",
+    "url": "https://sketchfab.com/3d-models/none-675b5bb60cfe47248cb986b13187bcb7",
+    "tags": [
+      "sculpt",
+      "base",
+      "anatomy",
+      "mesh",
+      "boy",
+      "trash",
+      "rig",
+      "rigged-character",
+      "man",
+      "rigged"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "random ass rigged Base",
+      "faces_src": 298946
+    }
+  },
+  {
+    "id": "sf_6b8009a6e4f747f59ccadb121adc3679",
+    "kind": "model",
+    "path": "models/person/sf_6b8009a6e4f747f59ccadb121adc3679/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Jungle Jim",
+    "url": "https://sketchfab.com/3d-models/none-6b8009a6e4f747f59ccadb121adc3679",
+    "tags": [
+      "face",
+      "white",
+      "people",
+      "fat",
+      "rig",
+      "russian",
+      "russia",
+      "t-pose",
+      "realistic",
+      "beach"
+    ],
+    "status": "rejected",
+    "reason": "manuel : cycliste : pose refusée par le contrôle qualité",
+    "stats": {
+      "name": "Realistic Old Russian Guy (animated)",
+      "faces_src": 53891,
+      "tris": 53971,
+      "dims_raw": [
+        0.7273,
+        0.3749,
+        1.9158
+      ],
+      "rot90": false,
+      "lo": [
+        -0.32584821730852126,
+        -0.28692382127046584,
+        -0.025777279492467643
+      ],
+      "hi": [
+        0.40146941840648653,
+        0.08797529898583888,
+        1.8899789094924915
+      ],
+      "paint_materials": [
+        "EyeMoisture_Left"
+      ],
+      "textured": true
     }
   },
   {
@@ -16227,6 +16825,60 @@
       "paint_materials": [],
       "textured": true,
       "lod": "models/person/sf_7a21d9571e714c5fadeb18b7aa11bb70/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_7b127f7a90e645eca0a3a48f056fc928",
+    "kind": "model",
+    "path": "models/person/sf_7b127f7a90e645eca0a3a48f056fc928/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Razvan Savescu",
+    "url": "https://sketchfab.com/3d-models/none-7b127f7a90e645eca0a3a48f056fc928",
+    "tags": [
+      "humanoid",
+      "mixamo",
+      "woman",
+      "casual",
+      "charcter",
+      "game-ready",
+      "casual-clothes",
+      "character",
+      "unity",
+      "unity3d"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Low-poly Woman Casual 2",
+      "faces_src": 2714
+    }
+  },
+  {
+    "id": "sf_7d14689879a24d009409f6ebf4e751c7",
+    "kind": "model",
+    "path": "models/person/sf_7d14689879a24d009409f6ebf4e751c7/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "rameshngowda321",
+    "url": "https://sketchfab.com/3d-models/none-7d14689879a24d009409f6ebf4e751c7",
+    "tags": [
+      "scanned",
+      "rigged-character",
+      "cool",
+      "mixamoanimation",
+      "mixamorig",
+      "lethalcompany"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Lethal-company-employee",
+      "faces_src": 88836
     }
   },
   {
@@ -16469,6 +17121,55 @@
       "paint_materials": [],
       "textured": true,
       "lod": "models/person/sf_9270163d74134f8fb20ab5e936154921/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_932fe0c820f245ab9f3e24fcef1203b1",
+    "kind": "model",
+    "path": "models/person/sf_932fe0c820f245ab9f3e24fcef1203b1/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "J.azali",
+    "url": "https://sketchfab.com/3d-models/none-932fe0c820f245ab9f3e24fcef1203b1",
+    "tags": [
+      "spiderman",
+      "realistic",
+      "plush",
+      "puff",
+      "fluff",
+      "rigged-character",
+      "free",
+      "rigged"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "spider man plushy rigged",
+      "faces_src": 48728
+    }
+  },
+  {
+    "id": "sf_93aa403e17f64e17b27245b5ff3802e9",
+    "kind": "model",
+    "path": "models/person/sf_93aa403e17f64e17b27245b5ff3802e9/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "edu",
+    "url": "https://sketchfab.com/3d-models/none-93aa403e17f64e17b27245b5ff3802e9",
+    "tags": [
+      "realistic-gameasset",
+      "gamereadymodel",
+      "rigged-character"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personne réelle identifiable",
+    "stats": {
+      "name": "Elon Musk",
+      "faces_src": 34844
     }
   },
   {
@@ -16719,6 +17420,35 @@
     }
   },
   {
+    "id": "sf_ab3eca7de3eb4ec38aaade89e73b4860",
+    "kind": "model",
+    "path": "models/person/sf_ab3eca7de3eb4ec38aaade89e73b4860/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "davisthegamelord",
+    "url": "https://sketchfab.com/3d-models/none-ab3eca7de3eb4ec38aaade89e73b4860",
+    "tags": [
+      "vest",
+      "retro",
+      "asian",
+      "tie",
+      "realistic",
+      "1930s",
+      "maya3d",
+      "charactermodel",
+      "wong",
+      "maya"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Wong- 3D Character Model (Rigged)",
+      "faces_src": 57699
+    }
+  },
+  {
     "id": "sf_acf520f450d14dd799f98a6fede3edf5",
     "kind": "model",
     "path": "models/person/sf_acf520f450d14dd799f98a6fede3edf5/model.glb",
@@ -16768,6 +17498,199 @@
     }
   },
   {
+    "id": "sf_ae935d7b05b943b3809c72a781cb074c",
+    "kind": "model",
+    "path": "models/person/sf_ae935d7b05b943b3809c72a781cb074c/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "xander.dice",
+    "url": "https://sketchfab.com/3d-models/none-ae935d7b05b943b3809c72a781cb074c",
+    "tags": [
+      "rig",
+      "fbx",
+      "realistic",
+      "downloadable",
+      "armature",
+      "freemodel",
+      "glb",
+      "character",
+      "asset",
+      "3d"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.02 hors (1.6, 8.0)",
+    "stats": {
+      "name": "xander model character man rigged realisitc",
+      "faces_src": 18023,
+      "tris": 18103,
+      "dims_raw": [
+        1.7977,
+        0.3669,
+        1.8422
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8988507202267647,
+        -0.2128110185265541,
+        -0.005515788057819009
+      ],
+      "hi": [
+        0.8988387215137482,
+        0.15407929308712484,
+        1.8366509968042373
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_ae935d7b05b943b3809c72a781cb074c/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_aebbda97e52643a19713ddde0ab5afe6",
+    "kind": "model",
+    "path": "models/person/sf_aebbda97e52643a19713ddde0ab5afe6/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "in3D",
+    "url": "https://sketchfab.com/3d-models/none-aebbda97e52643a19713ddde0ab5afe6",
+    "tags": [
+      "iphone",
+      "scanning",
+      "lidar",
+      "realistic",
+      "scanned",
+      "app",
+      "in3d",
+      "photogrammetry",
+      "human",
+      "autorig"
+    ],
+    "status": "ok",
+    "reason": "",
+    "stats": {
+      "name": "Human 3D model scanned with iPhone XS",
+      "faces_src": 27127,
+      "tris": 27125,
+      "dims_raw": [
+        0.7712,
+        0.2664,
+        1.8005
+      ],
+      "rot90": false,
+      "lo": [
+        -0.32685240879654887,
+        -0.10770932961255313,
+        0.02029701717197895
+      ],
+      "hi": [
+        0.4443169946968556,
+        0.15869288973510276,
+        1.8207637941837311
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_aebbda97e52643a19713ddde0ab5afe6/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_ba278d0f7800428a9f243d1d8b555234",
+    "kind": "model",
+    "path": "models/person/sf_ba278d0f7800428a9f243d1d8b555234/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "in3D",
+    "url": "https://sketchfab.com/3d-models/none-ba278d0f7800428a9f243d1d8b555234",
+    "tags": [
+      "iphone",
+      "lidar",
+      "smartphone",
+      "realistic",
+      "scanned",
+      "app",
+      "in3d",
+      "scanning3d",
+      "photogrammetry",
+      "human"
+    ],
+    "status": "rejected",
+    "reason": "manuel : cycliste : pose refusée par le contrôle qualité",
+    "stats": {
+      "name": "3D body + head scan done with smartphone",
+      "faces_src": 18220,
+      "tris": 18300,
+      "dims_raw": [
+        1.7626,
+        0.2885,
+        1.9196
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8845174273848534,
+        -0.13111247293651104,
+        0.0001126532501075427
+      ],
+      "hi": [
+        0.8780683809518814,
+        0.1573493098467589,
+        1.9196706581115723
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_ba278d0f7800428a9f243d1d8b555234/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_bae69669c2524982a5abed510f5c959d",
+    "kind": "model",
+    "path": "models/person/sf_bae69669c2524982a5abed510f5c959d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "3D UNIVERSE",
+    "url": "https://sketchfab.com/3d-models/none-bae69669c2524982a5abed510f5c959d",
+    "tags": [
+      "police",
+      "ready",
+      "realistic",
+      "game-asset",
+      "rigged-character",
+      "animation",
+      "unrealengine5"
+    ],
+    "status": "rejected",
+    "reason": "manuel : pas de squelette exploitable, pose de T-pose",
+    "stats": {
+      "name": "An_ultra_realistic_ Un_0703192148_texture_fbx",
+      "faces_src": 10000,
+      "tris": 10000,
+      "dims_raw": [
+        1.8817,
+        0.4014,
+        1.9564
+      ],
+      "rot90": false,
+      "lo": [
+        -0.950545903146267,
+        -0.20044901967048645,
+        -0.9905988770723343
+      ],
+      "hi": [
+        0.9311174076795582,
+        0.20092906057834625,
+        0.9658153876662259
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_bae69669c2524982a5abed510f5c959d/model_lod.glb"
+    }
+  },
+  {
     "id": "sf_bfbb95c3cb2b4e89a20d3d201b05045f",
     "kind": "model",
     "path": "models/person/sf_bfbb95c3cb2b4e89a20d3d201b05045f/model.glb",
@@ -16810,6 +17733,28 @@
       "paint_materials": [],
       "textured": true,
       "lod": "models/person/sf_bfbb95c3cb2b4e89a20d3d201b05045f/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_c0bf3a1dee854d97b1aec9792b54816d",
+    "kind": "model",
+    "path": "models/person/sf_c0bf3a1dee854d97b1aec9792b54816d/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Fog",
+    "url": "https://sketchfab.com/3d-models/none-c0bf3a1dee854d97b1aec9792b54816d",
+    "tags": [
+      "games",
+      "people",
+      "character"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Realistic Red [rainbow friends](rigged)",
+      "faces_src": 67406
     }
   },
   {
@@ -16954,6 +17899,99 @@
       "paint_materials": [],
       "textured": true,
       "lod": "models/person/sf_c659bd0accab47c6bbe390cf822a2b92/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_cc7e4596bcd145208a6992c757854c07",
+    "kind": "model",
+    "path": "models/person/sf_cc7e4596bcd145208a6992c757854c07/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Mike Alger",
+    "url": "https://sketchfab.com/3d-models/none-cc7e4596bcd145208a6992c757854c07",
+    "tags": [
+      "blendshapes",
+      "man",
+      "human",
+      "male",
+      "rigged"
+    ],
+    "status": "rejected",
+    "reason": "hauteur/emprise = 1.06 hors (1.6, 8.0)",
+    "stats": {
+      "name": "Rigged T-Pose Human Male w 50 Face Blendshapes",
+      "faces_src": 54683,
+      "tris": 54763,
+      "dims_raw": [
+        1.6725,
+        0.3309,
+        1.7678
+      ],
+      "rot90": false,
+      "lo": [
+        -0.832834142446518,
+        -0.17018735587596892,
+        0.005879458209965378
+      ],
+      "hi": [
+        0.8396711349487305,
+        0.1606786459684371,
+        1.7736995196342467
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_cc7e4596bcd145208a6992c757854c07/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_cd71038373d5427099a7970f1a1af2df",
+    "kind": "model",
+    "path": "models/person/sf_cd71038373d5427099a7970f1a1af2df/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Saitam",
+    "url": "https://sketchfab.com/3d-models/none-cd71038373d5427099a7970f1a1af2df",
+    "tags": [
+      "police",
+      "suit",
+      "humanoid",
+      "people",
+      "unreal",
+      "rig",
+      "coat",
+      "gang",
+      "detective",
+      "peakyblinders"
+    ],
+    "status": "rejected",
+    "reason": "manuel : cycliste : pose refusée par le contrôle qualité",
+    "stats": {
+      "name": "Man In Coat - Human Rigged Model",
+      "faces_src": 31323,
+      "tris": 31403,
+      "dims_raw": [
+        1.7358,
+        0.3221,
+        1.795
+      ],
+      "rot90": false,
+      "lo": [
+        -0.8683819350600243,
+        -0.18418713696300984,
+        -0.011960946596227586
+      ],
+      "hi": [
+        0.8674573224782941,
+        0.1379563808441162,
+        1.782991645336151
+      ],
+      "paint_materials": [],
+      "textured": true,
+      "lod": "models/person/sf_cd71038373d5427099a7970f1a1af2df/model_lod.glb"
     }
   },
   {
@@ -17185,6 +18223,64 @@
       "paint_materials": [],
       "textured": true,
       "lod": "models/person/sf_e22dbadc81b34b3eb0900edd88eb6cf3/model_lod.glb"
+    }
+  },
+  {
+    "id": "sf_e304748a4d704299bb1c37bb6f8cf40e",
+    "kind": "model",
+    "path": "models/person/sf_e304748a4d704299bb1c37bb6f8cf40e/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "gbarzu",
+    "url": "https://sketchfab.com/3d-models/none-e304748a4d704299bb1c37bb6f8cf40e",
+    "tags": [
+      "mixamo",
+      "woman",
+      "femalecharacter",
+      "girlcharacter",
+      "rigged-character",
+      "character",
+      "girl",
+      "blender",
+      "gameasset",
+      "female"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Game character, Girl. Rigged, textured, animated",
+      "faces_src": 23300
+    }
+  },
+  {
+    "id": "sf_e65e0fef4e0743868c8d5bff36d61116",
+    "kind": "model",
+    "path": "models/person/sf_e65e0fef4e0743868c8d5bff36d61116/model.glb",
+    "license": "CC-BY-4.0",
+    "source": "sketchfab",
+    "cls": "person",
+    "role": null,
+    "author": "Renderpeople",
+    "url": "https://sketchfab.com/3d-models/none-e65e0fef4e0743868c8d5bff36d61116",
+    "tags": [
+      "cinema",
+      "humanoid",
+      "people",
+      "4d",
+      "unreal",
+      "max",
+      "dancing",
+      "casual",
+      "looping",
+      "renderpeople"
+    ],
+    "status": "rejected",
+    "reason": "manuel : personnage de jeu, stylisé, tête seule ou ébauche",
+    "stats": {
+      "name": "Manuel Animated 001 - 3D Dancing Man",
+      "faces_src": 23406
     }
   },
   {
