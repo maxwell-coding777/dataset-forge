@@ -53,7 +53,7 @@ WEATHER = {
 }
 
 
-def legibility(arr: np.ndarray, pts: np.ndarray, sigma: float = 2.5) -> float:
+def legibility(arr: np.ndarray, pts: np.ndarray, size: float = 0.0) -> float:
     """Contraste local médian aux pixels du vélo : |image - fond local flouté| (intensité 0-1).
 
     `pts` : points visibles du vélo en pixels de l'image finale. Mesure ce qu'un détecteur voit vraiment :
@@ -61,6 +61,7 @@ def legibility(arr: np.ndarray, pts: np.ndarray, sigma: float = 2.5) -> float:
     """
     if len(pts) == 0:
         return 0.0
+    sigma = max(2.5, 0.06 * size)  # voisinage à l'échelle du vélo : tubes épais d'un grand vélo
     g = arr.mean(axis=2, keepdims=True) if arr.ndim == 3 else arr[..., None]
     from ..effects import _gauss
     d = np.abs(g - _gauss(g, sigma))[..., 0]
@@ -591,7 +592,15 @@ class Renderer3D:
             root.rotation_euler[2] += yaw
             spd = speeds.get(cls)
             if shutter > 0 and spd and rng.random() < spd[0]:
-                moving_ref[0] += self._animate(root, float(rng.uniform(spd[1], spd[2])), shutter)
+                v = float(rng.uniform(spd[1], spd[2]))
+                if cls in cfg.classes:
+                    # Objet annoté : vitesse bornée pour que la traînée reste sous `max_object_motion_px`
+                    # (px de l'image finale) ; un vélo filé au point d'être méconnaissable n'est pas annotable.
+                    cap = float(cfg.render3d.get("max_object_motion_px", 1.5))
+                    fpx = W / (2 * math.tan(cam.data.angle_x / 2))
+                    dist = max((pos - cam.matrix_world.translation).length, 0.5)
+                    v = min(v, cap * dist / (shutter * fpx))
+                moving_ref[0] += self._animate(root, v, shutter)
             placed.append((pos, OBJECTS[cls].footprint if cls in OBJECTS else 1.0))
             return built
 
@@ -619,6 +628,16 @@ class Renderer3D:
             parts = [o for o in bl.meshes_under(root) if o.name not in extra_parts]
             labeled.append((cls, parts, op, root))
 
+        # Brouillard : visibilité au moins `fog_min_ratio` x la distance du vélo annoté le plus lointain
+        # (contraste restant >= e^(-1/ratio)) ; le vélo reste lisible, l'arrière-plan peut se noyer.
+        vis = float(plan.camera.get("fog_visibility", 0.0))
+        if vis > 0 and labeled:
+            dmax = max((r.location - cam.matrix_world.translation).length for _, _, _, r in labeled)
+            need = float(cfg.render3d.get("fog_min_ratio", 3.0)) * dmax
+            if vis < need:
+                plan.camera["fog_visibility"] = round(need, 2)
+                p["fog_raised_from"] = round(vis, 2)
+
         # Distracteurs : contexte NON annoté (piétons, voitures, trottinettes...), placés après les objets annotés
         n_distr = 0
         for dcls, spec in opts.get("distractors", {}).items():
@@ -644,7 +663,6 @@ class Renderer3D:
         depsgraph = bpy.context.evaluated_depsgraph_get()
         boxes, rendered, ignored = [], [], 0
         leg_pts = {}  # indice de boîte -> points visibles du vélo (pixels de l'image finale)
-        rendered_of = {}  # indice de boîte -> indice dans `rendered`
         gx, gy = cfg.position_grid
         min_vis, min_px = cfg.render3d.get("min_visibility", 0.15), cfg.render3d.get("min_box_px", 4)
         drop = cfg.render3d.get("drop_ignored", True)
@@ -676,7 +694,6 @@ class Renderer3D:
             boxes.append(bx)
             if ok:
                 leg_pts[len(boxes) - 1] = self._last_visible_pts
-                rendered_of[len(boxes) - 1] = len(rendered)
                 cx, cy = (x0 + x1) / 2 / W, (y0 + y1) / 2 / H
                 size = frac
                 sb = int(np.clip(np.searchsorted(cfg.size_bins, size) - 1, 0, len(cfg.size_bins) - 2))
@@ -707,7 +724,7 @@ class Renderer3D:
         # l'image dégradée. Brouillard, contre-jour, flou de bougé : un vélo annoté mais invisible apprend au
         # modèle à voir des vélos là où il n'y a rien. Image rejetée (nouvelle prise de vue) sous le seuil.
         min_leg = cfg.render3d.get("min_legibility")
-        legs = {i: legibility(arr, pts) for i, pts in leg_pts.items()}
+        legs = {i: legibility(arr, pts, size=max(boxes[i].w, boxes[i].h)) for i, pts in leg_pts.items()}
         p["legibility"] = [round(v, 4) for v in legs.values()]
         bad = [i for i, v in legs.items() if min_leg is not None and v < min_leg]
         if bad:
@@ -715,10 +732,9 @@ class Renderer3D:
                 p["rejected"] = "illegible"
                 plan.params["assets"] = sorted(set(used))
                 return Sample(None, boxes, plan, rendered)
-            for i in bad:  # dernière prise de vue possible : le vélo illisible n'est pas compté
-                boxes[i].ignore = True
-            drop_r = {rendered_of[i] for i in bad}
-            rendered = [r for j, r in enumerate(rendered) if j not in drop_r]
+            # Dernière prise de vue possible : on garde l'image ET la boîte (un vélo même peu visible
+            # ne doit jamais apparaître sans annotation : le modèle serait pénalisé pour l'avoir trouvé).
+            p["illegible_kept"] = len(bad)
         img = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
         if cfg.color_mode == "grayscale":
             img = img.convert("L")

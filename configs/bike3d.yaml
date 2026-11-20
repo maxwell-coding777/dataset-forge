@@ -113,7 +113,10 @@ render3d:
     bicycle: 25
   min_wheel_visibility: 0.5 # chaque roue visible à 50 % au moins (occlusion, bord d'image)
   min_legibility: 0.025     # contraste local médian du vélo dans l'image finale (0-1) ; dessous :
-                            # vélo noyé (brouillard, contre-jour, flou) -> nouvelle prise de vue
+                            # vélo noyé (contre-jour, nuit...) -> image entière rejetée, nouvelle prise de vue
+                            # (filet de sécurité : jamais de boîte retirée sur un vélo visible)
+  max_object_motion_px: 1.5 # traînée max d'un vélo annoté (px image finale) : vitesse bornée selon distance et pose
+  fog_min_ratio: 3.0        # visibilité du brouillard >= 3 x distance du vélo le plus loin (contraste >= 72 %)
   empty_image_ratio: 0.1    # part d'images sans vélo gardées (négatifs) ; sinon nouvelle prise de vue
   empty_retries: 4
   # Tout vélo hors de ces critères est retiré de l'image (jamais de vélo visible non annoté)
