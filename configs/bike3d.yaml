@@ -40,7 +40,7 @@ scene3d:
   camera_pitch_u:  {type: uniform, low: 0.0, high: 1.0}
   camera_yaw_u:    {type: uniform, low: 0.0, high: 1.0}
   focal_u:         {type: uniform, low: 0.0, high: 1.0}
-  camera_roll:   {type: uniform, low: -4, high: 4}
+  camera_roll:   {type: uniform, low: -2.5, high: 2.5}
   sun_elevation: {type: uniform, low: 5, high: 65}
   sun_azimuth:   {type: uniform, low: 0, high: 360}
   overcast:      {type: uniform, low: 0.0, high: 0.95}
@@ -87,13 +87,13 @@ scene3d_options:
     high:                   # plongée au-dessus de la piste (mât, façade)
       height: [2.2, 4.0]    # m
       pitch: [30, 50]       # degrés sous l'horizon : au-delà, le vélo est vu de dessus
-      yaw: [70, 90]         # angle avec l'axe de la piste : en travers, vélos vus de côté
+      yaw: [75, 90]         # angle avec l'axe de la piste : en travers (calibration : bords de piste ~horizontaux)
       focal: [16, 26]       # mm équivalent 24x36 : grand angle
       aim: bike_lane
     low:                    # caméra basse, presque horizontale (borne, poteau)
       height: [0.7, 1.8]
       pitch: [8, 28]
-      yaw: [70, 90]
+      yaw: [75, 90]
       focal: [16, 26]
       aim: bike_lane
 

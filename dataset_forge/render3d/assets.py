@@ -58,6 +58,7 @@ PROP_ALIGN = {"tree": "random", "shrub": "random", "hydrant": "random", "clutter
 
 
 class AssetLibrary3D:
+    vary_people = True  # apparence des scans de personnes variée à chaque image (render3d.vary_people)
     use_lod = True  # modèles allégés pour le rendu basse résolution (render3d.use_lod)
 
     def __init__(self, root: str | None, classes: list[str]):
@@ -119,6 +120,8 @@ class AssetLibrary3D:
                                                stand=meta.get("stand"))
             if miss <= max_miss:
                 self.last_rider = e.id
+                if self.vary_people:
+                    vary_appearance(objs, rng)
                 return holder
             _delete(objs + empties + [holder])
         return None
@@ -266,6 +269,8 @@ class AssetLibrary3D:
     def build(self, cls: str, rng, ctx: dict | None = None) -> tuple[Built, str]:
         e = self.models[cls][rng.integers(len(self.models[cls]))]
         objs = import_model(self._model_path(e))
+        if cls == "person" and self.vary_people:
+            vary_appearance(objs, rng)
         root = bl.empty(cls)
         for o in objs:
             if o.parent is None:
@@ -416,3 +421,38 @@ def _delete(objs):
             bpy.data.objects.remove(o, do_unlink=True)
         except (ReferenceError, RuntimeError):
             pass
+
+
+def vary_appearance(objs, rng, value=(0.55, 1.45), contrast=(0.8, 1.3), hue=0.08):
+    """Variation d'apparence d'un scan (vêtements, peau, cheveux) : luminosité, contraste, teinte.
+
+    Avec une dizaine de scans seulement, le modèle risquerait d'apprendre ces personnes-là ; varier leur
+    apparence à chaque image (en niveaux de gris : surtout la luminosité) multiplie les silhouettes vues.
+    Les matériaux sont copiés : l'original reste intact pour les autres images."""
+    v, c, h = float(rng.uniform(*value)), float(rng.uniform(*contrast)), float(rng.uniform(-hue, hue))
+    done = {}
+    for o in objs:
+        for slot in getattr(o, "material_slots", []):
+            m = slot.material
+            if m is None or not m.use_nodes:
+                continue
+            if m.name not in done:
+                nm = m.copy()
+                nt = nm.node_tree
+                b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                if b is None:
+                    continue
+                inp = b.inputs["Base Color"]
+                hsv = nt.nodes.new("ShaderNodeHueSaturation")
+                hsv.inputs["Hue"].default_value = 0.5 + h
+                hsv.inputs["Value"].default_value = v
+                bc = nt.nodes.new("ShaderNodeBrightContrast")
+                bc.inputs["Contrast"].default_value = c - 1.0
+                if inp.is_linked:
+                    nt.links.new(inp.links[0].from_socket, hsv.inputs["Color"])
+                else:
+                    hsv.inputs["Color"].default_value = tuple(inp.default_value)
+                nt.links.new(hsv.outputs["Color"], bc.inputs["Color"])
+                nt.links.new(bc.outputs["Color"], inp)
+                done[m.name] = nm
+            slot.material = done[m.name]

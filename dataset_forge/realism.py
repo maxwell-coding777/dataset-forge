@@ -32,7 +32,8 @@ P, STRIDE = 32, 16
 FEATURES = [
     ("luminosité moyenne", "mean"), ("contraste (écart type)", "std"), ("noirs (p5)", "p5"), ("blancs (p95)", "p95"),
     ("détail fin (|laplacien|)", "lap"), ("bruit (zones planes)", "noise"), ("force des contours", "grad"),
-    ("contours : dispersion", "grad_std"), ("contours horizontaux", "ori_h"), ("contours verticaux", "ori_v"),
+    # ori_h : gradient horizontal = contour VERTICAL ; ori_v : gradient vertical = contour HORIZONTAL
+    ("contours : dispersion", "grad_std"), ("contours verticaux", "ori_h"), ("contours horizontaux", "ori_v"),
     ("contours obliques", "ori_d"), ("énergie basses fréquences", "f_low"), ("énergie moyennes fréquences", "f_mid"),
     ("énergie hautes fréquences", "f_high"), ("pente du spectre", "f_slope"), ("texture : uniformité (LBP plat)", "lbp_flat"),
     ("texture : bords / coins (LBP)", "lbp_edge"), ("texture : désordre (LBP non uniforme)", "lbp_noise"),

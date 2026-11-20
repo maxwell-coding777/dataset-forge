@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# Plus de cyclistes : scans de personnes AVEC SQUELETTE (posables sur le vélo).
+#   uv run dataset-forge-assets fetch -c configs/assets_riders.yaml
+#   uv run dataset-forge-assets validate && uv run dataset-forge-assets lod
+# Les scans en T/A-pose rejetés comme piétons servent de cyclistes (render3d/riders.py).
+# ---------------------------------------------------------------------------
+root: assets
+
+sources:
+  - provider: sketchfab
+    kind: model
+    per_class: 30
+    licenses: [cc0, by]
+    max_faces: 300000
+    max_pages: 3
+    max_mb: 80
+    delay: 3
+    classes:
+      person:
+        categories: [people]
+        queries: ["rigged scan", "rigged 3d scan", "renderpeople rigged", "rigged man", "rigged woman",
+                  "rigged character realistic", "mixamo realistic", "scanned rigged", "animated 3d scan people",
+                  "rigged casual", "rigged human"]
+    filters:
+      person:
+        require_any: [rigged, rig, animated, mixamo]
+        exclude: [toy, lego, cartoon, chibi, anime, voxel, minecraft, roblox, stylized, marvel, horror, zombie,
+                  monster, robot, alien, baby, doll, skeleton, armor, soldier, warrior, knight, fantasy,
+                  superhero, creature, bust, statue, sculpture, figurine, nude, naked, low poly, lowpoly,
+                  collection, pack, crowd, scene, game ready character, fortnite, cyberpunk, sci-fi, clown,
+                  costume, cosplay, child, kid, horse, dog]
+        prefer: [scan, scanned, renderpeople, photogrammetry, realistic, casual, business]

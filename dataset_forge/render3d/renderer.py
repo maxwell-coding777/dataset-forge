@@ -107,6 +107,7 @@ class Renderer3D:
         distr = [c for c in cfg.scene3d_options.get("distractors", {}) if c not in cfg.classes]
         self.assets = AssetLibrary3D(cfg.assets_dir, list(cfg.classes) + distr)
         self.assets.use_lod = bool(cfg.render3d.get("use_lod", True))
+        self.assets.vary_people = bool(cfg.render3d.get("vary_people", True))
         if self.assets.missing:
             print(f"  ! {len(self.assets.missing)} modèle(s) catalogué(s) sans fichier local, ignoré(s) : "
                   "lancer `dataset-forge-assets fetch` pour les récupérer")
