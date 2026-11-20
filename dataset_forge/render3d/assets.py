@@ -269,6 +269,7 @@ class AssetLibrary3D:
     def build(self, cls: str, rng, ctx: dict | None = None) -> tuple[Built, str]:
         e = self.models[cls][rng.integers(len(self.models[cls]))]
         objs = import_model(self._model_path(e))
+        clamp_albedo(objs)
         if cls == "person" and self.vary_people:
             vary_appearance(objs, rng)
         root = bl.empty(cls)
@@ -421,6 +422,32 @@ def _delete(objs):
             bpy.data.objects.remove(o, do_unlink=True)
         except (ReferenceError, RuntimeError):
             pass
+
+
+def clamp_albedo(objs, max_value: float = 0.8):
+    """Couleurs de base plafonnées à un albédo réaliste (~0,8 : peinture blanche, neige tassée).
+
+    Certains modèles ont des couleurs unies à 0,95-1,0 : au soleil, après l'auto-exposition, ces
+    surfaces saturent et « brillent » (pneus crème qui ressortent comme des néons). Matériaux copiés."""
+    done = {}
+    for o in objs:
+        for slot in getattr(o, "material_slots", []):
+            m = slot.material
+            if m is None or not m.use_nodes or m.name in done:
+                if m is not None and m.name in done:
+                    slot.material = done[m.name]
+                continue
+            b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            inp = b.inputs["Base Color"] if b is not None else None
+            if inp is None or inp.is_linked or max(inp.default_value[:3]) <= max_value:
+                continue
+            nm = m.copy()
+            nb = next(n for n in nm.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            col = nb.inputs["Base Color"].default_value
+            k = max_value / max(col[:3])
+            nb.inputs["Base Color"].default_value = (col[0] * k, col[1] * k, col[2] * k, col[3])
+            done[m.name] = nm
+            slot.material = nm
 
 
 def vary_appearance(objs, rng, value=(0.55, 1.45), contrast=(0.8, 1.3), hue=0.08):

@@ -111,6 +111,8 @@ render3d:
     bicycle: 0.06           # 6 % = ~1150 px² en QQVGA (ex. 47 x 25) ; calibration : 6 à 14 %
   view_angle:               # vu de côté : écart max (degrés) entre la visée et la perpendiculaire au vélo
     bicycle: 25
+  max_elevation:            # vu de côté : angle max (degrés) de la visée sous l'horizontale ; au-delà, vélo vu de dessus
+    bicycle: 55
   min_wheel_visibility: 0.5 # chaque roue visible à 50 % au moins (occlusion, bord d'image)
   min_legibility: 0.025     # contraste local médian du vélo dans l'image finale (0-1) ; dessous :
                             # vélo noyé (contre-jour, nuit...) -> image entière rejetée, nouvelle prise de vue

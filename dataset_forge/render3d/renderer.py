@@ -375,8 +375,17 @@ class Renderer3D:
         if area < r3.get("min_box_area", {}).get(cls, 0.0):
             return False
         side_max = r3.get("view_angle", {}).get(cls)
+        elev_max = r3.get("max_elevation", {}).get(cls)
+        if elev_max is not None and self._elevation(pos, cam) > elev_max:
+            return False  # vu trop d'en haut : on ne voit plus le profil (roues écrasées en ellipses)
         # Marge : le lacet réel varie de quelques degrés autour de l'axe de la voie
         return side_max is None or self._side_deviation(0.0, pos, cam) <= 0.8 * side_max
+
+    @staticmethod
+    def _elevation(pos, cam, h: float = 0.5) -> float:
+        """Angle (degrés) sous l'horizontale de la ligne de visée vers l'objet (centre à `h` m du sol)."""
+        ray = cam.matrix_world.translation - pos
+        return math.degrees(math.atan2(ray.z - h, math.hypot(ray.x, ray.y)))
 
     @staticmethod
     def _side_deviation(heading: float, pos, cam) -> float:
@@ -680,7 +689,9 @@ class Renderer3D:
                   and bw * bh / (W * H) >= cfg.render3d.get("min_box_area", {}).get(cls, 0.0))
             if ok and side_max is not None:  # vu de côté, les deux roues visibles
                 heading = oroot.rotation_euler[2]
+                elev_max = cfg.render3d.get("max_elevation", {}).get(cls)
                 ok = (self._side_deviation(heading, oroot.location, cam) <= side_max
+                      and (elev_max is None or self._elevation(oroot.location, cam) <= elev_max)
                       and wheels >= cfg.render3d.get("min_wheel_visibility", 0.5))
             bx = BBox(cfg.classes.index(cls), int(round(x0)), int(round(y0)), max(1, int(round(bw))),
                       max(1, int(round(bh))), visibility=round(vis, 3), truncation=round(trunc, 3), ignore=not ok)
