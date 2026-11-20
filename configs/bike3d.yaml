@@ -112,6 +112,8 @@ render3d:
   view_angle:               # vu de côté : écart max (degrés) entre la visée et la perpendiculaire au vélo
     bicycle: 25
   min_wheel_visibility: 0.5 # chaque roue visible à 50 % au moins (occlusion, bord d'image)
+  min_legibility: 0.025     # contraste local médian du vélo dans l'image finale (0-1) ; dessous :
+                            # vélo noyé (brouillard, contre-jour, flou) -> nouvelle prise de vue
   empty_image_ratio: 0.1    # part d'images sans vélo gardées (négatifs) ; sinon nouvelle prise de vue
   empty_retries: 4
   # Tout vélo hors de ces critères est retiré de l'image (jamais de vélo visible non annoté)
