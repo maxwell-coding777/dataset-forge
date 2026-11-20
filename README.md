@@ -144,6 +144,15 @@ Le dataset est découpé en lots de 250 images (`--shard-size`). Chaque lot est 
 
 **Reprise** : relancer la même commande. Les lots terminés sont gardés, un lot interrompu est refait. `--merge-only` fusionne sans rendre.
 
+### Temps de rendu
+
+Mesure sur CPU, preset `bike3d` (image 160×120 rendue en 480×360) : **~16 s par image**, contre 39 s avant optimisation. Le temps de chaque étape est enregistré pour chaque image dans le manifeste (`params.timing_s` : scène, Cycles, post-traitement).
+
+- **Rien d'invisible.** Le décor n'est construit que sur la portion de rue vue par la caméra. Juste avant le rendu, tout objet hors champ et trop loin pour projeter une ombre dans l'image est supprimé (`render3d.cull`). Une scène passe d'environ 6,8 millions à moins de 0,4 million de polygones.
+- **Pas de rendu inutile.** Une image sans objet qui sera rejetée est abandonnée avant Cycles.
+- **Modèles allégés**, générés une fois avec `uv run dataset-forge-assets lod` : budget de triangles par classe, squelette conservé, textures 512 px, pièces fusionnées. Ils sont utilisés automatiquement (`render3d.use_lod`).
+- **Cycles réglé pour la basse résolution** : 2 rebonds, pas de caustiques, échantillonnage adaptatif à 0,03, herbe en rubans, textures plafonnées.
+
 ### Rendu GPU
 
 `render3d.device: auto` (preset `bike3d`) utilise le premier backend disponible parmi OptiX, CUDA, HIP, Metal et oneAPI, sinon le CPU. Valeurs possibles : `cpu`, `gpu`, `auto`.
