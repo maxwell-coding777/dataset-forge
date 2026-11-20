@@ -58,6 +58,8 @@ PROP_ALIGN = {"tree": "random", "shrub": "random", "hydrant": "random", "clutter
 
 
 class AssetLibrary3D:
+    use_lod = True  # modèles allégés pour le rendu basse résolution (render3d.use_lod)
+
     def __init__(self, root: str | None, classes: list[str]):
         self.catalog = Catalog(root) if root and Path(root).is_dir() else None
         self.models: dict[str, list[AssetEntry]] = {}
@@ -101,7 +103,7 @@ class AssetLibrary3D:
             return None
         for _ in range(5):
             e = pool[rng.integers(len(pool))]
-            objs = import_model(self.catalog.abspath(e))
+            objs = import_model(self._model_path(e))
             arm = next((o for o in objs if o.type == "ARMATURE"), None)
             rig = find_rig(arm) if arm else None
             if rig is None:
@@ -142,7 +144,7 @@ class AssetLibrary3D:
     def _template(self, e: AssetEntry):
         """Importe un modèle une fois par image : racine normalisée (centrée, au sol, longueur sur X)."""
         if e.id not in self._tpl:
-            objs = import_model(self.catalog.abspath(e))
+            objs = import_model(self._model_path(e))
             st = e.stats
             lo, hi, rot90 = Vector(st["lo"]), Vector(st["hi"]), st.get("rot90", False)
             # Côté de la crosse mesuré dans le repère d'origine ; une rotation de +90° envoie +Y sur -X
@@ -240,6 +242,13 @@ class AssetLibrary3D:
         radius = 0.4 if role in ("tree", "street_lamp", "sign") else 0.5 * k * max(ext.x, ext.y)
         return root, e.id, radius
 
+    def _model_path(self, e: AssetEntry):
+        """Version allégée (dataset-forge-assets lod) si elle existe, sinon l'original."""
+        lod = e.stats.get("lod") if self.use_lod else None
+        if lod and (self.catalog.root / lod).exists():
+            return self.catalog.root / lod
+        return self.catalog.abspath(e)
+
     def _present(self, entries: list[AssetEntry]) -> list[AssetEntry]:
         """Écarte les assets catalogués dont le fichier est absent (clone neuf : seul catalog.json est versionné)."""
         out = []
@@ -256,7 +265,7 @@ class AssetLibrary3D:
     # ------------------------------------------------------------------
     def build(self, cls: str, rng, ctx: dict | None = None) -> tuple[Built, str]:
         e = self.models[cls][rng.integers(len(self.models[cls]))]
-        objs = import_model(self.catalog.abspath(e))
+        objs = import_model(self._model_path(e))
         root = bl.empty(cls)
         for o in objs:
             if o.parent is None:

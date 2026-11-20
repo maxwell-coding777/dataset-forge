@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 import tempfile
+import time
 from pathlib import Path
 
 import bpy
@@ -100,6 +101,8 @@ APPROX_DIMS = {"moped": (1.15, 1.75), "person": (1.72, 0.5), "bicycle": (1.05, 1
 
 
 class Renderer3D:
+    skip_if_empty = False  # positionné par le moteur : True quand une image sans objet sera de toute façon rejetée
+
     def __init__(self, cfg):
         self.cfg = cfg
         for c in cfg.classes:
@@ -108,6 +111,7 @@ class Renderer3D:
                                  f"ou ajoute des modèles dans {cfg.assets_dir}/3d/{c}/")
         distr = [c for c in cfg.scene3d_options.get("distractors", {}) if c not in cfg.classes]
         self.assets = AssetLibrary3D(cfg.assets_dir, list(cfg.classes) + distr)
+        self.assets.use_lod = bool(cfg.render3d.get("use_lod", True))
         if self.assets.missing:
             print(f"  ! {len(self.assets.missing)} modèle(s) catalogué(s) sans fichier local, ignoré(s) : "
                   "lancer `dataset-forge-assets fetch` pour les récupérer")
@@ -123,6 +127,21 @@ class Renderer3D:
         sc.cycles.use_adaptive_sampling = True
         sc.cycles.use_denoising = bool(r.get("denoise", True))
         sc.cycles.max_bounces = int(r.get("max_bounces", 4))
+        # Réglages adaptés à une image finale de 160x120 (rendue en 480x360 puis moyennée par blocs 3x3) :
+        # les rebonds multiples, les caustiques et la précision de l'échantillonnage adaptatif ne se voient pas.
+        sc.cycles.diffuse_bounces = int(r.get("diffuse_bounces", 2))
+        sc.cycles.glossy_bounces = int(r.get("glossy_bounces", 2))
+        sc.cycles.transmission_bounces = 2
+        sc.cycles.volume_bounces = 0
+        sc.cycles.transparent_max_bounces = 8  # écran de feuillage (ombres), cheveux
+        sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
+        sc.cycles.blur_glossy = 1.0  # filtre les reflets bruités : converge plus vite
+        sc.cycles.adaptive_threshold = float(r.get("adaptive_threshold", 0.03))
+        sc.cycles.adaptive_min_samples = 0
+        if hasattr(sc, "cycles_curves"):
+            sc.cycles_curves.shape = "RIBBONS"  # herbe : rubans plats, bien plus rapides que des tubes
+        sc.render.use_simplify = True  # textures plafonnées : un pixel couvre plusieurs texels de toute façon
+        sc.cycles.texture_limit_render = str(r.get("texture_limit", 1024))
         if r.get("threads"):  # rendu parallèle : chaque processus prend sa part des cœurs
             sc.render.threads_mode, sc.render.threads = "FIXED", int(r["threads"])
         sc.render.resolution_percentage = 100
@@ -435,6 +454,7 @@ class Renderer3D:
         W, H = cfg.size
         p = plan.params
         rng = np.random.default_rng(plan.seed)
+        t_start = time.perf_counter()
         bpy.ops.wm.read_factory_settings(use_empty=True)
         self._distortion = float(plan.camera.get("distortion", 0.0))
         self._setup_render(p)
@@ -478,10 +498,12 @@ class Renderer3D:
                 used.append(aid)
             return radius
 
-        footprints = build_props(p, rng, zones, tex, real_prop)
+        # Caméra placée AVANT le décor : on ne meuble que la portion de rue vue (+ marge pour les ombres)
         resolve_camera_setup(p, cfg.scene3d_options.get("camera_setups"))
         self._size_driven_camera(plan, p)
         cam = setup_camera(p, rng, zones, (W, H))
+        from .dressing import view_window
+        footprints = build_props(p, rng, zones, tex, real_prop, x_range=view_window(cam, zones, reach=80.0))
         dress_opts = cfg.scene3d_options.get("dressing")
         if dress_opts:  # habillage (herbe, buissons, façades, détails), dans la zone vue seulement
             from . import scene3d as _s3
@@ -638,9 +660,19 @@ class Renderer3D:
                 rendered.append(ObjectPlan(bx.class_id, sb, (min(int(cx * gx), gx - 1), min(int(cy * gy), gy - 1)),
                                            round(size, 4), round(cx, 4), round(cy, 4)))
 
+        # Image condamnée (aucun objet valide alors que le moteur va retirer une prise de vue) : pas de rendu
+        if self.skip_if_empty and not boxes:
+            plan.params["assets"] = sorted(set(used))
+            return Sample(None, boxes, plan, rendered)
+        if cfg.render3d.get("cull", True):  # supprime ce qui ne peut pas apparaître dans l'image
+            from .cull import cull_invisible
+            protect = {o.name for _, parts, _, root in labeled for o in [root, *parts]}
+            p["culled"] = cull_invisible(cam, pixel_to_ground, protect)
         out = self.tmp / f"{plan.index:06d}.png"
         bpy.context.scene.render.filepath = str(out)
+        t_scene = time.perf_counter()
         bpy.ops.render.render(write_still=True)
+        t_render = time.perf_counter()
         keep = cfg.render3d.get("keep_clean_dir")  # rendu avant dégradation (figures, débogage)
         if keep:
             Path(keep).mkdir(parents=True, exist_ok=True)
@@ -652,4 +684,6 @@ class Renderer3D:
         if cfg.color_mode == "grayscale":
             img = img.convert("L")
         plan.params["assets"] = sorted(set(used))
+        p["timing_s"] = {"scene": round(t_scene - t_start, 2), "cycles": round(t_render - t_scene, 2),
+                         "post": round(time.perf_counter() - t_render, 2)}
         return Sample(img, boxes, plan, rendered)

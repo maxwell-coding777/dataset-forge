@@ -324,7 +324,7 @@ PARK_SLOTS = {
 }
 
 
-def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> list:
+def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None, x_range=None) -> list:
     """Décor : bâtiments, arbres, poteaux, panneaux, mobilier (sources de vrais négatifs).
 
     `real_prop(role, position, toward_road)` pose un modèle réel du catalogue et renvoie son rayon
@@ -333,6 +333,11 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
     """
     footprints: list = []
     BUILDINGS.clear()
+    # Seule la portion de rue vue par la caméra (+ marge pour les ombres) est meublée : le reste est invisible
+    xlo, xhi = x_range if x_range else (-ROAD_LENGTH / 2, ROAD_LENGTH / 2)
+
+    def seen(a, b=None):
+        return (b if b is not None else a) >= xlo and a <= xhi
     dens = p["props_density"]
     ymin, ymax = zones[0].y0, zones[-1].y1
     trunk = mt.bark(rng)
@@ -349,7 +354,7 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
             vz = zones[-1] if side > 0 else zones[0]  # bande de sol extérieure
             start = vz.y0 if side > 0 else vz.y1  # son bord côté allée
             for row in range(int(rng.integers(2, 5))):
-                for x in np.arange(-50, 50, float(rng.uniform(3.5, 8.0))):
+                for x in np.arange(max(-50, xlo), min(50, xhi), float(rng.uniform(3.5, 8.0))):
                     yy = start + side * (float(rng.uniform(1.0, 4.0)) + row * float(rng.uniform(4, 8)))
                     pos = Vector((float(x + rng.uniform(-2, 2)), yy, 0.0))
                     if (real_prop("tree", pos, -float(side)) if real_prop else None) is None:
@@ -359,7 +364,7 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
         x = -ROAD_LENGTH / 2
         while not park and x < ROAD_LENGTH / 2:
             wdt = float(rng.uniform(8, 25))
-            if rng.random() < 0.7 + 0.3 * dens:
+            if rng.random() < 0.7 + 0.3 * dens and seen(x, x + wdt):
                 depth, h = float(rng.uniform(8, 15)), float(rng.uniform(4, 22))
                 setback = float(rng.uniform(0.3, 5))
                 wall = tuple(float(c) for c in rng.uniform(0.25, 0.75) * np.array(rng.uniform(0.85, 1.05, 3)))
@@ -383,7 +388,7 @@ def build_props(p: dict, rng, zones: list[Zone], tex=None, real_prop=None) -> li
         toward = -float(side)  # direction Y vers la chaussée
         roles = list(slots)
         w = np.array([slots[r][0] for r in roles])
-        for x in np.arange(-80, 80, float(rng.uniform(7, 16) / max(dens, 0.2))):
+        for x in np.arange(max(-80, xlo), min(80, xhi), float(rng.uniform(7, 16) / max(dens, 0.2))):
             role = roles[rng.choice(len(roles), p=w / w.sum())]
             line = slots[role][1]
             yy = y_curb if line == "curb" or (line == "both" and rng.random() < 0.5) else y_back

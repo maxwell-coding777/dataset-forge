@@ -133,11 +133,16 @@ class DatasetEngine:
         for i in range(self.cfg.num_images):
             allow_empty = empty_ratio is None or erng.random() < empty_ratio
             for e in range(empty_tries + 1):
+                # Si une image vide sera rejetée, le rendu 3D s'arrête avant Cycles (gain de temps)
+                if hasattr(self.renderer, "skip_if_empty"):
+                    self.renderer.skip_if_empty = not allow_empty and e < empty_tries
                 for attempt in range(retries + 1):
                     plan = self.planner.plan(i)
                     if e > 0:
                         self._redraw_camera(plan, e)
                     sample = self.renderer.render(plan)
+                    if sample.image is None:  # abandonnée avant le rendu (vide) : prise de vue suivante
+                        break
                     if self.dedup is None or self.dedup.accept(sample.image) or attempt == retries:
                         break
                 if allow_empty or sample.boxes or e == empty_tries:

@@ -71,6 +71,12 @@ def cmd_review(args):
     print(f"Planche : {out}")
 
 
+def cmd_lod(args):
+    from .lod import build_all
+    cat = Catalog(args.root)
+    print(f"{build_all(cat, force=args.force)} version(s) allégée(s) créée(s)")
+
+
 def cmd_reject(args):
     cat = Catalog(args.root)
     for i in args.ids:
@@ -94,6 +100,9 @@ def main(argv=None):
     v.set_defaults(func=cmd_validate)
     sub.add_parser("list").set_defaults(func=cmd_list)
     sub.add_parser("review").set_defaults(func=cmd_review)
+    lo = sub.add_parser("lod", help="Versions allégées des modèles (rendu basse résolution plus rapide)")
+    lo.add_argument("--force", action="store_true")
+    lo.set_defaults(func=cmd_lod)
     r = sub.add_parser("reject", help="Écarter des assets après revue visuelle")
     r.add_argument("ids", nargs="+")
     r.add_argument("--reason", default="revue visuelle")
