@@ -52,8 +52,8 @@ scene3d:
 scene3d_options:
   rider_probability: 1.0    # toujours un cycliste sur le vélo (et un conducteur sur les trottinettes)
   size_driven_camera: true  # distance caméra -> piste déduite de la taille visée du vélo (quotas de taille)
-  two_way_probability: 0.35
-  group_probability: 0.35
+  two_way_probability: 0.35 # vélo à contresens sur la piste : deux vélos qui se croisent
+  group_probability: 0.35   # cyclistes en file ou côte à côte (même voie, même sens)
   dressing:                 # habillage de l'arrière-plan, dans la zone vue (render3d/dressing.py)
     grass: true             # brins d'herbe en relief sur les accotements et sols de parc
     grass_density: 400      # brins / m²
@@ -68,7 +68,7 @@ scene3d_options:
     leaf_density: 220       # feuilles / m² dans les plaques (x saison : plus en parc, en automne)
     gravel_density: 80
     canopy_shadows: true    # ombres de feuillage tachetées par temps ensoleillé
-    canopy_probability: 0.5   # cyclistes en file ou côte à côte (même voie, même sens) # vélo à contresens sur la piste : deux vélos qui se croisent
+    canopy_probability: 0.5
   # Contexte NON annoté : rend les scènes réalistes et apprend au modèle ce qui n'est pas un vélo.
   # count : [min, max] par image ; zones : où ils apparaissent (poids relatifs)
   distractors:

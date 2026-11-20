@@ -235,6 +235,54 @@ def scatter_debris(zones, cam, rng, p: dict, leaf_density: float = 60.0, gravel_
     return out
 
 
+def leaf_carpet(zones, cam, rng, p: dict, n: int = 60_000, names=("verge", "sidewalk", "bike_lane")):
+    """Tapis de feuilles mortes réparti uniformément EN ESPACE IMAGE : chaque feuille est tirée à un pixel
+    au hasard puis projetée au sol. Le détail est donc là où il se voit (près de la caméra), sans objet
+    inutile au loin. Teintes bimodales (feuilles sèches claires / humides sombres) : c'est ce contraste
+    local qui manquait le plus aux images générées (test réel / synthétique)."""
+    sc = bpy.context.scene
+    fr = [Vector(v) for v in cam.data.view_frame(scene=sc)]  # HD, BD, BG, HG (repère caméra)
+    tr, br, bl_, tl = (np.array(v) for v in fr)
+    u, v = rng.random(n), rng.random(n)
+    top = tl[None] + (tr - tl)[None] * u[:, None]
+    bot = bl_[None] + (br - bl_)[None] * u[:, None]
+    local = top + (bot - top) * v[:, None]  # v = 0 en haut de l'image
+    R = np.array(cam.matrix_world.to_3x3())
+    o = np.array(cam.matrix_world.translation)
+    d = local @ R.T
+    ok = d[:, 2] < -1e-4
+    t = np.where(ok, -o[2] / np.where(ok, d[:, 2], -1), -1)
+    pts = o[None] + d * t[:, None]
+    dist = np.linalg.norm(pts - o[None], axis=1)
+    ok &= (t > 0) & (dist < 45)
+    # zones autorisées et hauteur de leur surface
+    zz = np.full(n, np.nan)
+    for z in zones:
+        if z.name in names:
+            m = (pts[:, 1] >= z.y0) & (pts[:, 1] <= z.y1)
+            zz[m] = z.z
+    ok &= ~np.isnan(zz)
+    # plaques : tapis continu par endroits, clairsemé ailleurs (bruit à grande échelle)
+    ph = rng.uniform(0, 100, 4)
+    x, y = pts[:, 0], pts[:, 1]
+    field = np.sin(x * 0.21 + ph[0]) * np.sin(y * 0.5 + ph[1]) + 0.5 * np.sin(x * 0.9 + ph[2]) * np.sin(y * 1.1 + ph[3])
+    cover = float(rng.uniform(0.15, 0.7))  # le sol sombre doit rester visible entre les feuilles
+    ok &= rng.random(n) < np.clip(field * 0.8 + cover, 0.05, 1.0)
+    pts, zz = pts[ok], zz[ok]
+    m = len(pts)
+    if m == 0:
+        return 0
+    pts[:, 2] = zz + 0.004 + rng.random(m) * 0.006  # légère épaisseur : feuilles empilées
+    tints = np.where(rng.random(m) < float(rng.uniform(0.25, 0.5)), rng.beta(5, 2, m), rng.beta(1.5, 5, m))
+    mat = _debris_material("carpet_leaf", rng, True)
+    ramp = next(nd for nd in mat.node_tree.nodes if nd.type == "VALTORGB")
+    ramp.color_ramp.elements[0].color = (0.03, 0.025, 0.015, 1)  # feuilles humides, quasi noires
+    ramp.color_ramp.elements[1].color = (0.75, 0.6, 0.32, 1)     # feuilles sèches, très claires
+    _scatter_mesh("debris_leaf_carpet", pts, rng.uniform(0.04, 0.1, m), rng.uniform(0, 2 * math.pi, m),
+                  rng.normal(0, 0.2, m), tints, mat, "leaf")
+    return m
+
+
 # ---------------------------------------------------------------------------
 # 3. Ombres de feuillage
 # ---------------------------------------------------------------------------
@@ -299,6 +347,12 @@ def ground_detail(p, rng, zones, cam, opts: dict) -> dict:
     if opts.get("debris", True):
         out["debris"] = scatter_debris(zones, cam, rng, p, float(opts.get("leaf_density", 60)),
                                        float(opts.get("gravel_density", 40)))
+    if opts.get("leaf_carpet", False):
+        park = p.get("environment") == "park"
+        prob = float(opts.get("carpet_probability_park" if park else "carpet_probability_urban", 0.8 if park else 0.25))
+        if rng.random() < prob:
+            names = ("verge", "sidewalk", "bike_lane") if park else ("verge",)
+            out["leaf_carpet"] = leaf_carpet(zones, cam, rng, p, int(opts.get("carpet_leaves", 60_000)), names)
     if opts.get("canopy_shadows", True) and rng.random() < float(opts.get("canopy_probability", 0.5)):
         out["canopy"] = canopy_shadows(zones, cam, rng, p)
     return out

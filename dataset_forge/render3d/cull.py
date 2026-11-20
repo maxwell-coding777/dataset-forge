@@ -13,7 +13,8 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-KEEP = {"road", "bike_lane", "curb", "sidewalk", "verge", "plane", "grass_emitter", "canopy_shadow"}
+KEEP = {"road", "bike_lane", "curb", "sidewalk", "verge", "plane", "grass_emitter", "canopy_shadow",
+        "debris_leaf", "debris_gravel", "debris_leaf_carpet"}
 
 
 def _roots():
