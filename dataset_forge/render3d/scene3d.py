@@ -550,18 +550,14 @@ def clear_camera_surroundings(cam, radius: float = 6.0, keep=("road", "bike_lane
     """Supprime le décor qui contient la caméra ou la touche presque (caméra dans un bâtiment, arbre collé à l'objectif)."""
     c = cam.matrix_world.translation
     bpy.context.view_layer.update()
+    kmap = bl.kids_map()
     for o in list(bpy.context.scene.objects):
         try:
             o.name
         except ReferenceError:
             continue  # déjà supprimé avec sa hiérarchie
         if o.type == "EMPTY" and o.name.startswith("proptpl_") and o.parent is None:  # décor réel
-            parts = []
-            stack = [o]
-            while stack:
-                q = stack.pop()
-                parts.append(q)
-                stack.extend(q.children)
+            parts = bl.descendants(o, kmap)
             corners = [m.matrix_world @ Vector(v) for m in parts if m.type == "MESH" for v in m.bound_box]
             if corners:
                 lo = Vector([min(v[i] for v in corners) for i in range(3)])

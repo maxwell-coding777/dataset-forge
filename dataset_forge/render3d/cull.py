@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import bpy
 import numpy as np
-from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 KEEP = {"road", "bike_lane", "curb", "sidewalk", "verge", "plane", "grass_emitter", "canopy_shadow"}
@@ -23,13 +22,9 @@ def _roots():
             yield o
 
 
-def _hierarchy(o):
-    out, stack = [], [o]
-    while stack:
-        q = stack.pop()
-        out.append(q)
-        stack.extend(q.children)
-    return out
+def _hierarchy(o, kmap):
+    from .bl import descendants
+    return descendants(o, kmap)
 
 
 def visible_ground(cam, pixel_to_ground, n: int = 9) -> np.ndarray:
@@ -45,21 +40,33 @@ def visible_ground(cam, pixel_to_ground, n: int = 9) -> np.ndarray:
 
 def cull_invisible(cam, pixel_to_ground, protect: set, margin: float = 0.25, shadow_reach: float = 14.0) -> int:
     sc = bpy.context.scene
+    from .bl import kids_map
     ground = visible_ground(cam, pixel_to_ground)
+    kmap = kids_map()
+    # Projection rapide (numpy) dans le repère caméra : x, y normalisés dans [0, 1], z = profondeur
+    mw_inv = np.array(cam.matrix_world.inverted())
+    fr = [Vector(v) for v in cam.data.view_frame(scene=sc)]  # coins du cadre à z = -d
+    d = -fr[0].z
+    half_w, half_h = max(abs(v.x) for v in fr), max(abs(v.y) for v in fr)
     removed = 0
     for root in list(_roots()):
         if root.type == "CAMERA" or root.name.split(".")[0] in KEEP or root.name in protect:
             continue
-        objs = _hierarchy(root)
+        objs = _hierarchy(root, kmap)
         if any(o.name in protect for o in objs):
             continue
         corners = [o.matrix_world @ Vector(c) for o in objs if o.type == "MESH" for c in o.bound_box]
         if not corners:
             continue
-        uv = [world_to_camera_view(sc, cam, c) for c in corners]
-        front = [c for c in uv if c.z > 0]
-        in_view = bool(front) and not (max(c.x for c in front) < -margin or min(c.x for c in front) > 1 + margin
-                                       or max(c.y for c in front) < -margin or min(c.y for c in front) > 1 + margin)
+        P = np.array([tuple(c) for c in corners])
+        q = P @ mw_inv[:3, :3].T + mw_inv[:3, 3]
+        z = -q[:, 2]
+        f = z > 1e-3
+        in_view = False
+        if f.any():
+            x = 0.5 + q[f, 0] * d / (z[f] * 2 * half_w)
+            y = 0.5 + q[f, 1] * d / (z[f] * 2 * half_h)
+            in_view = not (x.max() < -margin or x.min() > 1 + margin or y.max() < -margin or y.min() > 1 + margin)
         if in_view:
             continue
         if len(ground):

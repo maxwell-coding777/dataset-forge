@@ -64,7 +64,8 @@ def import_model(path: Path):
     for o in [o for o in new if o.type in ("CAMERA", "LIGHT")]:
         bpy.data.objects.remove(o, do_unlink=True)
     new = [o for o in bpy.data.objects if o not in before]
-    strip_backdrops(new)
+    if path.name != "model_lod.glb":  # version allégée : socles et décors déjà retirés à sa création
+        strip_backdrops(new)
     return [o for o in bpy.data.objects if o not in before]
 
 

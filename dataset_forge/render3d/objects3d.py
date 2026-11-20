@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable
 
+import bpy
 import numpy as np
 from mathutils import Vector
 
@@ -281,6 +282,7 @@ def mount_rider(rng, root, saddle: Vector, bar: Vector, bb: Vector, crank: float
 
     rider = build_person(rng, joints=joints, parent=root).root
     if rng.random() < 0.4:  # casque
+        bpy.context.view_layer.update()  # positions monde à jour (les primitives ne déclenchent plus de mise à jour)
         hd = max((o for o in bl.meshes_under(rider)), key=lambda o: o.matrix_world.translation.z, default=None)
         if hd is not None:
             c = hd.matrix_world.translation

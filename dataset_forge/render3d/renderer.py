@@ -35,12 +35,7 @@ DEFAULT_ZONES = {
 
 
 def _descendants(o) -> list:
-    out, stack = [], list(o.children)
-    while stack:
-        c = stack.pop()
-        out.append(c)
-        stack.extend(c.children)
-    return out
+    return bl.descendants(o, include_root=False)
 
 
 # Météo : modifie la lumière, le sol, le ciel (tags des HDRI) et le capteur de façon cohérente.

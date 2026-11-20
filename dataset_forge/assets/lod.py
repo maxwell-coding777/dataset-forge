@@ -43,6 +43,7 @@ def make_lod(path: Path, out: Path, budget: int, max_texture: int = 512) -> tupl
             o.modifiers.move(o.modifiers.find("lod"), 0)
             with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
                 bpy.ops.object.modifier_apply(modifier="lod")
+    _join_parts(bpy)
     for img in bpy.data.images:
         if img.size[0] > max_texture or img.size[1] > max_texture:
             k = max_texture / max(img.size)
@@ -53,6 +54,23 @@ def make_lod(path: Path, out: Path, budget: int, max_texture: int = 512) -> tupl
                               export_apply=False, export_skins=True, export_image_format="JPEG",
                               export_jpeg_quality=85, export_cameras=False, export_lights=False)
     return before, after
+
+
+def _join_parts(bpy):
+    """Fusionne les pièces d'un modèle : un maillage par squelette (ou un seul sans squelette).
+    Certains modèles comptent des centaines de petites pièces ; leur import coûte bien plus que leur géométrie."""
+    groups: dict = {}
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or not len(o.data.polygons):
+            continue
+        arm = next((m.object for m in o.modifiers if m.type == "ARMATURE" and m.object), None)
+        groups.setdefault(arm.name if arm else "", []).append(o)
+    for objs in groups.values():
+        if len(objs) < 2:
+            continue
+        with bpy.context.temp_override(active_object=objs[0], object=objs[0], selected_objects=objs,
+                                       selected_editable_objects=objs):
+            bpy.ops.object.join()
 
 
 def build_all(cat: Catalog, force: bool = False, log=print):
