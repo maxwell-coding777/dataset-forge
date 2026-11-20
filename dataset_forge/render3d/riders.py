@@ -119,42 +119,83 @@ def _finger_chains(arm, hand: str) -> dict:
     return out
 
 
-def _grip_hand(arm, rig, s: str, sg: int, fwd_w: Vector, up_w: Vector, side_w: Vector):
-    """Main posée sur la poignée : orientée vers l'avant et le bas, paume vers le bas (axe index -> auriculaire
-    vers l'extérieur), doigts repliés autour du guidon, pouce dessous. Sans phalanges : orientation seule."""
+def _palm_normal(arm, rig, s: str, chains: dict) -> Vector | None:
+    """Normale de la paume (vers l'intérieur de la main), en espace monde, par la chiralité de la main :
+    avec a = axe poignet -> articulations des doigts et t = direction du pouce (perpendiculaire à a),
+    paume = a x t pour la main gauche, t x a pour la droite. Vrai en T-pose (paumes vers le sol, Mixamo),
+    en A-pose (paumes vers les cuisses, Renderpeople) comme dans toute autre posture."""
+    hand = rig[f"hand_{s}"]
+    fingers = [c for f, c in chains.items() if f != "thumb"]
+    if not chains.get("thumb") or not fingers:
+        return None
+    h = _bone_world(arm, hand)
+    knuckles = sum((_bone_world(arm, c[0]) for c in fingers), Vector()) / len(fingers)
+    a = (knuckles - h).normalized()
+    th = chains["thumb"]
+    t = (_bone_world(arm, th[0], tail=True) + _bone_world(arm, th[-1], tail=True)) / 2 - h
+    t = t - a * t.dot(a)
+    if t.length < 1e-9:
+        return None
+    n = a.cross(t.normalized())
+    return (n if s == "l" else -n).normalized()
+
+
+def _grip_hand(arm, rig, s: str, sg: int, fwd_w: Vector, up_w: Vector, side_w: Vector, curl: bool = True):
+    """Main posée sur la poignée : orientée vers l'avant et un peu vers le bas, PAUME VERS LE BAS (normale
+    de la paume, déduite du pouce, tournée vers le sol). Sans phalanges : orientation seule."""
     hand = rig[f"hand_{s}"]
     chains = _finger_chains(arm, hand)
     mid = chains.get("middle") or chains.get("index")
-    _aim(arm, hand, fwd_w - up_w * 0.45, ref=mid[0] if mid else None)
-    # Rotation autour de l'axe de la main : index -> auriculaire = extérieur (+ côté gauche pour la main gauche)
-    a, b = chains.get("index"), chains.get("pinky") or chains.get("little") or chains.get("ring")
-    if a and b:
+    _aim(arm, hand, fwd_w - up_w * 0.35, ref=mid[0] if mid else None)
+    n = _palm_normal(arm, rig, s, chains)
+    if n is not None:
         h0 = _bone_world(arm, hand)
         axis = ((_bone_world(arm, mid[0]) if mid else _bone_world(arm, hand, tail=True)) - h0).normalized()
-        across = _bone_world(arm, b[0]) - _bone_world(arm, a[0])
-        want = side_w * sg
-        ac = (across - axis * across.dot(axis)).normalized()
-        wt = (want - axis * want.dot(axis)).normalized()
-        ang = math.atan2(axis.dot(ac.cross(wt)), ac.dot(wt))
-        _rotate(arm, hand, axis, ang)
-    # Doigts repliés autour du guidon (rotation de chaque phalange vers la paume, c.-à-d. vers le bas)
+        cur = (n - axis * n.dot(axis)).normalized()
+        want = -up_w + side_w * sg * 0.25  # paume vers le sol, légèrement vers l'intérieur
+        want = (want - axis * want.dot(axis)).normalized()
+        _rotate(arm, hand, axis, math.atan2(axis.dot(cur.cross(want)), cur.dot(want)))
+    if curl:
+        _curl(arm, rig, s, up_w)
+
+
+def _curl(arm, rig, s: str, up_w: Vector):
+    """Doigts refermés en prise souple : chaque phalange tourne autour de l'axe transversal de la main, dans
+    le sens qui rapproche le bout du doigt de la paume (normale de la paume, déduite du pouce)."""
+    hand = rig[f"hand_{s}"]
+    chains = _finger_chains(arm, hand)
+    n = _palm_normal(arm, rig, s, chains)
+    fingers = [c for f, c in chains.items() if f != "thumb"]
+    if n is None or len(fingers) < 2:
+        return
+    across = (_bone_world(arm, fingers[-1][0]) - _bone_world(arm, fingers[0][0])).normalized()
     for f, chain in chains.items():
-        if f == "thumb":
-            continue
-        for name in chain[:3]:
-            seg = _bone_world(arm, name, tail=True) - _bone_world(arm, name)
-            if seg.length < 1e-6:
-                continue
-            ax = seg.cross(-up_w)  # axe qui fait tourner la phalange vers le bas
-            if ax.length < 1e-6:
-                continue
-            _rotate(arm, name, ax.normalized(), math.radians(55))
-    if chains.get("thumb"):  # pouce sous le guidon
-        name = chains["thumb"][0]
-        seg = _bone_world(arm, name, tail=True) - _bone_world(arm, name)
-        ax = seg.cross(-up_w)
-        if ax.length > 1e-6:
-            _rotate(arm, name, ax.normalized(), math.radians(35))
+        degs = (15,) if f == "thumb" else (30, 45, 35)
+        for name, deg in zip(chain, degs):
+            before = _bone_world(arm, chain[-1], tail=True).dot(n)
+            _rotate(arm, name, across, math.radians(deg))
+            if _bone_world(arm, chain[-1], tail=True).dot(n) < before:  # le bout s'éloigne de la paume : autre sens
+                _rotate(arm, name, across, -2 * math.radians(deg))
+
+
+def _grip_point(arm, rig, s: str) -> Vector:
+    """Point de la main qui doit reposer sur la poignée : base des doigts (articulations des phalanges)."""
+    hand = rig[f"hand_{s}"]
+    chains = _finger_chains(arm, hand)
+    bases = [_bone_world(arm, c[0]) for f, c in chains.items() if f != "thumb"]
+    if not bases:
+        return _bone_world(arm, hand, tail=True)
+    h = _bone_world(arm, hand)
+    knuckles = sum(bases, Vector()) / len(bases)
+    return h + (knuckles - h) * 0.85
+
+
+def _reset_hand(arm, rig, s: str):
+    hand = rig[f"hand_{s}"]
+    names = [hand] + [n for c in _finger_chains(arm, hand).values() for n in c]
+    for n in names:
+        arm.pose.bones[n].matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
 
 
 def _two_bone(arm, upper: str, lower: str, end: str, target: Vector, hint: Vector) -> float:
@@ -279,10 +320,20 @@ def pose_rider(objs, rig: dict, root, saddle: Vector, bar: Vector, bb: Vector, c
         _aim(arm, rig[f"foot_{s}"], fwd_w - up_w * 0.2)
     for s, sg in (("l", 1), ("r", -1)):
         elbow_hint = -fwd_w * 0.35 - up_w * 1.0 + side_w * 0.55 * sg
-        # Poignet : en arrière et au-dessus de la poignée -> la paume se pose sur le guidon au lieu de le dépasser
-        wrist = bar_w[s] - fwd_w * 0.06 + up_w * 0.035
-        miss = max(miss, _two_bone(arm, *_joints(rig, "arm", s), wrist, elbow_hint))
-        _grip_hand(arm, rig, s, sg, fwd_w, up_w, side_w)
+        # La base des doigts doit reposer SUR la poignée (rayon du guidon ~1,5 cm) : on place le poignet,
+        # on oriente la main, on mesure où tombe ce point, puis on corrige le poignet (convergence en 3 passes)
+        want = bar_w[s] + up_w * 0.018
+        wrist = want - fwd_w * 0.07 + up_w * 0.03
+        for _ in range(3):
+            _reset_hand(arm, rig, s)
+            m = _two_bone(arm, *_joints(rig, "arm", s), wrist, elbow_hint)
+            _grip_hand(arm, rig, s, sg, fwd_w, up_w, side_w, curl=False)
+            err = _grip_point(arm, rig, s) - want
+            if err.length < 0.008:
+                break
+            wrist = wrist - err
+        miss = max(miss, m)
+        _curl(arm, rig, s, up_w)
     # Tête : on compense l'inclinaison du buste (cou 60 %, tête 35 %) pour garder le regard vers l'avant.
     # Rotation relative autour de l'axe des épaules : indépendante de l'orientation propre des os.
     tilt = lean + total
