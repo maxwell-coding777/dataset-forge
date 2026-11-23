@@ -1,0 +1,9 @@
+full_B: AP50 = 1.000 | vélos trouvés (conf >= 0,25, IoU >= 0,5) : 8/8
+   image 1 : meilleure conf 0.88, IoU 0.88
+   image 2 : meilleure conf 0.86, IoU 0.64
+   image 3 : meilleure conf 0.90, IoU 0.75
+   image 4 : meilleure conf 0.91, IoU 0.90
+   image 5 : meilleure conf 0.92, IoU 0.83
+   image 6 : meilleure conf 0.88, IoU 0.88
+   image 7 : meilleure conf 0.87, IoU 0.67
+   image 8 : meilleure conf 0.90, IoU 0.89

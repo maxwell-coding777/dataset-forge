@@ -1,0 +1,60 @@
+ep 1/60 cls 0.050 reg 3.466 46s | val mAP50 0.013 mAP50-95 0.003 | réel AP50 0.000 *
+ep 2/60 cls 0.228 reg 1.763 44s | val mAP50 0.316 mAP50-95 0.093 | réel AP50 0.165 *
+ep 3/60 cls 0.243 reg 1.091 62s | val mAP50 0.475 mAP50-95 0.192 | réel AP50 0.456 *
+ep 4/60 cls 0.246 reg 0.928 42s | val mAP50 0.651 mAP50-95 0.270 | réel AP50 0.439 *
+ep 5/60 cls 0.229 reg 0.844 41s | val mAP50 0.782 mAP50-95 0.354 | réel AP50 0.597 *
+ep 6/60 cls 0.229 reg 0.777 39s | val mAP50 0.789 mAP50-95 0.374 | réel AP50 0.464 *
+ep 7/60 cls 0.221 reg 0.754 39s | val mAP50 0.866 mAP50-95 0.443 | réel AP50 0.482 *
+ep 8/60 cls 0.224 reg 0.729 39s | val mAP50 0.876 mAP50-95 0.431 | réel AP50 0.791
+ep 9/60 cls 0.217 reg 0.675 38s | val mAP50 0.883 mAP50-95 0.447 | réel AP50 0.732 *
+ep 10/60 cls 0.205 reg 0.652 37s | val mAP50 0.905 mAP50-95 0.525 | réel AP50 0.694 *
+ep 11/60 cls 0.204 reg 0.630 38s | val mAP50 0.909 mAP50-95 0.530 | réel AP50 0.803 *
+ep 12/60 cls 0.192 reg 0.604 38s | val mAP50 0.915 mAP50-95 0.509 | réel AP50 0.821
+ep 13/60 cls 0.192 reg 0.590 39s | val mAP50 0.933 mAP50-95 0.572 | réel AP50 0.856 *
+ep 14/60 cls 0.197 reg 0.603 38s | val mAP50 0.930 mAP50-95 0.535 | réel AP50 0.713
+ep 15/60 cls 0.183 reg 0.573 36s | val mAP50 0.944 mAP50-95 0.573 | réel AP50 0.735 *
+ep 16/60 cls 0.182 reg 0.538 36s | val mAP50 0.942 mAP50-95 0.591 | réel AP50 0.920 *
+ep 17/60 cls 0.178 reg 0.514 37s | val mAP50 0.946 mAP50-95 0.619 | réel AP50 0.896 *
+ep 18/60 cls 0.185 reg 0.515 39s | val mAP50 0.916 mAP50-95 0.546 | réel AP50 0.748
+ep 19/60 cls 0.169 reg 0.516 39s | val mAP50 0.941 mAP50-95 0.615 | réel AP50 0.950
+ep 20/60 cls 0.172 reg 0.502 39s | val mAP50 0.958 mAP50-95 0.619 | réel AP50 0.837 *
+ep 21/60 cls 0.162 reg 0.483 39s | val mAP50 0.948 mAP50-95 0.623 | réel AP50 0.862 *
+ep 22/60 cls 0.163 reg 0.495 41s | val mAP50 0.948 mAP50-95 0.630 | réel AP50 0.827 *
+ep 23/60 cls 0.159 reg 0.483 42s | val mAP50 0.956 mAP50-95 0.624 | réel AP50 0.806
+ep 24/60 cls 0.159 reg 0.473 43s | val mAP50 0.955 mAP50-95 0.649 | réel AP50 0.654 *
+ep 25/60 cls 0.161 reg 0.461 44s | val mAP50 0.953 mAP50-95 0.651 | réel AP50 0.633 *
+ep 26/60 cls 0.160 reg 0.443 44s | val mAP50 0.962 mAP50-95 0.650 | réel AP50 0.768 *
+ep 27/60 cls 0.159 reg 0.441 43s | val mAP50 0.965 mAP50-95 0.657 | réel AP50 0.877 *
+ep 28/60 cls 0.161 reg 0.440 41s | val mAP50 0.961 mAP50-95 0.658 | réel AP50 0.890 *
+ep 29/60 cls 0.159 reg 0.432 41s | val mAP50 0.969 mAP50-95 0.672 | réel AP50 0.896 *
+ep 30/60 cls 0.150 reg 0.438 40s | val mAP50 0.968 mAP50-95 0.671 | réel AP50 0.895
+ep 31/60 cls 0.152 reg 0.423 38s | val mAP50 0.972 mAP50-95 0.683 | réel AP50 0.959 *
+ep 32/60 cls 0.154 reg 0.423 40s | val mAP50 0.969 mAP50-95 0.685 | réel AP50 0.829 *
+ep 33/60 cls 0.152 reg 0.409 39s | val mAP50 0.973 mAP50-95 0.700 | réel AP50 0.974 *
+ep 34/60 cls 0.140 reg 0.400 39s | val mAP50 0.973 mAP50-95 0.702 | réel AP50 0.936 *
+ep 35/60 cls 0.144 reg 0.401 39s | val mAP50 0.970 mAP50-95 0.701 | réel AP50 0.974
+ep 36/60 cls 0.139 reg 0.395 38s | val mAP50 0.970 mAP50-95 0.700 | réel AP50 0.887
+ep 37/60 cls 0.139 reg 0.407 41s | val mAP50 0.977 mAP50-95 0.705 | réel AP50 0.972 *
+ep 38/60 cls 0.136 reg 0.378 39s | val mAP50 0.975 mAP50-95 0.687 | réel AP50 0.872
+ep 39/60 cls 0.135 reg 0.385 41s | val mAP50 0.977 mAP50-95 0.705 | réel AP50 0.885 *
+ep 40/60 cls 0.139 reg 0.388 42s | val mAP50 0.974 mAP50-95 0.704 | réel AP50 0.972
+ep 41/60 cls 0.142 reg 0.385 42s | val mAP50 0.976 mAP50-95 0.709 | réel AP50 0.986 *
+ep 42/60 cls 0.139 reg 0.374 40s | val mAP50 0.980 mAP50-95 0.714 | réel AP50 1.000 *
+ep 43/60 cls 0.134 reg 0.372 39s | val mAP50 0.977 mAP50-95 0.714 | réel AP50 0.902
+ep 44/60 cls 0.135 reg 0.374 39s | val mAP50 0.978 mAP50-95 0.723 | réel AP50 1.000 *
+ep 45/60 cls 0.136 reg 0.361 38s | val mAP50 0.984 mAP50-95 0.728 | réel AP50 0.986 *
+ep 46/60 cls 0.129 reg 0.375 38s | val mAP50 0.980 mAP50-95 0.728 | réel AP50 0.914
+ep 47/60 cls 0.135 reg 0.358 40s | val mAP50 0.980 mAP50-95 0.709 | réel AP50 1.000
+ep 48/60 cls 0.135 reg 0.368 39s | val mAP50 0.982 mAP50-95 0.728 | réel AP50 1.000
+ep 49/60 cls 0.124 reg 0.359 38s | val mAP50 0.982 mAP50-95 0.716 | réel AP50 0.986
+ep 50/60 cls 0.134 reg 0.359 38s | val mAP50 0.982 mAP50-95 0.727 | réel AP50 0.974
+ep 51/60 cls 0.116 reg 0.336 39s | val mAP50 0.982 mAP50-95 0.732 | réel AP50 0.986 *
+ep 52/60 cls 0.117 reg 0.326 39s | val mAP50 0.982 mAP50-95 0.734 | réel AP50 1.000 *
+ep 53/60 cls 0.113 reg 0.316 38s | val mAP50 0.982 mAP50-95 0.733 | réel AP50 1.000
+ep 54/60 cls 0.111 reg 0.315 39s | val mAP50 0.986 mAP50-95 0.736 | réel AP50 1.000 *
+ep 55/60 cls 0.112 reg 0.312 41s | val mAP50 0.986 mAP50-95 0.737 | réel AP50 1.000 *
+ep 56/60 cls 0.111 reg 0.312 39s | val mAP50 0.986 mAP50-95 0.736 | réel AP50 1.000
+ep 57/60 cls 0.115 reg 0.300 38s | val mAP50 0.986 mAP50-95 0.739 | réel AP50 1.000 *
+ep 58/60 cls 0.110 reg 0.308 38s | val mAP50 0.986 mAP50-95 0.742 | réel AP50 1.000 *
+ep 59/60 cls 0.112 reg 0.300 37s | val mAP50 0.986 mAP50-95 0.740 | réel AP50 1.000
+ep 60/60 cls 0.108 reg 0.300 39s | val mAP50 0.985 mAP50-95 0.742 | réel AP50 1.000 *
