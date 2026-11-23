@@ -1,0 +1,100 @@
+ep 1/100 cls 0.532 reg 2.500 kd_cls 1.522 kd_ld 5.996 kd_feat 2.560 100s | val mAP50 0.059 mAP50-95 0.014 | réel AP50 0.161 *
+ep 2/100 cls 0.328 reg 2.135 kd_cls 0.656 kd_ld 4.374 kd_feat 2.000 108s | val mAP50 0.149 mAP50-95 0.043 | réel AP50 0.340 *
+ep 3/100 cls 0.240 reg 1.937 kd_cls 0.378 kd_ld 3.388 kd_feat 1.652 104s | val mAP50 0.337 mAP50-95 0.119 | réel AP50 0.254 *
+ep 4/100 cls 0.251 reg 1.754 kd_cls 0.347 kd_ld 2.954 kd_feat 1.463 107s | val mAP50 0.532 mAP50-95 0.230 | réel AP50 0.245 *
+ep 5/100 cls 0.253 reg 1.536 kd_cls 0.301 kd_ld 2.395 kd_feat 1.322 110s | val mAP50 0.697 mAP50-95 0.350 | réel AP50 0.522 *
+ep 6/100 cls 0.257 reg 1.370 kd_cls 0.281 kd_ld 1.911 kd_feat 1.184 115s | val mAP50 0.790 mAP50-95 0.435 | réel AP50 0.529 *
+ep 7/100 cls 0.256 reg 1.228 kd_cls 0.260 kd_ld 1.526 kd_feat 1.072 109s | val mAP50 0.847 mAP50-95 0.503 | réel AP50 0.615 *
+ep 8/100 cls 0.253 reg 1.140 kd_cls 0.233 kd_ld 1.263 kd_feat 0.993 105s | val mAP50 0.877 mAP50-95 0.562 | réel AP50 0.640 *
+ep 9/100 cls 0.248 reg 1.053 kd_cls 0.229 kd_ld 1.075 kd_feat 0.927 106s | val mAP50 0.873 mAP50-95 0.576 | réel AP50 0.696 *
+ep 10/100 cls 0.246 reg 1.016 kd_cls 0.205 kd_ld 0.992 kd_feat 0.884 106s | val mAP50 0.908 mAP50-95 0.616 | réel AP50 0.974 *
+ep 11/100 cls 0.243 reg 0.971 kd_cls 0.200 kd_ld 0.901 kd_feat 0.854 111s | val mAP50 0.909 mAP50-95 0.620 | réel AP50 0.895 *
+ep 12/100 cls 0.238 reg 0.935 kd_cls 0.200 kd_ld 0.839 kd_feat 0.825 105s | val mAP50 0.925 mAP50-95 0.626 | réel AP50 0.790 *
+ep 13/100 cls 0.236 reg 0.919 kd_cls 0.191 kd_ld 0.773 kd_feat 0.795 107s | val mAP50 0.936 mAP50-95 0.664 | réel AP50 1.000 *
+ep 14/100 cls 0.233 reg 0.902 kd_cls 0.193 kd_ld 0.734 kd_feat 0.769 106s | val mAP50 0.928 mAP50-95 0.649 | réel AP50 0.957
+ep 15/100 cls 0.237 reg 0.876 kd_cls 0.187 kd_ld 0.706 kd_feat 0.761 109s | val mAP50 0.929 mAP50-95 0.667 | réel AP50 0.986 *
+ep 16/100 cls 0.226 reg 0.851 kd_cls 0.181 kd_ld 0.665 kd_feat 0.736 114s | val mAP50 0.941 mAP50-95 0.679 | réel AP50 1.000 *
+ep 17/100 cls 0.222 reg 0.830 kd_cls 0.173 kd_ld 0.628 kd_feat 0.725 120s | val mAP50 0.950 mAP50-95 0.692 | réel AP50 0.911 *
+ep 18/100 cls 0.233 reg 0.845 kd_cls 0.186 kd_ld 0.628 kd_feat 0.709 130s | val mAP50 0.943 mAP50-95 0.657 | réel AP50 0.932
+ep 19/100 cls 0.219 reg 0.817 kd_cls 0.173 kd_ld 0.586 kd_feat 0.698 120s | val mAP50 0.960 mAP50-95 0.717 | réel AP50 1.000 *
+ep 20/100 cls 0.222 reg 0.820 kd_cls 0.179 kd_ld 0.587 kd_feat 0.680 119s | val mAP50 0.958 mAP50-95 0.712 | réel AP50 0.932
+ep 21/100 cls 0.214 reg 0.804 kd_cls 0.170 kd_ld 0.556 kd_feat 0.675 114s | val mAP50 0.951 mAP50-95 0.715 | réel AP50 1.000
+ep 22/100 cls 0.218 reg 0.792 kd_cls 0.163 kd_ld 0.550 kd_feat 0.665 108s | val mAP50 0.959 mAP50-95 0.726 | réel AP50 1.000 *
+ep 23/100 cls 0.216 reg 0.770 kd_cls 0.174 kd_ld 0.502 kd_feat 0.655 115s | val mAP50 0.958 mAP50-95 0.713 | réel AP50 0.895
+ep 24/100 cls 0.217 reg 0.774 kd_cls 0.167 kd_ld 0.498 kd_feat 0.647 114s | val mAP50 0.972 mAP50-95 0.748 | réel AP50 0.914 *
+ep 25/100 cls 0.219 reg 0.760 kd_cls 0.164 kd_ld 0.489 kd_feat 0.647 117s | val mAP50 0.968 mAP50-95 0.731 | réel AP50 0.739
+ep 26/100 cls 0.217 reg 0.762 kd_cls 0.166 kd_ld 0.479 kd_feat 0.636 114s | val mAP50 0.967 mAP50-95 0.748 | réel AP50 0.925
+ep 27/100 cls 0.219 reg 0.758 kd_cls 0.161 kd_ld 0.468 kd_feat 0.625 120s | val mAP50 0.968 mAP50-95 0.734 | réel AP50 0.847
+ep 28/100 cls 0.216 reg 0.753 kd_cls 0.166 kd_ld 0.462 kd_feat 0.622 117s | val mAP50 0.964 mAP50-95 0.740 | réel AP50 1.000
+ep 29/100 cls 0.216 reg 0.748 kd_cls 0.162 kd_ld 0.452 kd_feat 0.620 112s | val mAP50 0.966 mAP50-95 0.740 | réel AP50 1.000
+ep 30/100 cls 0.210 reg 0.737 kd_cls 0.163 kd_ld 0.437 kd_feat 0.609 113s | val mAP50 0.965 mAP50-95 0.755 | réel AP50 1.000 *
+ep 31/100 cls 0.211 reg 0.729 kd_cls 0.160 kd_ld 0.434 kd_feat 0.599 113s | val mAP50 0.970 mAP50-95 0.760 | réel AP50 1.000 *
+ep 32/100 cls 0.215 reg 0.729 kd_cls 0.163 kd_ld 0.425 kd_feat 0.602 137s | val mAP50 0.966 mAP50-95 0.752 | réel AP50 0.940
+ep 33/100 cls 0.208 reg 0.719 kd_cls 0.158 kd_ld 0.412 kd_feat 0.589 118s | val mAP50 0.970 mAP50-95 0.762 | réel AP50 0.950 *
+ep 34/100 cls 0.209 reg 0.711 kd_cls 0.162 kd_ld 0.412 kd_feat 0.587 114s | val mAP50 0.972 mAP50-95 0.760 | réel AP50 0.945
+ep 35/100 cls 0.206 reg 0.717 kd_cls 0.163 kd_ld 0.424 kd_feat 0.583 104s | val mAP50 0.970 mAP50-95 0.764 | réel AP50 1.000 *
+ep 36/100 cls 0.207 reg 0.715 kd_cls 0.156 kd_ld 0.404 kd_feat 0.583 106s | val mAP50 0.973 mAP50-95 0.777 | réel AP50 1.000 *
+ep 37/100 cls 0.210 reg 0.719 kd_cls 0.159 kd_ld 0.403 kd_feat 0.583 112s | val mAP50 0.974 mAP50-95 0.765 | réel AP50 0.829
+ep 38/100 cls 0.200 reg 0.702 kd_cls 0.160 kd_ld 0.376 kd_feat 0.572 111s | val mAP50 0.958 mAP50-95 0.741 | réel AP50 0.932
+ep 39/100 cls 0.204 reg 0.689 kd_cls 0.152 kd_ld 0.371 kd_feat 0.568 109s | val mAP50 0.976 mAP50-95 0.774 | réel AP50 1.000
+ep 40/100 cls 0.205 reg 0.712 kd_cls 0.155 kd_ld 0.379 kd_feat 0.568 106s | val mAP50 0.976 mAP50-95 0.778 | réel AP50 0.921 *
+ep 41/100 cls 0.207 reg 0.714 kd_cls 0.157 kd_ld 0.382 kd_feat 0.568 112s | val mAP50 0.978 mAP50-95 0.768 | réel AP50 0.925
+ep 42/100 cls 0.205 reg 0.690 kd_cls 0.155 kd_ld 0.368 kd_feat 0.567 109s | val mAP50 0.973 mAP50-95 0.779 | réel AP50 0.930 *
+ep 43/100 cls 0.202 reg 0.694 kd_cls 0.152 kd_ld 0.367 kd_feat 0.564 109s | val mAP50 0.975 mAP50-95 0.781 | réel AP50 1.000 *
+ep 44/100 cls 0.199 reg 0.684 kd_cls 0.152 kd_ld 0.348 kd_feat 0.561 107s | val mAP50 0.973 mAP50-95 0.780 | réel AP50 1.000
+ep 45/100 cls 0.195 reg 0.678 kd_cls 0.149 kd_ld 0.340 kd_feat 0.558 111s | val mAP50 0.975 mAP50-95 0.788 | réel AP50 1.000 *
+ep 46/100 cls 0.199 reg 0.679 kd_cls 0.152 kd_ld 0.346 kd_feat 0.552 112s | val mAP50 0.974 mAP50-95 0.771 | réel AP50 1.000
+ep 47/100 cls 0.199 reg 0.684 kd_cls 0.157 kd_ld 0.357 kd_feat 0.551 107s | val mAP50 0.976 mAP50-95 0.786 | réel AP50 1.000
+ep 48/100 cls 0.201 reg 0.681 kd_cls 0.150 kd_ld 0.342 kd_feat 0.553 103s | val mAP50 0.980 mAP50-95 0.788 | réel AP50 1.000 *
+ep 49/100 cls 0.201 reg 0.689 kd_cls 0.151 kd_ld 0.357 kd_feat 0.548 99s | val mAP50 0.978 mAP50-95 0.791 | réel AP50 0.986 *
+ep 50/100 cls 0.201 reg 0.677 kd_cls 0.151 kd_ld 0.336 kd_feat 0.543 109s | val mAP50 0.978 mAP50-95 0.798 | réel AP50 1.000 *
+ep 51/100 cls 0.196 reg 0.679 kd_cls 0.151 kd_ld 0.342 kd_feat 0.542 107s | val mAP50 0.978 mAP50-95 0.790 | réel AP50 1.000
+ep 52/100 cls 0.201 reg 0.670 kd_cls 0.148 kd_ld 0.338 kd_feat 0.540 105s | val mAP50 0.979 mAP50-95 0.796 | réel AP50 1.000
+ep 53/100 cls 0.197 reg 0.671 kd_cls 0.156 kd_ld 0.332 kd_feat 0.539 98s | val mAP50 0.977 mAP50-95 0.792 | réel AP50 1.000
+ep 54/100 cls 0.205 reg 0.680 kd_cls 0.156 kd_ld 0.343 kd_feat 0.546 107s | val mAP50 0.980 mAP50-95 0.797 | réel AP50 1.000
+ep 55/100 cls 0.201 reg 0.665 kd_cls 0.151 kd_ld 0.321 kd_feat 0.531 99s | val mAP50 0.978 mAP50-95 0.792 | réel AP50 1.000
+ep 56/100 cls 0.202 reg 0.663 kd_cls 0.154 kd_ld 0.329 kd_feat 0.529 99s | val mAP50 0.980 mAP50-95 0.794 | réel AP50 1.000
+ep 57/100 cls 0.198 reg 0.660 kd_cls 0.151 kd_ld 0.308 kd_feat 0.529 102s | val mAP50 0.979 mAP50-95 0.800 | réel AP50 1.000 *
+ep 58/100 cls 0.192 reg 0.641 kd_cls 0.142 kd_ld 0.305 kd_feat 0.527 102s | val mAP50 0.979 mAP50-95 0.796 | réel AP50 1.000
+ep 59/100 cls 0.198 reg 0.653 kd_cls 0.152 kd_ld 0.313 kd_feat 0.525 102s | val mAP50 0.981 mAP50-95 0.801 | réel AP50 1.000 *
+ep 60/100 cls 0.201 reg 0.650 kd_cls 0.146 kd_ld 0.305 kd_feat 0.521 104s | val mAP50 0.979 mAP50-95 0.799 | réel AP50 1.000
+ep 61/100 cls 0.194 reg 0.663 kd_cls 0.149 kd_ld 0.320 kd_feat 0.528 104s | val mAP50 0.981 mAP50-95 0.802 | réel AP50 1.000 *
+ep 62/100 cls 0.195 reg 0.657 kd_cls 0.147 kd_ld 0.315 kd_feat 0.523 103s | val mAP50 0.981 mAP50-95 0.804 | réel AP50 1.000 *
+ep 63/100 cls 0.195 reg 0.648 kd_cls 0.147 kd_ld 0.304 kd_feat 0.525 101s | val mAP50 0.978 mAP50-95 0.800 | réel AP50 1.000
+ep 64/100 cls 0.201 reg 0.649 kd_cls 0.150 kd_ld 0.300 kd_feat 0.521 101s | val mAP50 0.983 mAP50-95 0.802 | réel AP50 1.000
+ep 65/100 cls 0.194 reg 0.648 kd_cls 0.151 kd_ld 0.303 kd_feat 0.519 102s | val mAP50 0.981 mAP50-95 0.798 | réel AP50 1.000
+ep 66/100 cls 0.194 reg 0.641 kd_cls 0.149 kd_ld 0.293 kd_feat 0.515 103s | val mAP50 0.980 mAP50-95 0.808 | réel AP50 1.000 *
+ep 67/100 cls 0.192 reg 0.651 kd_cls 0.146 kd_ld 0.297 kd_feat 0.516 105s | val mAP50 0.983 mAP50-95 0.811 | réel AP50 1.000 *
+ep 68/100 cls 0.191 reg 0.633 kd_cls 0.145 kd_ld 0.287 kd_feat 0.513 101s | val mAP50 0.983 mAP50-95 0.814 | réel AP50 1.000 *
+ep 69/100 cls 0.193 reg 0.645 kd_cls 0.146 kd_ld 0.283 kd_feat 0.514 103s | val mAP50 0.982 mAP50-95 0.810 | réel AP50 1.000
+ep 70/100 cls 0.196 reg 0.639 kd_cls 0.148 kd_ld 0.294 kd_feat 0.508 102s | val mAP50 0.985 mAP50-95 0.809 | réel AP50 1.000
+ep 71/100 cls 0.194 reg 0.637 kd_cls 0.150 kd_ld 0.286 kd_feat 0.510 100s | val mAP50 0.982 mAP50-95 0.811 | réel AP50 1.000
+ep 72/100 cls 0.192 reg 0.637 kd_cls 0.147 kd_ld 0.282 kd_feat 0.509 114s | val mAP50 0.982 mAP50-95 0.812 | réel AP50 1.000
+ep 73/100 cls 0.190 reg 0.623 kd_cls 0.147 kd_ld 0.282 kd_feat 0.508 100s | val mAP50 0.984 mAP50-95 0.815 | réel AP50 1.000 *
+ep 74/100 cls 0.189 reg 0.616 kd_cls 0.144 kd_ld 0.271 kd_feat 0.506 104s | val mAP50 0.984 mAP50-95 0.810 | réel AP50 1.000
+ep 75/100 cls 0.192 reg 0.636 kd_cls 0.148 kd_ld 0.284 kd_feat 0.507 103s | val mAP50 0.984 mAP50-95 0.813 | réel AP50 1.000
+ep 76/100 cls 0.193 reg 0.619 kd_cls 0.146 kd_ld 0.265 kd_feat 0.505 101s | val mAP50 0.982 mAP50-95 0.816 | réel AP50 1.000 *
+ep 77/100 cls 0.186 reg 0.628 kd_cls 0.142 kd_ld 0.278 kd_feat 0.503 103s | val mAP50 0.984 mAP50-95 0.817 | réel AP50 1.000 *
+ep 78/100 cls 0.189 reg 0.630 kd_cls 0.150 kd_ld 0.279 kd_feat 0.504 100s | val mAP50 0.983 mAP50-95 0.820 | réel AP50 1.000 *
+ep 79/100 cls 0.190 reg 0.620 kd_cls 0.147 kd_ld 0.267 kd_feat 0.503 99s | val mAP50 0.984 mAP50-95 0.818 | réel AP50 1.000
+ep 80/100 cls 0.191 reg 0.631 kd_cls 0.144 kd_ld 0.269 kd_feat 0.505 102s | val mAP50 0.983 mAP50-95 0.811 | réel AP50 1.000
+ep 81/100 cls 0.186 reg 0.622 kd_cls 0.150 kd_ld 0.274 kd_feat 0.500 100s | val mAP50 0.984 mAP50-95 0.820 | réel AP50 1.000
+ep 82/100 cls 0.183 reg 0.628 kd_cls 0.143 kd_ld 0.269 kd_feat 0.498 103s | val mAP50 0.983 mAP50-95 0.815 | réel AP50 1.000
+ep 83/100 cls 0.193 reg 0.630 kd_cls 0.146 kd_ld 0.269 kd_feat 0.497 104s | val mAP50 0.983 mAP50-95 0.816 | réel AP50 1.000
+ep 84/100 cls 0.188 reg 0.619 kd_cls 0.146 kd_ld 0.272 kd_feat 0.496 104s | val mAP50 0.983 mAP50-95 0.819 | réel AP50 1.000
+ep 85/100 cls 0.185 reg 0.631 kd_cls 0.145 kd_ld 0.263 kd_feat 0.499 102s | val mAP50 0.984 mAP50-95 0.817 | réel AP50 1.000
+ep 86/100 cls 0.189 reg 0.626 kd_cls 0.146 kd_ld 0.268 kd_feat 0.497 99s | val mAP50 0.982 mAP50-95 0.815 | réel AP50 1.000
+ep 87/100 cls 0.192 reg 0.627 kd_cls 0.143 kd_ld 0.261 kd_feat 0.498 102s | val mAP50 0.983 mAP50-95 0.811 | réel AP50 1.000
+ep 88/100 cls 0.192 reg 0.622 kd_cls 0.146 kd_ld 0.266 kd_feat 0.495 101s | val mAP50 0.983 mAP50-95 0.819 | réel AP50 1.000
+ep 89/100 cls 0.186 reg 0.617 kd_cls 0.143 kd_ld 0.266 kd_feat 0.497 99s | val mAP50 0.985 mAP50-95 0.818 | réel AP50 1.000
+ep 90/100 cls 0.188 reg 0.612 kd_cls 0.142 kd_ld 0.258 kd_feat 0.494 100s | val mAP50 0.984 mAP50-95 0.820 | réel AP50 1.000 *
+ep 91/100 cls 0.184 reg 0.611 kd_cls 0.156 kd_ld 0.240 kd_feat 0.534 98s | val mAP50 0.985 mAP50-95 0.819 | réel AP50 1.000
+ep 92/100 cls 0.182 reg 0.599 kd_cls 0.151 kd_ld 0.228 kd_feat 0.520 103s | val mAP50 0.985 mAP50-95 0.820 | réel AP50 1.000 *
+ep 93/100 cls 0.180 reg 0.601 kd_cls 0.151 kd_ld 0.233 kd_feat 0.515 107s | val mAP50 0.985 mAP50-95 0.823 | réel AP50 1.000 *
+ep 94/100 cls 0.182 reg 0.590 kd_cls 0.150 kd_ld 0.224 kd_feat 0.512 109s | val mAP50 0.986 mAP50-95 0.823 | réel AP50 1.000 *
+ep 95/100 cls 0.182 reg 0.592 kd_cls 0.150 kd_ld 0.214 kd_feat 0.512 107s | val mAP50 0.985 mAP50-95 0.823 | réel AP50 1.000 *
+ep 96/100 cls 0.181 reg 0.592 kd_cls 0.150 kd_ld 0.216 kd_feat 0.512 113s | val mAP50 0.986 mAP50-95 0.823 | réel AP50 1.000 *
+ep 97/100 cls 0.181 reg 0.590 kd_cls 0.147 kd_ld 0.222 kd_feat 0.511 109s | val mAP50 0.987 mAP50-95 0.824 | réel AP50 1.000 *
+ep 98/100 cls 0.184 reg 0.589 kd_cls 0.150 kd_ld 0.218 kd_feat 0.509 109s | val mAP50 0.986 mAP50-95 0.824 | réel AP50 1.000 *
+ep 99/100 cls 0.182 reg 0.586 kd_cls 0.148 kd_ld 0.214 kd_feat 0.508 113s | val mAP50 0.986 mAP50-95 0.825 | réel AP50 1.000 *
+ep 100/100 cls 0.183 reg 0.588 kd_cls 0.149 kd_ld 0.207 kd_feat 0.506 113s | val mAP50 0.986 mAP50-95 0.825 | réel AP50 1.000
